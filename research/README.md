@@ -4,12 +4,20 @@
 N, –) on seasons they were not tuned on, and propose new rules only where the evidence holds out of sample. Research
 only: nothing here changes the app (`server/`, `app/`). Results: [report.html](report.html).
 
+## Player forecasts and the first forward check · 15 December 2026
+
+[Methods, results and commands](COMPONENTS.md) · [Interactive dashboard](dashboard.html) · [Frozen GW16–18 projections](outputs/tables/gw16_forecasts.csv)
+
+Combining the rotation model with estimates of playing time, attack and clean sheets gained 20.3 actual
+points per squad in 2025–26 and 120.7 in 2024–25 over GW7–33. The more recent gain is sensitive to
+one week. Keep the live planner unchanged and score GW16 from the frozen forecasts after results settle.
+
 ## Price as a forecast input · 15 December 2026
 
 [Full price test, commands and tables](PRICE.md). Retraining without market price changed Bruno Fernandes'
 GW16–18 projection from 19.61 to 12.54. Actual points improved on average for the rotation model in both
 seasons, with mixed results for the blend. The live planner is unchanged. The branch
-`research/banked-transfers` contains the three linked studies. Use it for the latest handoff.
+`research/banked-transfers` contains the linked studies. Use it for the latest handoff.
 
 ## Forecast and strategy stress test · 15 December 2026
 

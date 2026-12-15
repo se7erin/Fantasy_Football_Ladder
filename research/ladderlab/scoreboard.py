@@ -1,9 +1,15 @@
 """Render the local, self-contained policy comparison from a replay summary."""
 from pathlib import Path
 
+import pandas as pd
+
 
 def render(totals):
     path = Path(__file__).resolve().parents[1] / 'dashboard.html'
+    source = path.parent / 'outputs' / 'tables' / 'component_squads.csv'
+    if source.exists():
+        components = pd.read_csv(source)
+        totals = pd.concat([totals, components[components.policy != 'rotation']], ignore_index=True)
     path.write_text(HTML.replace('__ROWS__', totals.to_json(orient='records')), encoding='utf8')
 
 
@@ -44,15 +50,18 @@ details,footer{padding:14px 0;color:#475e55;font-size:14px}summary{cursor:pointe
 <section><div id="bars"></div></section>
 <details open><summary>How to read the replay</summary>
 <p>Seeds 217–219 are the original squads. All seeds share fixtures and many players. A big win in one gameweek can move most of the bars at once. GW34 restarts every strategy from the original planner's end-of-GW33 squad, budget and free transfers.</p>
-<p>Fixed ranks moves with one projected XI for three weeks. Weekly picks a projected XI for each week. Both reselect the real XI at every deadline. +2 credits two points for each free transfer carried into the next week, up to five. Blend averages rotation projections with a forecast based on chances, minutes and season scoring.</p></details>
-<footer>Offline study · <a href="CHALLENGER.md">Methods and findings</a> · <a href="outputs/tables/challenger_squads.csv">Squad totals</a> · <a href="outputs/tables/challenger_weeks.csv">Gameweeks</a></footer>
+<p>Fixed ranks moves with one projected XI for three weeks. Weekly picks a projected XI for each week. Both reselect the real XI at every deadline. +2 credits two points for each free transfer carried into the next week, up to five. Blend averages rotation projections with a forecast based on chances, minutes and season scoring.</p>
+<p>Components averages the rotation model with a separate forecast of minutes, attacking points and clean sheets. Standalone uses only that separate forecast. The remaining variants change one component at a time. Average of both gives equal weight to Components with and without price. Each uses fixed transfer selection.</p></details>
+<footer><a href="COMPONENTS.md">Forecast comparisons</a> · <a href="outputs/tables/component_squads.csv">Forecast totals</a> · Offline study · <a href="CHALLENGER.md">Methods and findings</a> · <a href="outputs/tables/challenger_squads.csv">Squad totals</a> · <a href="outputs/tables/challenger_weeks.csv">Gameweeks</a></footer>
 <script>
 const data=__ROWS__;
 const names={short:"Fixed",weekly3:"Weekly",credit2:"Weekly +2",blend_fixed:"Blend fixed",blend_weekly:"Blend weekly",blend_credit:"Blend weekly +2"};
+if(data.some(r=>r.policy==='consensus'))Object.assign(names,{consensus:'Average of both',components_unpriced:'Components without price'});
+if(data.some(r=>r.policy==='components'))Object.assign(names,{components:'Components',standalone:'Standalone',season_minutes:'Season minutes',returns:'Goals and assists',scoreline:'Scoreline fixtures',penalty_proxy:'Penalty proxy'});
 const el=id=>document.getElementById(id), mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
 const signed=(n,d=1)=>(n>0?'+':'')+n.toFixed(d);
 for(const id of ['pick','control'])for(const [k,n] of Object.entries(names))el(id).add(new Option(n,k));
-el('pick').value='credit2';
+el('pick').value=names.components?'components':'credit2';
 function update(){
  const subset=data.filter(r=>r.season===el('season').value&&r.window===el('period').value);
  const rows=k=>subset.filter(r=>r.policy===k).sort((a,b)=>a.seed-b.seed);

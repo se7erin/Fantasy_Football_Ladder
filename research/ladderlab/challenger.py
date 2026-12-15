@@ -114,13 +114,13 @@ def replay(season, weeks, seeds=SEEDS):
     return pd.DataFrame(records)
 
 
-def summarize(frame):
+def summarize(frame, *, benchmark='short', alternate='blend_captain'):
     data = frame.assign(window=np.where(frame.gw <= 33, '07-33', '34-38'),
                         rolls=frame.transfers.eq(0), cap=frame.free.eq(5))
     keys = ['season', 'window', 'seed']
-    stats = ['total', 'raw', 'starter', 'captain', 'subs', 'absent', 'transfers', 'rolls', 'cap', 'blend_captain']
+    stats = ['total', 'raw', 'starter', 'captain', 'subs', 'absent', 'transfers', 'rolls', 'cap', alternate]
     out = data.groupby(keys + ['policy'])[stats].sum().reset_index()
-    control = out.loc[out.policy == 'short', keys + ['total']].rename(columns={'total': 'control'})
+    control = out.loc[out.policy == benchmark, keys + ['total']].rename(columns={'total': 'control'})
     out = out.merge(control, on=keys, validate='m:1')
     out['delta'] = out.total - out.pop('control')
     return out
