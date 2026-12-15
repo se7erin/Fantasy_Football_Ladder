@@ -67,10 +67,13 @@ dialog .panelhead{background:white;position:sticky;top:0;z-index:1}.settings{dis
 @media(max-width:880px){.grid{display:block}.side{display:none}.onlyMobile{display:inline-flex}.wrap,main{width:94%}.title{flex-wrap:wrap}.brand span{display:none}.facts{gap:15px}.title p{font-size:13px}h1{font-size:27px}nav{gap:20px}nav button{font-size:14px}.bar label{min-width:27%;flex:auto}.facts strong{font-size:15px} .facts small{font-size:10px}.bar label.big{flex:1 1 44%}}
 @media(max-width:610px){.wide{display:none}.wrap{min-height:66px}.brand{font-size:20px;gap:6px}.mark{width:28px}.facts{gap:9px}.facts button{font-size:12px}.facts small{letter-spacing:0}.bar{gap:8px}.title{margin:18px 0 12px}.seg{width:100%}.seg button{flex:auto;padding:8px 5px}.bar label{min-width:27%}.bar label.money{flex:1 1 24%}td:first-child,th:first-child{padding-left:10px}td:last-child,th:last-child{padding-right:7px}td,th{padding:11px 5px}th{font-size:10px}.player{gap:6px}.jersey{width:23px;height:24px}.player small{font-size:11px}.name{font-size:13px;white-space:normal}.settings{grid-template-columns:repeat(2,1fr)}.panelhead{padding:13px 12px}.star{padding:5px 2px}.facts div:first-child{display:none}.bar label>select{font-size:13px;padding:7px}.panelhead h3{font-size:14px}.mobilefx{display:flex;justify-content:flex-start;margin:6px 0 0 28px;gap:3px}.mobilefx .fx{min-width:36px;padding:3px;font-size:10px}input{font-size:16px!important}}
 @media(min-width:611px){.mobilefx{display:none}}
+.team-picker{display:flex;align-items:center;gap:1em;flex-wrap:wrap;margin:1rem 0}.team-picker form{display:flex;align-items:center;gap:.5em}.team-picker:has(select) #saved-link{display:none}
 </style></head>
 <body>
 <header><div class="wrap"><div class="brand flex"><svg class="mark" viewBox="0 0 40 40" fill="none" stroke="#d5f683" stroke-width="2.6"><rect x="3" y="5" width="34" height="30" rx="5"/><path d="M20 5v30M3 14h7v12H3m34-12h-7v12h7"/><circle cx="20" cy="20" r="5"/></svg>Touchline<span>Transfer scout</span></div><div class="facts" id="facts"></div></div></header>
-<main><nav id="tabs" aria-label="Scout views"></nav>
+<main><section class="team-picker" aria-label="Choose a squad">
+<!-- saved-team-controls --><form action="http://127.0.0.1:8794/team"><label>FPL team ID or link <input name="entry" required placeholder="e.g. 123456"></label> <button>Load team</button></form>
+<a id="saved-link" href="http://127.0.0.1:8794/">My saved teams</a></section><nav id="tabs" aria-label="Scout views"></nav>
 <div class="title"><div><h1 id="heading"></h1><p id="intro"></p></div><div class="seg" id="period"></div></div>
 <div id="bar" class="bar"></div><div id="compare"></div>
 <div class="grid"><section class="panel" id="list"></section><aside id="side" class="panel side"></aside></div>
@@ -105,8 +108,8 @@ const metric=(title,value)=>`<div class="metric"><span>${title}</span><b>${value
 const stat=(title,value)=>`<div><small>${title}</small><b>${value}</b></div>`;
 const first=(list)=>list.filter(Boolean)[0];
 const mobile=()=>matchMedia('(max-width:880px)').matches;
-let view='moves',h=D.h,query='',pos='',club='',sale=0,budget=0,floor=45,mode='one',sort='xp',focus=0,limit=18,selection=[],rows=[],stars=new Set(),lastScroll=0;
-const prefs='touchline.'+D.deadline.slice(0,4);
+let view='moves',h=Math.min(3,D.h),query='',pos='',club='',sale=0,budget=0,floor=45,mode='one',sort='xp',focus=0,limit=18,selection=[],rows=[],stars=new Set(),lastScroll=0;
+const prefs='touchline.'+D.deadline.slice(0,4)+(D.entry?'.'+D.entry:'');
 try{stars=new Set(JSON.parse(localStorage.getItem(prefs)||'[]').filter(i=>P[i]))}catch{}
 const settings={bank:D.bank,free:D.free,sell:Object.fromEntries(own.map(p=>[p.id,p.sell]))};
 const pin=p=>`<button class="star" data-act="star" data-id="${p.id}" aria-label="Watch ${esc(p.name)}" aria-pressed="${stars.has(p.id)}">${stars.has(p.id)?'★':'☆'}</button>`;
@@ -194,7 +197,7 @@ function top(){
  $('tabs').innerHTML=Object.entries(labels).map(([k,v])=>`<button data-act="tab" data-id="${k}" aria-selected="${view===k}">${v} ${k==='saved'?'<span id="counter">'+stars.size+'</span>':''}</button>`).join('');
  $('heading').textContent=({moves:'GW'+D.gw+' transfer picks',pool:'Find a player',saved:'Your watchlist',squad:'Your 15 players',clubs:'Team radar'})[view];
  $('intro').textContent=({moves:'Ranked by starting XI gain over rolling, including captaincy.',pool:all.length+' players · Inspect any player or compare up to three.',saved:'Star players to follow their fixtures and form on this browser.',squad:'Based on your last published squad. Pick a player to see replacements.',clubs:'Compare every club’s upcoming attack and clean sheet chances.'})[view];
- $('period').innerHTML=[1,D.h].filter((n,i)=>i===0||n!==1).map(n=>`<button data-act="period" data-id="${n}" aria-pressed="${n===h}">GW${D.gw}${n>1?'–'+(D.gw+n-1):' only'}</button>`).join('');
+ $('period').innerHTML=[...new Set([1,Math.min(3,D.h),D.h])].map(n=>`<button data-act="period" data-id="${n}" aria-pressed="${n===h}">GW${D.gw}${n>1?'–'+(D.gw+n-1):' only'}</button>`).join('');
  $('date').textContent='Snapshot '+new Date(D.asof).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})+' · Deadline '+new Date(D.deadline).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})+(Date.now()>=Date.parse(D.deadline)?' · Deadline passed. Refresh before use.':'');
 }
 function controls(){

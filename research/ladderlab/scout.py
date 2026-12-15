@@ -122,7 +122,7 @@ def build(s):
     b = s['bootstrap']
     nxt = next(e for e in b['events'] if e['is_next'])
     gw = nxt['id']
-    horizon = min(3,39-gw)
+    horizon = min(6,39-gw)
     elements = {e['id']:e for e in b['elements'] if e['element_type'] in ROLE}
     p = pd.DataFrame([dict(element=i,team=e['team'],pos=ROLE[e['element_type']]) for i,e in elements.items()])
     raw = history_rows(s,elements)
