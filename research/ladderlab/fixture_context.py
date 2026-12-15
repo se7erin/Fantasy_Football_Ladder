@@ -6,7 +6,7 @@ original FPL fixture IDs by default; ``schedule='final'`` is a sensitivity check
 import numpy as np
 import pandas as pd
 
-from . import panel
+from . import deadlines, panel
 
 
 def _rates(results, teams, g):
@@ -44,18 +44,21 @@ def _source(season):
 
 def matches(season, schedule='original', horizon=3):
     """Return future team-fixture rows: season, team_g, g, fixture, lead, and numeric fx_* features."""
-    if schedule not in ('original', 'final'):
-        raise ValueError("schedule must be 'original' or 'final'")
+    if schedule not in ('original', 'final', 'confirmed', 'gw33'):
+        raise ValueError(f"Unknown fixture schedule {schedule}")
     f, teams, results = _source(season)
-    week = f.orig if schedule == 'original' else f.event
     rows = []
     for g in range(1, 39 - horizon):
+        if schedule in ('confirmed', 'gw33'):
+            week = deadlines.known_weeks(f, season, g + 1, schedule)
+        else:
+            week = f.orig if schedule == 'original' else f.event
         lgf, lga, rates, home_mult = _rates(results, teams, g)
         # Retrospective files mark future-at-the-time matches done today. Exclude a game
         # only when its final event shows it had occurred by decision week g.
         future = f[(week > g) & (week <= g + horizon) & (f.event > g)]
-        for m in future.itertuples():
-            lead = int((m.orig if schedule == 'original' else m.event) - g)
+        for m in future.assign(planned=week.loc[future.index]).itertuples():
+            lead = int(m.planned - g)
             for team, opp, is_home in ((int(m.team_h), int(m.team_a), 1), (int(m.team_a), int(m.team_h), 0)):
                 if team not in rates or opp not in rates:
                     continue

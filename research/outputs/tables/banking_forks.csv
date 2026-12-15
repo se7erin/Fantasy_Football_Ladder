@@ -1,0 +1,151 @@
+season,team,gw,spend,forecast_gain,pair_signal,next_after_roll,transfers_next,roll_points,spend_points,delta,plan,targets,edge,alternative
+2025-26,0,7,Jacob Murphy → Enzo Fernández,3.056653,False,Jacob Murphy → Kadan Young / Richarlison de Andrade → Viktor Gyökeres,2,208,197,11,,,,
+2025-26,0,8,Kevin Schade → Mohammed Kudus,1.877767,True,Jack Grealish → Trey Nyoni / Richarlison de Andrade → Viktor Gyökeres,2,201,199,2,Gabriel dos Santos Magalhães → Pascal Struijk / Jean-Philippe Mateta → Viktor Gyökeres,343 666,0.465546,Kevin Schade → Mohammed Kudus
+2025-26,0,9,Jack Grealish → Iliman Ndiaye,3.583147,False,Jack Grealish → Mohamed Salah / Erling Haaland → Nick Woltemade,2,145,152,-7,,,,
+2025-26,0,10,Rúben dos Santos Gato Alves Dias → Riccardo Calafiori,2.019540,False,Jaidon Anthony → Mohamed Salah / Erling Haaland → Danny Welbeck,2,156,151,5,,,,
+2025-26,0,11,Richarlison de Andrade → Danny Welbeck,2.008209,True,Mohammed Kudus → Mohamed Salah / Erling Haaland → Danny Welbeck,2,91,119,-28,Mohammed Kudus → Mohamed Salah / Erling Haaland → Danny Welbeck,381 178,2.223404,Richarlison de Andrade → Danny Welbeck
+2025-26,0,12,Mohammed Kudus → Ismaïla Sarr,2.970054,True,Jaidon Anthony → Mohamed Salah / Erling Haaland → Richarlison de Andrade,2,114,165,-51,Mohammed Kudus → Mohamed Salah / Erling Haaland → João Pedro Junqueira de Jesus,381 249,2.180130,Mohammed Kudus → Ismaïla Sarr
+2025-26,0,13,Antoine Semenyo → Phil Foden,2.768999,True,Gabriel dos Santos Magalhães → Brayden Clarke / Ismaïla Sarr → Bruno Borges Fernandes,2,149,173,-24,Jaidon Anthony → Mohamed Salah / Erling Haaland → Richarlison de Andrade,381 597,1.601207,Antoine Semenyo → Phil Foden
+2025-26,0,14,Danny Welbeck → Igor Thiago Nascimento Rodrigues,3.055124,False,Gabriel dos Santos Magalhães → Brayden Clarke / Ismaïla Sarr → Bruno Borges Fernandes,2,218,171,47,,,,
+2025-26,0,15,Ismaïla Sarr → Mohammed Kudus,5.158859,False,Ismaïla Sarr → Bruno Borges Fernandes / Erling Haaland → Ollie Watkins,2,140,138,2,,,,
+2025-26,0,16,Gabriel dos Santos Magalhães → Nico O'Reilly,3.174536,False,Gabriel dos Santos Magalhães → Nico O'Reilly / Phil Foden → Bruno Borges Fernandes,2,107,112,-5,,,,
+2025-26,0,17,Phil Foden → Bruno Borges Fernandes,5.122798,True,Jean-Philippe Mateta → Hugo Ekitiké / Iliman Ndiaye → Jack Grealish,2,127,124,3,Phil Foden → Amad Diallo / Mohammed Kudus → Bruno Borges Fernandes,452 449,0.559826,Phil Foden → Bruno Borges Fernandes
+2025-26,0,18,Iliman Ndiaye → Jack Grealish,3.792555,False,Riccardo Calafiori → Vitalii Mykolenko / Iliman Ndiaye → Morgan Rogers,2,137,138,-1,,,,
+2025-26,0,19,Bruno Borges Fernandes → Phil Foden,5.098514,False,Adrien Truffert → Ezri Konsa Ngoyo / Bruno Borges Fernandes → Phil Foden,2,151,154,-3,,,,
+2025-26,0,20,Adrien Truffert → Ezri Konsa Ngoyo,3.849340,False,Mohammed Kudus → Declan Rice / Riccardo Calafiori → Ezri Konsa Ngoyo,2,126,130,-4,,,,
+2025-26,0,21,Mohammed Kudus → Enzo Le Fée,2.627071,False,Mohammed Kudus → Pedro Lomba Neto / Erling Haaland → Ollie Watkins,2,118,128,-10,,,,
+2025-26,0,22,Igor Thiago Nascimento Rodrigues → Ollie Watkins,4.682777,False,Jaidon Anthony → Antoine Semenyo / Erling Haaland → Ollie Watkins,2,129,124,5,,,,
+2025-26,0,23,Phil Foden → Antoine Semenyo,2.978941,False,Jack Grealish → Bruno Borges Fernandes / Erling Haaland → João Pedro Junqueira de Jesus,2,140,151,-11,,,,
+2025-26,0,24,Jack Grealish → Pedro Lomba Neto,4.652191,False,Jack Grealish → Pedro Lomba Neto / Ollie Watkins → Viktor Gyökeres,2,149,150,-1,,,,
+2025-26,0,25,Ollie Watkins → Viktor Gyökeres,9.308729,False,Jaidon Anthony → Bruno Borges Fernandes / Erling Haaland → Viktor Gyökeres,2,160,209,-49,,,,
+2025-26,0,26,Jean-Philippe Mateta → João Pedro Junqueira de Jesus,3.255767,True,Jaidon Anthony → Bruno Borges Fernandes / Erling Haaland → Hugo Ekitiké,2,206,212,-6,Pedro Lomba Neto → Mohamed Salah / Erling Haaland → Jarrod Bowen,381 624,0.487189,Jean-Philippe Mateta → João Pedro Junqueira de Jesus
+2025-26,0,27,Erling Haaland → Hugo Ekitiké,4.474258,False,Pedro Lomba Neto → Mohamed Salah / Erling Haaland → Igor Thiago Nascimento Rodrigues,2,215,224,-9,,,,
+2025-26,0,28,Jaidon Anthony → Harry Wilson,2.731055,False,Jaidon Anthony → Mohamed Salah / Viktor Gyökeres → Dominic Calvert-Lewin,2,145,155,-10,,,,
+2025-26,0,29,Viktor Gyökeres → Ollie Watkins,4.372309,False,Pedro Lomba Neto → Bruno Borges Fernandes / Viktor Gyökeres → Igor Thiago Nascimento Rodrigues,2,155,152,3,,,,
+2025-26,0,30,Pedro Lomba Neto → Bruno Borges Fernandes,9.939038,False,Jurriën Timber → Sepp van den Berg / Pedro Lomba Neto → Bruno Borges Fernandes,2,97,107,-10,,,,
+2025-26,0,31,Jurriën Timber → Sepp van den Berg,4.789486,False,Nico O'Reilly → Neco Williams / Enzo Le Fée → Morgan Gibbs-White,2,144,159,-15,,,,
+2025-26,1,7,Pedro Porro Sauceda → Jurriën Timber,3.983396,False,Igor Thiago Nascimento Rodrigues → Viktor Gyökeres / Jean-Philippe Mateta → Ashley Barnes,2,180,190,-10,,,,
+2025-26,1,8,Jean-Philippe Mateta → Nick Woltemade,1.642003,False,David Raya Martín → Ármin Pécsi / Jean-Philippe Mateta → Viktor Gyökeres,2,201,188,13,,,,
+2025-26,1,9,Enzo Fernández → Iliman Ndiaye,1.951443,False,Yankuba Minteh → Mohamed Salah / Erling Haaland → Danny Welbeck,2,142,159,-17,,,,
+2025-26,1,10,David Raya Martín → Robert Lynch Sánchez,1.855361,False,Yankuba Minteh → Mohamed Salah / Erling Haaland → Danny Welbeck,2,146,161,-15,,,,
+2025-26,1,11,Nick Woltemade → Jean-Philippe Mateta,4.878756,True,Erling Haaland → Jean-Philippe Mateta / Mohammed Kudus → Mohamed Salah,2,126,131,-5,Erling Haaland → Jean-Philippe Mateta / Mohammed Kudus → Mohamed Salah,283 381,0.712178,Nick Woltemade → Jean-Philippe Mateta
+2025-26,1,12,Mohammed Kudus → Enzo Fernández,3.453070,False,Yankuba Minteh → Mohamed Salah / Erling Haaland → Richarlison de Andrade,2,121,135,-14,,,,
+2025-26,1,13,Reece James → Vitalii Mykolenko,3.209497,True,Antoine Semenyo → Bryan Mbeumo / Reece James → Nico O'Reilly,2,169,167,2,Yankuba Minteh → Mohamed Salah / Erling Haaland → Danny Welbeck,381 178,1.889427,Reece James → Vitalii Mykolenko
+2025-26,1,14,Antoine Semenyo → Bryan Mbeumo,4.657294,False,Jean-Philippe Mateta → Ollie Watkins / Jayden Bogle → Nico O'Reilly,2,185,184,1,,,,
+2025-26,1,15,Jayden Bogle → Matty Cash,1.727645,True,Yankuba Minteh → Bukayo Saka / Erling Haaland → Ollie Watkins,2,169,178,-9,Vitalii Mykolenko → Matty Cash / Iliman Ndiaye → Declan Rice,36 21,0.606782,Jayden Bogle → Matty Cash
+2025-26,1,16,Yankuba Minteh → Amad Diallo,1.272793,False,Riccardo Calafiori → Nico O'Reilly / Yankuba Minteh → Amad Diallo,2,121,126,-5,,,,
+2025-26,1,17,Riccardo Calafiori → Nico O'Reilly,2.493703,False,Iliman Ndiaye → Phil Foden / Erling Haaland → Hugo Ekitiké,2,117,118,-1,,,,
+2025-26,1,18,Iliman Ndiaye → Dominik Szoboszlai,2.969463,False,Bryan Mbeumo → Kevin Schade / Iliman Ndiaye → Morgan Rogers,2,138,130,8,,,,
+2025-26,1,19,Bryan Mbeumo → Morgan Rogers,5.772588,False,Bryan Mbeumo → Phil Foden / Bruno Borges Fernandes → Leandro Trossard,2,140,146,-6,,,,
+2025-26,1,20,Bruno Borges Fernandes → Phil Foden,7.277080,False,Amad Diallo → Phil Foden / Bruno Borges Fernandes → Declan Rice,2,121,115,6,,,,
+2025-26,1,21,Amad Diallo → Declan Rice,3.493491,False,Amad Diallo → Jérémy Doku / Erling Haaland → Ollie Watkins,2,120,113,7,,,,
+2025-26,1,22,Erling Haaland → Ollie Watkins,4.497491,False,Dominik Szoboszlai → Antoine Semenyo / Erling Haaland → Ollie Watkins,2,117,117,0,,,,
+2025-26,1,23,Dominik Szoboszlai → Antoine Semenyo,4.148841,False,Dominik Szoboszlai → Bruno Borges Fernandes / Phil Foden → Bukayo Saka,2,127,161,-34,,,,
+2025-26,1,24,Phil Foden → Bruno Borges Fernandes,3.731714,False,Ollie Watkins → Viktor Gyökeres / Phil Foden → Bruno Borges Fernandes,2,176,188,-12,,,,
+2025-26,1,25,Ollie Watkins → Viktor Gyökeres,7.609344,False,Jean-Philippe Mateta → Mateus Mané / Enzo Fernández → Mohamed Salah,2,186,204,-18,,,,
+2025-26,1,26,Bruno Borges Fernandes → Mohamed Salah,3.259656,False,Declan Rice → Mohamed Salah / Jean-Philippe Mateta → Ashley Barnes,2,173,179,-6,,,,
+2025-26,1,27,Matty Cash → Ezri Konsa Ngoyo,1.302757,False,Jean-Philippe Mateta → Hugo Ekitiké / Jurriën Timber → Joachim Andersen,2,143,163,-20,,,,
+2025-26,1,28,Jurriën Timber → Virgil van Dijk,2.298758,False,Jean-Philippe Mateta → João Pedro Junqueira de Jesus / Viktor Gyökeres → Ollie Watkins,2,139,128,11,,,,
+2025-26,1,29,Jean-Philippe Mateta → João Pedro Junqueira de Jesus,5.290669,False,Jean-Philippe Mateta → Hugo Ekitiké / Viktor Gyökeres → Jarrod Bowen,2,119,132,-13,,,,
+2025-26,1,30,Viktor Gyökeres → Hugo Ekitiké,8.285802,False,Declan Rice → Bruno Borges Fernandes / Viktor Gyökeres → Dominic Calvert-Lewin,2,133,116,17,,,,
+2025-26,1,31,Declan Rice → Anthony Gordon,2.416592,False,Declan Rice → Morgan Gibbs-White / Mohamed Salah → Bruno Borges Fernandes,2,161,160,1,,,,
+2025-26,2,7,Gianluigi Donnarumma → David Raya Martín,2.181863,False,Norberto Bercique Gomes Betuncal → Nick Woltemade / Bruno Borges Fernandes → Antoine Semenyo,2,167,169,-2,,,,
+2025-26,2,8,Bruno Borges Fernandes → Antoine Semenyo,2.937795,False,Jack Grealish → Antoine Semenyo / David Raya Martín → Robert Lynch Sánchez,2,175,171,4,,,,
+2025-26,2,9,Jack Grealish → Phil Foden,2.908659,False,Erling Haaland → Nick Woltemade / Lucas Tolentino Coelho de Lima → Mohamed Salah,2,121,143,-22,,,,
+2025-26,2,10,Caoimhín Kelleher → Robert Lynch Sánchez,1.855361,True,Erling Haaland → Danny Welbeck / Lucas Tolentino Coelho de Lima → Mohamed Salah,2,146,137,9,Lucas Tolentino Coelho de Lima → Enzo Fernández / David Raya Martín → Robert Lynch Sánchez,237 220,0.342016,Caoimhín Kelleher → Robert Lynch Sánchez
+2025-26,2,11,Rúben dos Santos Gato Alves Dias → Reece James,2.166976,True,Mohammed Kudus → Bruno Borges Fernandes / Viktor Gyökeres → Danny Welbeck,2,139,124,15,Phil Foden → Mohamed Salah / Erling Haaland → Jean-Philippe Mateta,381 283,0.438794,Rúben dos Santos Gato Alves Dias → Reece James
+2025-26,2,12,Mohammed Kudus → Enzo Fernández,4.945344,False,Erling Haaland → Richarlison de Andrade / Lucas Tolentino Coelho de Lima → Mohamed Salah,2,119,145,-26,,,,
+2025-26,2,13,Viktor Gyökeres → Richarlison de Andrade,3.850328,True,Erling Haaland → Igor Thiago Nascimento Rodrigues / Lucas Tolentino Coelho de Lima → Bruno Borges Fernandes,2,177,186,-9,Erling Haaland → Danny Welbeck / Antoine Semenyo → Mohamed Salah,178 381,0.709698,Viktor Gyökeres → Richarlison de Andrade
+2025-26,2,14,Iliman Ndiaye → Bruno Borges Fernandes,8.857970,False,Reece James → Vitalii Mykolenko / Lucas Tolentino Coelho de Lima → Bruno Borges Fernandes,2,208,192,16,,,,
+2025-26,2,15,Lucas Tolentino Coelho de Lima → Mikel Merino Zazón,5.919299,False,Erling Haaland → Igor Thiago Nascimento Rodrigues / Lucas Tolentino Coelho de Lima → Bukayo Saka,2,205,192,13,,,,
+2025-26,2,16,Erling Haaland → Igor Thiago Nascimento Rodrigues,2.721877,False,Reece James → Nico O'Reilly / Mikel Merino Zazón → Amad Diallo,2,171,158,13,,,,
+2025-26,2,17,Mikel Merino Zazón → Bryan Mbeumo,4.926154,True,Norberto Bercique Gomes Betuncal → Hugo Ekitiké / Richarlison de Andrade → Jarrod Bowen,2,150,137,13,Antoine Semenyo → Amad Diallo / Mikel Merino Zazón → Mohamed Salah,452 381,1.395622,Mikel Merino Zazón → Bryan Mbeumo
+2025-26,2,18,Norberto Bercique Gomes Betuncal → Hugo Ekitiké,8.788621,False,Marcos Senesi Barón → Vitalii Mykolenko / Norberto Bercique Gomes Betuncal → Hugo Ekitiké,2,131,131,0,,,,
+2025-26,2,19,Marcos Senesi Barón → Vitalii Mykolenko,3.455576,False,Marcos Senesi Barón → Joachim Andersen / Bruno Borges Fernandes → Bukayo Saka,2,137,142,-5,,,,
+2025-26,2,20,Bruno Borges Fernandes → Bukayo Saka,6.203579,False,Bruno Borges Fernandes → Rayan Cherki / Hugo Ekitiké → Ollie Watkins,2,127,133,-6,,,,
+2025-26,2,21,Hugo Ekitiké → Ollie Watkins,5.185181,False,Hugo Ekitiké → Ollie Watkins / Bryan Mbeumo → Jérémy Doku,2,133,134,-1,,,,
+2025-26,2,22,Bryan Mbeumo → Jérémy Doku,3.061016,False,Bukayo Saka → Declan Rice / Richarlison de Andrade → Jean-Philippe Mateta,2,128,125,3,,,,
+2025-26,2,23,Richarlison de Andrade → Jean-Philippe Mateta,4.096161,False,Phil Foden → Bruno Borges Fernandes / Richarlison de Andrade → Jean-Philippe Mateta,2,135,135,0,,,,
+2025-26,2,24,Phil Foden → Bruno Borges Fernandes,4.202040,False,Bukayo Saka → Bruno Borges Fernandes / Phil Foden → Declan Rice,2,143,152,-9,,,,
+2025-26,2,25,Bukayo Saka → Declan Rice,6.404986,False,Bukayo Saka → Morgan Rogers / Jérémy Doku → Declan Rice,2,155,160,-5,,,,
+2025-26,2,26,Jérémy Doku → Morgan Rogers,6.695271,False,Reece James → Nico O'Reilly / Jérémy Doku → Florian Wirtz,2,186,191,-5,,,,
+2025-26,2,27,Reece James → Nico O'Reilly,1.686220,False,Bruno Borges Fernandes → Mohamed Salah / Jean-Philippe Mateta → Ashley Barnes,2,138,185,-47,,,,
+2025-26,2,28,Jean-Philippe Mateta → Hugo Ekitiké,2.631242,False,Tino Livramento → Virgil van Dijk / Jean-Philippe Mateta → João Pedro Junqueira de Jesus,2,173,173,0,,,,
+2025-26,2,29,Tino Livramento → Trevoh Chalobah,3.229762,False,Declan Rice → Kevin Schade / Nico O'Reilly → Virgil van Dijk,2,154,159,-5,,,,
+2025-26,2,30,Nico O'Reilly → Sepp van den Berg,4.874840,False,Jurriën Timber → Sepp van den Berg / Declan Rice → Anthony Gordon,2,141,153,-12,,,,
+2025-26,2,31,Declan Rice → Anthony Gordon,2.210628,False,Declan Rice → Morgan Gibbs-White / Hugo Ekitiké → Jarrod Bowen,2,205,191,14,,,,
+2024-25,0,7,Dominik Szoboszlai → Alexis Mac Allister,2.105994,False,Andrew Robertson → Trent Alexander-Arnold / Dominik Szoboszlai → Stephy Mavididi,2,137,136,1,,,,
+2024-25,0,8,Alexis Mac Allister → Stephy Mavididi,2.984378,False,Leandro Trossard → Brennan Johnson / Alexis Mac Allister → Facundo Buonanotte,2,148,148,0,,,,
+2024-25,0,9,Leandro Trossard → Brennan Johnson,3.984304,False,Kai Havertz → Cameron Archer / Leandro Trossard → Cole Palmer,2,146,150,-4,,,,
+2024-25,0,10,Andrew Robertson → Trent Alexander-Arnold,4.102541,False,Stephy Mavididi → Cole Palmer / Erling Haaland → Nicolas Jackson,2,160,148,12,,,,
+2024-25,0,11,Caleb Okoli → Nikola Milenković,2.935344,True,Stephy Mavididi → Cole Palmer / Erling Haaland → Nicolas Jackson,2,185,162,23,Stephy Mavididi → Cole Palmer / Erling Haaland → Ollie Watkins,182 58,1.031385,Caleb Okoli → Nikola Milenković
+2024-25,0,12,Bernardo Veiga de Carvalho e Silva → Sam Szmodics,3.932740,True,Kai Havertz → Dominic Solanke-Mitchell / Trent Alexander-Arnold → William Saliba,2,195,191,4,Stephy Mavididi → Cole Palmer / Erling Haaland → Nicolas Jackson,182 180,0.721232,Bernardo Veiga de Carvalho e Silva → Sam Szmodics
+2024-25,0,13,Trent Alexander-Arnold → William Saliba,4.843559,False,Stephy Mavididi → Mitoma Kaoru / Nick Pope → Mark Flekken,2,208,220,-12,,,,
+2024-25,0,14,Stephy Mavididi → Mitoma Kaoru,4.969738,False,Mohamed Salah → Cole Palmer / Stephy Mavididi → Bryan Mbeumo,2,203,192,11,,,,
+2024-25,0,15,Mohamed Salah → Cole Palmer,4.680754,False,Mohamed Salah → Cole Palmer / Sepp van den Berg → Pedro Porro,2,130,148,-18,,,,
+2024-25,0,16,Sepp van den Berg → Pedro Porro,3.568680,False,Sam Szmodics → Bruno Borges Fernandes / Nick Pope → Emiliano Martínez Romero,2,115,126,-11,,,,
+2024-25,0,17,Nick Pope → David Raya Martin,3.656635,False,Brennan Johnson → Dominik Szoboszlai / Sam Szmodics → Gabriel Martinelli Silva,2,132,129,3,,,,
+2024-25,0,18,Brennan Johnson → Dominik Szoboszlai,5.167471,False,Jamie Vardy → Dominic Solanke-Mitchell / Pedro Porro → Kortney Hause,2,168,156,12,,,,
+2024-25,0,19,Sam Szmodics → Brennan Johnson,3.425958,False,Kai Havertz → Dominic Solanke-Mitchell / Dominik Szoboszlai → Gabriel Martinelli Silva,2,142,152,-10,,,,
+2024-25,0,20,Kai Havertz → Dominic Solanke-Mitchell,3.246225,False,Kai Havertz → Dominic Solanke-Mitchell / Mitoma Kaoru → Leandro Trossard,2,143,127,16,,,,
+2024-25,0,21,Alex Iwobi → Enzo Fernández,2.706558,False,Mitoma Kaoru → Mohamed Salah / Erling Haaland → Kai Havertz,2,173,158,15,,,,
+2024-25,0,22,Mitoma Kaoru → Diogo Teixeira da Silva,2.402459,True,Brennan Johnson → Mohamed Salah / Erling Haaland → Cody Gakpo,2,199,160,39,Mitoma Kaoru → Mohamed Salah / Erling Haaland → Kai Havertz,328 4,0.997108,Mitoma Kaoru → Diogo Teixeira da Silva
+2024-25,0,23,Dominic Solanke-Mitchell → Cody Gakpo,7.342635,True,Diogo Teixeira da Silva → Mohamed Salah / Erling Haaland → Kai Havertz,2,260,206,54,Enzo Fernández → Mohamed Salah / Erling Haaland → Dominic Calvert-Lewin,328 220,1.639970,Dominic Solanke-Mitchell → Cody Gakpo
+2024-25,0,24,Diogo Teixeira da Silva → Luis Díaz,7.532041,False,Diogo Teixeira da Silva → Mohamed Salah / Erling Haaland → Kai Havertz,2,167,155,12,,,,
+2024-25,0,25,Brennan Johnson → Justin Kluivert,7.551233,False,Cody Gakpo → Yoane Wissa / Calvin Bassey → Jurriën Timber,2,182,176,6,,,,
+2024-25,0,26,Cody Gakpo → Yoane Wissa,2.292906,False,Cody Gakpo → Yoane Wissa / Pedro Porro → Gabriel dos Santos Magalhães,2,142,149,-7,,,,
+2024-25,0,27,Pedro Porro → Gabriel dos Santos Magalhães,5.119597,False,Aaron Ramsdale → Hákon Valdimarsson / Dan Burn → Gabriel dos Santos Magalhães,2,156,167,-11,,,,
+2024-25,0,28,Dan Burn → Marc Guéhi,1.682711,False,Enzo Fernández → Antoine Semenyo / William Saliba → Jurriën Timber,2,138,137,1,,,,
+2024-25,0,29,Dominik Szoboszlai → Antoine Semenyo,2.024856,True,Yoane Wissa → Dominic Solanke-Mitchell / Dominik Szoboszlai → Antoine Semenyo,2,131,126,5,Enzo Fernández → Mohamed Salah / Erling Haaland → Daniel Jebbison,328 69,2.304669,Dominik Szoboszlai → Antoine Semenyo
+2024-25,0,30,Yoane Wissa → Dominic Solanke-Mitchell,0.684181,True,Justin Kluivert → Mohamed Salah / Erling Haaland → Jean-Philippe Mateta,2,136,126,10,Jamie Vardy → Dominic Solanke-Mitchell / Luis Díaz → Bruno Guimarães Rodriguez Moura,82 394,0.420440,Yoane Wissa → Dominic Solanke-Mitchell
+2024-25,0,31,Justin Kluivert → Ismaïla Sarr,7.625243,False,Justin Kluivert → Ismaïla Sarr / Erling Haaland → Alexander Isak,2,137,139,-2,,,,
+2024-25,1,7,Dominic Calvert-Lewin → Jamie Vardy,2.042781,False,Dominic Solanke-Mitchell → Matheus Santos Carneiro Da Cunha / Matz Sels → David Raya Martin,2,138,169,-31,,,,
+2024-25,1,8,Manuel Akanji → Joško Gvardiol,1.095016,False,Stephy Mavididi → Facundo Buonanotte / Arijanet Muric → André Onana,2,157,188,-31,,,,
+2024-25,1,9,Stephy Mavididi → Facundo Buonanotte,2.362519,False,William Saliba → Emerson Palmieri dos Santos / Bernardo Veiga de Carvalho e Silva → Bryan Mbeumo,2,180,170,10,,,,
+2024-25,1,10,Bernardo Veiga de Carvalho e Silva → Brennan Johnson,2.225914,False,Bernardo Veiga de Carvalho e Silva → Brennan Johnson / Rúben Gato Alves Dias → Álex Moreno Lopera,2,160,163,-3,,,,
+2024-25,1,11,Rúben Gato Alves Dias → Álex Moreno Lopera,2.947029,False,Jamie Vardy → Yoane Wissa / Brennan Johnson → Sam Szmodics,2,169,180,-11,,,,
+2024-25,1,12,Jamie Vardy → Yoane Wissa,2.696765,False,Facundo Buonanotte → Antoine Semenyo / Matz Sels → André Onana,2,212,214,-2,,,,
+2024-25,1,13,Facundo Buonanotte → Antoine Semenyo,2.898336,False,Dominic Solanke-Mitchell → João Pedro Junqueira de Jesus / Raúl Jiménez → Kai Havertz,2,221,207,14,,,,
+2024-25,1,14,Dominic Solanke-Mitchell → Matheus Santos Carneiro Da Cunha,3.950259,False,Raúl Jiménez → Matheus Santos Carneiro Da Cunha / Trent Alexander-Arnold → Ethan Pinnock,2,175,162,13,,,,
+2024-25,1,15,Raúl Jiménez → João Pedro Junqueira de Jesus,4.780268,False,Mohamed Salah → Son Heung-min / Brennan Johnson → Bukayo Saka,2,137,120,17,,,,
+2024-25,1,16,Mohamed Salah → Bukayo Saka,6.325051,False,Yoane Wissa → Erling Haaland / Mohamed Salah → Hamza Choudhury,2,140,128,12,,,,
+2024-25,1,17,Brennan Johnson → Kevin De Bruyne,2.744492,False,João Pedro Junqueira de Jesus → Erling Haaland / Bukayo Saka → Hamza Choudhury,2,164,133,31,,,,
+2024-25,1,18,Kevin De Bruyne → Dominik Szoboszlai,4.107387,False,João Pedro Junqueira de Jesus → Nicolas Jackson / Bukayo Saka → Bryan Mbeumo,2,187,159,28,,,,
+2024-25,1,19,João Pedro Junqueira de Jesus → Nicolas Jackson,3.853686,True,Matheus Santos Carneiro Da Cunha → Erling Haaland / Bukayo Saka → Yehor Yarmoliuk,2,173,167,6,João Pedro Junqueira de Jesus → Erling Haaland / Bukayo Saka → Yehor Yarmoliuk,351 111,0.157361,João Pedro Junqueira de Jesus → Nicolas Jackson
+2024-25,1,20,Matheus Santos Carneiro Da Cunha → Dominic Solanke-Mitchell,3.922747,False,Matheus Santos Carneiro Da Cunha → Alexander Isak / Bukayo Saka → Bryan Mbeumo,2,163,172,-9,,,,
+2024-25,1,21,Matz Sels → Dean Henderson,2.382674,False,Yoane Wissa → Kai Havertz / Bukayo Saka → Martin Ødegaard,2,156,165,-9,,,,
+2024-25,1,22,Bukayo Saka → Martin Ødegaard,3.081781,False,Mitoma Kaoru → Leandro Trossard / Bukayo Saka → Martin Ødegaard,2,156,158,-2,,,,
+2024-25,1,23,Mitoma Kaoru → Leandro Trossard,6.817955,False,Nicolas Jackson → Kai Havertz / Martin Ødegaard → Son Heung-min,2,172,167,5,,,,
+2024-25,1,24,Martin Ødegaard → Son Heung-min,3.909469,False,Cole Palmer → Mohamed Salah / Andrew Robertson → Ezri Konsa Ngoyo,2,184,175,9,,,,
+2024-25,1,25,Dominic Solanke-Mitchell → Kai Havertz,5.053993,False,Nicolas Jackson → Matheus Santos Carneiro Da Cunha / Joško Gvardiol → Gabriel dos Santos Magalhães,2,179,165,14,,,,
+2024-25,1,26,Nicolas Jackson → Matheus Santos Carneiro Da Cunha,1.172137,False,Kai Havertz → Matheus Santos Carneiro Da Cunha / Andrew Robertson → Gabriel dos Santos Magalhães,2,138,130,8,,,,
+2024-25,1,27,Arijanet Muric → André Onana,2.904617,False,Kai Havertz → Chris Wood / Andrew Robertson → Gabriel dos Santos Magalhães,2,113,103,10,,,,
+2024-25,1,28,Andrew Robertson → Pedro Porro,2.353389,True,Leandro Trossard → Justin Kluivert / Andrew Robertson → Gabriel dos Santos Magalhães,2,89,83,6,Leandro Trossard → Justin Kluivert / Andrew Robertson → Gabriel dos Santos Magalhães,71 3,0.880678,Andrew Robertson → Pedro Porro
+2024-25,1,29,Dominik Szoboszlai → Justin Kluivert,5.475609,False,Matheus Santos Carneiro Da Cunha → Dominic Solanke-Mitchell / Dominik Szoboszlai → Justin Kluivert,2,95,99,-4,,,,
+2024-25,1,30,Matheus Santos Carneiro Da Cunha → Dominic Solanke-Mitchell,3.389444,True,Kai Havertz → Alexander Isak / Trent Alexander-Arnold → Jurriën Timber,2,124,122,2,Kai Havertz → Alexander Isak / Trent Alexander-Arnold → Gabriel dos Santos Magalhães,401 3,2.210774,Matheus Santos Carneiro Da Cunha → Dominic Solanke-Mitchell
+2024-25,1,31,Trent Alexander-Arnold → Virgil van Dijk,7.629831,False,Kai Havertz → Alexander Isak / Trent Alexander-Arnold → Tino Livramento,2,193,195,-2,,,,
+2024-25,2,7,Wout Faes → Caleb Okoli,1.922540,False,Alexis Mac Allister → Bernardo Veiga de Carvalho e Silva / Mateo Kovačić → Stephy Mavididi,2,147,151,-4,,,,
+2024-25,2,8,Jacob Murphy → Stephy Mavididi,4.615590,False,Alexis Mac Allister → Brennan Johnson / Jacob Murphy → Facundo Buonanotte,2,155,147,8,,,,
+2024-25,2,9,Alexis Mac Allister → Facundo Buonanotte,4.829215,False,Kai Havertz → Raúl Jiménez / Alexis Mac Allister → Bryan Mbeumo,2,156,147,9,,,,
+2024-25,2,10,Aaron Ramsdale → André Onana,3.354203,False,Vitaly Janelt → Cole Palmer / Erling Haaland → Nicolas Jackson,2,146,151,-5,,,,
+2024-25,2,11,Vitaly Janelt → Antoine Semenyo,3.221617,True,Erling Haaland → Nicolas Jackson / Stephy Mavididi → Cole Palmer,2,190,163,27,Vitaly Janelt → Cole Palmer / Erling Haaland → Nicolas Jackson,182 180,1.247763,Vitaly Janelt → Antoine Semenyo
+2024-25,2,12,Ollie Watkins → Nicolas Jackson,2.155623,True,Trent Alexander-Arnold → Pervis Estupiñán / Facundo Buonanotte → Mitoma Kaoru,2,173,170,3,Erling Haaland → Nicolas Jackson / Stephy Mavididi → Cole Palmer,180 182,1.808473,Ollie Watkins → Nicolas Jackson
+2024-25,2,13,Stephy Mavididi → Mitoma Kaoru,5.864221,False,Mateo Kovačić → Mitoma Kaoru / Lewis Hall → Nélson Cabral Semedo,2,146,172,-26,,,,
+2024-25,2,14,Mateo Kovačić → Ryan Gravenberch,2.970987,True,Nicolas Jackson → Matheus Santos Carneiro Da Cunha / Mohamed Salah → Cole Palmer,2,157,159,-2,Nicolas Jackson → João Pedro Junqueira de Jesus / Mateo Kovačić → Luis Díaz,129 327,0.229132,Mateo Kovačić → Ryan Gravenberch
+2024-25,2,15,Mohamed Salah → Cole Palmer,6.123221,False,Caleb Okoli → William Saliba / Mohamed Salah → Cole Palmer,2,125,143,-18,,,,
+2024-25,2,16,Caleb Okoli → William Saliba,5.721998,False,Facundo Buonanotte → Alex Iwobi / Ola Aina → William Saliba,2,142,146,-4,,,,
+2024-25,2,17,Facundo Buonanotte → Enzo Fernández,2.272415,False,André Onana → David Raya Martin / Mitoma Kaoru → Dominik Szoboszlai,2,152,149,3,,,,
+2024-25,2,18,Mitoma Kaoru → Dominik Szoboszlai,3.872924,False,André Onana → Aaron Ramsdale / Antoine Semenyo → Gabriel Martinelli Silva,2,171,169,2,,,,
+2024-25,2,19,André Onana → David Raya Martin,2.784934,False,Kai Havertz → Dominic Solanke-Mitchell / Dominik Szoboszlai → Gabriel Martinelli Silva,2,167,176,-9,,,,
+2024-25,2,20,Dominik Szoboszlai → Sávio 'Savinho' Moreira de Oliveira,3.369417,False,Kai Havertz → Dominic Solanke-Mitchell / Dominik Szoboszlai → Leandro Trossard,2,146,155,-9,,,,
+2024-25,2,21,Kai Havertz → Dominic Solanke-Mitchell,3.336532,False,Erling Haaland → Dominic Solanke-Mitchell / Sávio 'Savinho' Moreira de Oliveira → Mohamed Salah,2,153,175,-22,,,,
+2024-25,2,22,Sávio 'Savinho' Moreira de Oliveira → Dominik Szoboszlai,1.489492,True,Erling Haaland → Kai Havertz / Sávio 'Savinho' Moreira de Oliveira → Mohamed Salah,2,188,174,14,Erling Haaland → Kai Havertz / Sávio 'Savinho' Moreira de Oliveira → Mohamed Salah,4 328,1.270526,Sávio 'Savinho' Moreira de Oliveira → Dominik Szoboszlai
+2024-25,2,23,Dominic Solanke-Mitchell → Kai Havertz,6.705229,True,Erling Haaland → Kai Havertz / Dominik Szoboszlai → Mohamed Salah,2,262,205,57,Erling Haaland → Dominic Calvert-Lewin / Ryan Gravenberch → Mohamed Salah,220 328,1.639970,Dominic Solanke-Mitchell → Kai Havertz
+2024-25,2,24,Enzo Fernández → Dango Ouattara,2.229378,True,Erling Haaland → Daniel Jebbison / Ryan Gravenberch → Mohamed Salah,2,197,161,36,Lewis Hall → Pedro Porro / Dominik Szoboszlai → Justin Kluivert,495 71,0.735055,Enzo Fernández → Dango Ouattara
+2024-25,2,25,William Saliba → Jurriën Timber,1.427440,True,Kai Havertz → Yoane Wissa / Lewis Hall → Gabriel dos Santos Magalhães,2,168,167,1,William Saliba → Pedro Porro / Ryan Gravenberch → Justin Kluivert,495 71,0.542604,William Saliba → Jurriën Timber
+2024-25,2,26,Nicolas Jackson → Yoane Wissa,2.543788,True,Kai Havertz → Yoane Wissa / Lewis Hall → Gabriel dos Santos Magalhães,2,127,131,-4,Erling Haaland → Yoane Wissa / Ryan Gravenberch → Mohamed Salah,110 328,0.067800,Nicolas Jackson → Yoane Wissa
+2024-25,2,27,Lewis Hall → Diogo Dalot Teixeira,5.306175,False,Kai Havertz → Matheus Santos Carneiro Da Cunha / Lewis Hall → Gabriel dos Santos Magalhães,2,133,147,-14,,,,
+2024-25,2,28,Ryan Gravenberch → Justin Kluivert,5.262659,False,Kai Havertz → Dominic Solanke-Mitchell / Ryan Gravenberch → Justin Kluivert,2,111,114,-3,,,,
+2024-25,2,29,Kai Havertz → Dominic Solanke-Mitchell,3.506331,True,Kai Havertz → Dominic Solanke-Mitchell / Trent Alexander-Arnold → Gabriel dos Santos Magalhães,2,105,107,-2,Kai Havertz → Ross Stewart / Cole Palmer → Mohamed Salah,473 328,0.720380,Kai Havertz → Dominic Solanke-Mitchell
+2024-25,2,30,Trent Alexander-Arnold → Gabriel dos Santos Magalhães,4.889633,False,Trent Alexander-Arnold → Joško Gvardiol / Justin Kluivert → Martin Ødegaard,2,114,113,1,,,,
+2024-25,2,31,Dango Ouattara → Ismaïla Sarr,7.867355,False,Dango Ouattara → Mohamed Salah / Erling Haaland → Jean-Philippe Mateta,2,126,135,-9,,,,

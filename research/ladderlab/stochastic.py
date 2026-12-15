@@ -43,8 +43,8 @@ def value(scores, positions):
     return (lineup(scores, positions) * scores).sum(axis=1)
 
 
-def first_actions(players, points, squad):
-    """Keep roll and leading legal moves across short and long windows, including funded pairs."""
+def legal_actions(players, points, squad):
+    """Roll, affordable singles and selected pairs before scoring the shortlist."""
     pos = players.pos.to_numpy()
     price = np.rint(players.price.to_numpy() * 10).astype(int)
     club = pd.factorize(players.team)[0]
@@ -80,6 +80,16 @@ def first_actions(players, points, squad):
     choices = choices[legal]
     _, unique = np.unique(np.sort(choices, axis=1), axis=0, return_index=True)
     choices = choices[np.sort(unique)]
+    return choices
+
+
+def first_actions(players, points, squad):
+    """Keep roll and leading legal moves across short and long windows, including funded pairs."""
+    ids = squad.ids
+    price = np.rint(players.price.to_numpy() * 10).astype(int)
+    selling = sale_value(squad.paid, price[ids])
+    roles = players.pos.to_numpy()[ids]
+    choices = legal_actions(players, points, squad)
     counts = (choices != ids).sum(axis=1)
     # The short benchmark ranks a fixed XI on summed next-three projections.
     short = value(points[:3].sum(axis=0)[choices], roles)
@@ -167,9 +177,13 @@ def adapt(ids, paid, bank, free, market, signal, pos, clubs, roles, threshold):
         active = chosen[free[chosen] > 0]
 
 
-def rollouts(players, points, squad, draws=2000, seed=217):
-    choices, short = first_actions(players, points, squad)
-    forecast, prices, actual = scenarios.simulate(players, points, draws, seed)
+def rollouts(players, points, squad, draws=2000, seed=217, *, horizon=6, recourse=True,
+             paths=None, actions=None):
+    """Use a common six-week draw and candidate set, truncating only the evaluation."""
+    choices, short = first_actions(players, points, squad) if actions is None else actions
+    forecast, prices, actual = scenarios.simulate(players, points, draws, seed) if paths is None else paths
+    forecast = forecast[:, :horizon]
+    points = points[:horizon]
     pos = players.pos.to_numpy()
     roles = pos[squad.ids]
     clubs = pd.factorize(players.team)[0]
@@ -184,7 +198,7 @@ def rollouts(players, points, squad, draws=2000, seed=217):
         expectation = np.zeros(draws)
         realized = np.zeros(draws)
         for t, news in enumerate(forecast.transpose(1, 0, 2)):
-            if t:
+            if t and recourse:
                 # Use only news revealed at this deadline and the original fixture outlook.
                 # Future simulated surprises stay hidden until their own week.
                 outlook = points[t + 1:t + 3].sum(axis=0)

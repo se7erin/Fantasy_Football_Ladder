@@ -79,12 +79,12 @@ def _training():
     return train
 
 
-def _replay():
-    raw = panel.fixture_rows(REPLAY_SEASON)
-    fixtures = panel.fixtures(REPLAY_SEASON)
+def _replay(season=REPLAY_SEASON):
+    raw = panel.fixture_rows(season)
+    fixtures = panel.fixtures(season)
     done = fixtures[fixtures.done.astype(bool) & fixtures.event.notna()]
     if done.empty:
-        raise ValueError(f'No completed gameweeks in {REPLAY_SEASON}')
+        raise ValueError(f'No completed gameweeks in {season}')
     last_done = int(done.event.max())
     last_g = min(MAX_GW, last_done)
     padded = _pad_player_gw(raw, int(fixtures.event.max()))
@@ -97,14 +97,14 @@ def _replay():
     # rounds remain inaccessible to the builder's g-bounded feature formulas.
     with patch.object(panel, 'player_gw', dense_panel), \
             patch.object(features, 'zero_minute_rule', lambda _season: (lambda _i, _gw, _own, _sel: True)):
-        built, _ = features.build_rows(REPLAY_SEASON, raw, fixtures, targets=False, decision_only=True)
+        built, _ = features.build_rows(season, raw, fixtures, targets=False, decision_only=True)
     built = built[built.g.between(6, last_g)].copy()
     if built.empty:
         raise ValueError('No point-in-time replay rows were built')
     return raw, built
 
 
-def weeks():
+def weeks(season=REPLAY_SEASON, schedule='original', train=None):
     """Yield ``(g, players, points, actual)`` for replay weeks 6 through 32.
 
     ``players`` has one row per player known by g and columns ``element``,
@@ -113,11 +113,16 @@ def weeks():
     forecasts by lead gameweek. ``actual`` is next-week points for the same
     players, with a blank/no appearance scored as zero.
     """
-    raw, rows = _replay()
-    train = _training()
+    raw, rows = _replay(season)
+    if train is None:
+        if season != REPLAY_SEASON:
+            raise ValueError('Provide historical training rows for alternative seasons')
+        train = _training()
+    if not (train.season < season).all():
+        raise ValueError('Training must precede the replay season')
 
     games = rows.assign(team_g=rows['team_g'].astype(int))
-    future = fixture_context.matches(REPLAY_SEASON, 'original', horizon=6)
+    future = fixture_context.matches(season, schedule, horizon=6)
     expanded = games.merge(future, on=['season', 'team_g', 'g'], how='inner')
     if expanded.empty:
         raise ValueError('No future fixtures available for replay forecasts')

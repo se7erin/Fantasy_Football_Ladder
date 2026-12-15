@@ -4,6 +4,14 @@
 N, –) on seasons they were not tuned on, and propose new rules only where the evidence holds out of sample. Research
 only: nothing here changes the app (`server/`, `app/`). Results: [report.html](report.html).
 
+## Banking a transfer · 15 December 2026
+
+[Results, schedule evidence, commands and handoff](BANKING.md) for branch `research/banked-transfers`.
+Keep the live planner unchanged. Confirmed schedule changes left adaptive six 291 points behind across
+three 2025–26 squads. Weekly lineups with a two-point credit for each free next week beat the three-week
+benchmark by 100 in 2025–26 and 58 in 2024–25. Only four holdout points separated it from the same
+weekly policy with no credit. Neither a named pair nor a small projected gain reliably justified waiting.
+
 ## Adaptive six-week simulation · 15 December 2026
 
 **Decision.** Keep the current planner. On three synthetic £100m squads over GW7–33 of 2025–26,
