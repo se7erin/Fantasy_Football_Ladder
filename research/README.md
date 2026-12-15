@@ -4,6 +4,11 @@
 N, –) on seasons they were not tuned on, and propose new rules only where the evidence holds out of sample. Research
 only: nothing here changes the app (`server/`, `app/`). Results: [report.html](report.html).
 
+## Touchline transfer scout · 15 December 2026
+
+[Set up the private scouting dashboard](SCOUT.md). Open `data/scout/index.html` for affordable moves,
+player comparisons, saved targets and team fixtures. Use `Refresh Scout.command` on the Mac to update it.
+
 ## Full GW3–15 replay · 15 December 2026
 
 [Full comparison and reproduction](FULL_DUEL.md). The best of 92 exploratory £100m configurations
