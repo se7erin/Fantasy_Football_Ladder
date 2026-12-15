@@ -4,6 +4,14 @@
 N, –) on seasons they were not tuned on, and propose new rules only where the evidence holds out of sample. Research
 only: nothing here changes the app (`server/`, `app/`). Results: [report.html](report.html).
 
+## Forecast and strategy stress test · 15 December 2026
+
+[Interactive offline comparisons](dashboard.html) · [Results and reproduction](CHALLENGER.md)
+
+The larger 15-squad test reverses the earlier 2025–26 banking result. A forecast combining rotation,
+recent minutes and underlying scoring improved both five-week run-ins. No full-season recommendation
+yet. The live planner is unchanged. Start here for the latest findings and portable branch handoff.
+
 ## Banking a transfer · 15 December 2026
 
 [Results, schedule evidence, commands and handoff](BANKING.md) for branch `research/banked-transfers`.

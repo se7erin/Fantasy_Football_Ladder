@@ -79,14 +79,14 @@ def _training():
     return train
 
 
-def _replay(season=REPLAY_SEASON):
+def _replay(season=REPLAY_SEASON, last=MAX_GW):
     raw = panel.fixture_rows(season)
     fixtures = panel.fixtures(season)
     done = fixtures[fixtures.done.astype(bool) & fixtures.event.notna()]
     if done.empty:
         raise ValueError(f'No completed gameweeks in {season}')
     last_done = int(done.event.max())
-    last_g = min(MAX_GW, last_done)
+    last_g = min(last, last_done)
     padded = _pad_player_gw(raw, int(fixtures.event.max()))
 
     def dense_panel(_rows):
@@ -104,8 +104,9 @@ def _replay(season=REPLAY_SEASON):
     return raw, built
 
 
-def weeks(season=REPLAY_SEASON, schedule='original', train=None):
+def weeks(season=REPLAY_SEASON, schedule='original', train=None, *, include_run_in=False):
     """Yield ``(g, players, points, actual)`` for replay weeks 6 through 32.
+    With include_run_in, continue to 37 with zero forecasts beyond GW38.
 
     ``players`` has one row per player known by g and columns ``element``,
     ``player``, ``pos``, ``team``, ``price`` (GBP millions). ``points`` is a
@@ -113,7 +114,8 @@ def weeks(season=REPLAY_SEASON, schedule='original', train=None):
     forecasts by lead gameweek. ``actual`` is next-week points for the same
     players, with a blank/no appearance scored as zero.
     """
-    raw, rows = _replay(season)
+    last = 37 if include_run_in else MAX_GW
+    raw, rows = _replay(season, last)
     if train is None:
         if season != REPLAY_SEASON:
             raise ValueError('Provide historical training rows for alternative seasons')
@@ -122,14 +124,14 @@ def weeks(season=REPLAY_SEASON, schedule='original', train=None):
         raise ValueError('Training must precede the replay season')
 
     games = rows.assign(team_g=rows['team_g'].astype(int))
-    future = fixture_context.matches(season, schedule, horizon=6)
+    future = fixture_context.matches(season, schedule, horizon=6, include_run_in=include_run_in)
     expanded = games.merge(future, on=['season', 'team_g', 'g'], how='inner')
     if expanded.empty:
         raise ValueError('No future fixtures available for replay forecasts')
     predictions = rotation.fit_predict(train, expanded)
     expanded = expanded.join(predictions)
     totals = expanded.groupby(['g', 'element', 'lead'], as_index=False).rot_points.sum()
-    actual_next = (raw[raw['round'].between(1, MAX_GW + 1)]
+    actual_next = (raw[raw['round'].between(1, last + 1)]
                    .groupby(['element', 'round'], as_index=False).pts.sum())
 
     for g in sorted(rows.g.unique()):

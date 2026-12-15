@@ -42,13 +42,13 @@ def _source(season):
     return f, teams, results
 
 
-def matches(season, schedule='original', horizon=3):
+def matches(season, schedule='original', horizon=3, *, include_run_in=False):
     """Return future team-fixture rows: season, team_g, g, fixture, lead, and numeric fx_* features."""
     if schedule not in ('original', 'final', 'confirmed', 'gw33'):
         raise ValueError(f"Unknown fixture schedule {schedule}")
     f, teams, results = _source(season)
     rows = []
-    for g in range(1, 39 - horizon):
+    for g in range(1, 38 if include_run_in else 39 - horizon):
         if schedule in ('confirmed', 'gw33'):
             week = deadlines.known_weeks(f, season, g + 1, schedule)
         else:
