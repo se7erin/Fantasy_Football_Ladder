@@ -65,7 +65,7 @@ def projection(d, forecasts, model):
     return x
 
 
-def choose(d, x, state, chip, credit=0.):
+def choose(d, x, state, chip, credit=0., *, bench_weight=.10):
     """Optimize squad, one projected XI and captain over the window. Currency in tenths."""
     n = len(d)
     owned = d.index.isin(state.paid)
@@ -77,9 +77,9 @@ def choose(d, x, state, chip, credit=0.):
     unlimited = chip in ('wildcard', 'freehit')
     # Variables are 15 squad places, 11 starters and a captain, each indexed by player.
     score = x[0] if chip == 'freehit' else x.sum(axis=0)
-    bench = .10 * score
+    bench = bench_weight * score
     if chip == 'bboost':
-        bench = x[0] + .10 * x[1:].sum(axis=0)
+        bench = x[0] + bench_weight * x[1:].sum(axis=0)
     captain = score + (x[0] if chip == '3xc' else 0)
     objective = np.r_[bench + (0 if unlimited else credit)*owned, score-bench, captain]
     rows, lo, hi = [], [], []

@@ -4,6 +4,13 @@
 N, –) on seasons they were not tuned on, and propose new rules only where the evidence holds out of sample. Research
 only: nothing here changes the app (`server/`, `app/`). Results: [report.html](report.html).
 
+## Full GW3–15 replay · 15 December 2026
+
+[Full comparison and reproduction](FULL_DUEL.md). The best of 92 exploratory £100m configurations
+scored 826 points with its own squad, captain and chips. A second model started with the original
+15 and varied the unknown purchase prices. Open `data/duel/challenge.html` after running the study
+to compare every week privately. The live planner is unchanged.
+
 ## Manager benchmark · 15 December 2026
 
 [Run the private head-to-head study](DUEL.md). Nine forecasts competed against the manager's official
