@@ -33,11 +33,13 @@ def add_rotation(rows):
     return d
 
 
-def _features(games):
+def _features(games, *, use_price=True):
     # Import locally to avoid a forecast <-> rotation import cycle and keep its feature contract.
     from . import forecast
     d = add_rotation(games)
     x = forecast.matrix(d)
+    if not use_price:
+        x = x.drop(columns="price_g")
     rot_cols = sorted(c for c in d if c.startswith('rot_'))
     for c in rot_cols:
         x[c] = pd.to_numeric(d[c], errors='coerce').to_numpy()
@@ -83,13 +85,14 @@ def _predict_regressor(fitted, x):
         return model.predict(x)
 
 
-def fit_predict(train, test):
+def fit_predict(train, test, *, use_price=True):
     """Fit an appearance-mixture model on ``train`` and forecast each test fixture.
 
     The return frame has exactly test's index. Outcome columns are read only from train;
     test features pass through forecast.matrix, which excludes all outcome fields.
     """
-    features_train, features_test = _features(train), _features(test)
+    features_train = _features(train, use_price=use_price)
+    features_test = _features(test, use_price=use_price)
     cols = list(dict.fromkeys([*features_train.columns, *features_test.columns]))
     xtr = features_train.reindex(columns=cols)
     xte = features_test.reindex(columns=cols)

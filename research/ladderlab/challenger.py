@@ -13,7 +13,7 @@ POLICIES = {'short': 'short', 'weekly3': 'weekly3', 'credit2': 'credit2',
 SEEDS = range(217, 232)
 
 
-def blend(g, players, rotation, raw, schedule):
+def blend(g, players, rotation, raw, schedule, *, use_price=True):
     """Half rotation, half a season scoring rate adjusted for minutes and opponents."""
     history = raw.loc[raw['round'] <= g].sort_values(['element', 'round', 'kickoff']).copy()
     goals = history.pos.map({'GKP': 6, 'DEF': 6, 'MID': 5, 'FWD': 4})
@@ -35,7 +35,7 @@ def blend(g, players, rotation, raw, schedule):
     sums = full.groupby('element')[['full', 'pts', 'attack', 'expected']].sum().reindex(ids, fill_value=0)
     n = sums.full.to_numpy()
     # Four prior starts. Preserve non-attacking points including defensive contributions.
-    prior = np.clip(1.5 + .4 * players.price.to_numpy(), 3, 7)
+    prior = np.clip(1.5 + .4 * players.price.to_numpy(), 3, 7) if use_price else 4.0
     attacking = (.5 * (sums.attack + sums.expected).to_numpy() + 4 * (prior - 3)) / (n + 4)
     rate = (sums.pts.to_numpy() - sums.attack.to_numpy() + 12) / (n + 4) + attacking
     clean = players.pos.map({'GKP': 4, 'DEF': 4, 'MID': 1, 'FWD': 0}).to_numpy()

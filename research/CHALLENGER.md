@@ -61,4 +61,4 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 
 **Next test.** Freeze the benchmark, blend weekly and the leader rule before the next unscored deadline. Keep recommendations and vice/bench order for each before outcomes arrive. On a real squad, explicitly check injuries and likely starts first. Compare total points, missed starters and captain gains separately. The historical results give no direct estimate against friends' teams. No live code, credentials or manager data are involved.
 
-The updated branch bundle is `data/planner-research.bundle` on the Mac. Use it in place of the earlier bundle in the [handoff](BANKING.md) to transfer both studies from base `f85df56`.
+See the [branch handoff](BANKING.md#handoff) and [price sensitivity follow-up](PRICE.md).

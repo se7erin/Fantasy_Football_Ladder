@@ -4,13 +4,20 @@
 N, –) on seasons they were not tuned on, and propose new rules only where the evidence holds out of sample. Research
 only: nothing here changes the app (`server/`, `app/`). Results: [report.html](report.html).
 
+## Price as a forecast input · 15 December 2026
+
+[Full price test, commands and tables](PRICE.md). Retraining without market price changed Bruno Fernandes'
+GW16–18 projection from 19.61 to 12.54. Actual points improved on average for the rotation model in both
+seasons, with mixed results for the blend. The live planner is unchanged. The branch
+`research/banked-transfers` contains the three linked studies. Use it for the latest handoff.
+
 ## Forecast and strategy stress test · 15 December 2026
 
 [Interactive offline comparisons](dashboard.html) · [Results and reproduction](CHALLENGER.md)
 
 The larger 15-squad test reverses the earlier 2025–26 banking result. A forecast combining rotation,
 recent minutes and underlying scoring improved both five-week run-ins. No full-season recommendation
-yet. The live planner is unchanged. Start here for the latest findings and portable branch handoff.
+yet. The live planner is unchanged. See the linked report for the original experiment and handoff.
 
 ## Banking a transfer · 15 December 2026
 

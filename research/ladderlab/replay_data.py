@@ -104,7 +104,7 @@ def _replay(season=REPLAY_SEASON, last=MAX_GW):
     return raw, built
 
 
-def weeks(season=REPLAY_SEASON, schedule='original', train=None, *, include_run_in=False):
+def weeks(season=REPLAY_SEASON, schedule='original', train=None, *, include_run_in=False, use_price=True):
     """Yield ``(g, players, points, actual)`` for replay weeks 6 through 32.
     With include_run_in, continue to 37 with zero forecasts beyond GW38.
 
@@ -128,7 +128,7 @@ def weeks(season=REPLAY_SEASON, schedule='original', train=None, *, include_run_
     expanded = games.merge(future, on=['season', 'team_g', 'g'], how='inner')
     if expanded.empty:
         raise ValueError('No future fixtures available for replay forecasts')
-    predictions = rotation.fit_predict(train, expanded)
+    predictions = rotation.fit_predict(train, expanded, use_price=use_price)
     expanded = expanded.join(predictions)
     totals = expanded.groupby(['g', 'element', 'lead'], as_index=False).rot_points.sum()
     actual_next = (raw[raw['round'].between(1, last + 1)]

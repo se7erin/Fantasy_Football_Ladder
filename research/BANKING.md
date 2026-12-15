@@ -123,13 +123,9 @@ The replay itself runs offline. It refits per schedule and takes several minutes
 
 The Mac ran the stages separately using the same runner functions, with local intermediate caches in ignored `data/`. Use `data/env/bin/python` here in place of `.venv/bin/python` for the replay and tests. The retained tables were assembled from those stages. The single command above rebuilds them from raw data. Python 3.13.18, NumPy 2.5.5, pandas 3.1.1, SciPy 1.18.1 and scikit-learn 1.9.1 were used. The 27 tests passed, including checks of the announcement boundaries, archive reconstruction and all saved weekly captain scores. Small numerical differences across platforms can propagate into later moves.
 
-The workspace board was offline. This Mac owns the completed replay on `research/banked-transfers`. The next research session can take over on either machine. The public remote and live planner were left unchanged. A portable incremental Git bundle can be created in the source checkout with `git bundle create data/banked-transfers.bundle research/banked-transfers ^f85df56` from `research/`. On a second machine, use a fresh clone containing the base commit and the copied bundle. This avoids overwriting an existing local audit.
+Use a fresh checkout on the other machine to keep any local audit intact. The branch contains the research code, results and dashboard. Follow the [data setup](#reproduce-from-the-public-repository) to rebuild the ignored inputs.
 
 ```sh
-git clone https://github.com/se7erin/Fantasy_Football_Ladder.git fpl-banking
-cd fpl-banking
-git bundle verify /path/to/banked-transfers.bundle
-git fetch /path/to/banked-transfers.bundle refs/heads/research/banked-transfers
-git switch -c research/banked-transfers FETCH_HEAD
-cd research
+git clone --branch research/banked-transfers https://github.com/se7erin/Fantasy_Football_Ladder.git fpl-banking
+cd fpl-banking/research
 ```
