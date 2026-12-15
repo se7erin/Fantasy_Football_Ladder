@@ -414,3 +414,9 @@ Core/Rising/Dropping against `python3 server/engine.py --elite`, and the squad c
 the default. Decide whether the original study should be refreshed (see "Not implemented" above). Otherwise keep using
 live mode for labels, run a Deep update when you want proven-manager figures for a new gameweek, and compare this
 version with `Projects/fpl-ladder`.
+
+## License
+
+The project code is available under the [MIT License](LICENSE). The bundled
+[D3 library](tools/vendor/d3.LICENSE.txt) and [fonts](tools/vendor/fonts)
+retain the licenses included with them.
