@@ -1,0 +1,66 @@
+{
+ "supersedes": "outputs/preregistration.json (kept unchanged as the record of the first criteria)",
+ "reason": "four refinements approved by the user on 2026-11-30: next-three-game horizon for Must have and Buy; price-adjusted judgement for every label and no promotion for price or ownership as such; Sell judged against realistic replacements; one level score for every player",
+ "fixed_before": "any revised-v2 number on 2025-26 or 2026-27 was computed; revised v2 is fitted on 2024-25 only",
+ "already_seen_before_this_file": {
+  "first_v2_frozen_2026_11_29": "on 2025-26 and on 2026-27 GW1-12, all eight original criteria for v2 and v1: P(6+ next game), mean next-game points and P(5+) per label; Must-have list size and position coverage; same-size Buy-list next-3 (raw and band-adjusted) and P(5+); Trending conversion, recall and lead; Watch and N step-up rates; Hold and Sell P(5+), return-to-form, next-3 and next-5; Spearman and AUC of label means; churn. Also the pooled 2024-25+2025-26 label frequencies, run-length tables for all seasons and the 2026-27 example histories.",
+  "v1": "raw and band-adjusted next-1/3/5 points per v1 label on all three seasons (questions 1-7), the ceiling models",
+  "consequence": "both holdouts are burned for criteria 1, 2, 3, 4, 5, 7 and 8 as far as the score-based v2 family is concerned (the revised v2 keeps the first v2's score and entry rule). Criteria 6 (replacement gap) and 9 (level monotonicity) were never computed on a holdout and are fresh. Every rule change from here is made on 2024-25 only. A clean test needs new data: 2026-27 from GW13 on."
+ },
+ "outcomes": {
+  "next3": "points in gameweeks g+1..g+3 (double gameweeks both matches, blanks 0)",
+  "high3": "at least one gameweek with 6+ points among g+1..g+3",
+  "price_adjusted": "minus what players of the same position and price sextile scored (other players only, pooled over the season) and minus that gameweek's general level; for high3 the excess probability",
+  "next_game_secondary": "P(6+ in g+1) and lift = P(6+ | label) / P(6+) of all players of the same position that week"
+ },
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Ordering (price-adjusted, next 3)",
+   "pass": "band-adjusted next-3 points strictly ordered Must have > Buy > Hold > Sell and Trending > Watch > N > –"
+  },
+  {
+   "id": 2,
+   "name": "Must have on merit",
+   "pass": "v2 Must have beats v1 Must have on band-adjusted next-3 AND on excess P(at least one 6+ in next 3); v2 averages >= 4 a week; DEF, MID and FWD each have one in >= 50% of weeks; >= 20% of v2 Must-have player-weeks cost under 6.5m; v2's rule has no price or ownership condition"
+  },
+  {
+   "id": 3,
+   "name": "Buy list at comparable size",
+   "pass": "lists cut to the same size each week (own ranking): v2 > v1 on band-adjusted next-3 AND on excess P(at least one 6+ in next 3)"
+  },
+  {
+   "id": 4,
+   "name": "Trending",
+   "pass": "v2 conversion > v1 AND v2 recall > v1 (definitions as before)"
+  },
+  {
+   "id": 5,
+   "name": "Watch",
+   "pass": "P(Trending+ within 3 | Watch) >= 2 x the N rate, difference interval above zero"
+  },
+  {
+   "id": 6,
+   "name": "Sell against replacements",
+   "metric": "replacement set = the rule set's own Buy/Must-have players that week in the same position costing <= his price + 0.5m; gap = the set's mean next-3 points minus his next-3 points; also reported: + 0.0m and + 1.0m, top 1 and top 3 of the set by v2 level, next-5, and the -4 hit framing (gap > 4)",
+   "pass": "v2 Sell gap > 0 with the 95% interval above zero (a free transfer pays) AND v2 Hold gap < v2 Sell gap AND v2 Sell gap >= v1 Sell gap"
+  },
+  {
+   "id": 7,
+   "name": "Discrimination (price-adjusted)",
+   "pass": "Spearman(label score, band-adjusted next 3) v2 > v1, label score = the label's 2024-25 mean band-adjusted next 3"
+  },
+  {
+   "id": 8,
+   "name": "Stability",
+   "pass": "v2 weekly label churn <= 1.25 x v1"
+  },
+  {
+   "id": 9,
+   "name": "Level orders next-3 points",
+   "pass": "mean next-3 points strictly increasing over v2 level buckets 0-1, 2-3, 4-5, 6-7, 8-10"
+  }
+ ],
+ "thin_cells": "cells under about 100 player-weeks (Must have, Hold, Sell, Trending per season) are reported as real but unproven",
+ "written_utc": "2026-11-29T23:05:21Z"
+}

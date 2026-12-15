@@ -1,0 +1,54 @@
+{
+ "written_utc": "2026-11-30T11:40:00Z",
+ "purpose": "Section E (precursors visible before the deadline) of the elite-manager phase-1 study, research/ladderlab/elite_phase1.py. Fixed before any event path, event count, matched comparison or hit rate was computed. The module refuses to run section E if this file changes.",
+ "seen_before_writing": "panel sizes, chips and overall ranks per gameweek, panel overlap between weeks, the FPL form reconstruction check against the bootstrap; no panel ownership change, no player path, no event count",
+ "panels": {
+  "T200": "fixed 200 managers: the top 200 overall when the original study fetched the standings (around GW11), so selected with hindsight; squads GW3-12",
+  "R500": "fixed 500 managers ranked about 100k-1M at the same time (hindsight, milder); squads GW3-12",
+  "PROVEN_TREND": "proven-panel ownership (each week's own panel: top tenth of the 14,207 active sampled managers by points through g-1) for the 93 players listed at GW12 in source/data/trend.json; the change includes panel turnover and the player set was chosen at the end, so it is a check only",
+  "ownership": "% of the panel's non-Free-Hit squads that hold the player; the weekly change for T200/R500 uses only managers with non-Free-Hit squads in both weeks"
+ },
+ "thresholds_points": {"primary": 5, "alternatives": [3, 10], "unit": "percentage points of the panel owning the player"},
+ "rise_event": "first week g in 5..12 with change(g) >= x, ownership(g-1) < 40, no change >= x in weeks 4..g-1, and a decision row for the player at g-1",
+ "drop_event": "first week g in 5..12 with change(g) <= -x, ownership(g-1) >= x + 5, no change <= -x in weeks 4..g-1, and a decision row at g-1",
+ "window": {
+  "offsets": [-4, -3, -2, -1, 0, 1, 2, 3],
+  "meaning": "offset k = gameweek g+k. Transfers, price changes and ownership at offset k belong to transfer window k (between deadline g+k-1 and deadline g+k), so offset 0 is the window in which the panel made the move. Match statistics at offset k are those of gameweek g+k, played after deadline g+k, so offset -1 is the last match a manager had seen before the move. FPL form at offset k is the form at deadline g+k. The fixture run at offset k is the next three opponents as seen at deadline g+k."
+ },
+ "matching": {
+  "controls_per_event": 5,
+  "rules": "same position; price at deadline g within 0.5m; same season-minutes band at row g-1 (minutes a gameweek >= 60, 20-60, < 20); for drops also the same panel-ownership band at g-1 ([5,15), [15,30), [30,100]); no event of the same kind for the same panel in weeks g-2..g+2; for rises change(g) < x, for drops change(g) > -x; nearest price first, ties broken by a fixed-seed shuffle (seed 20261130); a control may serve several events"
+ },
+ "signals": ["crowd transfers in, out and net as % of owners at the start of the window, and as % of all managers", "acceleration of net transfers (% of owners, change from the previous window)", "price change in the window and cumulative price change", "ownership among all managers", "minutes and starts", "xG+xA per 90 (gameweek and three-gameweek)", "threat and creativity (FPL's proxies; shots and key passes are not in the FPL data)", "team xG, and team xGA for DEF/GKP", "fixture run (goals conceded per game by the next three opponents)", "FPL form (reconstructed)", "bonus and BPS"],
+ "precursors_fire_at": "decision row g-1, i.e. known before deadline g; FPL form at deadline g",
+ "precursors_rise": {
+  "R1a_crowd_buying": "transfers in during window g-1 >= 0.5% of all managers",
+  "R1b_crowd_net_owners": "net transfers in window g-1 >= +10% of owners",
+  "R2_crowd_acceleration": "net % of owners in window g-1 minus window g-2 >= +5",
+  "R3_price_rise": "price rose during window g-1",
+  "R4_xgi90_rising": "xG+xA per 90 over the last three gameweeks minus the three before >= +0.15",
+  "R5_minutes_rising": "minutes a game over the last three minus the three before >= +20",
+  "R6_form_high": "FPL form at deadline g >= 5.0",
+  "R7_bonus": "bonus points over the last three >= 2",
+  "R8_easy_fixtures": "next three opponents concede >= 1.5 goals a game",
+  "R9_team_trend": "MID/FWD: team xG over the last three minus season >= +0.3; DEF/GKP: team xGA over the last three minus season <= -0.3"
+ },
+ "precursors_drop": {
+  "D1_crowd_selling": "net transfers in window g-1 <= -5% of owners",
+  "D2_crowd_sell_acceleration": "net % of owners in window g-1 minus window g-2 <= -3",
+  "D3_price_fall": "price fell during window g-1",
+  "D4_minutes_falling": "minutes a game over the last three minus the three before <= -20",
+  "D5_no_minutes_last": "no minutes in the last match before deadline g",
+  "D6_form_low": "FPL form at deadline g <= 2.0",
+  "D7_xgi90_falling": "xG+xA per 90 over the last three minus the three before <= -0.15",
+  "D8_hard_fixtures": "next three opponents concede <= 1.1 goals a game",
+  "D9_team_trend": "MID/FWD: team xG over the last three minus season <= -0.3; DEF/GKP: team xGA over the last three minus season >= +0.3",
+  "injury_flags": "not testable: FPL keeps no history of injury flags; only the current flag is in bootstrap-static"
+ },
+ "combinations": {
+  "rise": ["R1a and R6", "R1a and R5", "R4 and R5", "R1b and R3", "R6 and R8", "R1a or R5", "any two of R1a, R4, R5, R6"],
+  "drop": ["D1 and D4", "D4 or D5", "D1 and D6", "D1 and D3", "any two of D1, D4, D6, D8"]
+ },
+ "reliability": "hit rate = share of events where the precursor fired at row g-1; false-alarm rate = share of eligible non-event player-weeks where it fired (eligible: rises ownership(g-1) < 40, drops ownership(g-1) >= x + 5, decision row at g-1, weeks 5..12); precision = events among firings; n stated for each",
+ "lead_rule": "event minus matched-control mean per offset with a 95% bootstrap interval over events (players resampled). Moves before: the interval excludes 0 at offset -2 or -1. Moves with: first exclusion at offset 0. Moves after: first exclusion at +1 or later. Otherwise no detectable move."
+}

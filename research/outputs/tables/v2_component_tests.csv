@@ -1,0 +1,34 @@
+component,season,metric,n_a,n_b,mean_a,mean_b,diff,lo,hi,p_le_0,size_new,size_v1,players_a,players_b
+boxes,2024-25,Buy list next-3 (band) minus v1,376,428,4.1197,3.6512,0.4685,-0.0401,0.9576,0.0390,12.1562,13.9688,,
+boxes,2024-25,Buy list next-3 (raw) minus v1,376,428,12.2287,11.6939,0.5348,0.0224,1.0064,0.0200,12.1562,13.9688,,
+boxes,2024-25,"Buy list next-1 (raw) minus v1, player x gameweek bootstrap",376,428,4.3670,4.0280,0.3390,-0.0236,0.7460,0.0330,,,,
+boxes,2025-26,Buy list next-3 (band) minus v1,313,494,2.6706,2.8857,-0.2152,-0.7694,0.3304,0.7710,10.0938,16.0625,,
+boxes,2025-26,Buy list next-3 (raw) minus v1,313,494,11.1214,11.1134,0.0080,-0.5525,0.5525,0.4770,10.0938,16.0625,,
+boxes,2025-26,"Buy list next-1 (raw) minus v1, player x gameweek bootstrap",313,494,3.9553,3.9595,-0.0042,-0.5529,0.5767,0.4940,,,,
+boxes,2026-27,Buy list next-3 (band) minus v1,57,78,3.7000,4.6643,-0.9643,-2.8992,0.7023,0.8540,14.4286,21.0000,,
+boxes,2026-27,Buy list next-3 (raw) minus v1,57,78,11.5965,12.2308,-0.6343,-2.5364,0.9632,0.7650,14.4286,21.0000,,
+boxes,2026-27,"Buy list next-1 (raw) minus v1, player x gameweek bootstrap",57,78,4.1053,4.5128,-0.4076,-1.4755,0.4782,0.7640,,,,
+entry rule,2024-25,Buy list next-3 (band) minus v1,370,428,4.2500,3.6512,0.5988,0.1455,0.9872,0.0060,11.9688,13.9688,,
+entry rule,2024-25,Buy list next-3 (raw) minus v1,370,428,12.2676,11.6939,0.5736,0.0672,1.0476,0.0140,11.9688,13.9688,,
+entry rule,2024-25,"Buy list next-1 (raw) minus v1, player x gameweek bootstrap",370,428,4.1757,4.0280,0.1476,-0.2558,0.4947,0.2370,,,,
+entry rule,2025-26,Buy list next-3 (band) minus v1,435,494,2.8924,2.8857,0.0067,-0.3852,0.3384,0.4820,14.0312,16.0625,,
+entry rule,2025-26,Buy list next-3 (raw) minus v1,435,494,11.0782,11.1134,-0.0352,-0.4608,0.3021,0.5600,14.0312,16.0625,,
+entry rule,2025-26,"Buy list next-1 (raw) minus v1, player x gameweek bootstrap",435,494,3.9402,3.9595,-0.0193,-0.2984,0.2383,0.5200,,,,
+entry rule,2026-27,Buy list next-3 (band) minus v1,73,78,5.1301,4.6643,0.4658,-0.6659,1.6370,0.2190,20.1429,21.0000,,
+entry rule,2026-27,Buy list next-3 (raw) minus v1,73,78,12.7671,12.2308,0.5364,-0.5112,1.6522,0.1780,20.1429,21.0000,,
+entry rule,2026-27,"Buy list next-1 (raw) minus v1, player x gameweek bootstrap",73,78,4.6849,4.5128,0.1721,-0.5937,1.0850,0.3220,,,,
+"5,5,5 may enter (s3 >= 15)",2024-25,Buy list next-3 (band) minus v1,524,428,3.6750,3.6512,0.0238,-0.3923,0.4490,0.4250,17.0938,13.9688,,
+"5,5,5 may enter (s3 >= 15)",2024-25,Buy list next-3 (raw) minus v1,524,428,11.5687,11.6939,-0.1252,-0.5553,0.2873,0.6740,17.0938,13.9688,,
+"5,5,5 may enter (s3 >= 15)",2024-25,"Buy list next-1 (raw) minus v1, player x gameweek bootstrap",524,428,4.0344,4.0280,0.0063,-0.2294,0.3029,0.4670,,,,
+"5,5,5 may enter (s3 >= 15)",2025-26,Buy list next-3 (band) minus v1,648,494,2.9033,2.8857,0.0175,-0.3090,0.3371,0.4500,21.0000,16.0625,,
+"5,5,5 may enter (s3 >= 15)",2025-26,Buy list next-3 (raw) minus v1,648,494,11.0417,11.1134,-0.0717,-0.3968,0.2673,0.6560,21.0000,16.0625,,
+"5,5,5 may enter (s3 >= 15)",2025-26,"Buy list next-1 (raw) minus v1, player x gameweek bootstrap",648,494,3.9043,3.9595,-0.0552,-0.2905,0.2153,0.6730,,,,
+"5,5,5 may enter (s3 >= 15)",2026-27,Buy list next-3 (band) minus v1,103,78,4.5825,4.6643,-0.0817,-0.9926,0.7750,0.5470,26.8571,21.0000,,
+"5,5,5 may enter (s3 >= 15)",2026-27,Buy list next-3 (raw) minus v1,103,78,12.1748,12.2308,-0.0560,-0.9210,0.7850,0.5390,26.8571,21.0000,,
+"5,5,5 may enter (s3 >= 15)",2026-27,"Buy list next-1 (raw) minus v1, player x gameweek bootstrap",103,78,4.2136,4.5128,-0.2992,-0.7618,0.2494,0.8400,,,,
+Must have,2024-25,"Must have minus other Buys, band-adjusted next 3 (new definition)",160,268,6.2744,2.0852,4.1892,0.5421,8.3173,0.0110,,,32.0000,108.0000
+Must have,2024-25,"Must have minus other Buys, band-adjusted next 3 (v1 definition)",130,298,5.3649,2.9037,2.4612,-0.4785,5.7236,0.0640,,,49.0000,124.0000
+Must have,2025-26,"Must have minus other Buys, band-adjusted next 3 (new definition)",190,304,3.1937,2.6933,0.5004,-1.4733,2.3893,0.3310,,,35.0000,120.0000
+Must have,2025-26,"Must have minus other Buys, band-adjusted next 3 (v1 definition)",142,352,3.2490,2.7392,0.5099,-1.2448,2.0123,0.3010,,,44.0000,142.0000
+Must have,2026-27,"Must have minus other Buys, band-adjusted next 3 (new definition)",13,65,4.0433,4.7885,-0.7452,-4.4065,3.7382,0.6380,,,7.0000,36.0000
+Must have,2026-27,"Must have minus other Buys, band-adjusted next 3 (v1 definition)",15,63,5.2991,4.5131,0.7860,-3.2224,4.2296,0.3450,,,12.0000,38.0000

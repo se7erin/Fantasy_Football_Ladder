@@ -1,0 +1,465 @@
+{
+ "development": {
+  "configurations_tried": 85,
+  "gate": {
+   "conditions": {
+    "P1 vs best trivial: pooled interval > -0.03": true,
+    "P1 vs v1: pooled interval > 0": true,
+    "P1 vs v1: positive in each direction": true,
+    "P2: pooled interval > 0": true,
+    "P2: positive in each direction": true,
+    "P3: pooled MAE below baseline": true,
+    "P3: pooled slope 0.8-1.2": true,
+    "P3: slope 0.75-1.25 in each direction": true,
+    "guardrail: Must have no worse than v1 (delta 1.0)": false,
+    "guardrail: Sell gap - kept > 0": true,
+    "guardrail: Sell lag - v1 < +1 week": true,
+    "guardrail: churn <= 1.25 x v1": true,
+    "guardrail: list sizes per season": true
+   },
+   "passed": false
+  },
+  "leave_one_season_out": {
+   "all candidates": {
+    "mae_actionable": 4.6062,
+    "slope": 0.9381,
+    "spearman_actionable": 0.3541,
+    "spearman_all": 0.5082
+   },
+   "banded card, 4 bands": {
+    "mae_actionable": 4.5795,
+    "slope": 0.9785,
+    "spearman_actionable": 0.3538,
+    "spearman_all": 0.4956
+   },
+   "banded card, 5 bands": {
+    "mae_actionable": 4.5787,
+    "slope": 0.989,
+    "spearman_actionable": 0.3549,
+    "spearman_all": 0.4962
+   },
+   "banded card, 6 bands": {
+    "mae_actionable": 4.5866,
+    "slope": 0.997,
+    "spearman_actionable": 0.3539,
+    "spearman_all": 0.4983
+   },
+   "banded card, 8 bands": {
+    "mae_actionable": 4.5933,
+    "slope": 0.9635,
+    "spearman_actionable": 0.359,
+    "spearman_all": 0.5051
+   },
+   "kept components": {
+    "mae_actionable": 4.5847,
+    "slope": 0.9859,
+    "spearman_actionable": 0.3682,
+    "spearman_all": 0.5156
+   },
+   "linear ridge card": {
+    "mae_actionable": 4.5859,
+    "slope": 0.9937,
+    "spearman_actionable": 0.3677,
+    "spearman_all": 0.5149
+   },
+   "minutes a gameweek, last 3": {
+    "mae_actionable": null,
+    "slope": null,
+    "spearman_actionable": 0.241,
+    "spearman_all": 0.4555
+   },
+   "points a gameweek, last 3 (three-game form)": {
+    "mae_actionable": null,
+    "slope": null,
+    "spearman_actionable": 0.2257,
+    "spearman_all": 0.4284
+   },
+   "points a gameweek, season": {
+    "mae_actionable": null,
+    "slope": null,
+    "spearman_actionable": 0.3355,
+    "spearman_all": 0.4741
+   },
+   "price": {
+    "mae_actionable": null,
+    "slope": null,
+    "spearman_actionable": 0.226,
+    "spearman_all": 0.2587
+   },
+   "v1 box count": {
+    "mae_actionable": null,
+    "slope": null,
+    "spearman_actionable": 0.2315,
+    "spearman_all": 0.39
+   },
+   "v1 three-week box sum": {
+    "mae_actionable": null,
+    "slope": null,
+    "spearman_actionable": 0.2178,
+    "spearman_all": 0.38
+   },
+   "v3 level (in-sample)": {
+    "mae_actionable": null,
+    "slope": null,
+    "spearman_actionable": 0.2893,
+    "spearman_all": 0.4551
+   },
+   "xGI per 90, season (shrunk)": {
+    "mae_actionable": null,
+    "slope": null,
+    "spearman_actionable": 0.1439,
+    "spearman_all": 0.1113
+   }
+  },
+  "search_log": "outputs/v5_search_log.csv"
+ },
+ "display": {
+  "form": "points over the last three gameweeks minus his level three decisions earlier (tenths); hot >= +4, cold <= -4; display only (adds nothing to the level out of sample)",
+  "value": "expected next 3 minus the mean of the other secure starters of his position and price band that gameweek (exact tenths, rounded half up)",
+  "value_band_edges": {
+   "DEF": [
+    4.1,
+    4.3,
+    4.5,
+    4.6,
+    5.1
+   ],
+   "FWD": [
+    5.0,
+    5.4,
+    5.7,
+    6.5,
+    7.3
+   ],
+   "GKP": [
+    4.3,
+    4.4,
+    4.6,
+    5.0,
+    5.1
+   ],
+   "MID": [
+    4.8,
+    5.0,
+    5.2,
+    5.5,
+    6.3
+   ]
+  }
+ },
+ "displayed_probabilities_development": {
+  "by_label": {
+   "Buy": {
+    "lift_next_game_vs_position": 2.0229,
+    "next3_mean": 11.318,
+    "p_6plus_next_game": 0.3269,
+    "p_at_least_one_6plus_next3": 0.6661,
+    "per_week": 9.4333,
+    "player_weeks": 566
+   },
+   "Hold": {
+    "lift_next_game_vs_position": 1.8442,
+    "next3_mean": 10.271,
+    "p_6plus_next_game": 0.2991,
+    "p_at_least_one_6plus_next3": 0.6262,
+    "per_week": 1.7833,
+    "player_weeks": 107
+   },
+   "Must have": {
+    "lift_next_game_vs_position": 2.8986,
+    "next3_mean": 13.9467,
+    "p_6plus_next_game": 0.38,
+    "p_at_least_one_6plus_next3": 0.6967,
+    "per_week": 5.0,
+    "player_weeks": 300
+   },
+   "N": {
+    "lift_next_game_vs_position": 1.2947,
+    "next3_mean": 8.3242,
+    "p_6plus_next_game": 0.1793,
+    "p_at_least_one_6plus_next3": 0.412,
+    "per_week": 131.2333,
+    "player_weeks": 7874
+   },
+   "Sell": {
+    "lift_next_game_vs_position": 1.8151,
+    "next3_mean": 9.8435,
+    "p_6plus_next_game": 0.287,
+    "p_at_least_one_6plus_next3": 0.5739,
+    "per_week": 1.9167,
+    "player_weeks": 115
+   },
+   "Trending": {
+    "lift_next_game_vs_position": 2.1551,
+    "next3_mean": 11.4398,
+    "p_6plus_next_game": 0.3313,
+    "p_at_least_one_6plus_next3": 0.6506,
+    "per_week": 2.7667,
+    "player_weeks": 166
+   },
+   "Watch": {
+    "lift_next_game_vs_position": 1.8986,
+    "next3_mean": 10.6532,
+    "p_6plus_next_game": 0.2815,
+    "p_at_least_one_6plus_next3": 0.5908,
+    "per_week": 22.2,
+    "player_weeks": 1332
+   },
+   "–": {
+    "lift_next_game_vs_position": 0.5003,
+    "next3_mean": 4.0423,
+    "p_6plus_next_game": 0.0681,
+    "p_at_least_one_6plus_next3": 0.1791,
+    "per_week": 177.9333,
+    "player_weeks": 10676
+   }
+  },
+  "note": "in-sample on 2024-25 + 2025-26"
+ },
+ "inputs": {
+  "K_PPG_gameweeks": 4.0,
+  "M0_minutes": 270.0,
+  "derived": {
+   "log_tin": "log(1 + 100 x tin_pct), tin_pct = transfers_in in the gameweek / managers x 100",
+   "mins_3": "mean minutes per gameweek over the player's last 3 gameweeks (double gameweeks summed)",
+   "mins_pg_season": "season minutes per gameweek played",
+   "opp_conc_next": "next opponent's goals conceded per match so far (next gameweek's first fixture)",
+   "ppg_shr": "season points per gameweek shrunk toward a + b x price (per position) with K_PPG gameweeks of weight",
+   "price": "now_cost / 10 at the decision (before the next deadline)",
+   "starts_3": "starts in the last 3 gameweeks",
+   "team_xg_pg": "team xG per match this season",
+   "team_xgc_3": "team xG conceded per match over the team's matches in the last 3 gameweeks; a match's team xGC = the largest expected_goals_conceded of the team's players in that fixture",
+   "xgi90_6_shr": "xGI per 90 over the last 6 gameweeks shrunk toward the position's typical starter with M0 minutes"
+  },
+  "fixtures": "next gameweek only (the final schedule moves 17.8-29.6% of three-gameweek windows in the fresh seasons)",
+  "fpl_api_fields": {
+   "bootstrap-static": [
+    "total_players (managers, for the transfers-in share)"
+   ],
+   "bootstrap-static elements": [
+    "id",
+    "element_type (position)",
+    "team",
+    "now_cost (price, 0.1m)"
+   ],
+   "element-summary history (one row per player and fixture)": [
+    "round (gameweek)",
+    "fixture",
+    "minutes",
+    "total_points",
+    "starts",
+    "expected_goals_conceded",
+    "transfers_in",
+    "value (price at the time, 0.1m)",
+    "expected_goal_involvements (xGI, midfield chances)",
+    "expected_goals (summed per team and match: team xG)"
+   ],
+   "fixtures": [
+    "id",
+    "event",
+    "team_h",
+    "team_a",
+    "finished",
+    "team_h_score",
+    "team_a_score (goals conceded per match: next opponent strength)"
+   ]
+  },
+  "priors": {
+   "ppg": {
+    "DEF": {
+     "a": -3.74,
+     "b": 1.24
+    },
+    "FWD": {
+     "a": -1.3,
+     "b": 0.6
+    },
+    "GKP": {
+     "a": -5.55,
+     "b": 1.72
+    },
+    "MID": {
+     "a": -1.45,
+     "b": 0.64
+    }
+   },
+   "xgi": {
+    "DEF": 0.097,
+    "FWD": 0.452,
+    "GKP": 0.001,
+    "MID": 0.255
+   }
+  }
+ },
+ "labels": {
+  "parameters": {
+   "B": {
+    "DEF": 4,
+    "FWD": 2,
+    "GKP": 2,
+    "MID": 4
+   },
+   "DASH_LEVEL": 6.5,
+   "GAP": 1.0,
+   "H": {
+    "DEF": 2,
+    "FWD": 2,
+    "GKP": 2,
+    "MID": 2
+   },
+   "MUST_N": 5,
+   "MUST_SLOTS": [
+    "DEF",
+    "MID",
+    "FWD"
+   ],
+   "REPL_PRICE": 0.5,
+   "SELL_WEEKS": 1,
+   "TREND": {
+    "below": 4,
+    "demand": "price_or_transfers",
+    "rise": 0.5
+   },
+   "WATCH_K": 3.5,
+   "WINDOW": 3
+  },
+  "rules_in_order": [
+   "rank_pos: rank within the position that gameweek (tenths high first, then season ppg, then id)",
+   "in form: rank_pos <= {'DEF': 4, 'FWD': 2, 'GKP': 2, 'MID': 4} and 2+ starts in the last 3 to enter; stays while within 2 more places",
+   "Must have: the best in-form DEF, MID, FWD by rank, then the in-form players highest above their position's typical secure starter, 5 in all; other in-form: Buy",
+   "Hold / Sell: the 3 decisions after leaving form; Sell when affordable (price <= his + 0.5m) in-form players of his position are expected to score 1+ more (shown 1 decision), else Hold",
+   "Trending: within 4 places below the entry rank, expected points up >= 0.5, price or transfers in rising",
+   "Watch: rank_pos <= int(3.5 x B + 0.5)",
+   "-: no minutes in the last 3 or expected points <= 6.5",
+   "N: everyone else"
+  ]
+ },
+ "level": {
+  "card": {
+   "DEF": {
+    "base": 7.9,
+    "components": [
+     {
+      "centre": 88.7,
+      "feature": "mins_3",
+      "name": "minutes a gameweek, last 3",
+      "weight_per_unit": 0.0439
+     },
+     {
+      "centre": 2.29,
+      "feature": "ppg_shr",
+      "name": "season points a gameweek (shrunk to his price early on)",
+      "weight_per_unit": 1.41
+     },
+     {
+      "centre": 1.41,
+      "feature": "team_xg_pg",
+      "name": "team attack: xG a match, season",
+      "weight_per_unit": 0.656
+     }
+    ]
+   },
+   "FWD": {
+    "base": 10.1,
+    "components": [
+     {
+      "centre": 65.9,
+      "feature": "mins_pg_season",
+      "name": "minutes a gameweek, season",
+      "weight_per_unit": 0.0342
+     },
+     {
+      "centre": 3.27,
+      "feature": "ppg_shr",
+      "name": "season points a gameweek (shrunk to his price early on)",
+      "weight_per_unit": 0.983
+     },
+     {
+      "centre": 76.0,
+      "feature": "mins_3",
+      "name": "minutes a gameweek, last 3",
+      "weight_per_unit": 0.0368
+     }
+    ]
+   },
+   "GKP": {
+    "base": 8.9,
+    "components": [
+     {
+      "centre": 90.0,
+      "feature": "mins_3",
+      "name": "minutes a gameweek, last 3",
+      "weight_per_unit": 0.0698
+     },
+     {
+      "centre": 1.39,
+      "feature": "team_xgc_3",
+      "name": "team defence: xG conceded a match, last 3",
+      "weight_per_unit": -1.6
+     },
+     {
+      "centre": 2.81,
+      "feature": "log_tin",
+      "name": "demand: transfers in last gameweek (log of % of managers)",
+      "weight_per_unit": 0.662
+     },
+     {
+      "centre": 1.38,
+      "feature": "opp_conc_next",
+      "name": "next opponent: goals conceded a match",
+      "weight_per_unit": 0.628
+     }
+    ]
+   },
+   "MID": {
+    "base": 7.6,
+    "components": [
+     {
+      "centre": 76.0,
+      "feature": "mins_3",
+      "name": "minutes a gameweek, last 3",
+      "weight_per_unit": 0.127
+     },
+     {
+      "centre": 3.0,
+      "feature": "starts_3",
+      "name": "starts in the last 3 gameweeks",
+      "weight_per_unit": -1.51
+     },
+     {
+      "centre": 5.3,
+      "feature": "price",
+      "name": "price",
+      "weight_per_unit": 0.911
+     },
+     {
+      "centre": 0.249,
+      "feature": "xgi90_6_shr",
+      "name": "chances: xGI per 90, last 6 (shrunk)",
+      "weight_per_unit": 6.38
+     }
+    ]
+   }
+  },
+  "chosen_because": "best leave-one-season-out rank among starters with calibration 0.75-1.25 (linear ridge card)",
+  "formula": "base + sum of weight x (value - centre); a missing value counts as the centre; tenths = floor(10 x level + 0.5)",
+  "meaning": "expected points over the next three gameweeks (double gameweeks both matches, blanks 0)"
+ },
+ "list_size_targets": {
+  "buylist_per_week": [
+   10,
+   20
+  ],
+  "must_per_week": [
+   3,
+   7
+  ],
+  "trending_per_week": [
+   0.3,
+   4
+  ]
+ },
+ "name": "FPL player ladder, rules v5",
+ "reference_implementation": "ladderlab/v5rules.py (standard library; tests/test_v5.py: identical to the pandas version on 2024-25, 2025-26 and 2026-27)",
+ "status": "frozen: judged once on 2022-23 + 2023-24 by outputs/preregistration_v5.json (which records the coordinator's decision to change the Must-have guardrail after the development gate)"
+}

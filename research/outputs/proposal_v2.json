@@ -1,0 +1,480 @@
+{
+ "name": "FPL player ladder rules v2 (research proposal)",
+ "status": "proposal only; not wired into the app",
+ "built_utc": "2026-11-30T01:29:55Z",
+ "reference_implementation": "research/ladderlab/v2rules.py (standard library only); tests: research/tests/test_v2.py",
+ "version": "v2.1 (2026-11-30): the first v2 with Must have on merit (no price condition), a level score for every player, Sell judged against replacements",
+ "fitted_on": "2024-25 only",
+ "criteria_results": {
+  "refined": {
+   "pre_registration": "outputs/preregistration_v2.json (written 2026-11-29T23:05:21Z)",
+   "pass_fail": {
+    "2025-26": {
+     "Ordering (price-adjusted, next 3)": true,
+     "Must have on merit": false,
+     "Buy list at comparable size": true,
+     "Trending": false,
+     "Watch": true,
+     "Sell against replacements": true,
+     "Discrimination (price-adjusted)": true,
+     "Stability": true,
+     "Level orders next-3 points": true
+    },
+    "2026-27": {
+     "Ordering (price-adjusted, next 3)": true,
+     "Must have on merit": true,
+     "Buy list at comparable size": false,
+     "Trending": false,
+     "Watch": true,
+     "Sell against replacements": true,
+     "Discrimination (price-adjusted)": true,
+     "Stability": true,
+     "Level orders next-3 points": true
+    },
+    "2024-25": {
+     "Ordering (price-adjusted, next 3)": true,
+     "Must have on merit": false,
+     "Buy list at comparable size": false,
+     "Trending": true,
+     "Watch": true,
+     "Sell against replacements": true,
+     "Discrimination (price-adjusted)": true,
+     "Stability": true,
+     "Level orders next-3 points": true
+    }
+   },
+   "burned_on_holdouts": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true
+   },
+   "details": "outputs/tables/v21_criteria.json, v21_gaps.csv, v21_label_table.csv, v21_price_mix.csv, v21_level.csv"
+  },
+  "first_criteria_first_v2": {
+   "pre_registration": "outputs/preregistration.json (written 2026-11-29T22:38:59Z)",
+   "pass_fail": {
+    "2025-26": {
+     "Ordering": true,
+     "Must have": true,
+     "Buy list quality at comparable size": true,
+     "Trending": false,
+     "Watch": true,
+     "Hold versus Sell": false,
+     "Overall discrimination": true,
+     "Stability": true
+    },
+    "2026-27": {
+     "Ordering": true,
+     "Must have": false,
+     "Buy list quality at comparable size": false,
+     "Trending": false,
+     "Watch": true,
+     "Hold versus Sell": true,
+     "Overall discrimination": true,
+     "Stability": true
+    },
+    "2024-25": {
+     "Ordering": true,
+     "Must have": true,
+     "Buy list quality at comparable size": true,
+     "Trending": true,
+     "Watch": true,
+     "Hold versus Sell": true,
+     "Overall discrimination": true,
+     "Stability": true
+    }
+   },
+   "details": "outputs/tables/v2_criteria.json",
+   "sensitivity_HIGH_GOOD_thresholds": {
+    "2025-26": {
+     "HIGH>=5, GOOD>=4": {
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": false,
+      "5": true,
+      "6": false,
+      "7": true,
+      "8": true
+     },
+     "HIGH>=7, GOOD>=6": {
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": false,
+      "5": true,
+      "6": false,
+      "7": true,
+      "8": true
+     },
+     "HIGH>=6, GOOD>=4": {
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": false,
+      "5": true,
+      "6": false,
+      "7": true,
+      "8": true
+     },
+     "HIGH>=6, GOOD>=6": {
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": false,
+      "5": true,
+      "6": false,
+      "7": true,
+      "8": true
+     },
+     "HIGH>=5, GOOD>=5": {
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": false,
+      "5": true,
+      "6": false,
+      "7": true,
+      "8": true
+     },
+     "HIGH>=7, GOOD>=5": {
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": false,
+      "5": true,
+      "6": false,
+      "7": true,
+      "8": true
+     }
+    },
+    "2026-27": {
+     "HIGH>=5, GOOD>=4": {
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true,
+      "8": true
+     },
+     "HIGH>=7, GOOD>=6": {
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": false,
+      "7": true,
+      "8": true
+     },
+     "HIGH>=6, GOOD>=4": {
+      "1": true,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true,
+      "8": true
+     },
+     "HIGH>=6, GOOD>=6": {
+      "1": true,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": false,
+      "7": true,
+      "8": true
+     },
+     "HIGH>=5, GOOD>=5": {
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true,
+      "8": true
+     },
+     "HIGH>=7, GOOD>=5": {
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true,
+      "8": true
+     }
+    }
+   },
+   "note": "the first v2 had Must have = haul 5/5 and price >= 6.0m (parameters v2rules.V2_0)"
+  }
+ },
+ "outcomes": {
+  "first": {
+   "HIGH": "points in gameweek g+1 >= 6 (one threshold for every position)",
+   "GOOD": "points in gameweek g+1 >= 5 (one threshold for every position)",
+   "why_these": "6 points is a return-level game in every position under FPL scoring (GKP/DEF clean sheet with 60+ minutes = 6, FWD goal with 60+ minutes = 6, MID goal = 7, any assist with 60+ minutes = 5). On 2024-25 (development) the share of 60+-minute games reaching 6+ was GKP 24%, DEF 26%, MID 19%, FWD 35%: the same order of magnitude, so one threshold excludes no position. Position-specific thresholds would equalise base rates but make \"Must have\" mean a different number of points per position, while a manager banks points. GOOD = 5+ is \"a return\": every goal, assist or defender clean sheet with 60+ minutes reaches it. FPL scoring is lumpy, so GOOD and HIGH differ mainly by assist-only games.",
+   "sensitivity": "HIGH at 5+ and 7+, GOOD at 4+ and 6+ are reported beside the main results",
+   "next_game": "gameweek g+1; both matches of a double gameweek count; decision rows need a fixture in g+1",
+   "good_form": "label Buy or Must have"
+  },
+  "refined": {
+   "next3": "points in gameweeks g+1..g+3 (double gameweeks both matches, blanks 0)",
+   "high3": "at least one gameweek with 6+ points among g+1..g+3",
+   "price_adjusted": "minus what players of the same position and price sextile scored (other players only, pooled over the season) and minus that gameweek's general level; for high3 the excess probability",
+   "next_game_secondary": "P(6+ in g+1) and lift = P(6+ | label) / P(6+) of all players of the same position that week"
+  }
+ },
+ "inputs": {
+  "row_fields": {
+   "pos": "GKP/DEF/MID/FWD (bootstrap element_type) - engine row field",
+   "pts_3": "mean total_points over rounds g-2..g - engine row field",
+   "starts_3": "sum of starts over rounds g-2..g - engine row field",
+   "xgi_3": "sum of expected_goal_involvements over rounds g-2..g - engine row field",
+   "ease": "Easy/Medium/Hard next opponent (engine fixture_ease) - engine row field",
+   "ppg_season": "NEW: mean total_points over the player's element-summary history rows with round <= g (one value per gameweek, both matches of a double gameweek added)",
+   "team_xgc_pg": "NEW: mean over the team's finished fixtures with event <= g of the team's xGC in that fixture; team xGC of a fixture = the largest expected_goals_conceded of any of its players in it (element-summary history of every player, fixtures)",
+   "tin_pct": "NEW: 100 * transfers_in of round g / 11.3 million (element-summary history; engine OWN_DENOM)"
+  },
+  "api_fields_used": {
+   "element-summary history (per player, per match)": [
+    "round",
+    "fixture",
+    "was_home",
+    "opponent_team",
+    "total_points",
+    "minutes",
+    "starts",
+    "expected_goal_involvements",
+    "expected_goals_conceded",
+    "transfers_in",
+    "transfers_balance",
+    "selected",
+    "value"
+   ],
+   "bootstrap-static elements": [
+    "id",
+    "element_type",
+    "team",
+    "now_cost",
+    "status",
+    "chance_of_playing_next_round",
+    "minutes"
+   ],
+   "fixtures": [
+    "id",
+    "event",
+    "team_h",
+    "team_a",
+    "team_h_score",
+    "team_a_score",
+    "finished",
+    "finished_provisional",
+    "kickoff_time"
+   ]
+  },
+  "availability": "All listed fields are present per match in the app's cached 2026-27 element-summary histories (checked on the frozen snapshot, data/raw/2026-27) and in the vaastav 2024-25 and 2025-26 files. starts and expected_* exist from 2022-23 on; defensive_contribution exists only from 2025-26 and is NOT used by v2."
+ },
+ "decision_row": "one row per player and gameweek g = what is known before the g+1 deadline; exists when the player has history rows for rounds g-2, g-1 and g and a row for g+1 (or, for the latest gameweek, his team has a fixture in g+1), exactly as the app engine builds its indicator rows; zero-minute rows follow the engine's existing rule",
+ "components": {
+  "Form": {
+   "all": "pts_3 = mean total_points over rounds g-2..g; 2 if >= 6.0, 1 if >= 3.0, else 0"
+  },
+  "Minutes": {
+   "all": "starts_3 = sum of starts over rounds g-2..g; 2 if 3, 1 if 2, else 0"
+  },
+  "Quality": {
+   "all": "ppg_season = mean total_points per gameweek over all history rows with round <= g; 2 if >= 4.0, 1 if >= 2.5, else 0"
+  },
+  "Chances": {
+   "MID, FWD": "xgi_3 = sum of expected_goal_involvements over rounds g-2..g; 2 if >= 1.5, 1 if >= 0.5, else 0",
+   "DEF": "1 if xgi_3 >= 0.25, plus 1 if team_xgc_pg <= 1.2 (0-2)",
+   "GKP": "2 if team_xgc_pg <= 1.1, 1 if team_xgc_pg <= 1.5, else 0",
+   "team_xgc_pg": "NEW: mean over the team's finished fixtures with event <= g of the team's xGC in that fixture; team xGC of a fixture = the largest expected_goals_conceded of any of its players in it (element-summary history of every player, fixtures)"
+  },
+  "Demand": {
+   "all": "tin_pct = 100 x transfers_in of round g / 11.3 million; 1 if >= 0.2, else 0"
+  },
+  "Fixture": {
+   "all": "the app's ease of the next opponent (tertiles of goals conceded per game by the 20 teams up to g); 1 if Easy or Medium, 0 if Hard"
+  },
+  "score": "Form + Minutes + Quality + Chances + Demand + Fixture (0-10)",
+  "haul": "Quality + Chances + Fixture (0-5)",
+  "thresholds_inclusive": true
+ },
+ "state_machine": {
+  "order": [
+   "first row of the player",
+   "Buy test (not from Buy or Hold)",
+   "Buy rules",
+   "Hold rules",
+   "Trending / Watch / N / - by score"
+  ],
+  "first_row": "Watch if score >= 5, N if 3-4, - if 0-2 (never Buy on the first row)",
+  "buy_test": "score >= 8 and previous row score >= 8 and score + previous score >= 17",
+  "buy": "stays Buy while score >= 5; score 3-4 -> Hold; score <= 2 -> Sell",
+  "hold": "next row: score >= 5 -> Buy; otherwise Sell",
+  "sell": "lasts one row; the following row is decided like N (Buy test, then Trending/Watch/N/-)",
+  "trending": "not Buy/Hold: score >= 9 (one more row at 8+ makes him a Buy)",
+  "watch": "score 5-8",
+  "n": "score 3-4",
+  "dash": "score 0-2; also every player without a current row (\"no recent games\")",
+  "must_have": "display overlay on Buy: score >= 9, haul = 5 (Quality 2, Chances 2, Fixture 1) and Minutes = 2 (started all three); no price or ownership condition",
+  "sell_persistence": "one row: on 2024-25 the gap between the sold player and affordable Buys disappeared one week after the Sell (outputs/tables/v21_sell_persistence.csv); on 2025-26 it partly persisted, worth a prospective test of two weeks",
+  "previous_row": "k1 is the previous decision row (as the app's ladder2), so a blank gameweek freezes the ladder",
+  "run_length": "consecutive rows in Buy (incl. Must have); shown, not used: the chance of continuing does not change with run length (outputs/tables/v2_run_length.csv)",
+  "parameters": {
+   "ENTRY_MIN": 8,
+   "ENTRY_SUM": 17,
+   "STAY": 5,
+   "SELL_FAST": 2,
+   "TREND": 9,
+   "WATCH": 5,
+   "LOW": 2,
+   "MUST_HAUL": 5,
+   "MUST_SCORE": 9,
+   "MUST_MINUTES": 2,
+   "MUST_PRICE": null
+  }
+ },
+ "edge_cases": {
+  "new player or fewer than 3 gameweeks": "no decision row -> shown as - with the reason \"no recent games\" (as the app today)",
+  "blank gameweek": "no row for that gameweek (rows need g-2..g and g+1); the state freezes; reason says his team had no fixture (as the app today)",
+  "double gameweek": "sum both matches of the round for pts_3, starts_3, xgi_3, ppg_season and transfers taken once; the app engine currently keeps only the later match of a round (by_round) and needs this change before the first double gameweek",
+  "ruled out or a major doubt": "the app's override is kept: a ruled-out Buy, Must have, Hold or Sell shows as Sell; anyone else as -",
+  "latest gameweek between rounds": "current price from bootstrap and a fixture check for g+1, exactly as the app engine",
+  "missing team_xgc_pg": "treated as no Chances points for keepers and no defence point for defenders"
+ },
+ "level": "LEVEL = the score (0-10), output for every player with a row (players without one: level 0, label -). It is the strength used to rank a squad weakest first; a Sell can have a higher level than an N. Mean next-3 points rise monotonically over level buckets 0-1, 2-3, 4-5, 6-7, 8-10 on every season (outputs/tables/v21_level.csv).",
+ "reason_shown_in_app": "e.g. \"Form 2/2 · Minutes 2/2 · Quality 2/2 · Chances 2/2 · Demand 0/1 · Fixture 1/1 = 9/10 · haul 5/5 · Must have\" plus the label figures below (v2rules.why)",
+ "display_probability": {
+  "source": "player-weeks from gameweek 6 on, 2024-25 and 2025-26 pooled (2026-27 observed alongside)",
+  "what_to_show": "next three gameweeks first (mean points, chance of at least one 6+), then the next game as a chance and as a multiple of the typical player of his position",
+  "table": {
+   "Buy": {
+    "mean_next3_points": 10.8,
+    "p_at_least_one_6plus_in_next3": 0.584,
+    "price_adjusted_next3": 2.33,
+    "next_game_p_6plus": 0.269,
+    "next_game_lift_over_typical_player_of_position": 1.83,
+    "share_under_6_5m": 0.65,
+    "player_weeks": 1851,
+    "observed_2026_27": {
+     "player_weeks": 129,
+     "p_at_least_one_6plus_in_next3": 0.574
+    }
+   },
+   "Hold": {
+    "mean_next3_points": 7.9,
+    "p_at_least_one_6plus_in_next3": 0.474,
+    "price_adjusted_next3": -0.19,
+    "next_game_p_6plus": 0.234,
+    "next_game_lift_over_typical_player_of_position": 1.59,
+    "share_under_6_5m": 0.73,
+    "player_weeks": 171,
+    "observed_2026_27": {
+     "player_weeks": 8,
+     "p_at_least_one_6plus_in_next3": 0.375
+    }
+   },
+   "Must have": {
+    "mean_next3_points": 13.1,
+    "p_at_least_one_6plus_in_next3": 0.661,
+    "price_adjusted_next3": 4.03,
+    "next_game_p_6plus": 0.372,
+    "next_game_lift_over_typical_player_of_position": 2.54,
+    "share_under_6_5m": 0.39,
+    "player_weeks": 325,
+    "observed_2026_27": {
+     "player_weeks": 17,
+     "p_at_least_one_6plus_in_next3": 0.765
+    }
+   },
+   "N": {
+    "mean_next3_points": 7.1,
+    "p_at_least_one_6plus_in_next3": 0.351,
+    "price_adjusted_next3": 0.79,
+    "next_game_p_6plus": 0.149,
+    "next_game_lift_over_typical_player_of_position": 1.06,
+    "share_under_6_5m": 0.93,
+    "player_weeks": 4619,
+    "observed_2026_27": {
+     "player_weeks": 279,
+     "p_at_least_one_6plus_in_next3": 0.312
+    }
+   },
+   "Sell": {
+    "mean_next3_points": 7.6,
+    "p_at_least_one_6plus_in_next3": 0.412,
+    "price_adjusted_next3": -0.5,
+    "next_game_p_6plus": 0.191,
+    "next_game_lift_over_typical_player_of_position": 1.3,
+    "share_under_6_5m": 0.71,
+    "player_weeks": 136,
+    "observed_2026_27": {
+     "player_weeks": 6,
+     "p_at_least_one_6plus_in_next3": 0.333
+    }
+   },
+   "Trending": {
+    "mean_next3_points": 12.0,
+    "p_at_least_one_6plus_in_next3": 0.615,
+    "price_adjusted_next3": 3.28,
+    "next_game_p_6plus": 0.286,
+    "next_game_lift_over_typical_player_of_position": 2.0,
+    "share_under_6_5m": 0.58,
+    "player_weeks": 91,
+    "observed_2026_27": {
+     "player_weeks": 14,
+     "p_at_least_one_6plus_in_next3": 0.786
+    }
+   },
+   "Watch": {
+    "mean_next3_points": 9.4,
+    "p_at_least_one_6plus_in_next3": 0.493,
+    "price_adjusted_next3": 2.19,
+    "next_game_p_6plus": 0.232,
+    "next_game_lift_over_typical_player_of_position": 1.6,
+    "share_under_6_5m": 0.86,
+    "player_weeks": 3706,
+    "observed_2026_27": {
+     "player_weeks": 331,
+     "p_at_least_one_6plus_in_next3": 0.48
+    }
+   },
+   "–": {
+    "mean_next3_points": 4.1,
+    "p_at_least_one_6plus_in_next3": 0.179,
+    "price_adjusted_next3": -1.69,
+    "next_game_p_6plus": 0.066,
+    "next_game_lift_over_typical_player_of_position": 0.49,
+    "share_under_6_5m": 0.95,
+    "player_weeks": 10237,
+    "observed_2026_27": {
+     "player_weeks": 759,
+     "p_at_least_one_6plus_in_next3": 0.178
+    }
+   }
+  }
+ },
+ "sell_against_replacements": "outputs/tables/v21_gaps.csv: for each Sell/Hold week, affordable Buy/Must-have players of the same position (+0.0/+0.5/+1.0m) minus his own next-3/next-5",
+ "optional_annotation": "proven-manager ownership (server/deep.py) may be shown beside the label; it is not part of any rule (no history to test it)",
+ "known_weaknesses": [
+  "Must have, price-adjusted: on 2025-26 v2 Must have beat its price peers by 2.91 points over three gameweeks against 3.25 for v1's (criterion 2 failed); v1's edge comes from expensive Buys, an effect that did not hold out of sample in Q1. In raw points and chance of a 6+ game the two are close.",
+  "Trending: v2 converts to Buy/Must have within 3 weeks 67% of the time against v1's 78% (2025-26), while catching 29% of new form runs against 25%; criterion 4 failed on both holdouts",
+  "Hold and Sell: on 2025-26 both are worth replacing on a free transfer (gap to affordable Buys +2.93 for Hold, +3.25 for Sell over three gameweeks), so the line between them is thin; neither clears a -4 hit",
+  "The Buy list (Buy + Must have) is longer than v1's: 37 a week against 16 in 2025-26",
+  "Both holdouts were read for the first v2 before the refined criteria were written, so criteria 1-5, 7 and 8 are not clean tests of this version; criteria 6 and 9 are. A clean test needs 2026-27 from GW13 on."
+ ]
+}

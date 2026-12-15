@@ -1,0 +1,73 @@
+rules,season,horizon,kind,n_a,n_b,mean_a,mean_b,diff,lo,hi,p_le_0
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,1,raw,547,447,4.0018,4.0089,-0.0071,-0.1824,0.1934,0.5180
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,1,band,547,447,1.2857,1.2515,0.0343,-0.1407,0.2307,0.3340
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,1,self,547,447,-0.4064,-0.5511,0.1447,-0.0059,0.3115,0.0300
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,1,raw (player x gameweek bootstrap),547,447,4.0018,4.0089,-0.0071,-0.2645,0.2860,0.5200
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,3,raw,524,428,11.5687,11.6939,-0.1252,-0.5553,0.2873,0.6740
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,3,band,524,428,3.6750,3.6512,0.0238,-0.3923,0.4490,0.4250
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,3,self,524,428,-1.6661,-2.0282,0.3621,0.0250,0.6840,0.0150
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,3,raw (player x gameweek bootstrap),524,428,11.5687,11.6939,-0.1252,-0.6639,0.5030,0.6350
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,5,raw,489,400,18.9448,19.4350,-0.4902,-1.1775,0.2017,0.9090
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,5,band,489,400,5.7941,6.0309,-0.2368,-0.8722,0.4424,0.7350
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,5,self,489,400,-3.3871,-3.7322,0.3451,-0.1342,0.8344,0.0800
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,5,raw (player x gameweek bootstrap),489,400,18.9448,19.4350,-0.4902,-1.3097,0.3474,0.8740
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,1,raw,672,514,3.8854,3.9358,-0.0504,-0.1988,0.1234,0.7470
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,1,band,672,514,1.0790,1.0914,-0.0124,-0.1542,0.1533,0.5670
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,1,self,672,514,-0.3236,-0.4313,0.1078,-0.0440,0.2792,0.0850
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,1,raw (player x gameweek bootstrap),672,514,3.8854,3.9358,-0.0504,-0.3016,0.2457,0.6910
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,3,raw,648,494,11.0417,11.1134,-0.0717,-0.3968,0.2673,0.6560
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,3,band,648,494,2.9033,2.8857,0.0175,-0.3090,0.3371,0.4500
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,3,self,648,494,-1.6239,-2.0293,0.4054,0.0763,0.7540,0.0070
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,3,raw (player x gameweek bootstrap),648,494,11.0417,11.1134,-0.0717,-0.5801,0.4691,0.6050
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,5,raw,619,473,17.5170,17.7378,-0.2209,-0.6879,0.1869,0.8340
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,5,band,619,473,4.1675,4.2288,-0.0613,-0.4990,0.3369,0.6430
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,5,self,619,473,-3.6510,-4.2175,0.5666,0.0736,1.0070,0.0050
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,5,raw (player x gameweek bootstrap),619,473,17.5170,17.7378,-0.2209,-0.9232,0.4057,0.7600
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,1,raw,160,125,4.1125,4.3040,-0.1915,-0.4563,0.0967,0.9120
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,1,band,160,125,1.5127,1.7038,-0.1910,-0.4483,0.0912,0.9070
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,1,self,160,125,-1.0359,-1.0539,0.0179,-0.2873,0.3310,0.4170
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,1,raw (player x gameweek bootstrap),160,125,4.1125,4.3040,-0.1915,-0.6060,0.2491,0.8160
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,3,raw,103,78,12.1748,12.2308,-0.0560,-0.9210,0.7850,0.5390
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,3,band,103,78,4.5825,4.6643,-0.0817,-0.9926,0.7750,0.5470
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,3,self,103,78,-3.6959,-4.2121,0.5162,-0.3887,1.4162,0.1290
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,3,raw (player x gameweek bootstrap),103,78,12.1748,12.2308,-0.0560,-1.1383,1.2926,0.5390
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,5,raw,53,35,16.5660,16.1143,0.4518,-1.7497,2.7038,0.3460
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,5,band,53,35,3.7864,3.2605,0.5258,-1.7415,2.8360,0.3160
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,5,self,53,35,-11.1876,-13.6099,2.4223,-0.2480,5.2618,0.0370
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,5,raw (player x gameweek bootstrap),53,35,16.5660,16.1143,0.4518,-2.1540,3.4293,0.3790
+option: no hysteresis (Buy only while the Buy test holds),2024-25,1,raw,434,447,4.0184,4.0089,0.0095,-0.0489,0.0690,0.3480
+option: no hysteresis (Buy only while the Buy test holds),2024-25,1,band,434,447,1.2634,1.2515,0.0120,-0.0466,0.0732,0.3160
+option: no hysteresis (Buy only while the Buy test holds),2024-25,1,self,434,447,-0.5239,-0.5511,0.0272,-0.0386,0.0933,0.1980
+option: no hysteresis (Buy only while the Buy test holds),2024-25,1,raw (player x gameweek bootstrap),434,447,4.0184,4.0089,0.0095,-0.0915,0.1080,0.3710
+option: no hysteresis (Buy only while the Buy test holds),2024-25,3,raw,415,428,11.6578,11.6939,-0.0361,-0.1583,0.0948,0.7120
+option: no hysteresis (Buy only while the Buy test holds),2024-25,3,band,415,428,3.6192,3.6512,-0.0320,-0.1604,0.0918,0.6920
+option: no hysteresis (Buy only while the Buy test holds),2024-25,3,self,415,428,-2.0100,-2.0282,0.0182,-0.1078,0.1427,0.4060
+option: no hysteresis (Buy only while the Buy test holds),2024-25,3,raw (player x gameweek bootstrap),415,428,11.6578,11.6939,-0.0361,-0.3100,0.1509,0.6060
+option: no hysteresis (Buy only while the Buy test holds),2024-25,5,raw,387,400,19.3566,19.4350,-0.0784,-0.2794,0.1177,0.7510
+option: no hysteresis (Buy only while the Buy test holds),2024-25,5,band,387,400,5.9479,6.0309,-0.0830,-0.2775,0.1008,0.7610
+option: no hysteresis (Buy only while the Buy test holds),2024-25,5,self,387,400,-3.7235,-3.7322,0.0087,-0.1704,0.2167,0.4550
+option: no hysteresis (Buy only while the Buy test holds),2024-25,5,raw (player x gameweek bootstrap),387,400,19.3566,19.4350,-0.0784,-0.4846,0.1885,0.6400
+option: no hysteresis (Buy only while the Buy test holds),2025-26,1,raw,498,514,3.9096,3.9358,-0.0262,-0.0802,0.0227,0.8040
+option: no hysteresis (Buy only while the Buy test holds),2025-26,1,band,498,514,1.0732,1.0914,-0.0183,-0.0747,0.0315,0.7300
+option: no hysteresis (Buy only while the Buy test holds),2025-26,1,self,498,514,-0.4443,-0.4313,-0.0129,-0.0665,0.0399,0.6600
+option: no hysteresis (Buy only while the Buy test holds),2025-26,1,raw (player x gameweek bootstrap),498,514,3.9096,3.9358,-0.0262,-0.1371,0.0569,0.6940
+option: no hysteresis (Buy only while the Buy test holds),2025-26,3,raw,478,494,11.0105,11.1134,-0.1029,-0.3024,0.0996,0.8100
+option: no hysteresis (Buy only while the Buy test holds),2025-26,3,band,478,494,2.8124,2.8857,-0.0734,-0.2741,0.1357,0.7420
+option: no hysteresis (Buy only while the Buy test holds),2025-26,3,self,478,494,-2.0922,-2.0293,-0.0629,-0.2701,0.1392,0.6970
+option: no hysteresis (Buy only while the Buy test holds),2025-26,3,raw (player x gameweek bootstrap),478,494,11.0105,11.1134,-0.1029,-0.4275,0.1616,0.7230
+option: no hysteresis (Buy only while the Buy test holds),2025-26,5,raw,458,473,17.6070,17.7378,-0.1309,-0.3413,0.0715,0.8780
+option: no hysteresis (Buy only while the Buy test holds),2025-26,5,band,458,473,4.1497,4.2288,-0.0791,-0.2870,0.1318,0.7590
+option: no hysteresis (Buy only while the Buy test holds),2025-26,5,self,458,473,-4.2869,-4.2175,-0.0694,-0.2844,0.1493,0.7020
+option: no hysteresis (Buy only while the Buy test holds),2025-26,5,raw (player x gameweek bootstrap),458,473,17.6070,17.7378,-0.1309,-0.5314,0.1618,0.7590
+option: no hysteresis (Buy only while the Buy test holds),2026-27,1,raw,119,125,4.2017,4.3040,-0.1023,-0.2567,0.0000,1.0000
+option: no hysteresis (Buy only while the Buy test holds),2026-27,1,band,119,125,1.6303,1.7038,-0.0735,-0.2101,0.0000,0.9990
+option: no hysteresis (Buy only while the Buy test holds),2026-27,1,self,119,125,-1.1271,-1.0539,-0.0732,-0.2040,0.0000,0.9990
+option: no hysteresis (Buy only while the Buy test holds),2026-27,1,raw (player x gameweek bootstrap),119,125,4.2017,4.3040,-0.1023,-0.4975,0.0988,0.8410
+option: no hysteresis (Buy only while the Buy test holds),2026-27,3,raw,74,78,11.9595,12.2308,-0.2713,-0.6647,0.0000,1.0000
+option: no hysteresis (Buy only while the Buy test holds),2026-27,3,band,74,78,4.4338,4.6643,-0.2304,-0.6525,0.0000,1.0000
+option: no hysteresis (Buy only while the Buy test holds),2026-27,3,self,74,78,-4.3538,-4.2121,-0.1418,-0.4100,0.0243,0.9530
+option: no hysteresis (Buy only while the Buy test holds),2026-27,3,raw (player x gameweek bootstrap),74,78,11.9595,12.2308,-0.2713,-0.7948,0.0000,0.9990
+option: no hysteresis (Buy only while the Buy test holds),2026-27,5,raw,34,35,16.0000,16.1143,-0.1143,-0.3671,0.0000,0.9870
+option: no hysteresis (Buy only while the Buy test holds),2026-27,5,band,34,35,3.1108,3.2605,-0.1497,-0.4394,0.0000,0.9980
+option: no hysteresis (Buy only while the Buy test holds),2026-27,5,self,34,35,-13.5270,-13.6099,0.0829,-0.0157,0.4708,0.4030
+option: no hysteresis (Buy only while the Buy test holds),2026-27,5,raw (player x gameweek bootstrap),34,35,16.0000,16.1143,-0.1143,-0.7778,0.0000,0.9890

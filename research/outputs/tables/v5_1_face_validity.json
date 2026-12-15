@@ -1,0 +1,634 @@
+{
+ "gameweek": 12,
+ "histories": {
+  "Haaland": [
+   [
+    3,
+    "Watch",
+    "Must have",
+    "Must have",
+    16.1
+   ],
+   [
+    4,
+    "Must have",
+    "Must have",
+    "Must have",
+    16.2
+   ],
+   [
+    5,
+    "Buy",
+    "Must have",
+    "Must have",
+    16.0
+   ],
+   [
+    6,
+    "Must have",
+    "Must have",
+    "Must have",
+    15.6
+   ],
+   [
+    7,
+    "Must have",
+    "Must have",
+    "Must have",
+    16.1
+   ],
+   [
+    8,
+    "Buy",
+    "Must have",
+    "Must have",
+    16.1
+   ],
+   [
+    9,
+    "Must have",
+    "Must have",
+    "Must have",
+    15.8
+   ],
+   [
+    10,
+    "Hold",
+    "Must have",
+    "Must have",
+    15.4
+   ],
+   [
+    11,
+    "Sell",
+    "Must have",
+    "Must have",
+    15.0
+   ],
+   [
+    12,
+    "N",
+    "Must have",
+    "Must have",
+    15.2
+   ]
+  ],
+  "B.Fernandes": [
+   [
+    3,
+    "Watch",
+    "Must have",
+    "Must have",
+    18.8
+   ],
+   [
+    4,
+    "N",
+    "Must have",
+    "Must have",
+    18.1
+   ],
+   [
+    5,
+    "N",
+    "Must have",
+    "Must have",
+    17.6
+   ],
+   [
+    6,
+    "N",
+    "Must have",
+    "Must have",
+    17.1
+   ],
+   [
+    7,
+    "N",
+    "Must have",
+    "Must have",
+    17.0
+   ],
+   [
+    8,
+    "–",
+    "Must have",
+    "Must have",
+    13.0
+   ],
+   [
+    9,
+    "–",
+    "Must have",
+    "Must have",
+    13.1
+   ],
+   [
+    10,
+    "N",
+    "Must have",
+    "Must have",
+    14.0
+   ],
+   [
+    11,
+    "N",
+    "Must have",
+    "Must have",
+    16.4
+   ],
+   [
+    12,
+    "Watch",
+    "Must have",
+    "Must have",
+    16.6
+   ]
+  ],
+  "Palmer": [
+   [
+    3,
+    "Watch",
+    "Must have",
+    "Must have",
+    14.1
+   ],
+   [
+    4,
+    "Buy",
+    "Must have",
+    "Must have",
+    14.3
+   ],
+   [
+    5,
+    "Hold",
+    "Must have",
+    "Must have",
+    14.2
+   ],
+   [
+    6,
+    "Hold",
+    "Must have",
+    "Must have",
+    13.8
+   ],
+   [
+    7,
+    "Sell",
+    "Must have",
+    "Must have",
+    13.7
+   ],
+   [
+    8,
+    "N",
+    "Must have",
+    "Must have",
+    12.8
+   ],
+   [
+    9,
+    "N",
+    "Must have",
+    "Must have",
+    13.6
+   ],
+   [
+    10,
+    "N",
+    "Buy",
+    "Must have",
+    13.4
+   ],
+   [
+    11,
+    "N",
+    "Must have",
+    "Must have",
+    13.7
+   ],
+   [
+    12,
+    "–",
+    "Must have",
+    "Must have",
+    13.6
+   ]
+  ],
+  "Evanilson": [
+   [
+    3,
+    "Watch",
+    "N",
+    "N",
+    10.4
+   ],
+   [
+    4,
+    "Watch",
+    "Watch",
+    "Watch",
+    11.0
+   ],
+   [
+    5,
+    "N",
+    "N",
+    "N",
+    11.0
+   ],
+   [
+    6,
+    "Watch",
+    "Trending",
+    "Trending",
+    11.5
+   ],
+   [
+    7,
+    "Trending",
+    "Buy",
+    "Buy",
+    12.0
+   ],
+   [
+    8,
+    "Buy",
+    "Buy",
+    "Buy",
+    12.2
+   ],
+   [
+    9,
+    "Must have",
+    "Buy",
+    "Buy",
+    12.3
+   ],
+   [
+    10,
+    "Must have",
+    "Buy",
+    "Buy",
+    12.7
+   ],
+   [
+    11,
+    "Must have",
+    "Buy",
+    "Buy",
+    12.9
+   ],
+   [
+    12,
+    "Buy",
+    "Buy",
+    "Must have",
+    13.1
+   ]
+  ],
+  "Gabriel": [
+   [
+    3,
+    "N",
+    "Must have",
+    "Buy",
+    12.9
+   ],
+   [
+    4,
+    "Watch",
+    "Must have",
+    "Buy",
+    13.5
+   ],
+   [
+    5,
+    "N",
+    "Buy",
+    "Buy",
+    12.7
+   ],
+   [
+    6,
+    "N",
+    "Buy",
+    "Buy",
+    12.2
+   ],
+   [
+    7,
+    "N",
+    "Buy",
+    "Buy",
+    12.5
+   ],
+   [
+    8,
+    "Watch",
+    "Must have",
+    "Must have",
+    14.0
+   ],
+   [
+    9,
+    "Trending",
+    "Must have",
+    "Must have",
+    13.9
+   ],
+   [
+    10,
+    "Must have",
+    "Must have",
+    "Must have",
+    14.1
+   ],
+   [
+    11,
+    "Must have",
+    "Must have",
+    "Must have",
+    13.5
+   ],
+   [
+    12,
+    "Sell",
+    "Must have",
+    "Must have",
+    13.1
+   ]
+  ],
+  "Bogle": [
+   [
+    3,
+    "Watch",
+    "Watch",
+    "Watch",
+    9.9
+   ],
+   [
+    4,
+    "Buy",
+    "Trending",
+    "Trending",
+    11.9
+   ],
+   [
+    5,
+    "Buy",
+    "Watch",
+    "Watch",
+    11.7
+   ],
+   [
+    6,
+    "Buy",
+    "Watch",
+    "Watch",
+    11.4
+   ],
+   [
+    7,
+    "Sell",
+    "Watch",
+    "Watch",
+    11.2
+   ],
+   [
+    8,
+    "N",
+    "Watch",
+    "Watch",
+    11.5
+   ],
+   [
+    9,
+    "N",
+    "Watch",
+    "Watch",
+    11.1
+   ],
+   [
+    10,
+    "N",
+    "Watch",
+    "Watch",
+    11.4
+   ],
+   [
+    11,
+    "Watch",
+    "Watch",
+    "Watch",
+    11.4
+   ],
+   [
+    12,
+    "Trending",
+    "Watch",
+    "Watch",
+    11.5
+   ]
+  ],
+  "Verbruggen": [
+   [
+    3,
+    "N",
+    "Watch",
+    "Watch",
+    10.0
+   ],
+   [
+    4,
+    "N",
+    "N",
+    "N",
+    8.5
+   ],
+   [
+    5,
+    "N",
+    "N",
+    "N",
+    9.6
+   ],
+   [
+    6,
+    "Watch",
+    "Buy",
+    "Buy",
+    11.0
+   ],
+   [
+    7,
+    "Trending",
+    "Buy",
+    "Buy",
+    10.7
+   ],
+   [
+    8,
+    "Buy",
+    "Buy",
+    "Buy",
+    10.5
+   ],
+   [
+    9,
+    "Buy",
+    "Sell",
+    "Hold",
+    9.7
+   ],
+   [
+    10,
+    "Buy",
+    "Trending",
+    "Hold",
+    10.4
+   ],
+   [
+    11,
+    "Must have",
+    "Watch",
+    "Hold",
+    10.3
+   ],
+   [
+    12,
+    "Sell",
+    "Buy",
+    "Buy",
+    10.8
+   ]
+  ]
+ },
+ "current_tiers": {
+  "Must have": [
+   [
+    "B.Fernandes",
+    "MID",
+    11.6,
+    16.6
+   ],
+   [
+    "Haaland",
+    "FWD",
+    15.7,
+    15.2
+   ],
+   [
+    "Palmer",
+    "MID",
+    9.7,
+    13.6
+   ],
+   [
+    "Gabriel",
+    "DEF",
+    8.1,
+    13.1
+   ],
+   [
+    "Evanilson",
+    "FWD",
+    6.6,
+    13.1
+   ]
+  ],
+  "Trending": [
+   [
+    "Wirtz",
+    "MID",
+    7.6,
+    12.8
+   ],
+   [
+    "A.Becker",
+    "GKP",
+    5.5,
+    10.2
+   ],
+   [
+    "Tzolakis",
+    "GKP",
+    4.7,
+    9.9
+   ],
+   [
+    "Suzuki",
+    "GKP",
+    5.1,
+    9.7
+   ]
+  ],
+  "Watch": [
+   [
+    "McBurnie",
+    "FWD",
+    5.5,
+    12.4
+   ],
+   [
+    "Barry",
+    "FWD",
+    5.7,
+    11.9
+   ],
+   [
+    "Calvert-Lewin",
+    "FWD",
+    6.1,
+    11.9
+   ],
+   [
+    "Groß",
+    "MID",
+    6.4,
+    11.7
+   ],
+   [
+    "N.Jackson",
+    "FWD",
+    7.3,
+    11.6
+   ],
+   [
+    "Muharemović",
+    "DEF",
+    5.2,
+    11.6
+   ],
+   [
+    "Hill",
+    "DEF",
+    5.7,
+    11.5
+   ],
+   [
+    "Bogle",
+    "DEF",
+    4.9,
+    11.5
+   ]
+  ],
+  "Hold": [],
+  "Sell": [
+   [
+    "Doku",
+    "MID",
+    7.5,
+    10.9
+   ],
+   [
+    "Raya",
+    "GKP",
+    6.2,
+    8.4
+   ]
+  ]
+ }
+}

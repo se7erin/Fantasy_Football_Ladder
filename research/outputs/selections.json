@@ -1,0 +1,449 @@
+{
+ "bootstrap_replicates": {
+  "main": 1000,
+  "slow_path": 200
+ },
+ "eval_from_gw": 6,
+ "Q1": {
+  "criterion": "largest 2024-25 difference in band-adjusted next-3 points versus the rest of the Buys, among definitions covering 20-60% of Buys",
+  "chosen_on_dev": "price >= 6.5 (only)",
+  "definitions_tested": 15
+ },
+ "Q2": {
+  "criterion": "highest 2024-25 band-adjusted next-3 points among the Trending definitions",
+  "chosen_on_dev": "v1 Trending (Watch -> 6 boxes, price risen, not Buy)",
+  "definitions_tested": 12
+ },
+ "Q5": {
+  "criterion": "2024-25: highest band-adjusted next-3 among rules whose list is at least 80% of v1's size",
+  "chosen_rule_id": 121,
+  "chosen_rule": "enter 6+ now, 6+ last week, 15+ over three; stay on 5+",
+  "chosen_params": {
+   "entry_k": 6,
+   "entry_k1": 6,
+   "entry_s3": 15,
+   "stay_k": 5,
+   "hold_k": 4,
+   "hold_stay_k": 5,
+   "hold_reentry_k": null,
+   "symmetric": false
+  },
+  "v1_rule_id": 30,
+  "symmetric_rule_id": 31,
+  "rules_tested": 147,
+  "dominating_v1_on_dev": [
+   "enter 5+ now, 4+ last week, 15+ over three; stay on 5+",
+   "enter 5+ now, 4+ last week, 15+ over three; stay only while the entry test holds",
+   "enter 5+ now, 4+ last week, 15+ over three; stay on 5+; Hold back to Buy on 5+",
+   "enter 5+ now, 4+ last week, 15+ over three; stay on 6+",
+   "enter 5+ now, 4+ last week, 15+ over three; stay on 6+; Hold back to Buy on 5+",
+   "enter 5+ now, 5+ last week, 15+ over three; stay on 5+",
+   "enter 5+ now, 5+ last week, 15+ over three; stay only while the entry test holds",
+   "enter 5+ now, 5+ last week, 15+ over three; stay on 5+; Hold back to Buy on 5+",
+   "enter 5+ now, 5+ last week, 15+ over three; stay on 6+",
+   "enter 5+ now, 5+ last week, 15+ over three; stay on 6+; Hold back to Buy on 5+",
+   "enter 5+ now, 6+ last week, 15+ over three; stay on 5+",
+   "enter 6+ now, 4+ last week, 15+ over three; stay on 5+",
+   "enter 6+ now, 4+ last week, 15+ over three; stay on 5+; Hold back to Buy on 5+",
+   "enter 6+ now, 5+ last week, 14+ over three; stay on 5+",
+   "enter 6+ now, 5+ last week, 14+ over three; stay on 5+; Hold back to Buy on 5+",
+   "enter 6+ now, 5+ last week, 15+ over three; stay on 5+",
+   "enter 6+ now, 5+ last week, 15+ over three; stay on 5+; Hold back to Buy on 5+",
+   "enter 6+ now, 6+ last week, 14+ over three; stay on 4+",
+   "enter 6+ now, 6+ last week, 15+ over three; stay on 4+",
+   "enter 6+ now, 6+ last week, 16+ over three; stay on 4+; Hold back to Buy on 5+"
+  ],
+  "rank_stability_spearman": {
+   "2024-25 vs 2025-26": 0.5246751136795135,
+   "2024-25 vs 2026-27": 0.48612688046377384,
+   "2025-26 vs 2026-27": 0.28518720731505093
+  }
+ },
+ "Q7a": {
+  "weights": {
+   "GKP": {
+    "Form": -0.6153743465661852,
+    "Returns": 1.5191528709197444,
+    "Chances": 0.1258943328002368,
+    "Starts": 4.196404437118334,
+    "Steady": 0.23963002551771984,
+    "Demand": 0.3524274245441142
+   },
+   "DEF": {
+    "Form": 0.9730215187484837,
+    "Returns": 0.9184855690927141,
+    "Chances": 0.5248993175252153,
+    "Starts": 3.169500490410474,
+    "Steady": 0.3545905849710466,
+    "Demand": -0.07946464647061333
+   },
+   "MID": {
+    "Form": 0.6882666109836985,
+    "Returns": 1.119768988984647,
+    "Chances": 2.4102293401593506,
+    "Starts": 2.0791728091979107,
+    "Steady": 1.0856482652856079,
+    "Demand": -0.28583255130032226
+   },
+   "FWD": {
+    "Form": 1.4594249081898214,
+    "Returns": 1.2907828335827882,
+    "Chances": 2.191124709157968,
+    "Starts": 3.6622418293933445,
+    "Steady": -1.0325369987519348,
+    "Demand": 0.07868602610704127
+   }
+  }
+ },
+ "Q7b": {
+  "candidates": [
+   {
+    "replace": "Chances",
+    "pos": [
+     "GKP",
+     "DEF"
+    ],
+    "name": "Defence: team xGC per match (season) low, instead of bonus",
+    "column": "team_xgc_pg",
+    "direction": "low",
+    "threshold": 1.64,
+    "quantile": 0.7,
+    "dev_rho": 0.3943724893047411,
+    "fitted_on": "2024-25"
+   },
+   {
+    "replace": "Chances",
+    "pos": [
+     "GKP",
+     "DEF"
+    ],
+    "name": "Defence: team xGC per match (last 3) low, instead of bonus",
+    "column": "team_xgc_3",
+    "direction": "low",
+    "threshold": 1.6933333333333334,
+    "quantile": 0.7,
+    "dev_rho": 0.3872886786080382,
+    "fitted_on": "2024-25"
+   },
+   {
+    "replace": "Chances",
+    "pos": [
+     "GKP",
+     "DEF"
+    ],
+    "name": "BPS (last 3) high, instead of bonus",
+    "column": "bps_3",
+    "direction": "high",
+    "threshold": 9.0,
+    "quantile": 0.3,
+    "dev_rho": 0.4009711409477021,
+    "fitted_on": "2024-25"
+   },
+   {
+    "replace": "Chances",
+    "pos": [
+     "DEF"
+    ],
+    "name": "xGI (last 3) high, instead of bonus (defenders)",
+    "column": "xgi_3",
+    "direction": "high",
+    "threshold": 0.12,
+    "quantile": 0.5,
+    "dev_rho": 0.40206016466297634,
+    "fitted_on": "2024-25"
+   },
+   {
+    "replace": "Chances",
+    "pos": [
+     "GKP"
+    ],
+    "name": "Saves (last 3) high, instead of bonus (keepers)",
+    "column": "saves_3",
+    "direction": "high",
+    "threshold": 5.0,
+    "quantile": 0.3,
+    "dev_rho": 0.3882286459003961,
+    "fitted_on": "2024-25"
+   },
+   {
+    "replace": "Chances",
+    "pos": [
+     "MID",
+     "FWD"
+    ],
+    "name": "BPS (last 3) high, instead of xGI (midfielders, forwards)",
+    "column": "bps_3",
+    "direction": "high",
+    "threshold": 11.0,
+    "quantile": 0.3,
+    "dev_rho": 0.3935244735452067,
+    "fitted_on": "2024-25"
+   },
+   {
+    "replace": "Chances",
+    "pos": [
+     "MID",
+     "FWD"
+    ],
+    "name": "Bonus 1+, instead of xGI (midfielders, forwards)",
+    "column": "bonus_3",
+    "direction": "high",
+    "threshold": 1.0,
+    "quantile": null,
+    "dev_rho": 0.3681806554978793,
+    "fitted_on": "2024-25"
+   },
+   {
+    "replace": "Steady",
+    "pos": [
+     "GKP",
+     "DEF",
+     "MID",
+     "FWD"
+    ],
+    "name": "Quality: season points per gameweek high, instead of Steady",
+    "column": "ppg_season",
+    "direction": "high",
+    "threshold": 1.36,
+    "quantile": 0.4,
+    "dev_rho": 0.44347882079707557,
+    "fitted_on": "2024-25"
+   },
+   {
+    "replace": "Demand",
+    "pos": [
+     "GKP",
+     "DEF",
+     "MID",
+     "FWD"
+    ],
+    "name": "Quality: season points per gameweek high, instead of Demand",
+    "column": "ppg_season",
+    "direction": "high",
+    "threshold": 1.7272727272727273,
+    "quantile": 0.5,
+    "dev_rho": 0.46200775166187047,
+    "fitted_on": "2024-25"
+   },
+   {
+    "replace": "Starts",
+    "pos": [
+     "GKP",
+     "DEF",
+     "MID",
+     "FWD"
+    ],
+    "name": "Minutes: season minutes per gameweek high, instead of Starts",
+    "column": "mins_pg_season",
+    "direction": "high",
+    "threshold": 40.529411764705884,
+    "quantile": 0.4,
+    "dev_rho": 0.41712610387956833,
+    "fitted_on": "2024-25"
+   },
+   {
+    "replace": "Demand",
+    "pos": [
+     "GKP",
+     "DEF",
+     "MID",
+     "FWD"
+    ],
+    "name": "Demand: net transfers in >= x% of owners, instead of net > 0",
+    "column": "net_owner_pct",
+    "direction": "high",
+    "threshold": 1.397200466369998,
+    "quantile": 0.7,
+    "dev_rho": 0.397516383713436,
+    "fitted_on": "2024-25"
+   },
+   {
+    "replace": "Demand",
+    "pos": [
+     "GKP",
+     "DEF",
+     "MID",
+     "FWD"
+    ],
+    "name": "Demand: transfers in >= x% of all managers, instead of net > 0",
+    "column": "tin_pct",
+    "direction": "high",
+    "threshold": 0.022220775668383035,
+    "quantile": 0.5,
+    "dev_rho": 0.44125273394225817,
+    "fitted_on": "2024-25"
+   },
+   {
+    "replace": "Demand",
+    "pos": [
+     "GKP",
+     "DEF",
+     "MID",
+     "FWD"
+    ],
+    "name": "Fixtures: next three opponents concede a lot, instead of Demand",
+    "column": "opp_conc_next3",
+    "direction": "high",
+    "threshold": 1.4215686274509804,
+    "quantile": 0.4,
+    "dev_rho": 0.40753470174048356,
+    "fitted_on": "2024-25"
+   },
+   {
+    "replace": null,
+    "pos": [
+     "GKP",
+     "DEF",
+     "MID",
+     "FWD"
+    ],
+    "name": "Fixtures: next three opponents concede a lot, as a 7th box",
+    "column": "opp_conc_next3",
+    "direction": "high",
+    "threshold": 1.5396825396825395,
+    "quantile": 0.6,
+    "dev_rho": 0.3861649087002124,
+    "fitted_on": "2024-25"
+   },
+   {
+    "replace": null,
+    "pos": [
+     "GKP",
+     "DEF",
+     "MID",
+     "FWD"
+    ],
+    "name": "Quality: season points per gameweek high, as a 7th box",
+    "column": "ppg_season",
+    "direction": "high",
+    "threshold": 1.36,
+    "quantile": 0.4,
+    "dev_rho": 0.443695034272494,
+    "fitted_on": "2024-25"
+   },
+   {
+    "replace": "Chances",
+    "pos": [
+     "DEF"
+    ],
+    "name": "Defensive contribution points (last 3) >= 2, instead of bonus (defenders)",
+    "column": "dc_pts_3",
+    "direction": "high",
+    "threshold": 2.0,
+    "quantile": null,
+    "dev_rho": 0.3846857119591742,
+    "fitted_on": "2025-26"
+   }
+  ]
+ },
+ "ceiling": {
+  "trained_on_next3": {
+   "ridge_alpha": 100,
+   "ridge_cv_r2": 0.2857679317096081,
+   "gbm_iterations": 323,
+   "train_rows": 11745
+  },
+  "trained_on_band_adjusted_next3": {
+   "ridge_alpha": 100,
+   "ridge_cv_r2": 0.16366268365451156,
+   "gbm_iterations": 285,
+   "train_rows": 11745
+  }
+ },
+ "v2": {
+  "status": {
+   "boxes": {
+    "established": false,
+    "metric": "Buy list next-3 (band) minus v1",
+    "dev": {
+     "diff": 0.46846863591713683,
+     "lo": -0.04006507465388435,
+     "hi": 0.9576109634807707
+    },
+    "holdout1": {
+     "diff": -0.21515937432698395,
+     "lo": -0.7693661458087668,
+     "hi": 0.33044171628018765
+    },
+    "holdout2": {
+     "diff": -0.9642909315743857,
+     "lo": -2.8991595387290587,
+     "hi": 0.702302393247858
+    }
+   },
+   "entry rule": {
+    "established": false,
+    "metric": "Buy list next-3 (band) minus v1",
+    "dev": {
+     "diff": 0.5987897310595884,
+     "lo": 0.14548487134361196,
+     "hi": 0.9872110685174266
+    },
+    "holdout1": {
+     "diff": 0.006661940507781683,
+     "lo": -0.38518359615790315,
+     "hi": 0.3384211529038714
+    },
+    "holdout2": {
+     "diff": 0.46583741552157143,
+     "lo": -0.6659048340541123,
+     "hi": 1.636959643626306
+    }
+   },
+   "5,5,5 may enter (s3 >= 15)": {
+    "established": false,
+    "metric": "Buy list next-3 (band) minus v1",
+    "dev": {
+     "diff": 0.02377292369675299,
+     "lo": -0.3922587100354879,
+     "hi": 0.44899642625462705
+    },
+    "holdout1": {
+     "diff": 0.017522932048934958,
+     "lo": -0.30896184899181306,
+     "hi": 0.3370738627001134
+    },
+    "holdout2": {
+     "diff": -0.08173620438148976,
+     "lo": -0.9925870365896268,
+     "hi": 0.7749833735836061
+    }
+   },
+   "Must have": {
+    "established": false,
+    "metric": "Must have minus other Buys, band-adjusted next 3 (new definition)",
+    "dev": {
+     "diff": 4.189239868324905,
+     "lo": 0.5420546306587198,
+     "hi": 8.317330047841937
+    },
+    "holdout1": {
+     "diff": 0.5003983841872581,
+     "lo": -1.473347780170916,
+     "hi": 2.3892938480745634
+    },
+    "holdout2": {
+     "diff": -0.7451569007305086,
+     "lo": -4.406492480772872,
+     "hi": 3.73822554249966
+    }
+   }
+  },
+  "same_as_v1": true,
+  "box_chosen_on_dev": [
+   "Fixtures: next three opponents concede a lot, instead of Demand"
+  ],
+  "dev_list_v1": {
+   "size": 13.96875,
+   "band": 3.6512483203479857,
+   "raw": 11.69392523364486,
+   "n": 428
+  },
+  "dev_list_boxes": {
+   "size": 12.15625,
+   "band": 4.119716956265123,
+   "raw": 12.22872340425532,
+   "n": 376
+  }
+ }
+}

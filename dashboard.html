@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>The Ladder · project</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>
+/* Project overview data: edit here. Facts come from app/build-manifest.json and the last test runs. */
+const PROJECT = {
+  name: 'The Ladder',
+  folder: 'Projects/fpl-ladder-claude',
+  updated: '2026-11-30 (Top managers: the top 0.1%)',
+  status: 'Working',
+  summary: 'Claude-built comparison version of the FPL player ladder app (the Codex-built one is Projects/fpl-ladder). '
+    + 'A designed single-page app over the saved research data, with live data from the local helper in server/ when started with run.sh, '
+    + 'the same analysis for other managers’ squads imported from a pasted FPL link, a gameweek stepper to see the ladder and any squad as they stood after an earlier gameweek, '
+    + 'and the research study’s expected-points rules (v5) as the default since 30 Nov 2026 by the user’s choice (the pass rule fixed in advance was not fully met), with the original ladder one click away. '
+    + 'New first view: Top managers, what the top 0.1% of managers hold (one deadline old), who is joining and leaving their squads, a separate prediction for the next deadline, and your squad against theirs.',
+  snapshot: { decision_gw: 13, results_through: 11, squads_gw: 12, pulled: '28 Nov 2026', players: 461,
+    labels: [['Must have', 8, 'must'], ['Buy', 15, 'buy'], ['Trending', 2, 'trend'], ['Watch', 29, 'watch'], ['Hold', 6, 'hold'], ['Sell', 4, 'sell'], ['N', 111, 'n'], ['– (0–1 boxes or no recent games; split of N)', 286, 'dash']] },
+  links: [
+    ['Open the app (saved snapshot, no network)', 'app/index.html'],
+    ['README', 'README.md'],
+    ['Original player ladder (unchanged)', 'app/classic/ladder.html'],
+    ['Original two-model view (unchanged)', 'app/classic/squad.html'],
+    ['Backend notes (live data)', 'server/README.md'],
+  ],
+  modes: [
+    ['Saved snapshot', 'Opened as a file, or before the first live result. Everything from the bundled snapshot.'],
+    ['Live', 'Started with run.sh: labels, boxes, checklists, points, your squad (your own captain, vice-captain and bench) and your season track from the public FPL API, re-checked every 3 minutes. The chance and expected-points models show “—”; the evidence study stays saved and is labelled so.'],
+    ['Imported squads', 'Squad view → Import a squad: paste a team’s FPL link or ID. The whole app then follows that squad (pitch with the manager’s own picks, what to do, season track with chips, comparison with My team, briefing, squad marks and filters) until “Back to my team”. Up to 30 teams; the team ID goes to FPL, names stay on this computer. Not for imported squads: the copy-the-proven-managers comparison; the median/top-tenth marks are the saved study’s.'],
+    ['Freshness', 'The pill always says how fresh the data is, with the date when it is not today: amber when out of date (over 3 hours old, or a deadline passed), when an update failed, or when the helper has stopped (“relaunch the app to update”).'],
+    ['Provisional results', 'A gameweek whose matches are all played but not yet confirmed by FPL counts, marked “(provisional)” in the pill with the helper’s note in the briefing; its games and weeks are hatched or hollow and say “provisional” in tooltips and tables. While a gameweek is in play a quiet line says how many matches are played; the labels wait for the complete gameweek.'],
+    ['“–”', 'A display split of N: an N player with 0 or 1 boxes in his latest week, or no recent games, is shown as “–” (outlined, never by colour alone), so N compares players who are playing. Not a ladder state; the saved study’s N includes both. The same rule in saved and live mode. Evidence: “N versus –, this season” (live).'],
+    ['What to do', 'All 15 of the squad shown, weakest first: live, ruled out then the lowest expected points over the next three; swaps for the weakest three and any Sell are the highest levels of the same position outside the squad, affordable first, with the expected gain (“+3.1 expected”), price difference and at most 3 a club; a gain under about 4 does not pay for a −4 hit. Saved mode keeps the boxes rule.'],
+    ['Level (xP, live)', 'Expected points over the next three gameweeks, from the research study, in both rule sets: xP and rank in position on chips, rows and shirts; Explore columns xP next 3, Value, Form; “Why this level” in the player drawer (start + each part with his own input, value, form and the note that form added almost nothing detectable once the level is known); compare side by side; as it was in past gameweeks, with expected against actual next 3.'],
+    ['Expected points (v5), the default', 'Rules: Expected points (default since 30 Nov 2026, by the user’s choice) / Original ladder, in the Ladder header and the pill’s panel; app-wide, ?model=v1 or ?model=v5 in the URL, remembered (versioned key). A small “Original ladder” tag on every view while that is on. A quiet line in the rules panel and on Evidence: on three older seasons its Buy list beat the original’s by 1.3 points a player over three games, but the full pass rule fixed in advance was not met (its points figure was no more accurate than a simple average). Evidence shows both tests side by side with the independent review. Needs the live app.'],
+    ['Rules 5.3: Hold and Sell', 'The default rules changed only in Hold and Sell: within the window after leaving form, Sell when affordable in-form players of his position (price up to his + £0.5m) are expected to score 2+ more over the next three, otherwise Hold (Hold by default when there is none). Chips and the player card show the expected gap, the pool and the gameweeks since he left form; per-label figures come from the 5.3 set (seven seasons already studied, effectively in-sample). Evidence: “Hold and Sell (rules 5.3)”.'],
+    ['Expensive players on a bad run', 'Premium players on a cold run who stay on the list on price carry a “cold · on price” tag; their card explains why (the study: premium midfielders this cold scored about 13 over three games against a predicted 13.7, far above cheaper midfielders with the same returns; most left the list by losing minutes). Explore filter and last-6 column; an Evidence section.'],
+    ['Top managers (live)', 'The first view, and the home page once the helper has the top 0.1%’s squads (the Ladder is second). Observed, one deadline old: Core (30%+) by position, Rising, Dropping, with share bars, changes in percentage points, weeks core, started/captained and the market before a rise. Apart and dashed: Watch before the next deadline (a prediction, with the research’s hit rate) and possible drops (a weak signal). Your squad against theirs: core you own and lack, players they are dropping or no longer hold (peak, when they started selling), players almost none own. Groups: All / Top 1,000 / Top 100 / three Proven groups. Also on the player card, Explore (columns, filter), chips (people icon), the briefing and My squad (one line), Evidence (“Following the top managers”). States: still filling, a deadline behind, a failed sync, not in the data yet.'],
+    ['Time travel (live)', 'A stepper beside the pill (keys [ and ]) shows any earlier gameweek: board, briefing, players, Explore and the squad as held then, with “What happened next” set apart. In the URL (?gw=9), so Back and links work. Evidence is not time-travelled.'],
+    ['Proven-manager figures', 'Need a Deep update for each new gameweek: about 9,100 requests and 12 minutes the first time (GW12 squads), about 20,000 requests and 20–30 minutes from GW13 squads on.'],
+  ],
+  checks: [
+    ['jsdom tests (tests/run.sh)', '246 of 246 pass', 'Top managers (full, partial, stale, still filling, absent, past gameweek, file mode, shares or percentages; labels and reasons, the group switch, the squad arithmetic computed from the rows, observed vs predicted, no pushy wording), file mode, live mode against a stub helper (fresh, out of date, failed, offline and back, season over, no squad, provisional and partly played gameweeks), imports, the “–” split, the weakest-first ranking on hand-built squads (boxes and level: ties, ruled out, no level, club limit, bank, gain), time travel, the level and v5 (one label selector, switch/URL/remembered, the tag on every route, v5 wording, level card arithmetic, past gameweek + v5 + imported squad, older helper, saved mode), launcher, original dashboards, static checks'],
+    ['Headless Brave, file mode', '64 pages, 0 problems', 'every view, What to do, the N versus – card, the status panel, the import explanation and this page, 1400x1000 and 390x844, dark and light: no console errors, no external requests, no horizontal scroll, no layer wider than the screen'],
+    ['Headless Brave, live mode', '168 + 48 pages, 0 problems', 'stub helper with the top managers’ data (Top managers: header, squad comparison, Core, Rising/Dropping, Watch, Top 100, player card, Explore, Evidence, My squad line) with imports, a past gameweek, What to do, the ladder under v5, the “Why this level” card in both rule sets, Explore level columns, compare, the rules study and the forward test (empty and filled)'],
+    ['Headless Brave, real helper (top managers)', '76 + 48 pages, 0 problems', '30 Nov 2026, scratch copy of var/ with the collector’s real 50-manager sample (the backend’s test fixture) and the sync switched off; one launch-rule refresh to result_version 8, then Top managers (all its pages), the player card, Explore, Evidence, My squad and the main views, and again with the final code (no refresh due). Real sample: 70 players with figures, Core 13 · Rising 13 · Dropping 2 · Core, falling 5, 13 Watch flags, 4 possible drops, 1,240 history rows; “You own 10 of their 22 core players; 3 of your players are being sold by them.” The full 11,403-manager aggregate had not reached the helper yet.'],
+    ['Headless Brave, real helper', '72 pages, 0 problems', '30 Nov 2026, scratch copy of var/: one real quick update (33 s), then the ladder (both rule sets), Why this level, Explore level columns, compare, What to do (both), the rules study, the forward test (empty: waiting for GW13), a past gameweek and an imported team. Real figures: 373 players with a level, v5 Must have 5 · Buy 10 · Trending 4 · Watch 21 · Hold 0 · Sell 2 · N 154 · – 266, 139 of 462 labels differ between the rule sets'],
+    ['Build', 'deterministic', 'python3 tools/build.py --check'],
+  ],
+  limits: 'Double and blank gameweeks follow the research code (only the later match of a double counts for the boxes; a blank freezes the ladder state). A new season needs entry_id and entry_season in var/config.json.',
+  notDone: 'Refreshing the study itself (evidence, chance model, original dashboards) needs the research pipeline in source/scripts: pandas, numpy, scikit-learn, tens of thousands of API requests, the vaastav CSVs and the pickles in the original tgz.',
+  next: 'Check Top managers against the full 11,403-manager aggregate once it reaches the helper (verified so far on the stub and on the collector’s 50-manager sample). Watch the forward test from GW13 in Evidence as results come in; decide whether the original study should be refreshed; otherwise use live mode for labels and compare with Projects/fpl-ladder.',
+};
+</script>
+<style>
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; src: url('app/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Variable'; font-weight: 100 900; src: url('app/fonts/inter-latin-wght-normal.woff2') format('woff2'); }
+:root { color-scheme: dark; --bg: #07110d; --card: #0d1913; --line: rgba(209, 240, 222, .1); --ink: #eef4ef; --ink2: #b3c3b9; --ink3: #8a9d92;
+  --must: #c49209; --buy: #078b52; --trend: #05afc1; --watch: #566aad; --hold: #e0822a; --sell: #c83841; --n: #6c746f;
+  --dash: repeating-linear-gradient(135deg, #6c746f 0 2px, transparent 2px 6px); }
+@media (prefers-color-scheme: light) { :root { color-scheme: light; --bg: #eef2ec; --card: #fff; --line: rgba(14, 44, 28, .12); --ink: #0f1d16; --ink2: #3d5247; --ink3: #5a6e63;
+  --must: #bb8800; --buy: #007d49; --trend: #0c9aaf; --watch: #48589b; --hold: #db7213; --sell: #be2e31; --n: #868e8a;
+  --dash: repeating-linear-gradient(135deg, #868e8a 0 2px, transparent 2px 6px); } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 28px 16px 48px; }
+h1, h2 { font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif; text-transform: uppercase; letter-spacing: .02em; margin: 0; }
+h1 { font-size: 40px; line-height: 1; }
+h2 { font-size: 19px; margin-bottom: 10px; }
+.head { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.head img { width: 52px; height: 52px; }
+.pill { display: inline-block; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--ink2); font-size: 13px; }
+.pill b { color: var(--ink); }
+.lede { color: var(--ink2); max-width: 70ch; margin: 12px 0 0; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
+.wide { grid-column: 1 / -1; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; }
+.facts dt { color: var(--ink3); }
+.facts dd { margin: 0; font-weight: 600; }
+.bar { display: flex; height: 26px; border-radius: 7px; overflow: hidden; gap: 2px; margin-top: 12px; }
+.bar span { display: flex; align-items: center; padding: 0 6px; color: #000; font: 700 13px 'Barlow Condensed', 'Arial Narrow', sans-serif; min-width: 0; overflow: hidden; white-space: nowrap; }
+.bar span.dark { color: #fff; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; color: var(--ink2); font-size: 13px; }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+ul { margin: 0; padding-left: 18px; }
+li + li { margin-top: 6px; }
+a { color: var(--ink); }
+.check { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.check:last-child { border-bottom: 0; }
+.check b { text-align: right; }
+.check small { grid-column: 1 / -1; color: var(--ink3); }
+.muted { color: var(--ink2); }
+footer { margin-top: 22px; color: var(--ink3); font-size: 13px; }
+@media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="head"><img src="icon.svg" alt=""><div><h1 id="name"></h1><p class="pill" id="status"></p></div></div>
+  <p class="lede" id="summary"></p>
+  <div class="grid">
+    <section class="card"><h2>Saved snapshot</h2><dl class="facts" id="facts"></dl><div class="bar" id="bar" role="img"></div><div class="legend" id="legend"></div></section>
+    <section class="card"><h2>Open</h2><ul id="links"></ul><p class="muted" style="margin:12px 0 0">Or use the KDE launcher <b>FPL Ladder (Claude)</b> / <code>./run.sh</code> for live data.</p></section>
+    <section class="card wide"><h2>Saved, live and how fresh</h2><ul id="modes"></ul></section>
+    <section class="card"><h2>Checks</h2><div id="checks"></div></section>
+    <section class="card"><h2>Not done, and next</h2><p class="muted" id="notdone" style="margin-top:0"></p><p id="next"></p></section>
+    <section class="card wide"><h2>Known limitations</h2><p class="muted" id="limits" style="margin:0"></p></section>
+  </div>
+  <footer id="updated"></footer>
+</main>
+<script>
+(function () {
+  const P = PROJECT, $ = (id) => document.getElementById(id);
+  const el = (tag, text, attrs) => { const e = document.createElement(tag); if (text != null) e.textContent = text; for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v); return e; };
+  $('name').textContent = P.name;
+  $('status').append('Status: ', el('b', P.status), ' · ' + P.folder);
+  $('summary').textContent = P.summary;
+  const s = P.snapshot;
+  for (const [k, v] of [['Labels for', 'gameweek ' + s.decision_gw], ['Results through', 'gameweek ' + s.results_through], ['Squads for', 'gameweek ' + s.squads_gw], ['Pulled', s.pulled], ['Players', s.players]]) $('facts').append(el('dt', k), el('dd', String(v)));
+  const total = s.labels.reduce((n, l) => n + l[1], 0);
+  $('bar').setAttribute('aria-label', s.labels.map((l) => l[1] + ' ' + l[0]).join(', '));
+  for (const [name, n, id] of s.labels) {
+    const span = el('span', n >= 8 ? String(n) : '', { title: n + ' ' + name, class: ['watch', 'sell', 'buy'].includes(id) ? 'dark' : '' });
+    span.style.flex = String(Math.max(n, total * 0.012)); span.style.background = 'var(--' + id + ')';
+    $('bar').append(span);
+    const item = el('span', n + ' ' + name); const sw = el('i'); sw.style.background = 'var(--' + id + ')'; item.prepend(sw); $('legend').append(item);
+  }
+  for (const [label, href] of P.links) { const li = el('li'); li.append(el('a', label, { href })); $('links').append(li); }
+  for (const [mode, text] of P.modes) { const li = el('li'); li.append(el('b', mode + ': '), text); $('modes').append(li); }
+  for (const [name, result, note] of P.checks) { const row = el('div', null, { class: 'check' }); row.append(el('span', name), el('b', result), el('small', note)); $('checks').append(row); }
+  $('limits').textContent = P.limits;
+  $('notdone').textContent = P.notDone;
+  $('next').append(el('b', 'Next: '), P.next);
+  $('updated').textContent = 'Last updated ' + P.updated + '.';
+  document.documentElement.dataset.ready = '1';
+})();
+</script>
+</body>
+</html>

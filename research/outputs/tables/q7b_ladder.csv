@@ -1,0 +1,43 @@
+variant,season,size,next3,band3,n3,next1,v1_size,v1_next3,v1_band3,v1_n3,v1_next1
+"Defence: team xGC per match (season) low, instead of bonus",2024-25,15.2500,11.5256,3.5972,468,4.0000,13.9688,11.6939,3.6512,428,4.0089
+"Defence: team xGC per match (season) low, instead of bonus",2025-26,20.2812,10.7669,2.6806,622,3.7750,16.0625,11.1134,2.8857,494,3.9358
+"Defence: team xGC per match (season) low, instead of bonus",2026-27,25.7143,12.1111,4.4149,99,4.0513,21.0000,12.2308,4.6643,78,4.3040
+"Defence: team xGC per match (last 3) low, instead of bonus",2024-25,15.0000,11.6109,3.6897,460,4.0125,13.9688,11.6939,3.6512,428,4.0089
+"Defence: team xGC per match (last 3) low, instead of bonus",2025-26,18.7812,10.7674,2.6305,576,3.7621,16.0625,11.1134,2.8857,494,3.9358
+"Defence: team xGC per match (last 3) low, instead of bonus",2026-27,25.2857,12.3895,4.7389,95,4.1842,21.0000,12.2308,4.6643,78,4.3040
+"BPS (last 3) high, instead of bonus",2024-25,15.7188,11.3963,3.5293,482,3.9324,13.9688,11.6939,3.6512,428,4.0089
+"BPS (last 3) high, instead of bonus",2025-26,20.4375,10.7305,2.6647,627,3.7661,16.0625,11.1134,2.8857,494,3.9358
+"BPS (last 3) high, instead of bonus",2026-27,27.4286,11.9252,4.3310,107,4.0240,21.0000,12.2308,4.6643,78,4.3040
+"xGI (last 3) high, instead of bonus (defenders)",2024-25,14.7812,11.5771,3.6205,454,3.9810,13.9688,11.6939,3.6512,428,4.0089
+"xGI (last 3) high, instead of bonus (defenders)",2025-26,17.8125,10.9744,2.8439,546,3.8544,16.0625,11.1134,2.8857,494,3.9358
+"xGI (last 3) high, instead of bonus (defenders)",2026-27,24.7143,12.2660,4.8337,94,4.1757,21.0000,12.2308,4.6643,78,4.3040
+"Saves (last 3) high, instead of bonus (keepers)",2024-25,14.3438,11.5795,3.5675,440,3.9630,13.9688,11.6939,3.6512,428,4.0089
+"Saves (last 3) high, instead of bonus (keepers)",2025-26,16.8125,11.0426,2.8210,516,3.8996,16.0625,11.1134,2.8857,494,3.9358
+"Saves (last 3) high, instead of bonus (keepers)",2026-27,21.8571,12.1807,4.4827,83,4.2366,21.0000,12.2308,4.6643,78,4.3040
+"BPS (last 3) high, instead of xGI (midfielders, forwards)",2024-25,14.4375,11.5937,3.6059,443,3.9935,13.9688,11.6939,3.6512,428,4.0089
+"BPS (last 3) high, instead of xGI (midfielders, forwards)",2025-26,17.9062,11.0272,2.9687,551,3.9197,16.0625,11.1134,2.8857,494,3.9358
+"BPS (last 3) high, instead of xGI (midfielders, forwards)",2026-27,22.1429,12.0494,4.5404,81,4.2901,21.0000,12.2308,4.6643,78,4.3040
+"Bonus 1+, instead of xGI (midfielders, forwards)",2024-25,13.0312,11.2705,3.2768,403,3.9329,13.9688,11.6939,3.6512,428,4.0089
+"Bonus 1+, instead of xGI (midfielders, forwards)",2025-26,15.8438,10.7695,2.6658,486,3.8166,16.0625,11.1134,2.8857,494,3.9358
+"Bonus 1+, instead of xGI (midfielders, forwards)",2026-27,20.4286,11.6400,4.0282,75,4.2667,21.0000,12.2308,4.6643,78,4.3040
+"Quality: season points per gameweek high, instead of Steady",2024-25,20.0938,11.4553,3.4911,615,3.9316,13.9688,11.6939,3.6512,428,4.0089
+"Quality: season points per gameweek high, instead of Steady",2025-26,21.7500,10.7838,2.5898,666,3.8017,16.0625,11.1134,2.8857,494,3.9358
+"Quality: season points per gameweek high, instead of Steady",2026-27,28.0000,12.2642,4.6391,106,4.3631,21.0000,12.2308,4.6643,78,4.3040
+"Quality: season points per gameweek high, instead of Demand",2024-25,18.4688,11.6943,3.6483,566,4.0880,13.9688,11.6939,3.6512,428,4.0089
+"Quality: season points per gameweek high, instead of Demand",2025-26,21.4062,11.1514,2.8432,654,3.9255,16.0625,11.1134,2.8857,494,3.9358
+"Quality: season points per gameweek high, instead of Demand",2026-27,29.0000,11.4310,4.0061,116,3.9657,21.0000,12.2308,4.6643,78,4.3040
+"Minutes: season minutes per gameweek high, instead of Starts",2024-25,15.4688,11.8316,3.7207,475,4.0343,13.9688,11.6939,3.6512,428,4.0089
+"Minutes: season minutes per gameweek high, instead of Starts",2025-26,17.2812,11.1940,2.9670,531,3.9837,16.0625,11.1134,2.8857,494,3.9358
+"Minutes: season minutes per gameweek high, instead of Starts",2026-27,22.7143,11.9432,4.5004,88,4.0876,21.0000,12.2308,4.6643,78,4.3040
+"Demand: net transfers in >= x% of owners, instead of net > 0",2024-25,12.6562,11.3085,3.2666,389,3.8346,13.9688,11.6939,3.6512,428,4.0089
+"Demand: net transfers in >= x% of owners, instead of net > 0",2025-26,14.9375,11.1104,2.9081,462,3.9142,16.0625,11.1134,2.8857,494,3.9358
+"Demand: net transfers in >= x% of owners, instead of net > 0",2026-27,19.5714,12.2958,4.7483,71,4.3739,21.0000,12.2308,4.6643,78,4.3040
+"Demand: transfers in >= x% of all managers, instead of net > 0",2024-25,18.0938,11.7802,3.6948,555,4.1209,13.9688,11.6939,3.6512,428,4.0089
+"Demand: transfers in >= x% of all managers, instead of net > 0",2025-26,20.9062,11.1969,2.8708,640,3.9492,16.0625,11.1134,2.8857,494,3.9358
+"Demand: transfers in >= x% of all managers, instead of net > 0",2026-27,28.7143,11.4912,4.0809,114,4.0173,21.0000,12.2308,4.6643,78,4.3040
+"Fixtures: next three opponents concede a lot, instead of Demand",2024-25,12.1562,12.2287,4.1197,376,4.3805,13.9688,11.6939,3.6512,428,4.0089
+"Fixtures: next three opponents concede a lot, instead of Demand",2025-26,10.0938,11.1214,2.6706,313,3.9133,16.0625,11.1134,2.8857,494,3.9358
+"Fixtures: next three opponents concede a lot, instead of Demand",2026-27,14.4286,11.5965,3.7000,57,4.6404,21.0000,12.2308,4.6643,78,4.3040
+"Defensive contribution points (last 3) >= 2, instead of bonus (defenders)",2024-25,10.9375,12.6756,4.1440,336,4.2771,13.9688,11.6939,3.6512,428,4.0089
+"Defensive contribution points (last 3) >= 2, instead of bonus (defenders)",2025-26,17.1562,10.9905,2.8604,527,3.9089,16.0625,11.1134,2.8857,494,3.9358
+"Defensive contribution points (last 3) >= 2, instead of bonus (defenders)",2026-27,20.7143,12.9733,5.3516,75,4.3967,21.0000,12.2308,4.6643,78,4.3040

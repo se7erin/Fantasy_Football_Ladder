@@ -1,0 +1,8 @@
+label,players_original,players_replicated,player_weeks_original,player_weeks_replicated,next_game_original,next_game_replicated,next_3_original,next_3_replicated,exact
+Must have,106,106,342,342,5.0,5.0,13.74,13.74,True
+Buy,284,284,702,702,3.6,3.6,10.43,10.43,True
+Trending,120,120,148,148,4.46,4.46,12.03,12.03,True
+Watch,551,551,1909,1909,3.23,3.23,9.47,9.47,True
+Hold,137,137,207,207,3.94,3.94,10.04,10.04,True
+Sell,293,293,410,410,3.08,3.08,9.13,9.13,True
+N,1096,1096,21410,21410,1.97,1.97,5.78,5.78,True

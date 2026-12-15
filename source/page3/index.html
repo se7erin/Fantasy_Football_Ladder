@@ -1,0 +1,475 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.fpl{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.fpl-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.fpl-lede{margin:0;font-size:var(--cds-font-size-body);line-height:1.5}
+.fpl-note{margin:0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.5}
+.fpl-h{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.fpl-sub{margin-top:var(--cds-gap-lg)}
+.fpl-gap{margin-top:var(--cds-gap-sm)}
+.fpl-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.fpl-row{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;justify-content:space-between;margin-bottom:var(--cds-gap-sm)}
+.fpl-row .fpl-h{margin:0}
+.fpl-row .dash-select{flex:0 1 200px;min-width:0}
+.fpl-chart{position:relative;min-height:240px;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.fpl-chart svg{display:block;width:100%;touch-action:pan-y}
+.fpl-chart svg text{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-caption)}
+.fpl-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 var(--cds-gap-sm);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.fpl-ln{display:inline-block;width:18px;height:0;border-top:2px solid var(--color-fg);margin-right:5px;vertical-align:middle}
+.fpl-ln.dashed{border-top-style:dashed}
+.fpl-tip{position:absolute;pointer-events:none;z-index:2;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 9px;color:var(--color-fg);font-size:var(--cds-font-size-caption);line-height:1.45;white-space:nowrap}
+.fpl-tip span{color:var(--cds-text-secondary)}
+.fpl-wrap{overflow:auto;max-height:520px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.fpl-table{border-collapse:separate;border-spacing:0;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.fpl-table th,.fpl-table td{padding:7px 9px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--color-border-line)}
+.fpl-table th{position:sticky;top:0;background:var(--color-panel);z-index:1;font-weight:var(--cds-font-weight-medium)}
+.fpl-table th:first-child,.fpl-table td:first-child{text-align:left;position:sticky;left:0;background:var(--color-panel)}
+.fpl-table th:first-child{z-index:3}
+.fpl-pick td:nth-child(n+2):nth-child(-n+12),.fpl-pick th:nth-child(n+2):nth-child(-n+12){text-align:left}
+.fpl-filters{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);margin-bottom:var(--cds-gap-sm)}
+.fpl-filters .dash-select{flex:1 1 140px;min-width:0}
+.fpl-chk td:nth-child(n+2),.fpl-chk th:nth-child(n+2){text-align:left;white-space:normal}
+.fpl-pick tbody tr{cursor:pointer}
+.fpl-table tbody tr.is-sel td{background:var(--color-bg);font-weight:var(--cds-font-weight-medium)}
+.fpl-table tbody tr.is-sel td:first-child{box-shadow:inset 3px 0 0 var(--color-fg)}
+.fpl-table .is-msg td{text-align:left;position:static;color:var(--color-fg-muted)}
+.fpl-text td:first-child,.fpl-text th:first-child{white-space:normal;min-width:170px}
+.fpl-path{font-family:ui-monospace,monospace;letter-spacing:1px}
+</style>
+
+<div class="fpl">
+  <header>
+    <h1 class="fpl-title" id="title">FPL player ladder</h1>
+  </header>
+
+  <p class="fpl-lede" id="summary">Before gameweek <b data-draw="gr-gw" class="dash-skeleton">—</b>, <b data-draw="gr-must" class="dash-skeleton">—</b> players are Must have, <b data-draw="gr-buy" class="dash-skeleton">—</b> are Buy, <b data-draw="gr-trend" class="dash-skeleton">—</b> are Trending and <b data-draw="gr-watch" class="dash-skeleton">—</b> are on Watch, out of <b data-draw="gr-all" class="dash-skeleton">—</b> who have played this season. Your squad has <b data-draw="gr-mywarn" class="dash-skeleton">—</b> on Hold and <b data-draw="gr-mysell" class="dash-skeleton">—</b> marked Sell. This uses results through gameweek <b data-draw="as-res" class="dash-skeleton">—</b>, pulled on <b data-draw="as-date" class="dash-skeleton">—</b>; it does not update by itself.</p>
+
+  <p class="fpl-note" id="definitions">Every player gets one label from six boxes he can tick over his last three games. The labels form a ladder: N, Watch, Trending, Buy and Must have on the way up; Hold and Sell on the way down. N means nothing to act on. Only a player who has been Buy, Must have or Hold can become Sell, and he goes back to N after that.</p>
+
+  <section class="fpl-card" id="players">
+    <h2 class="fpl-h">Players</h2>
+    <div class="fpl-filters">
+      <select class="dash-select" id="f-grp" aria-label="Label to show">
+        <option value="Must have" selected>Must have</option>
+        <option value="Buy">Buy</option>
+        <option value="backed">Buys backed by proven managers</option>
+        <option value="Trending">Trending</option>
+        <option value="Watch">Watch</option>
+        <option value="Hold">Hold</option>
+        <option value="Sell">Sell</option>
+        <option value="N">N</option>
+        <option value="all">All labels</option>
+        <option value="yours">Your squad</option>
+      </select>
+      <select class="dash-select" id="f-team" aria-label="Team to show">
+        <option value="all" selected>All teams</option>
+        <option value="ARS">ARS</option>
+        <option value="AVL">AVL</option>
+        <option value="BHA">BHA</option>
+        <option value="BOU">BOU</option>
+        <option value="BRE">BRE</option>
+        <option value="CHE">CHE</option>
+        <option value="COV">COV</option>
+        <option value="CRY">CRY</option>
+        <option value="EVE">EVE</option>
+        <option value="FUL">FUL</option>
+        <option value="HUL">HUL</option>
+        <option value="IPS">IPS</option>
+        <option value="LEE">LEE</option>
+        <option value="LIV">LIV</option>
+        <option value="MCI">MCI</option>
+        <option value="MUN">MUN</option>
+        <option value="NEW">NEW</option>
+        <option value="NFO">NFO</option>
+        <option value="SUN">SUN</option>
+        <option value="TOT">TOT</option>
+      </select>
+      <select class="dash-select" id="f-pos" aria-label="Position to show">
+        <option value="all" selected>All positions</option>
+        <option value="GKP">Goalkeepers</option>
+        <option value="DEF">Defenders</option>
+        <option value="MID">Midfielders</option>
+        <option value="FWD">Forwards</option>
+      </select>
+    </div>
+    <p class="fpl-note"><span data-draw="gp-count">—</span> players match.</p>
+    <div class="fpl-wrap fpl-gap">
+      <table class="fpl-table fpl-pick" id="gp" data-source="players" data-row-key="id">
+        <thead><tr>
+          <th data-field="player">Player</th>
+          <th data-field="group">Label</th>
+          <th data-field="p_buy">Chance of Buy or Must have next week</th>
+          <th data-field="p_sell">Chance of Sell next week</th>
+          <th data-field="fixtures">Next opponent</th>
+          <th data-field="price">£m</th>
+          <th data-field="backed">Backed by proven managers</th>
+          <th data-field="team">Team</th>
+          <th data-field="pos">Pos</th>
+          <th data-field="last3">Boxes, last 3 weeks</th>
+          <th data-field="path">Last 5 weeks</th>
+          <th data-field="reason">Why</th>
+          <th data-field="pts_3">Points a game, last 3</th>
+          <th data-field="total_points">Points this season</th>
+          <th data-field="gap">Proven minus everyone</th>
+          <th data-field="own_all">Owned by everyone</th>
+          <th data-field="proven_now">Owned by proven managers</th>
+        </tr></thead>
+        <tbody data-draw="gp-rows"></tbody>
+      </table>
+    </div>
+    <p class="fpl-note fpl-gap">The two chances say how often players in the same spot on the two past seasons were a Buy or Must have, or a Sell, one week later. Rows are ordered by boxes over the last three weeks, so the players nearest the next step up come first; in Sell the weakest come first. Last 5 weeks is the label after each of the last five gameweeks: M must have, B buy, T trending, O on watch, H hold, S sell, N nothing. Backed by proven managers marks a Buy or Must have whom proven managers own at least 5 points more than everyone does, and Proven minus everyone is that gap. Next opponent rates his next game: Easy means that team is among the third conceding most goals. Tap a row to follow that player below.</p>
+
+    <div class="fpl-row fpl-sub">
+      <h3 class="fpl-h" id="group-boxes">Boxes ticked, week by week</h3>
+      <select class="dash-select" id="f-bview" aria-label="How to show the boxes">
+        <option value="grid" selected>Grid</option>
+        <option value="lines">Lines</option>
+      </select>
+    </div>
+    <div class="fpl-chart dash-skeleton" id="boxes" data-draw="boxes" data-source="boxes"></div>
+    <p class="fpl-note">The first 40 players in the table above, in the same order: how many of the six boxes each ticked after that week's games. Lines shows the same counts as one line per player, with the selected player picked out.</p>
+
+    <h3 class="fpl-h fpl-sub" id="checklist"><span data-draw="chk-name" class="dash-skeleton">—</span>: the six boxes</h3>
+    <div class="fpl-wrap">
+      <table class="fpl-table fpl-chk" id="ck" data-source="checklist" data-row-key="key">
+        <thead><tr>
+          <th data-field="box">Box</th>
+          <th data-field="needs">Needs, over his last 3 games</th>
+          <th data-field="value">His figure</th>
+          <th data-field="ticked">Ticked</th>
+        </tr></thead>
+        <tbody data-draw="ck-rows"></tbody>
+      </table>
+    </div>
+
+    <details class="fpl-gap" id="rules">
+      <summary class="fpl-note">How a player gets his label</summary>
+      <p class="fpl-note fpl-gap">A player's label depends on last week's label and on his boxes in the last three weeks. Buy: this week and last week both on 5 or 6 boxes and 16 or more over three weeks (6, 6, 5 or 4, 6, 6 or 5, 5, 6); he stays Buy while each week is on 5 or more. Must have: a Buy who costs £6.5m or more or is owned by 10% or more of all managers, and whose next opponent is not among the third of teams conceding fewest; it can change from week to week. Hold: a Buy whose latest week fell to 4. Sell: a Buy whose latest week fell to 3 or fewer, or a Hold with a second week under 5. N: everyone else, and a Sell the week after. Watch: an N or Sell with a week on 5 or more. Trending: a player on Watch who then ticks all 6 while his price has risen over the last three gameweeks; without the price rise he stays on Watch. A player ruled out is Sell if he was Buy, Must have or Hold, and N otherwise. These rules, and the six boxes, were tested on the two past seasons.</p>
+    </details>
+  </section>
+
+  <section class="fpl-card" id="player-games">
+    <h2 class="fpl-h"><span data-draw="sel-name" class="dash-skeleton">—</span>: points by gameweek</h2>
+    <p class="fpl-legend">
+      <span><i class="fpl-ln"></i>Median</span>
+      <span><i class="fpl-ln dashed"></i>Average</span>
+    </p>
+    <div class="fpl-chart dash-skeleton" id="games" data-draw="games" data-source="gw"></div>
+    <p class="fpl-note">The label under each bar is the opponent. A dash means the player did not play.</p>
+  </section>
+
+  <section class="fpl-card" id="ladder-test">
+    <h2 class="fpl-h">What each label went on to score</h2>
+    <div class="fpl-wrap">
+      <table class="fpl-table" id="gt" data-source="ladder_test" data-row-key="order">
+        <thead><tr>
+          <th data-field="group">Label</th>
+          <th data-field="players">Different players</th>
+          <th data-field="player_weeks">Player-weeks</th>
+          <th data-field="points_next_game">Points, next game</th>
+          <th data-field="points_next_3">Points, next 3 games</th>
+          <th data-field="this_season">Points, next game, this season</th>
+        </tr></thead>
+        <tbody data-draw="gt-rows"></tbody>
+      </table>
+    </div>
+    <p class="fpl-note fpl-gap">The first four number columns replay the ladder on the two past seasons, 70 gameweeks the rules were not tuned on. The last column is gameweeks 7 to 11 of this season, the weeks the rules were tuned on, which is why its Must have figure is higher. On the past seasons Must have and Trending stand clear of the other labels.</p>
+
+    <h3 class="fpl-h fpl-sub" id="next-steps">What usually happens next</h3>
+    <div class="fpl-wrap">
+      <table class="fpl-table fpl-text" id="ns" data-source="next_steps" data-row-key="order">
+        <thead><tr>
+          <th data-field="group">Label</th>
+          <th data-field="player_weeks">Player-weeks</th>
+          <th data-field="next_week">Most often next week</th>
+          <th data-field="buy_next_week">Buy or Must have next week</th>
+          <th data-field="buy_within_3">Buy or Must have within 3 weeks</th>
+          <th data-field="sell_within_3">Sell within 3 weeks</th>
+        </tr></thead>
+        <tbody data-draw="ns-rows"></tbody>
+      </table>
+    </div>
+    <p class="fpl-note fpl-gap">Where players carrying each label were one and three weeks later, on the two past seasons.</p>
+
+    <h3 class="fpl-h fpl-sub" id="chance-check">How well the chances held up</h3>
+    <div class="fpl-wrap">
+      <table class="fpl-table fpl-text" id="cc" data-source="chance_check" data-row-key="key">
+        <thead><tr>
+          <th data-field="what">Chance of</th>
+          <th data-field="chance_given">Chance given</th>
+          <th data-field="cases">Cases</th>
+          <th data-field="happened_pct">How often it happened</th>
+        </tr></thead>
+        <tbody data-draw="cc-rows"></tbody>
+      </table>
+    </div>
+    <p class="fpl-note fpl-gap">The chances were fitted on the 2024/25 season and checked here against 2025/26, which they had not seen.</p>
+
+    <h3 class="fpl-h fpl-sub" id="splits">What moved a Buy or Must have's next score</h3>
+    <div class="fpl-wrap">
+      <table class="fpl-table fpl-text" id="sp" data-source="splits" data-row-key="key">
+        <thead><tr>
+          <th data-field="case">Buy and Must have players when</th>
+          <th data-field="player_weeks">Player-weeks</th>
+          <th data-field="points_next_game">Points, next game</th>
+          <th data-field="from">Measured on</th>
+        </tr></thead>
+        <tbody data-draw="sp-rows"></tbody>
+      </table>
+    </div>
+    <p class="fpl-note fpl-gap">The ladder ignores fixtures, price and who owns the player. These rows show how much each mattered for players it already rated. The proven-manager rows rest on six gameweeks of this season only.</p>
+
+    <h3 class="fpl-h fpl-sub" id="record">Record by gameweek, points in the next game</h3>
+    <div class="fpl-wrap">
+      <table class="fpl-table fpl-text" id="rc" data-source="record" data-row-key="gw">
+        <thead><tr>
+          <th data-field="gw">Gameweek</th>
+          <th data-field="kind">How it was scored</th>
+          <th data-field="must">Must have</th>
+          <th data-field="buy">Buy</th>
+          <th data-field="trending">Trending</th>
+          <th data-field="watch">Watch</th>
+          <th data-field="hold">Hold</th>
+          <th data-field="sell">Sell</th>
+          <th data-field="n">N</th>
+        </tr></thead>
+        <tbody data-draw="rc-rows"></tbody>
+      </table>
+    </div>
+    <p class="fpl-note fpl-gap">Replayed weeks were scored after the fact. Live weeks are labels saved before the games; they are the real test and fill in when the data is refreshed.</p>
+  </section>
+</div>
+
+<script>
+const S = {grp: 'Must have', sel: null, pos: 'all', team: 'all', bview: 'grid'};
+const f1 = (v) => (v == null ? '–' : (+v).toFixed(1));
+const whole = (v) => (v == null ? '–' : String(v));
+const share = (v) => f1(v) + '%';
+const none = () => false;
+const ok = (id) => { const g = dash.data(id); return g.status === 'ok' ? g.data : []; };
+const ORDER = ['Must have', 'Buy', 'Trending', 'Watch', 'Hold', 'Sell', 'N'];
+const RANK = Object.fromEntries(ORDER.map((g, i) => [g, i]));
+// Nearest the next step up first; in Warning and Sell, the weakest first.
+function shown() {
+  const rows = ok('players').filter((r) => (S.pos === 'all' || r.pos === S.pos) && (S.team === 'all' || r.team === S.team) && (S.grp === 'all' ? true : S.grp === 'yours' ? r.yours === 'Yes' : S.grp === 'backed' ? r.backed === 'Yes' : r.group === S.grp));
+  const near = (a, b) => b.boxes_3wk - a.boxes_3wk || b.boxes - a.boxes || (b.pts_3 || 0) - (a.pts_3 || 0) || b.total_points - a.total_points;
+  return rows.sort((a, b) => ((S.grp === 'all' || S.grp === 'yours' || S.grp === 'backed') ? RANK[a.group] - RANK[b.group] || near(a, b) : S.grp === 'Sell' ? near(b, a) : near(a, b)));
+}
+
+function selected() { const rows = shown(); return rows.find((r) => r.id === S.sel) || rows[0] || null; }
+const VIEWS = ['gp-rows', 'gp-count', 'boxes', 'chk-name', 'ck-rows', 'sel-name', 'games'];
+const redraw = () => VIEWS.forEach((n) => dash.draw(n));
+function pick(id) { S.sel = id; redraw(); }
+
+function tipAt(box, tip, x, y, lines) {
+  tip.replaceChildren(...lines.map((t, i) => { const d = document.createElement(i ? 'span' : 'div'); d.textContent = t; if (i) d.style.display = 'block'; return d; }));
+  tip.hidden = false;
+  const w = tip.offsetWidth, h = tip.offsetHeight, bw = box.clientWidth;
+  tip.style.left = Math.max(0, Math.min(bw - w, x + 12)) + 'px';
+  tip.style.top = Math.max(0, y - h - 10) + 'px';
+}
+function message(el, status, empty) {
+  el.classList.toggle('dash-skeleton', status === 'loading');
+  el.replaceChildren();
+  el.textContent = status === 'error' ? 'This chart could not load.' : status === 'ok' ? empty : '';
+}
+function rowsInto(tb, g, span, rows, cells, key, mark, empty) {
+  const note = (t) => { const tr = document.createElement('tr'); tr.className = 'is-msg'; const td = document.createElement('td'); td.colSpan = span; td.textContent = t; tr.append(td); tb.replaceChildren(tr); };
+  if (g.status !== 'ok') return note(g.status === 'error' ? 'This table could not load.' : g.status === 'loading' ? 'Loading…' : '—');
+  if (!rows.length) return note(empty || 'Nothing to show.');
+  tb.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr'); tr.setAttribute('data-key', key(r)); if (mark(r)) tr.className = 'is-sel';
+    for (const v of cells(r)) { const td = document.createElement('td'); td.textContent = v; tr.append(td); }
+    return tr;
+  }));
+}
+
+// Summary counts and the gameweek the labels are for.
+dash.draw('gr-gw', (el) => {
+  const g = dash.data('players');
+  el.classList.toggle('dash-skeleton', g.status === 'loading');
+  const r = g.status === 'ok' && g.data[0];
+  if (!r) { el.textContent = '—'; return; }
+  el.setAttribute('data-source', 'players'); el.setAttribute('data-field', 'decision_gw'); el.setAttribute('data-where', 'id=' + r.id);
+  el.textContent = r.decision_gw;
+});
+
+for (const [name, test] of [['gr-must', (r) => r.group === 'Must have'], ['gr-buy', (r) => r.group === 'Buy'], ['gr-trend', (r) => r.group === 'Trending'], ['gr-watch', (r) => r.group === 'Watch'], ['gr-all', () => true],
+  ['gr-mywarn', (r) => r.group === 'Hold' && r.yours === 'Yes'], ['gr-mysell', (r) => r.group === 'Sell' && r.yours === 'Yes']]) {
+  dash.draw(name, (el) => {
+    const g = dash.data('players');
+    el.classList.toggle('dash-skeleton', g.status === 'loading');
+    el.textContent = g.status === 'ok' ? g.data.filter(test).length : '—';
+  });
+}
+dash.draw('gp-count', (el) => { const g = dash.data('players'); el.textContent = g.status === 'ok' ? shown().length : '—'; });
+
+dash.draw('gp-rows', (tb) => {
+  const g = dash.data('players'), cur = selected();
+  const pct = (v) => (v == null ? '–' : Math.round(v) + '%');
+  rowsInto(tb, g, 17, shown(), (r) => [r.player, r.group, pct(r.p_buy), (r.group === 'Buy' || r.group === 'Must have' || r.group === 'Hold') ? pct(r.p_sell) : '–', r.fixtures || '–', f1(r.price), r.backed || '–', r.team, r.pos, r.last3 || '–', r.path, r.reason, f1(r.pts_3), whole(r.total_points), (r.gap > 0 ? '+' : '') + f1(r.gap), share(r.own_all), share(r.proven_now)], (r) => r.id, (r) => cur && r.id === cur.id, 'No players match these filters.');
+  tb.querySelectorAll('tr[data-key] td:nth-child(11)').forEach((td) => { td.className = 'fpl-path'; });
+  tb.onclick = (ev) => { const tr = ev.target.closest('tr[data-key]'); if (tr) pick(+tr.getAttribute('data-key')); };
+});
+
+const selName = (el) => {
+  const g = dash.data('players'), p = selected();
+  el.classList.toggle('dash-skeleton', g.status === 'loading');
+  if (!p) { el.textContent = '—'; return; }
+  el.setAttribute('data-source', 'players'); el.setAttribute('data-field', 'player'); el.setAttribute('data-where', 'id=' + p.id);
+  el.textContent = p.player;
+};
+dash.draw('sel-name', selName); dash.draw('chk-name', selName);
+
+// The same counts as lines: one per shown player, the selected one picked out. Lines on the same count are spread over half a box so they stay visible.
+function boxLines(el, rows, gws, cur) {
+  const W = el.clientWidth || 320, H = 300, m = {t: 14, r: 12, b: 26, l: 30};
+  if (cur) {
+    const probe = d3.select(el).append('svg'); const t = probe.append('text').text(cur.player).node();
+    const wide = t.getComputedTextLength ? t.getComputedTextLength() : 0; probe.remove();
+    m.r = Math.max(40, Math.min(W * 0.4, Math.ceil(wide) + 16));
+  }
+  const x = d3.scalePoint().domain(gws).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([-0.4, 6.4]).range([H - m.b, m.t]);
+  const off = (i) => (rows.length > 1 ? (i / (rows.length - 1) - 0.5) * 0.5 : 0);
+  const on = (s) => cur && s.r.id === cur.id;
+  const series = rows.map((s, i) => ({s, i, pts: s.cells.slice().sort((a, b) => a.gw - b.gw)}));
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Number of the six boxes each player in this group ticked after each gameweek, one line per player');
+  const ticks = [0, 1, 2, 3, 4, 5, 6];
+  svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 8).attr('y', (d) => y(d)).attr('dy', '0.32em').attr('text-anchor', 'end').style('fill', 'var(--cds-text-secondary)').text((d) => d);
+  svg.append('g').selectAll('text').data(gws).join('text').attr('x', (d) => x(d)).attr('y', H - 8).attr('text-anchor', 'middle').style('fill', 'var(--cds-text-secondary)').text((d) => d);
+  const line = (q) => d3.line().x((d) => x(d.gw)).y((d) => y(d.boxes + off(q.i)))(q.pts);
+  svg.append('g').selectAll('path').data(series.filter((q) => !on(q.s))).join('path').attr('d', line).style('fill', 'none').style('stroke', 'var(--cds-text-secondary)').style('stroke-width', 1.2).style('stroke-opacity', 0.4);
+  const sel = series.filter((q) => on(q.s));
+  svg.append('g').selectAll('path').data(sel).join('path').attr('d', line).style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 3);
+  svg.append('g').selectAll('circle').data(sel.flatMap((q) => q.pts.map((d) => ({d, q})))).join('circle').attr('cx', (c) => x(c.d.gw)).attr('cy', (c) => y(c.d.boxes + off(c.q.i))).attr('r', 3.5).style('fill', dash.colors[0]);
+  svg.append('g').selectAll('text').data(sel.filter((q) => q.pts.length)).join('text').attr('x', W - m.r + 8).attr('y', (q) => y(q.pts[q.pts.length - 1].boxes + off(q.i))).attr('dy', '0.32em')
+    .style('fill', 'var(--color-fg)').style('font-weight', 'var(--cds-font-weight-medium)').text((q) => q.s.r.player);
+  const tip = document.createElement('div'); tip.className = 'fpl-tip'; tip.hidden = true; el.append(tip);
+  const near = (ev) => {
+    const [px, py] = d3.pointer(ev, el); const gw = d3.least(gws, (v) => Math.abs(x(v) - px)); let best = null;
+    for (const q of series) { const d = q.pts.find((c) => c.gw === gw); if (!d) continue; const dist = Math.abs(y(d.boxes + off(q.i)) - py); if (!best || dist < best.dist) best = {q, d, dist}; }
+    return best;
+  };
+  svg.on('pointermove', (ev) => { const b = near(ev); if (b) tipAt(el, tip, x(b.d.gw), y(b.d.boxes + off(b.q.i)), [b.d.player, `After gameweek ${b.d.gw}: ${b.d.boxes} of 6 boxes`, `Ticked: ${b.d.ticked}`]); else tip.hidden = true; })
+    .on('pointerleave', () => { tip.hidden = true; })
+    .on('click', (ev) => { const b = near(ev); if (b) pick(b.q.s.r.id); });
+}
+
+// Boxes ticked by each shown player after each gameweek: a count, with a bar of the same length under it.
+dash.draw('boxes', (el) => {
+  const g = dash.data('boxes'), gg = dash.data('players');
+  const status = g.status !== 'ok' ? g.status : gg.status;
+  if (status !== 'ok') return message(el, status, '');
+  const cur = selected();
+  const rows = shown().slice(0, 40).map((r) => ({r, cells: g.data.filter((d) => d.id === r.id).sort((a, b) => a.gw - b.gw)})).filter((s) => s.cells.length);
+  if (!rows.length) return message(el, 'ok', 'No players in this group right now.');
+  el.classList.remove('dash-skeleton');
+  el.replaceChildren();
+  const gws = Array.from(new Set(g.data.map((d) => d.gw))).sort((a, b) => a - b);
+  if (S.bview === 'lines') return boxLines(el, rows, gws, cur);
+  const W = el.clientWidth || 320, rh = 28, m = {t: 42, r: 4, b: 6, l: 96};
+  const probe = d3.select(el).append('svg');
+  const wide = d3.max(rows, (s) => { const t = probe.append('text').text(s.r.player).node(); return t.getComputedTextLength ? t.getComputedTextLength() : 0; }) || 0;
+  probe.remove();
+  m.l = Math.max(60, Math.min(W * 0.4, Math.ceil(wide) + 14));
+  const H = m.t + rows.length * rh + m.b;
+  const x = d3.scaleBand().domain(gws).range([m.l, W - m.r]).paddingInner(0.2);
+  const cy = (i) => m.t + i * rh + rh / 2, on = (s) => cur && s.r.id === cur.id;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Number of the six boxes each player in this group ticked after each gameweek');
+  svg.append('text').attr('x', m.l).attr('y', 12).style('fill', 'var(--cds-text-secondary)').text('After gameweek');
+  svg.append('g').selectAll('text').data(gws).join('text').attr('x', (d) => x(d) + x.bandwidth() / 2).attr('y', 32).attr('text-anchor', 'middle').style('fill', 'var(--cds-text-secondary)').text((d) => d);
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', m.l - 8).attr('y', (s, i) => cy(i)).attr('dy', '0.32em').attr('text-anchor', 'end')
+    .style('fill', 'var(--color-fg)').style('font-weight', (s) => (on(s) ? 'var(--cds-font-weight-medium)' : null)).text((s) => s.r.player);
+  const cells = rows.flatMap((s, i) => s.cells.map((d) => ({d, i, s})));
+  svg.append('g').selectAll('rect').data(cells).join('rect').attr('x', (c) => x(c.d.gw)).attr('y', (c) => cy(c.i) + 6).attr('width', x.bandwidth()).attr('height', 4).attr('rx', 2).style('fill', 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('rect').data(cells.filter((c) => c.d.boxes > 0)).join('rect').attr('x', (c) => x(c.d.gw)).attr('y', (c) => cy(c.i) + 6).attr('width', (c) => x.bandwidth() * c.d.boxes / 6).attr('height', 4).attr('rx', 2)
+    .style('fill', dash.colors[0]).style('fill-opacity', (c) => (on(c.s) ? 1 : 0.75));
+  svg.append('g').selectAll('text').data(cells).join('text').attr('x', (c) => x(c.d.gw) + x.bandwidth() / 2).attr('y', (c) => cy(c.i) + 1).attr('text-anchor', 'middle')
+    .style('fill', 'var(--color-fg)').style('font-weight', (c) => (on(c.s) ? 'var(--cds-font-weight-medium)' : null)).text((c) => c.d.boxes);
+  const tip = document.createElement('div'); tip.className = 'fpl-tip'; tip.hidden = true; el.append(tip);
+  const at = (ev) => {
+    const [px, py] = d3.pointer(ev, el); const i = Math.floor((py - m.t) / rh); const s = rows[i]; if (!s) return null;
+    const gw = d3.least(gws, (v) => Math.abs(x(v) + x.bandwidth() / 2 - px)); const d = s.cells.find((c) => c.gw === gw);
+    return d ? {s, d, i} : {s, d: null, i};
+  };
+  svg.on('pointermove', (ev) => { const b = at(ev); if (b && b.d) tipAt(el, tip, x(b.d.gw), cy(b.i), [b.d.player, `After gameweek ${b.d.gw}: ${b.d.boxes} of 6 boxes`, `Ticked: ${b.d.ticked}`].concat(b.d.label ? [`Label after that week: ${b.d.label}`] : [])); else tip.hidden = true; })
+    .on('pointerleave', () => { tip.hidden = true; })
+    .on('click', (ev) => { const b = at(ev); if (b) pick(b.s.r.id); });
+});
+
+dash.draw('ck-rows', (tb) => {
+  const g = dash.data('checklist'), p = selected();
+  rowsInto(tb, g, 4, p ? ok('checklist').filter((r) => r.id === p.id).sort((a, b) => a.order - b.order) : [], (r) => [r.box, r.needs, r.value, r.ticked], (r) => r.key, none, 'No player selected.');
+});
+
+dash.draw('games', (el) => {
+  const g = dash.data('gw'), gg = dash.data('players');
+  const status = g.status !== 'ok' ? g.status : gg.status;
+  if (status !== 'ok') return message(el, status, '');
+  const p = selected();
+  const rows = p ? g.data.filter((d) => d.id === p.id).sort((a, b) => a.round - b.round || a.fixture - b.fixture) : [];
+  if (!rows.length) return message(el, 'ok', 'Pick a player to see their games.');
+  el.classList.remove('dash-skeleton');
+  el.replaceChildren();
+  const W = el.clientWidth || 320, H = Math.max(240, Math.min(340, W * 0.7));
+  const m = {t: 22, r: 8, b: 44, l: 30};
+  const played = (d) => d.mins > 0, pts = rows.filter(played).map((d) => d.pts);
+  const lo = Math.min(0, d3.min(rows, (d) => d.pts)), hi = Math.max(10, d3.max(rows, (d) => d.pts));
+  const x = d3.scaleBand().domain(rows.map((d) => d.fixture)).range([m.l, W - m.r]).padding(0.22);
+  const y = d3.scaleLinear().domain([lo, hi]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', `Points scored by ${p.player} in each gameweek, with median and average lines`);
+  const ticks = y.ticks(5);
+  svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 6).attr('y', (d) => y(d)).attr('dy', '0.32em').attr('text-anchor', 'end').style('fill', 'var(--cds-text-secondary)').text((d) => d);
+  svg.append('g').selectAll('rect').data(rows.filter(played)).join('rect')
+    .attr('x', (d) => x(d.fixture)).attr('width', x.bandwidth())
+    .attr('y', (d) => y(Math.max(0, d.pts))).attr('height', (d) => Math.max(1, Math.abs(y(d.pts) - y(0)))).attr('rx', 2)
+    .style('fill', dash.colors[0]);
+  svg.append('g').selectAll('text').data(rows).join('text')
+    .attr('x', (d) => x(d.fixture) + x.bandwidth() / 2).attr('y', (d) => (played(d) ? y(Math.max(0, d.pts)) - 5 : y(0) - 5))
+    .attr('text-anchor', 'middle').style('fill', (d) => (played(d) ? 'var(--color-fg)' : 'var(--cds-text-secondary)')).text((d) => (played(d) ? d.pts : '–'));
+  const narrow = x.step() < 26;
+  const lab = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (d) => `translate(${x(d.fixture) + x.bandwidth() / 2},${H - m.b})`);
+  lab.append('text').attr('y', 15).attr('text-anchor', 'middle').style('fill', 'var(--cds-text-secondary)').text((d) => d.round);
+  if (!narrow) lab.append('text').attr('y', 30).attr('text-anchor', 'middle').style('fill', 'var(--cds-text-secondary)').style('font-size', '10px').text((d) => d.opp);
+  if (pts.length) {
+    for (const [v, dashes] of [[d3.median(pts), null], [d3.mean(pts), '5 4']]) {
+      svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)).style('stroke', 'var(--color-fg)').style('stroke-width', 2).style('stroke-dasharray', dashes);
+    }
+  }
+  const tip = document.createElement('div'); tip.className = 'fpl-tip'; tip.hidden = true; el.append(tip);
+  const show = (ev) => {
+    const [px] = d3.pointer(ev, el); const d = rows.find((r) => px >= x(r.fixture) - x.step() * 0.11 && px < x(r.fixture) + x.step() * 0.89);
+    if (!d) { tip.hidden = true; return; }
+    tipAt(el, tip, x(d.fixture), y(Math.max(0, d.pts)), [`Gameweek ${d.round}`, `${d.venue === 'H' ? 'Home to' : 'Away at'} ${d.opp}`, played(d) ? `${d.pts} points · ${d.mins} minutes` : 'Did not play']);
+  };
+  svg.on('pointermove', show).on('click', show).on('pointerleave', () => { tip.hidden = true; });
+});
+
+dash.draw('cc-rows', (tb) => { const g = dash.data('chance_check'); rowsInto(tb, g, 4, ok('chance_check').sort((a, b) => a.key - b.key), (r) => [r.what, r.chance_given, String(r.cases), Math.round(r.happened_pct) + '%'], (r) => r.key, none); });
+dash.draw('ns-rows', (tb) => { const g = dash.data('next_steps'), pc = (v) => (v == null ? '–' : Math.round(v) + '%'); rowsInto(tb, g, 6, ok('next_steps').sort((a, b) => a.order - b.order), (r) => [r.group, String(r.player_weeks), r.next_week, pc(r.buy_next_week), pc(r.buy_within_3), pc(r.sell_within_3)], (r) => r.order, none); });
+dash.draw('sp-rows', (tb) => { const g = dash.data('splits'); rowsInto(tb, g, 4, ok('splits').sort((a, b) => a.key - b.key), (r) => [r.case, String(r.player_weeks), f1(r.points_next_game), r.from], (r) => r.key, none); });
+document.querySelectorAll('#f-bview').forEach((el) => el.addEventListener('change', () => { S.bview = el.value; dash.draw('boxes'); }));
+dash.draw('gt-rows', (tb) => { const g = dash.data('ladder_test'); rowsInto(tb, g, 6, ok('ladder_test').sort((a, b) => a.order - b.order), (r) => [r.group, String(r.players), String(r.player_weeks), f1(r.points_next_game), f1(r.points_next_3), f1(r.this_season)], (r) => r.order, none); });
+dash.draw('rc-rows', (tb) => { const g = dash.data('record'); rowsInto(tb, g, 9, ok('record').sort((a, b) => a.gw - b.gw), (r) => [String(r.gw), r.kind, f1(r.must), f1(r.buy), f1(r.trending), f1(r.watch), f1(r.hold), f1(r.sell), f1(r.n)], (r) => r.gw, (r) => r.kind !== 'Replayed'); });
+for (const [name, field] of [['as-res', 'results_through'], ['as-date', 'pulled']]) {
+  dash.draw(name, (el) => {
+    const g = dash.data('players');
+    el.classList.toggle('dash-skeleton', g.status === 'loading');
+    const r = g.status === 'ok' && g.data[0];
+    if (!r) { el.textContent = '—'; return; }
+    el.setAttribute('data-source', 'players'); el.setAttribute('data-field', field); el.setAttribute('data-where', 'id=' + r.id);
+    el.textContent = r[field];
+  });
+}
+
+document.querySelectorAll('#f-team').forEach((el) => el.addEventListener('change', () => { S.team = el.value; S.sel = null; redraw(); }));
+document.querySelectorAll('#f-pos').forEach((el) => el.addEventListener('change', () => { S.pos = el.value; S.sel = null; redraw(); }));
+document.querySelectorAll('#f-grp').forEach((el) => el.addEventListener('change', () => { S.grp = el.value; S.sel = null; redraw(); }));
+</script>

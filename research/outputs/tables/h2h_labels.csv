@@ -1,0 +1,379 @@
+rules,season,label,horizon,kind,n,players,mean,lo,hi
+v1,2024-25,Buy,1,raw,308,126,3.5390,3.0933,4.0000
+v1,2024-25,Hold,1,raw,81,56,4.2099,3.1107,5.1839
+v1,2024-25,Must have,1,raw,139,49,5.0504,3.7549,6.3372
+v1,2024-25,N,1,raw,9794,543,1.8879,1.7938,1.9847
+v1,2024-25,Sell,1,raw,188,135,3.0691,2.5814,3.5464
+v1,2024-25,Trending,1,raw,73,57,4.3699,3.4284,5.3433
+v1,2024-25,Watch,1,raw,733,241,3.1733,2.9251,3.4565
+v1,2024-25,Buy,1,band,308,126,0.9585,0.5304,1.3907
+v1,2024-25,Hold,1,band,81,56,1.3196,0.3367,2.1991
+v1,2024-25,Must have,1,band,139,49,1.9005,0.7172,3.1564
+v1,2024-25,N,1,band,9794,543,-0.1374,-0.2302,-0.0442
+v1,2024-25,Sell,1,band,188,135,0.3921,-0.0506,0.8357
+v1,2024-25,Trending,1,band,73,57,1.6750,0.7717,2.6486
+v1,2024-25,Watch,1,band,733,241,0.7090,0.4553,0.9871
+v1,2024-25,Buy,3,raw,298,124,10.4396,9.2813,11.6365
+v1,2024-25,Hold,3,raw,78,54,10.1026,8.1183,12.1122
+v1,2024-25,Must have,3,raw,130,49,14.5692,11.1291,18.2428
+v1,2024-25,N,3,raw,9188,540,5.4805,5.1933,5.7480
+v1,2024-25,Sell,3,raw,173,128,9.1156,8.2086,9.9469
+v1,2024-25,Trending,3,raw,68,54,11.5441,10.2198,12.9883
+v1,2024-25,Watch,3,raw,691,232,9.2171,8.6241,9.8083
+v1,2024-25,Buy,3,band,298,124,2.9037,1.8257,3.9406
+v1,2024-25,Hold,3,band,78,54,1.6755,-0.1124,3.4048
+v1,2024-25,Must have,3,band,130,49,5.3649,2.0918,8.9803
+v1,2024-25,N,3,band,9188,540,-0.3857,-0.6362,-0.1409
+v1,2024-25,Sell,3,band,173,128,1.4009,0.5796,2.1529
+v1,2024-25,Trending,3,band,68,54,3.7516,2.4096,5.1400
+v1,2024-25,Watch,3,band,691,232,2.1582,1.5542,2.7991
+v1,2024-25,Buy,5,raw,277,115,17.5993,15.4219,20.0221
+v1,2024-25,Hold,5,raw,75,52,16.5733,13.8823,19.6273
+v1,2024-25,Must have,5,raw,123,47,23.5691,17.7718,29.7314
+v1,2024-25,N,5,raw,8643,536,9.0653,8.5716,9.5345
+v1,2024-25,Sell,5,raw,165,126,15.2788,13.9752,16.5444
+v1,2024-25,Trending,5,raw,65,53,17.6769,15.6615,19.6795
+v1,2024-25,Watch,5,raw,662,230,15.1042,14.1024,16.0802
+v1,2024-25,Buy,5,band,277,115,5.0148,2.9389,7.2802
+v1,2024-25,Hold,5,band,75,52,2.6905,0.2264,5.3321
+v1,2024-25,Must have,5,band,123,47,8.3191,2.9082,14.4271
+v1,2024-25,N,5,band,8643,536,-0.6224,-1.0858,-0.1721
+v1,2024-25,Sell,5,band,165,126,2.5458,1.3210,3.7079
+v1,2024-25,Trending,5,band,65,53,4.6610,2.7620,6.6090
+v1,2024-25,Watch,5,band,662,230,3.4326,2.3896,4.4507
+v1,2025-26,Buy,1,raw,366,149,3.6011,3.2231,3.9895
+v1,2025-26,Hold,1,raw,120,79,3.8250,3.1712,4.3985
+v1,2025-26,Must have,1,raw,148,45,4.7635,3.9042,5.4212
+v1,2025-26,N,1,raw,9277,520,2.1441,2.0433,2.2405
+v1,2025-26,Sell,1,raw,214,154,3.1308,2.6862,3.6030
+v1,2025-26,Trending,1,raw,72,60,4.4722,3.5759,5.4920
+v1,2025-26,Watch,1,raw,961,292,3.2685,3.0760,3.4649
+v1,2025-26,Buy,1,band,366,149,0.9395,0.5882,1.2927
+v1,2025-26,Hold,1,band,120,79,1.0912,0.4424,1.6771
+v1,2025-26,Must have,1,band,148,45,1.4672,0.5680,2.1705
+v1,2025-26,N,1,band,9277,520,-0.1628,-0.2558,-0.0747
+v1,2025-26,Sell,1,band,214,154,0.4146,-0.0325,0.9149
+v1,2025-26,Trending,1,band,72,60,1.5722,0.7029,2.6020
+v1,2025-26,Watch,1,band,961,292,0.7053,0.5125,0.8963
+v1,2025-26,Buy,3,raw,352,142,10.4517,9.5509,11.3584
+v1,2025-26,Hold,3,raw,107,73,10.0654,8.6501,11.4446
+v1,2025-26,Must have,3,raw,142,44,12.7535,10.5552,14.3836
+v1,2025-26,N,3,raw,8725,514,6.2720,5.9711,6.5676
+v1,2025-26,Sell,3,raw,202,147,9.1634,8.2562,9.9797
+v1,2025-26,Trending,3,raw,69,58,12.5072,10.9289,14.0734
+v1,2025-26,Watch,3,raw,913,288,9.5597,9.0095,10.0564
+v1,2025-26,Buy,3,band,352,142,2.7392,1.8221,3.6488
+v1,2025-26,Hold,3,band,107,73,2.1449,0.7568,3.4076
+v1,2025-26,Must have,3,band,142,44,3.2490,1.1022,4.9516
+v1,2025-26,N,3,band,8725,514,-0.4469,-0.7265,-0.1569
+v1,2025-26,Sell,3,band,202,147,1.2264,0.3554,2.0421
+v1,2025-26,Trending,3,band,69,58,4.0078,2.3939,5.5717
+v1,2025-26,Watch,3,band,913,288,2.1030,1.5717,2.6143
+v1,2025-26,Buy,5,raw,338,139,16.6124,15.1876,17.9275
+v1,2025-26,Hold,5,raw,100,71,17.4400,15.1052,19.5414
+v1,2025-26,Must have,5,raw,135,44,20.5556,17.5857,22.9337
+v1,2025-26,N,5,raw,8296,510,10.3017,9.8266,10.8024
+v1,2025-26,Sell,5,raw,191,142,15.2147,13.9070,16.4381
+v1,2025-26,Trending,5,raw,66,56,19.6818,17.4413,21.8646
+v1,2025-26,Watch,5,raw,865,281,15.3827,14.5872,16.1719
+v1,2025-26,Buy,5,band,338,139,3.9586,2.5639,5.2779
+v1,2025-26,Hold,5,band,100,71,4.5217,2.5888,6.2994
+v1,2025-26,Must have,5,band,135,44,4.9053,1.9788,7.2402
+v1,2025-26,N,5,band,8296,510,-0.6849,-1.1493,-0.2302
+v1,2025-26,Sell,5,band,191,142,2.2745,1.0697,3.4905
+v1,2025-26,Trending,5,band,66,56,5.8325,3.5632,8.1277
+v1,2025-26,Watch,5,band,865,281,3.1822,2.4041,3.9287
+v1,2026-27,Buy,1,raw,87,45,4.2874,3.6000,4.9091
+v1,2026-27,Hold,1,raw,29,24,3.3793,2.3810,4.4139
+v1,2026-27,Must have,1,raw,38,21,4.3421,3.0000,5.4828
+v1,2026-27,N,1,raw,1890,422,2.0127,1.8629,2.1720
+v1,2026-27,Sell,1,raw,46,46,3.2391,2.3255,4.2452
+v1,2026-27,Trending,1,raw,13,12,5.0769,3.2000,7.2500
+v1,2026-27,Watch,1,raw,188,123,3.2979,2.8849,3.7537
+v1,2026-27,Buy,1,band,87,45,1.7779,1.1482,2.3357
+v1,2026-27,Hold,1,band,29,24,0.9718,-0.1016,2.0178
+v1,2026-27,Must have,1,band,38,21,1.5342,0.2451,2.6541
+v1,2026-27,N,1,band,1890,422,-0.2400,-0.4032,-0.0788
+v1,2026-27,Sell,1,band,46,46,0.7630,-0.1464,1.7249
+v1,2026-27,Trending,1,band,13,12,2.4035,0.4486,4.6794
+v1,2026-27,Watch,1,band,188,123,0.8539,0.4124,1.3282
+v1,2026-27,Buy,3,raw,63,38,11.8571,9.9571,13.5325
+v1,2026-27,Hold,3,raw,18,15,9.1667,6.1997,11.8891
+v1,2026-27,Must have,3,raw,15,12,13.8000,9.6998,17.1771
+v1,2026-27,N,3,raw,1269,401,5.9338,5.4715,6.4471
+v1,2026-27,Sell,3,raw,39,39,8.3077,6.4997,10.2648
+v1,2026-27,Trending,3,raw,11,11,16.3636,12.2483,21.7161
+v1,2026-27,Watch,3,raw,128,92,9.9375,8.6877,11.1911
+v1,2026-27,Buy,3,band,63,38,4.5131,2.6414,6.2106
+v1,2026-27,Hold,3,band,18,15,2.1170,-0.5010,4.4116
+v1,2026-27,Must have,3,band,15,12,5.2991,1.2457,8.5968
+v1,2026-27,N,3,band,1269,401,-0.6770,-1.1779,-0.1639
+v1,2026-27,Sell,3,band,39,39,0.9893,-0.7965,3.0353
+v1,2026-27,Trending,3,band,11,11,8.7111,4.2943,14.5845
+v1,2026-27,Watch,3,band,128,92,2.7595,1.4678,4.1414
+v1,2026-27,Buy,5,raw,26,22,15.9615,12.0601,19.8753
+v1,2026-27,Hold,5,raw,13,11,17.0000,11.9086,22.6683
+v1,2026-27,Must have,5,raw,9,8,16.5556,8.1357,22.8750
+v1,2026-27,N,5,raw,634,358,9.9132,8.9981,10.8637
+v1,2026-27,Sell,5,raw,22,22,15.2727,11.3681,19.4630
+v1,2026-27,Trending,5,raw,6,6,25.6667,17.7500,32.4129
+v1,2026-27,Watch,5,raw,68,56,15.7059,12.9082,18.4813
+v1,2026-27,Buy,5,band,26,22,3.5967,-0.1848,7.5878
+v1,2026-27,Hold,5,band,13,11,5.2028,0.4150,10.0655
+v1,2026-27,Must have,5,band,9,8,2.2893,-6.2889,8.4828
+v1,2026-27,N,5,band,633,357,-0.8958,-1.7872,-0.0279
+v1,2026-27,Sell,5,band,21,21,2.1303,-1.9497,6.3839
+v1,2026-27,Trending,5,band,6,6,12.5866,4.8353,20.9957
+v1,2026-27,Watch,5,band,68,56,4.0452,1.1668,6.9224
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Buy,1,raw,380,142,3.5316,3.1566,3.9285
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Hold,1,raw,106,73,4.1509,3.2809,4.9909
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Must have,1,raw,167,51,5.0719,3.9739,6.2461
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,N,1,raw,9747,543,1.8803,1.7865,1.9769
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Sell,1,raw,227,152,3.1189,2.6683,3.5537
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Trending,1,raw,35,31,3.4286,2.2973,4.6300
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Watch,1,raw,654,241,3.1514,2.8883,3.4494
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Buy,1,band,380,142,1.0093,0.6467,1.3759
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Hold,1,band,106,73,1.4184,0.6096,2.1779
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Must have,1,band,167,51,1.9147,0.8637,3.0388
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,N,1,band,9747,543,-0.1432,-0.2357,-0.0523
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Sell,1,band,227,152,0.4883,0.0846,0.9030
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Trending,1,band,35,31,0.6445,-0.4944,1.7968
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Watch,1,band,654,241,0.6811,0.4245,0.9656
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Buy,3,raw,367,140,10.2371,9.2310,11.2033
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Hold,3,raw,101,70,10.2079,8.5535,11.8663
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Must have,3,raw,157,51,14.6815,11.6524,17.8516
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,N,3,raw,9142,540,5.4671,5.1806,5.7356
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Sell,3,raw,212,145,8.8585,8.0801,9.5766
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Trending,3,raw,32,30,9.4375,7.5888,11.3113
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Watch,3,raw,615,232,9.1480,8.5590,9.7122
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Buy,3,band,367,140,2.8973,1.9538,3.7820
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Hold,3,band,101,70,2.2247,0.6168,3.7245
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Must have,3,band,157,51,5.4930,2.7124,8.5570
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,N,3,band,9142,540,-0.3937,-0.6441,-0.1508
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Sell,3,band,212,145,1.2885,0.5699,1.9816
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Trending,3,band,32,30,1.4933,-0.4342,3.4622
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Watch,3,band,615,232,2.0590,1.4724,2.6454
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Buy,5,raw,340,130,17.1500,15.2312,19.1896
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Hold,5,raw,98,68,16.4082,13.9867,18.8534
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Must have,5,raw,149,49,23.0403,18.3089,28.5655
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,N,5,raw,8598,536,9.0399,8.5482,9.5087
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Sell,5,raw,203,142,15.0394,13.8307,16.2031
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Trending,5,raw,32,30,16.1875,13.0609,19.2605
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Watch,5,raw,590,230,15.0322,14.0097,16.0207
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Buy,5,band,340,130,4.9021,3.1919,6.7394
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Hold,5,band,98,68,3.2663,0.9155,5.5993
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Must have,5,band,149,49,7.8295,3.2503,13.1595
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,N,5,band,8598,536,-0.6383,-1.1045,-0.1829
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Sell,5,band,203,142,2.5406,1.3176,3.7313
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Trending,5,band,32,30,2.9880,-0.1638,6.1477
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,Watch,5,band,590,230,3.3110,2.3337,4.3204
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Buy,1,raw,489,184,3.5624,3.2294,3.8752
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Hold,1,raw,155,96,3.7871,3.1811,4.3489
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Must have,1,raw,183,53,4.7486,3.9597,5.3879
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,N,1,raw,9183,520,2.1321,2.0326,2.2252
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Sell,1,raw,289,190,3.1522,2.7509,3.5381
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Trending,1,raw,34,30,4.1765,3.2666,5.1667
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Watch,1,raw,825,292,3.2436,3.0425,3.4620
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Buy,1,band,489,184,0.9398,0.6292,1.2311
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Hold,1,band,155,96,1.0693,0.4597,1.6254
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Must have,1,band,183,53,1.4511,0.6537,2.1024
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,N,1,band,9183,520,-0.1719,-0.2619,-0.0825
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Sell,1,band,289,190,0.4699,0.0745,0.8769
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Trending,1,band,34,30,1.3380,0.4492,2.2712
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Watch,1,band,825,292,0.6887,0.4815,0.9019
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Buy,3,raw,472,179,10.2500,9.4611,11.0261
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Hold,3,raw,142,90,10.3873,9.1999,11.5659
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Must have,3,raw,176,53,13.1648,11.4282,14.5934
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,N,3,raw,8635,514,6.2356,5.9356,6.5346
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Sell,3,raw,274,183,9.1679,8.3472,9.9293
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Trending,3,raw,32,28,11.2500,8.9047,13.6775
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Watch,3,raw,779,288,9.4814,8.9255,9.9880
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Buy,3,band,472,179,2.6415,1.8169,3.3699
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Hold,3,band,142,90,2.4767,1.3086,3.5903
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Must have,3,band,176,53,3.6051,1.8704,5.0651
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,N,3,band,8635,514,-0.4736,-0.7509,-0.1874
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Sell,3,band,274,183,1.3092,0.5026,2.0618
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Trending,3,band,32,28,2.8831,0.5995,5.2350
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Watch,3,band,779,288,2.0610,1.5284,2.5737
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Buy,5,raw,452,173,16.2301,14.8884,17.3846
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Hold,5,raw,135,88,17.4370,15.7573,19.1232
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Must have,5,raw,167,52,21.0000,18.2550,23.0991
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,N,5,raw,8211,510,10.2514,9.7813,10.7562
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Sell,5,raw,258,179,15.0426,13.8670,16.1089
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Trending,5,raw,30,26,17.8333,14.9991,20.8966
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Watch,5,raw,738,281,15.3401,14.5371,16.1412
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Buy,5,band,452,173,3.7475,2.5070,4.9389
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Hold,5,band,135,88,4.5435,2.8984,5.9954
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Must have,5,band,167,52,5.3044,2.6506,7.4402
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,N,5,band,8211,510,-0.7186,-1.1868,-0.2676
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Sell,5,band,258,179,2.1925,1.0915,3.2276
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Trending,5,band,30,26,4.1061,1.3951,7.1092
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,Watch,5,band,738,281,3.1985,2.4003,3.9485
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Buy,1,raw,113,58,4.1327,3.5175,4.7660
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Hold,1,raw,37,30,3.6216,2.6548,4.5368
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Must have,1,raw,47,25,4.0638,2.9012,5.1154
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,N,1,raw,1876,419,2.0027,1.8493,2.1629
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Sell,1,raw,55,55,3.1273,2.2972,4.0446
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Trending,1,raw,2,2,5.0000,2.0000,8.0000
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Watch,1,raw,161,116,3.3789,2.9374,3.8774
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Buy,1,band,113,58,1.6306,1.0530,2.2471
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Hold,1,band,37,30,1.1471,0.1834,2.0639
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Must have,1,band,47,25,1.2294,0.0856,2.2218
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,N,1,band,1876,419,-0.2484,-0.4138,-0.0880
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Sell,1,band,55,55,0.6550,-0.1866,1.5535
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Trending,1,band,2,2,2.2409,-0.8387,5.3205
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Watch,1,band,161,116,0.9655,0.5012,1.5011
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Buy,3,raw,82,47,12.2439,10.5237,13.8669
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Hold,3,raw,24,20,10.5833,8.1810,13.0970
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Must have,3,raw,21,16,11.9048,7.9990,15.4194
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,N,3,raw,1259,398,5.8975,5.4319,6.4179
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Sell,3,raw,46,46,8.1522,6.5000,9.9143
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Trending,3,raw,2,2,12.5000,10.0000,15.0000
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Watch,3,raw,109,85,10.0183,8.5997,11.3864
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Buy,3,band,82,47,4.8927,3.2126,6.5478
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Hold,3,band,24,20,3.2882,0.8084,5.9169
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Must have,3,band,21,16,3.3713,-0.5326,6.9053
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,N,3,band,1259,398,-0.7086,-1.2053,-0.1914
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Sell,3,band,46,46,0.8181,-0.8336,2.7677
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Trending,3,band,2,2,4.1762,1.5568,6.7955
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Watch,3,band,109,85,2.9883,1.5017,4.4706
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Buy,5,raw,41,36,17.4878,14.0443,20.8024
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Hold,5,raw,16,15,19.0000,15.0000,23.2500
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Must have,5,raw,12,10,13.4167,6.3318,20.7500
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,N,5,raw,630,354,9.8460,8.9386,10.8051
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Sell,5,raw,24,24,14.9167,11.3496,18.7731
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Trending,5,raw,1,1,23.0000,23.0000,23.0000
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Watch,5,raw,54,48,15.9630,13.0938,18.9306
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Buy,5,band,41,36,5.1085,2.1080,8.3098
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Hold,5,band,16,15,6.4767,2.0927,10.6501
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Must have,5,band,12,10,-0.7310,-7.9880,6.2527
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,N,5,band,629,353,-0.9533,-1.8648,-0.0552
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Sell,5,band,23,23,1.8620,-2.0904,5.6169
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Trending,5,band,1,1,9.8300,9.8300,9.8300
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,Watch,5,band,54,48,4.6808,1.5924,7.8784
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Buy,1,raw,297,126,3.5522,3.1241,3.9892
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Hold,1,raw,91,60,4.0000,3.1415,4.7981
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Must have,1,raw,137,48,5.0292,3.7142,6.3220
+option: no hysteresis (Buy only while the Buy test holds),2024-25,N,1,raw,9794,543,1.8879,1.7938,1.9847
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Sell,1,raw,189,135,3.1481,2.6754,3.6225
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Trending,1,raw,73,57,4.3699,3.4284,5.3433
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Watch,1,raw,735,241,3.1741,2.9253,3.4566
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Buy,1,band,297,126,0.9816,0.5787,1.3875
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Hold,1,band,91,60,1.1341,0.3055,1.9187
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Must have,1,band,137,48,1.8744,0.6630,3.1725
+option: no hysteresis (Buy only while the Buy test holds),2024-25,N,1,band,9794,543,-0.1374,-0.2302,-0.0442
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Sell,1,band,189,135,0.4653,0.0384,0.9080
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Trending,1,band,73,57,1.6750,0.7717,2.6486
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Watch,1,band,735,241,0.7078,0.4548,0.9870
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Buy,3,raw,287,124,10.3693,9.2630,11.4202
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Hold,3,raw,88,58,10.2386,8.4738,12.1266
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Must have,3,raw,128,48,14.5469,11.0481,18.3419
+option: no hysteresis (Buy only while the Buy test holds),2024-25,N,3,raw,9188,540,5.4805,5.1933,5.7480
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Sell,3,raw,174,128,9.2069,8.2775,10.0538
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Trending,3,raw,68,54,11.5441,10.2198,12.9883
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Watch,3,raw,693,232,9.2323,8.6264,9.8191
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Buy,3,band,287,124,2.8631,1.8423,3.8158
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Hold,3,band,88,58,1.8868,0.1976,3.5591
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Must have,3,band,128,48,5.3144,2.0129,8.8799
+option: no hysteresis (Buy only while the Buy test holds),2024-25,N,3,band,9188,540,-0.3857,-0.6362,-0.1409
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Sell,3,band,174,128,1.4803,0.6375,2.2720
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Trending,3,band,68,54,3.7516,2.4096,5.1400
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Watch,3,band,693,232,2.1666,1.5582,2.8118
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Buy,5,raw,266,115,17.4549,15.3911,19.7506
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Hold,5,raw,86,56,17.0233,14.4635,19.6256
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Must have,5,raw,121,46,23.5372,17.7421,29.7826
+option: no hysteresis (Buy only while the Buy test holds),2024-25,N,5,raw,8643,536,9.0653,8.5716,9.5345
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Sell,5,raw,166,126,15.4036,14.1077,16.7385
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Trending,5,raw,65,53,17.6769,15.6615,19.6795
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Watch,5,raw,663,230,15.1207,14.1210,16.0967
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Buy,5,band,266,115,4.9103,2.9526,6.9800
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Hold,5,band,86,56,3.2883,0.9224,5.5845
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Must have,5,band,121,46,8.2287,2.5823,14.4688
+option: no hysteresis (Buy only while the Buy test holds),2024-25,N,5,band,8643,536,-0.6224,-1.0858,-0.1721
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Sell,5,band,166,126,2.6477,1.3965,3.8913
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Trending,5,band,65,53,4.6610,2.7620,6.6090
+option: no hysteresis (Buy only while the Buy test holds),2024-25,Watch,5,band,663,230,3.4426,2.4004,4.4569
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Buy,1,raw,357,149,3.5798,3.2177,3.9538
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Hold,1,raw,131,85,3.9084,3.2520,4.4588
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Must have,1,raw,141,45,4.7447,3.8749,5.4183
+option: no hysteresis (Buy only while the Buy test holds),2025-26,N,1,raw,9278,520,2.1439,2.0429,2.2400
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Sell,1,raw,215,155,3.1860,2.7341,3.6590
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Trending,1,raw,72,60,4.4722,3.5759,5.4920
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Watch,1,raw,964,292,3.2666,3.0748,3.4629
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Buy,1,band,357,149,0.9278,0.5876,1.2811
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Hold,1,band,131,85,1.1199,0.4779,1.7116
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Must have,1,band,141,45,1.4411,0.5265,2.1423
+option: no hysteresis (Buy only while the Buy test holds),2025-26,N,1,band,9278,520,-0.1630,-0.2560,-0.0750
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Sell,1,band,215,155,0.4703,0.0189,0.9663
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Trending,1,band,72,60,1.5722,0.7029,2.6020
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Watch,1,band,964,292,0.7041,0.5106,0.8931
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Buy,3,raw,343,142,10.3586,9.4845,11.2323
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Hold,3,raw,119,79,10.5042,8.8403,12.1070
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Must have,3,raw,135,44,12.6667,10.4819,14.2673
+option: no hysteresis (Buy only while the Buy test holds),2025-26,N,3,raw,8726,514,6.2738,5.9726,6.5710
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Sell,3,raw,203,148,9.1576,8.2635,9.9799
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Trending,3,raw,69,58,12.5072,10.9289,14.0734
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Watch,3,raw,915,288,9.5650,9.0177,10.0610
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Buy,3,band,343,142,2.6863,1.7882,3.5793
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Hold,3,band,119,79,2.3971,0.9502,3.8785
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Must have,3,band,135,44,3.1328,0.9995,4.7969
+option: no hysteresis (Buy only while the Buy test holds),2025-26,N,3,band,8726,514,-0.4452,-0.7248,-0.1550
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Sell,3,band,203,148,1.2355,0.3328,2.0770
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Trending,3,band,69,58,4.0078,2.3939,5.5717
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Watch,3,band,915,288,2.1076,1.5780,2.6178
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Buy,5,raw,329,139,16.4255,15.0131,17.6603
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Hold,5,raw,111,77,17.6937,15.5668,19.8146
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Must have,5,raw,129,44,20.6202,17.6115,23.0464
+option: no hysteresis (Buy only while the Buy test holds),2025-26,N,5,raw,8297,510,10.3034,9.8284,10.8039
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Sell,5,raw,192,143,15.2760,13.9468,16.4857
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Trending,5,raw,66,56,19.6818,17.4413,21.8646
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Watch,5,raw,867,281,15.4106,14.6424,16.2233
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Buy,5,band,329,139,3.8345,2.4432,5.1226
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Hold,5,band,111,77,4.4467,2.6205,6.2899
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Must have,5,band,129,44,4.9536,1.9867,7.3211
+option: no hysteresis (Buy only while the Buy test holds),2025-26,N,5,band,8297,510,-0.6835,-1.1456,-0.2269
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Sell,5,band,192,143,2.3624,1.1593,3.5584
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Trending,5,band,66,56,5.8325,3.5632,8.1277
+option: no hysteresis (Buy only while the Buy test holds),2025-26,Watch,5,band,867,281,3.2077,2.4327,3.9547
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Buy,1,raw,81,45,4.1358,3.4924,4.7408
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Hold,1,raw,35,26,3.8857,2.7217,4.8920
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Must have,1,raw,38,21,4.3421,3.0000,5.4828
+option: no hysteresis (Buy only while the Buy test holds),2026-27,N,1,raw,1890,422,2.0127,1.8629,2.1720
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Sell,1,raw,46,46,3.2391,2.3255,4.2452
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Trending,1,raw,13,12,5.0769,3.2000,7.2500
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Watch,1,raw,188,123,3.2979,2.8849,3.7537
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Buy,1,band,81,45,1.6754,1.0554,2.2443
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Hold,1,band,35,26,1.3472,0.2104,2.2817
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Must have,1,band,38,21,1.5342,0.2451,2.6541
+option: no hysteresis (Buy only while the Buy test holds),2026-27,N,1,band,1890,422,-0.2400,-0.4032,-0.0788
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Sell,1,band,46,46,0.7630,-0.1464,1.7249
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Trending,1,band,13,12,2.4035,0.4486,4.6794
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Watch,1,band,188,123,0.8539,0.4124,1.3282
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Buy,3,raw,59,38,11.4915,9.7547,13.0862
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Hold,3,raw,22,17,10.6364,7.4611,13.4008
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Must have,3,raw,15,12,13.8000,9.6998,17.1771
+option: no hysteresis (Buy only while the Buy test holds),2026-27,N,3,raw,1269,401,5.9338,5.4715,6.4471
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Sell,3,raw,39,39,8.3077,6.4997,10.2648
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Trending,3,raw,11,11,16.3636,12.2483,21.7161
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Watch,3,raw,128,92,9.9375,8.6877,11.1911
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Buy,3,band,59,38,4.2139,2.5095,5.8505
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Hold,3,band,22,17,3.3552,0.4198,5.8833
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Must have,3,band,15,12,5.2991,1.2457,8.5968
+option: no hysteresis (Buy only while the Buy test holds),2026-27,N,3,band,1269,401,-0.6770,-1.1779,-0.1639
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Sell,3,band,39,39,0.9893,-0.7965,3.0353
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Trending,3,band,11,11,8.7111,4.2943,14.5845
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Watch,3,band,128,92,2.7595,1.4678,4.1414
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Buy,5,raw,25,22,15.8000,11.8333,19.8752
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Hold,5,raw,14,12,17.2143,12.3538,22.2742
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Must have,5,raw,9,8,16.5556,8.1357,22.8750
+option: no hysteresis (Buy only while the Buy test holds),2026-27,N,5,raw,634,358,9.9132,8.9981,10.8637
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Sell,5,raw,22,22,15.2727,11.3681,19.4630
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Trending,5,raw,6,6,25.6667,17.7500,32.4129
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Watch,5,raw,68,56,15.7059,12.9082,18.4813
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Buy,5,band,25,22,3.4066,-0.3044,7.5193
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Hold,5,band,14,12,5.4276,0.8786,9.9388
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Must have,5,band,9,8,2.2893,-6.2889,8.4828
+option: no hysteresis (Buy only while the Buy test holds),2026-27,N,5,band,633,357,-0.8958,-1.7872,-0.0279
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Sell,5,band,21,21,2.1303,-1.9497,6.3839
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Trending,5,band,6,6,12.5866,4.8353,20.9957
+option: no hysteresis (Buy only while the Buy test holds),2026-27,Watch,5,band,68,56,4.0452,1.1668,6.9224

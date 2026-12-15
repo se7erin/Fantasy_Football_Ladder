@@ -1,0 +1,42 @@
+{
+ "title": "Rules v5: success rule for the one evaluation on the fresh holdout seasons 2022-23 and 2023-24",
+ "decision_record": {
+  "coordinator_decision_verbatim": "Decision, and I own it: the Must-have guardrail as I wrote it (interval above −1.0 on two five-player lists) cannot be passed by any rule set at this sample size — you warned me of exactly this in the v3 round and I carried it forward. It is a mis-specified test, not evidence against v5, whose point estimate is +0.40 in v5's favour while every primary endpoint and every other guardrail passed pooled and in both directions. The development gate exists only to avoid wasting the clean seasons on a model that is not ready; v5 is ready.",
+  "what_changed": "the Must-have guardrail was changed AFTER the development gate (where it failed: pooled +0.40, interval [-2.08, +2.60]) and BEFORE any fresh-season number existed: from \"interval above -1.0\" to \"pooled point estimate >= -1.0, interval reported\". Nothing else in v5 or in the success rule changed; v5 is frozen exactly as gated, with its card refitted on both development seasons as planned"
+ },
+ "rule_sets": {
+  "v1": "the app's rules (server/ladder.py); '-' = N with 0-1 boxes",
+  "v5": "outputs/proposal_v5.json = ladderlab/v5rules.py (sha256 of both recorded at the freeze); fitted on 2024-25 + 2025-26"
+ },
+ "data": "fresh holdouts 2022-23 and 2023-24 (vaastav commit 7ca01d3821a68ced454cd1f2195be40ed697629b), pooled for the verdict, each season reported.  LIMITATION: 2022-23 has no expected stats or starts before gameweek 16 (starts proxied by 60+ minutes where missing), so its decision rows start at gameweek 18 and its evaluation rows at gameweek 21; 2023-24 is evaluated from gameweek 6.  Rows de-duplicated on (element, fixture)",
+ "outcome": "raw points in gameweeks g+1..g+3 (double gameweeks both matches, blanks 0)",
+ "actionable_rows": "players with 2+ starts in the previous three gameweeks",
+ "intervals": "two-way pigeonhole bootstrap over player-seasons and season-gameweeks, percentile 95%, B = 1000 (rank correlations B = 500), seed 20261130, shared weights (paired); replacement gaps clustered by gameweek as well as player",
+ "primary_all_required": {
+  "P1": "among actionable rows, Spearman(v5 level, next 3) minus Spearman(v1 three-week box sum, next 3): pooled interval above 0; and v5 level minus each of the trivial comparators (season points per gameweek, minutes a gameweek over the last 3, price): pooled interval above -0.03 (a tie is acceptable and is reported as a tie)",
+  "P2": "each gameweek both Buy + Must-have lists cut to the smaller size, each ranked by its own key (v1: three-week box sum; v5: level; ties by points a game, then id): v5 minus v1 mean next 3, pooled interval above 0",
+  "P3": "decile calibration slope of realised on expected next 3 (pooled, all evaluation rows) between 0.8 and 1.2; and among actionable rows, mean absolute error of the level minus that of the position x price-band baseline (mean next 3 of regular starters of the same position and price band on the development seasons): pooled interval below 0"
+ },
+ "guardrails_all_required": {
+  "list_sizes": "per fresh season, per gameweek on average: Must have 3-7, Buy + Must have 10-20, Trending 0.3-4",
+  "churn": "weekly label churn of v5 minus 1.25 x that of v1: pooled interval below 0",
+  "must_have": "pooled POINT ESTIMATE of (v5 Must-have mean next 3 minus v1 Must-have mean next 3) >= -1.0; the two-way clustered 95% interval is reported beside it.  This guardrail cannot establish non-inferiority, only rule out a visible deficit",
+  "sell_lag": "mean gameweeks from the run's last Buy/Must-have week to the first Sell, v5 minus v1: pooled interval below +1.0",
+  "sell_gap": "among players labelled Buy, Must have or Hold in the previous 3 gameweeks: realized replacement gap (mean next 3 of the rule set's own Buy/Must-have players of the same position that gameweek costing <= his price + 0.5m, himself excluded, minus his own next 3) of Sell rows minus that of Buy/Must-have/Hold rows: pooled interval above 0"
+ },
+ "secondary_reported_not_judged": [
+  "single monotone-trend test across the ladder (Spearman of ladder order with next 3, v5 vs v1)",
+  "Trending conversion and recall vs v1",
+  "Watch step-up (P(Trending or better within 3) Watch vs N)",
+  "per-position results (P1 per position, P2 per position)",
+  "value-adjusted versions (next 3 against regular starters of the same position and price)",
+  "per-label displayed probabilities (mean next 3, P(6+ in one of next 3), next-game P(6+), lift)",
+  "form indicator (does it add to the level?)",
+  "2026-27 gameweeks 1-12 (the user's season)"
+ ],
+ "success_rule": "v5 succeeds if and only if all three PRIMARY endpoints and all GUARDRAILS hold on the pooled fresh seasons (list sizes on each season).  Otherwise it fails and the failing items are reported; nothing is changed on the fresh seasons",
+ "development_gate": "leave-one-season-out on 2024-25 and 2025-26, pooled and per direction: every primary endpoint and every guardrail passed except the Must-have guardrail as then written (+0.40, interval [-2.08, +2.60]).  The gate was slightly optimistic: the Buy-list quotas and the Sell settings were chosen on the same pooled predictions",
+ "configurations_explored_on_development_data": "85 (v5) + 57 (v4) + 433 (v3) + about 300 (v2, round 2, not kept as code)",
+ "forward_test": "2026-27 from gameweek 13 on, when available, with the same rule and code",
+ "written_utc": "2026-11-30T01:21:15Z"
+}

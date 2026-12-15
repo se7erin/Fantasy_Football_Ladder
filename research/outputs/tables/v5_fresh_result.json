@@ -1,0 +1,337 @@
+{
+ "study": "frozen v5 vs v1, fresh seasons 2022-23 and 2023-24",
+ "seasons": [
+  "2022-23",
+  "2023-24"
+ ],
+ "adoption": {
+  "primary": {
+   "P1 vs v1: pooled interval > 0": true,
+   "P1 vs best trivial comparator: pooled interval > -0.03": true,
+   "P2 same-size Buy list: pooled interval > 0": false,
+   "P3 calibration slope 0.8-1.2 (pooled)": true,
+   "P3 MAE below the price-band baseline: pooled interval < 0": true
+  },
+  "guardrails": {
+   "list sizes on each fresh season": true,
+   "churn <= 1.25 x v1: pooled interval < 0": true,
+   "Must have: pooled point estimate >= -1.0 (interval reported; cannot establish non-inferiority)": true,
+   "Sell lag - v1: pooled interval < +1.0 week": true,
+   "Sell gap - kept in-form: pooled interval > 0": false
+  },
+  "success": false
+ },
+ "pooled": [
+  {
+   "id": "P2",
+   "kind": "primary",
+   "name": "same-size Buy + Must-have list, next 3, v5 minus v1",
+   "est": 0.92793,
+   "lo": -0.60874,
+   "hi": 2.51368
+  },
+  {
+   "id": "P1",
+   "kind": "primary",
+   "name": "rank among regular starters, v5 minus v1 three-week box sum",
+   "est": 0.12276,
+   "lo": 0.07962,
+   "hi": 0.15875
+  },
+  {
+   "id": "P1-season points per game",
+   "kind": "primary",
+   "name": "rank among starters, v5 minus season points per game",
+   "est": 0.04229,
+   "lo": 0.0127,
+   "hi": 0.07253
+  },
+  {
+   "id": "P1-minutes",
+   "kind": "primary",
+   "name": "rank among starters, v5 minus minutes",
+   "est": 0.15033,
+   "lo": 0.1017,
+   "hi": 0.20013
+  },
+  {
+   "id": "P1-price",
+   "kind": "primary",
+   "name": "rank among starters, v5 minus price",
+   "est": 0.10051,
+   "lo": 0.05986,
+   "hi": 0.14317
+  },
+  {
+   "id": "P3-slope",
+   "kind": "primary",
+   "name": "calibration slope",
+   "est": 0.97116,
+   "lo": 0.89469,
+   "hi": 1.04597
+  },
+  {
+   "id": "P3-MAE",
+   "kind": "primary",
+   "name": "MAE minus price-band baseline (starters)",
+   "est": -0.15372,
+   "lo": -0.23304,
+   "hi": -0.07602
+  },
+  {
+   "id": "churn",
+   "kind": "guardrail",
+   "name": "weekly label churn, v5 minus 1.25 x v1",
+   "est": -0.22849,
+   "lo": -0.24887,
+   "hi": -0.20679
+  },
+  {
+   "id": "must-have",
+   "kind": "guardrail",
+   "name": "Must have next 3, v5 minus v1",
+   "est": 1.33107,
+   "lo": -1.36022,
+   "hi": 4.12443
+  },
+  {
+   "id": "sell-lag",
+   "kind": "guardrail",
+   "name": "Sell lag minus v1 (gameweeks)",
+   "est": -0.04301,
+   "lo": -0.88238,
+   "hi": 0.92168
+  },
+  {
+   "id": "sell-gap",
+   "kind": "guardrail",
+   "name": "Sell gap minus kept in-form",
+   "est": 2.83327,
+   "lo": -0.26847,
+   "hi": 5.82376
+  },
+  {
+   "id": "list-sizes",
+   "kind": "guardrail",
+   "name": "Must have / Buy + Must have / Trending per week",
+   "value": {
+    "2022-23": {
+     "must": 5.0,
+     "buylist": 15.0,
+     "trending": 3.66667
+    },
+    "2023-24": {
+     "must": 5.0,
+     "buylist": 14.9,
+     "trending": 3.23333
+    }
+   }
+  }
+ ],
+ "per_season": {
+  "2022-23": [
+   {
+    "id": "P2",
+    "kind": "primary",
+    "name": "same-size Buy + Must-have list, next 3, v5 minus v1",
+    "est": 0.50476,
+    "lo": -1.79387,
+    "hi": 2.93543
+   },
+   {
+    "id": "P1",
+    "kind": "primary",
+    "name": "rank among regular starters, v5 minus v1 three-week box sum",
+    "est": 0.12887,
+    "lo": 0.06806,
+    "hi": 0.19308
+   },
+   {
+    "id": "P1-season points per game",
+    "kind": "primary",
+    "name": "rank among starters, v5 minus season points per game",
+    "est": 0.03177,
+    "lo": -0.01492,
+    "hi": 0.08281
+   },
+   {
+    "id": "P1-minutes",
+    "kind": "primary",
+    "name": "rank among starters, v5 minus minutes",
+    "est": 0.12009,
+    "lo": 0.05036,
+    "hi": 0.19281
+   },
+   {
+    "id": "P1-price",
+    "kind": "primary",
+    "name": "rank among starters, v5 minus price",
+    "est": 0.14022,
+    "lo": 0.07163,
+    "hi": 0.21619
+   },
+   {
+    "id": "P3-slope",
+    "kind": "primary",
+    "name": "calibration slope",
+    "est": 0.9633,
+    "lo": 0.84507,
+    "hi": 1.08134
+   },
+   {
+    "id": "P3-MAE",
+    "kind": "primary",
+    "name": "MAE minus price-band baseline (starters)",
+    "est": -0.15632,
+    "lo": -0.29484,
+    "hi": -0.01878
+   },
+   {
+    "id": "churn",
+    "kind": "guardrail",
+    "name": "weekly label churn, v5 minus 1.25 x v1",
+    "est": -0.21809,
+    "lo": -0.24937,
+    "hi": -0.18776
+   },
+   {
+    "id": "must-have",
+    "kind": "guardrail",
+    "name": "Must have next 3, v5 minus v1",
+    "est": 0.17237,
+    "lo": -4.61285,
+    "hi": 4.39407
+   },
+   {
+    "id": "sell-lag",
+    "kind": "guardrail",
+    "name": "Sell lag minus v1 (gameweeks)",
+    "est": -0.70968,
+    "lo": -2.0818,
+    "hi": 0.36226
+   },
+   {
+    "id": "sell-gap",
+    "kind": "guardrail",
+    "name": "Sell gap minus kept in-form",
+    "est": 2.06261,
+    "lo": -2.30119,
+    "hi": 6.58337
+   },
+   {
+    "id": "list-sizes",
+    "kind": "guardrail",
+    "name": "Must have / Buy + Must have / Trending per week",
+    "value": {
+     "2022-23": {
+      "must": 5.0,
+      "buylist": 15.0,
+      "trending": 3.66667
+     }
+    }
+   }
+  ],
+  "2023-24": [
+   {
+    "id": "P2",
+    "kind": "primary",
+    "name": "same-size Buy + Must-have list, next 3, v5 minus v1",
+    "est": 1.18551,
+    "lo": -0.734,
+    "hi": 3.40245
+   },
+   {
+    "id": "P1",
+    "kind": "primary",
+    "name": "rank among regular starters, v5 minus v1 three-week box sum",
+    "est": 0.12012,
+    "lo": 0.06731,
+    "hi": 0.1643
+   },
+   {
+    "id": "P1-season points per game",
+    "kind": "primary",
+    "name": "rank among starters, v5 minus season points per game",
+    "est": 0.04603,
+    "lo": 0.01276,
+    "hi": 0.08156
+   },
+   {
+    "id": "P1-minutes",
+    "kind": "primary",
+    "name": "rank among starters, v5 minus minutes",
+    "est": 0.16769,
+    "lo": 0.11151,
+    "hi": 0.22443
+   },
+   {
+    "id": "P1-price",
+    "kind": "primary",
+    "name": "rank among starters, v5 minus price",
+    "est": 0.07988,
+    "lo": 0.0338,
+    "hi": 0.13063
+   },
+   {
+    "id": "P3-slope",
+    "kind": "primary",
+    "name": "calibration slope",
+    "est": 0.96636,
+    "lo": 0.86261,
+    "hi": 1.06474
+   },
+   {
+    "id": "P3-MAE",
+    "kind": "primary",
+    "name": "MAE minus price-band baseline (starters)",
+    "est": -0.15247,
+    "lo": -0.24338,
+    "hi": -0.05966
+   },
+   {
+    "id": "churn",
+    "kind": "guardrail",
+    "name": "weekly label churn, v5 minus 1.25 x v1",
+    "est": -0.23388,
+    "lo": -0.2603,
+    "hi": -0.20816
+   },
+   {
+    "id": "must-have",
+    "kind": "guardrail",
+    "name": "Must have next 3, v5 minus v1",
+    "est": 2.11867,
+    "lo": -1.18234,
+    "hi": 5.72708
+   },
+   {
+    "id": "sell-lag",
+    "kind": "guardrail",
+    "name": "Sell lag minus v1 (gameweeks)",
+    "est": 0.29963,
+    "lo": -0.61148,
+    "hi": 1.42439
+   },
+   {
+    "id": "sell-gap",
+    "kind": "guardrail",
+    "name": "Sell gap minus kept in-form",
+    "est": 3.25608,
+    "lo": -0.93212,
+    "hi": 7.14985
+   },
+   {
+    "id": "list-sizes",
+    "kind": "guardrail",
+    "name": "Must have / Buy + Must have / Trending per week",
+    "value": {
+     "2023-24": {
+      "must": 5.0,
+      "buylist": 14.9,
+      "trending": 3.23333
+     }
+    }
+   }
+  ]
+ }
+}

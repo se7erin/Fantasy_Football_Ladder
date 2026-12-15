@@ -1,0 +1,113 @@
+{
+ "rescale_fpl_from_understat": {
+  "xg": {
+   "a": 0.0082,
+   "b": 0.8508,
+   "r_player_fixture": 0.9420985348771248,
+   "n": 26356
+  },
+  "xa": {
+   "a": 0.0239,
+   "b": 0.4984,
+   "r_player_fixture": 0.7473419944331523,
+   "n": 26356
+  },
+  "xgi": {
+   "a": 0.0263,
+   "b": 0.717,
+   "r_player_fixture": 0.8859158984263927,
+   "n": 26356
+  }
+ },
+ "window_r_xgi": {
+  "3 gameweeks": 0.9252248213706519,
+  "6 gameweeks": 0.9482797735017311
+ },
+ "team_r": {
+  "2022-23": {
+   "team_xg_r": 0.9423641241689364,
+   "team_xgc_r": 0.9330270199990051,
+   "n": 488
+  },
+  "2023-24": {
+   "team_xg_r": 0.9485868759934342,
+   "team_xgc_r": 0.8843491265115354,
+   "n": 760
+  },
+  "2024-25": {
+   "team_xg_r": 0.9402640525430548,
+   "team_xgc_r": 0.9401918874388047,
+   "n": 618
+  }
+ },
+ "labels": {
+  "2022-23": {
+   "rows": 5427,
+   "v1_label_agreement": 0.9718076285240465,
+   "v5_label_agreement": 0.9635157545605307,
+   "v5_level_r": 0.9977988679403648,
+   "v5_level_mean_abs_diff": 0.12889257416620603,
+   "v1_chances_tick_agreement": 0.9393771881334071,
+   "v5_mid_xgi90_6_r": 0.8799948703655873,
+   "v5_buylist_overlap": 0.8992537313432836
+  },
+  "2023-24": {
+   "rows": 9770,
+   "v1_label_agreement": 0.9758444216990788,
+   "v5_label_agreement": 0.9554759467758445,
+   "v5_level_r": 0.9968762531220077,
+   "v5_level_mean_abs_diff": 0.140921187308086,
+   "v1_chances_tick_agreement": 0.944114636642784,
+   "v5_mid_xgi90_6_r": 0.9067864560566642,
+   "v5_buylist_overlap": 0.8488372093023255
+  },
+  "2024-25": {
+   "rows": 8360,
+   "v1_label_agreement": 0.9751196172248804,
+   "v5_label_agreement": 0.955622009569378,
+   "v5_level_r": 0.9965531946296916,
+   "v5_level_mean_abs_diff": 0.15203349282296652,
+   "v1_chances_tick_agreement": 0.9435406698564593,
+   "v5_mid_xgi90_6_r": 0.8856191782240064,
+   "v5_buylist_overlap": 0.8960396039603961
+  }
+ },
+ "coverage": {
+  "2019-20": {
+   "player_fixtures_played": 10614,
+   "matched_share_of_rows": 0.8759185980780102,
+   "matched_share_of_minutes": 0.8949981245136083,
+   "understat_players_mapped": 452
+  },
+  "2020-21": {
+   "player_fixtures_played": 10393,
+   "matched_share_of_rows": 0.9794092177427114,
+   "matched_share_of_minutes": 0.9806585592415038,
+   "understat_players_mapped": 563
+  },
+  "2021-22": {
+   "player_fixtures_played": 10485,
+   "matched_share_of_rows": 1.0,
+   "matched_share_of_minutes": 1.0,
+   "understat_players_mapped": 621
+  },
+  "2022-23": {
+   "player_fixtures_played": 11345,
+   "matched_share_of_rows": 1.0,
+   "matched_share_of_minutes": 1.0,
+   "understat_players_mapped": 638
+  },
+  "2023-24": {
+   "player_fixtures_played": 11384,
+   "matched_share_of_rows": 0.9378074490513001,
+   "matched_share_of_minutes": 0.9438801544153987,
+   "understat_players_mapped": 634
+  },
+  "2024-25": {
+   "player_fixtures_played": 11566,
+   "matched_share_of_rows": 0.7237592944838319,
+   "matched_share_of_minutes": 0.7328061202676415,
+   "understat_players_mapped": 572
+  }
+ }
+}

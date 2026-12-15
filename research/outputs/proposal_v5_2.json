@@ -1,0 +1,136 @@
+{
+ "name": "FPL player ladder, rules v5.2",
+ "selection": "nested leave-one-season-out over seasons already examined",
+ "caveat": "selection by nested leave-one-season-out over seven seasons that had all been examined for v5 (researcher degrees of freedom); estimates the selection procedure; weaker than an untouched test",
+ "composition": {
+  "level and in-form list": "v5, unchanged (byte-identical)",
+  "Must have": "v5.1: the five in-form players with the highest level",
+  "Hold/Sell": "v5.1: Sell when affordable in-form players of his position are expected to score 2+ more over the next three (shown one decision), else Hold",
+  "Trending": "frozen v5: within 4 places below his position's entry rank, expected points up 0.5+, price rising or transfers in rising",
+  "Watch": "frozen v5: within 3.5 x the in-form quota of his position",
+  "N and –": "v5"
+ },
+ "precedence_not_in_form": [
+  "running Sell",
+  "Hold/Sell window (3 decisions after leaving form)",
+  "Trending",
+  "Watch",
+  "–",
+  "N"
+ ],
+ "chosen": {
+  "must": {
+   "key": "level",
+   "mode": "top5"
+  },
+  "holdsell": {
+   "kind": "gap",
+   "G": 2.0,
+   "P": 1
+  },
+  "trending": {
+   "kind": "v5",
+   "below": 4,
+   "rise": 0.5,
+   "demand": "price_or_transfers"
+  },
+  "watch": {
+   "k": 3.5
+  }
+ },
+ "must_have_position_mix": {
+  "GKP": {
+   "per_week": 0.06666666666666667,
+   "share_of_weeks_with_one": 0.06666666666666667
+  },
+  "DEF": {
+   "per_week": 0.2,
+   "share_of_weeks_with_one": 0.2
+  },
+  "MID": {
+   "per_week": 3.523076923076923,
+   "share_of_weeks_with_one": 1.0
+  },
+  "FWD": {
+   "per_week": 1.2102564102564102,
+   "share_of_weeks_with_one": 0.8358974358974359
+  }
+ },
+ "displayed_figures_nested_held_out": {
+  "Must have": {
+   "player_weeks": 975,
+   "per_week": 5.0,
+   "next3_mean": 14.903589743589743,
+   "p_at_least_one_6plus_next3": 0.7282051282051282,
+   "p_6plus_next_game": 0.4112820512820513,
+   "lift_next_game_vs_position": 3.130096958565232
+  },
+  "Buy": {
+   "player_weeks": 1857,
+   "per_week": 9.523076923076923,
+   "next3_mean": 11.033925686591276,
+   "p_at_least_one_6plus_next3": 0.6494345718901454,
+   "p_6plus_next_game": 0.3301023155627356,
+   "lift_next_game_vs_position": 1.8022857468206177
+  },
+  "Trending": {
+   "player_weeks": 598,
+   "per_week": 3.066666666666667,
+   "next3_mean": 10.996655518394649,
+   "p_at_least_one_6plus_next3": 0.6103678929765887,
+   "p_6plus_next_game": 0.3193979933110368,
+   "lift_next_game_vs_position": 1.7851085548493422
+  },
+  "Watch": {
+   "player_weeks": 4125,
+   "per_week": 21.153846153846153,
+   "next3_mean": 10.166545454545455,
+   "p_at_least_one_6plus_next3": 0.5616969696969697,
+   "p_6plus_next_game": 0.26981818181818185,
+   "lift_next_game_vs_position": 1.7121651752426061
+  },
+  "Hold": {
+   "player_weeks": 665,
+   "per_week": 3.41025641025641,
+   "next3_mean": 10.777443609022557,
+   "p_at_least_one_6plus_next3": 0.6360902255639098,
+   "p_6plus_next_game": 0.2887218045112782,
+   "lift_next_game_vs_position": 1.6099923077226352
+  },
+  "Sell": {
+   "player_weeks": 259,
+   "per_week": 1.3282051282051281,
+   "next3_mean": 8.644787644787645,
+   "p_at_least_one_6plus_next3": 0.5135135135135135,
+   "p_6plus_next_game": 0.22393822393822393,
+   "lift_next_game_vs_position": 1.2249869163159697
+  },
+  "N": {
+   "player_weeks": 22699,
+   "per_week": 116.40512820512821,
+   "next3_mean": 8.008810960835278,
+   "p_at_least_one_6plus_next3": 0.39891625181726065,
+   "p_6plus_next_game": 0.1797436010396934,
+   "lift_next_game_vs_position": 1.2256068370692244
+  },
+  "–": {
+   "player_weeks": 28321,
+   "per_week": 145.23589743589744,
+   "next3_mean": 4.0698774760778225,
+   "p_at_least_one_6plus_next3": 0.19416687263867802,
+   "p_6plus_next_game": 0.07768087285053493,
+   "lift_next_game_vs_position": 0.5330556168742872
+  }
+ },
+ "trending_absolute": {
+  "p_enters_form_within_3": {
+   "Trending": 0.2725752508361204,
+   "Watch": 0.10957575757575758,
+   "N": 0.014229701748975726,
+   "all not-in-form regular starters": 0.03132646587922545,
+   "Trending multiple of not-in-form starters": 8.70111719231253
+  },
+  "recall": 0.2762237762237762
+ },
+ "reference_implementation": "ladderlab/v5_2rules.py"
+}

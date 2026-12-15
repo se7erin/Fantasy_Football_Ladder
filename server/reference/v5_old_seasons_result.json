@@ -1,0 +1,477 @@
+{
+ "study": "frozen v5 vs v1, old seasons 2019-20 to 2021-22 (Understat-substituted inputs)",
+ "seasons": [
+  "2019-20",
+  "2020-21",
+  "2021-22"
+ ],
+ "adoption": {
+  "primary": {
+   "P2 same-size Buy list, v5 - v1: interval > 0": true,
+   "P1 v5 - v1 rank among starters: interval > 0": true,
+   "P1 v5 - each trivial comparator: interval > -0.03": true,
+   "P3 calibration slope 0.8-1.2": true,
+   "P3 MAE - baseline: interval < 0": false
+  },
+  "harm_checks": {
+   "list sizes on each old season": true,
+   "churn <= 1.25 x v1: interval < 0": true,
+   "Must have v5 - v1: point >= -1.0": true,
+   "Sell lag - v1: interval < +1 week": true,
+   "Sell gap - kept in-form: point >= 0": true
+  },
+  "adopt_v5_as_default": false
+ },
+ "pooled": [
+  {
+   "id": "P2",
+   "kind": "primary",
+   "name": "same-size Buy + Must-have list, next 3, v5 minus v1",
+   "est": 1.34248,
+   "lo": 0.26606,
+   "hi": 2.3773
+  },
+  {
+   "id": "P1",
+   "kind": "primary",
+   "name": "rank among regular starters, v5 minus v1 three-week box sum",
+   "est": 0.08326,
+   "lo": 0.05038,
+   "hi": 0.11728
+  },
+  {
+   "id": "P1-season points per game",
+   "kind": "primary",
+   "name": "rank among starters, v5 minus season points per game",
+   "est": -0.00202,
+   "lo": -0.02529,
+   "hi": 0.02576
+  },
+  {
+   "id": "P1-minutes",
+   "kind": "primary",
+   "name": "rank among starters, v5 minus minutes",
+   "est": 0.1407,
+   "lo": 0.09548,
+   "hi": 0.18197
+  },
+  {
+   "id": "P1-price",
+   "kind": "primary",
+   "name": "rank among starters, v5 minus price",
+   "est": 0.09146,
+   "lo": 0.05765,
+   "hi": 0.12702
+  },
+  {
+   "id": "P3-slope",
+   "kind": "primary",
+   "name": "calibration slope",
+   "est": 0.9116,
+   "lo": 0.84237,
+   "hi": 0.97653
+  },
+  {
+   "id": "P3-MAE",
+   "kind": "primary",
+   "name": "MAE minus price-band baseline (starters)",
+   "est": -0.03804,
+   "lo": -0.10415,
+   "hi": 0.03148
+  },
+  {
+   "id": "churn",
+   "kind": "harm check",
+   "name": "weekly label churn, v5 minus 1.25 x v1",
+   "est": -0.234,
+   "lo": -0.25116,
+   "hi": -0.21506
+  },
+  {
+   "id": "must-have",
+   "kind": "harm check",
+   "name": "Must have next 3, v5 minus v1",
+   "est": 0.47969,
+   "lo": -1.52252,
+   "hi": 2.19224
+  },
+  {
+   "id": "sell-lag",
+   "kind": "harm check",
+   "name": "Sell lag minus v1 (gameweeks)",
+   "est": -0.17101,
+   "lo": -0.60375,
+   "hi": 0.33784
+  },
+  {
+   "id": "sell-gap",
+   "kind": "harm check",
+   "name": "Sell gap minus kept in-form",
+   "est": 2.91226,
+   "lo": 0.51731,
+   "hi": 5.36158
+  },
+  {
+   "id": "list-sizes",
+   "kind": "harm check",
+   "name": "Must have / Buy + Must have / Trending per week",
+   "value": {
+    "2019-20": {
+     "must": 5.0,
+     "buylist": 14.23333,
+     "trending": 2.66667
+    },
+    "2020-21": {
+     "must": 5.0,
+     "buylist": 14.3,
+     "trending": 3.73333
+    },
+    "2021-22": {
+     "must": 5.0,
+     "buylist": 14.6,
+     "trending": 3.83333
+    }
+   }
+  }
+ ],
+ "per_season": {
+  "2019-20": [
+   {
+    "id": "P2",
+    "kind": "primary",
+    "name": "same-size Buy + Must-have list, next 3, v5 minus v1",
+    "est": 1.46907,
+    "lo": 0.02737,
+    "hi": 2.89872
+   },
+   {
+    "id": "P1",
+    "kind": "primary",
+    "name": "rank among regular starters, v5 minus v1 three-week box sum",
+    "est": 0.10506,
+    "lo": 0.04948,
+    "hi": 0.15328
+   },
+   {
+    "id": "P1-season points per game",
+    "kind": "primary",
+    "name": "rank among starters, v5 minus season points per game",
+    "est": 0.00921,
+    "lo": -0.03688,
+    "hi": 0.04606
+   },
+   {
+    "id": "P1-minutes",
+    "kind": "primary",
+    "name": "rank among starters, v5 minus minutes",
+    "est": 0.14673,
+    "lo": 0.05865,
+    "hi": 0.22711
+   },
+   {
+    "id": "P1-price",
+    "kind": "primary",
+    "name": "rank among starters, v5 minus price",
+    "est": 0.08822,
+    "lo": 0.03725,
+    "hi": 0.14045
+   },
+   {
+    "id": "P3-slope",
+    "kind": "primary",
+    "name": "calibration slope",
+    "est": 0.93318,
+    "lo": 0.82437,
+    "hi": 1.03358
+   },
+   {
+    "id": "P3-MAE",
+    "kind": "primary",
+    "name": "MAE minus price-band baseline (starters)",
+    "est": -0.05991,
+    "lo": -0.16687,
+    "hi": 0.03877
+   },
+   {
+    "id": "churn",
+    "kind": "harm check",
+    "name": "weekly label churn, v5 minus 1.25 x v1",
+    "est": -0.25426,
+    "lo": -0.28529,
+    "hi": -0.22664
+   },
+   {
+    "id": "must-have",
+    "kind": "harm check",
+    "name": "Must have next 3, v5 minus v1",
+    "est": -0.15743,
+    "lo": -3.23561,
+    "hi": 2.30125
+   },
+   {
+    "id": "sell-lag",
+    "kind": "harm check",
+    "name": "Sell lag minus v1 (gameweeks)",
+    "est": 0.05662,
+    "lo": -0.35239,
+    "hi": 0.58807
+   },
+   {
+    "id": "sell-gap",
+    "kind": "harm check",
+    "name": "Sell gap minus kept in-form",
+    "est": 0.41789,
+    "lo": -4.11984,
+    "hi": 4.93331
+   },
+   {
+    "id": "list-sizes",
+    "kind": "harm check",
+    "name": "Must have / Buy + Must have / Trending per week",
+    "value": {
+     "2019-20": {
+      "must": 5.0,
+      "buylist": 14.23333,
+      "trending": 2.66667
+     }
+    }
+   }
+  ],
+  "2020-21": [
+   {
+    "id": "P2",
+    "kind": "primary",
+    "name": "same-size Buy + Must-have list, next 3, v5 minus v1",
+    "est": 1.23009,
+    "lo": -0.64006,
+    "hi": 3.06837
+   },
+   {
+    "id": "P1",
+    "kind": "primary",
+    "name": "rank among regular starters, v5 minus v1 three-week box sum",
+    "est": 0.03093,
+    "lo": -0.01688,
+    "hi": 0.08926
+   },
+   {
+    "id": "P1-season points per game",
+    "kind": "primary",
+    "name": "rank among starters, v5 minus season points per game",
+    "est": -0.01974,
+    "lo": -0.05875,
+    "hi": 0.02143
+   },
+   {
+    "id": "P1-minutes",
+    "kind": "primary",
+    "name": "rank among starters, v5 minus minutes",
+    "est": 0.1132,
+    "lo": 0.04531,
+    "hi": 0.1799
+   },
+   {
+    "id": "P1-price",
+    "kind": "primary",
+    "name": "rank among starters, v5 minus price",
+    "est": 0.1189,
+    "lo": 0.06121,
+    "hi": 0.18421
+   },
+   {
+    "id": "P3-slope",
+    "kind": "primary",
+    "name": "calibration slope",
+    "est": 0.90087,
+    "lo": 0.79002,
+    "hi": 1.01777
+   },
+   {
+    "id": "P3-MAE",
+    "kind": "primary",
+    "name": "MAE minus price-band baseline (starters)",
+    "est": -0.05932,
+    "lo": -0.19091,
+    "hi": 0.07557
+   },
+   {
+    "id": "churn",
+    "kind": "harm check",
+    "name": "weekly label churn, v5 minus 1.25 x v1",
+    "est": -0.20648,
+    "lo": -0.23786,
+    "hi": -0.17449
+   },
+   {
+    "id": "must-have",
+    "kind": "harm check",
+    "name": "Must have next 3, v5 minus v1",
+    "est": 0.20545,
+    "lo": -3.45436,
+    "hi": 3.36426
+   },
+   {
+    "id": "sell-lag",
+    "kind": "harm check",
+    "name": "Sell lag minus v1 (gameweeks)",
+    "est": -0.30044,
+    "lo": -1.05834,
+    "hi": 0.34611
+   },
+   {
+    "id": "sell-gap",
+    "kind": "harm check",
+    "name": "Sell gap minus kept in-form",
+    "est": 3.45916,
+    "lo": -0.42223,
+    "hi": 7.50411
+   },
+   {
+    "id": "list-sizes",
+    "kind": "harm check",
+    "name": "Must have / Buy + Must have / Trending per week",
+    "value": {
+     "2020-21": {
+      "must": 5.0,
+      "buylist": 14.3,
+      "trending": 3.73333
+     }
+    }
+   }
+  ],
+  "2021-22": [
+   {
+    "id": "P2",
+    "kind": "primary",
+    "name": "same-size Buy + Must-have list, next 3, v5 minus v1",
+    "est": 1.30909,
+    "lo": -0.46946,
+    "hi": 3.10545
+   },
+   {
+    "id": "P1",
+    "kind": "primary",
+    "name": "rank among regular starters, v5 minus v1 three-week box sum",
+    "est": 0.1145,
+    "lo": 0.06862,
+    "hi": 0.16238
+   },
+   {
+    "id": "P1-season points per game",
+    "kind": "primary",
+    "name": "rank among starters, v5 minus season points per game",
+    "est": 0.00687,
+    "lo": -0.03646,
+    "hi": 0.05233
+   },
+   {
+    "id": "P1-minutes",
+    "kind": "primary",
+    "name": "rank among starters, v5 minus minutes",
+    "est": 0.15905,
+    "lo": 0.09179,
+    "hi": 0.2241
+   },
+   {
+    "id": "P1-price",
+    "kind": "primary",
+    "name": "rank among starters, v5 minus price",
+    "est": 0.07343,
+    "lo": 0.02533,
+    "hi": 0.12943
+   },
+   {
+    "id": "P3-slope",
+    "kind": "primary",
+    "name": "calibration slope",
+    "est": 0.90683,
+    "lo": 0.7814,
+    "hi": 1.02854
+   },
+   {
+    "id": "P3-MAE",
+    "kind": "primary",
+    "name": "MAE minus price-band baseline (starters)",
+    "est": 0.01072,
+    "lo": -0.10881,
+    "hi": 0.13711
+   },
+   {
+    "id": "churn",
+    "kind": "harm check",
+    "name": "weekly label churn, v5 minus 1.25 x v1",
+    "est": -0.23809,
+    "lo": -0.26686,
+    "hi": -0.20864
+   },
+   {
+    "id": "must-have",
+    "kind": "harm check",
+    "name": "Must have next 3, v5 minus v1",
+    "est": 1.62061,
+    "lo": -1.91661,
+    "hi": 5.0956
+   },
+   {
+    "id": "sell-lag",
+    "kind": "harm check",
+    "name": "Sell lag minus v1 (gameweeks)",
+    "est": -0.358,
+    "lo": -1.25754,
+    "hi": 0.77966
+   },
+   {
+    "id": "sell-gap",
+    "kind": "harm check",
+    "name": "Sell gap minus kept in-form",
+    "est": 4.44135,
+    "lo": 0.60032,
+    "hi": 8.08173
+   },
+   {
+    "id": "list-sizes",
+    "kind": "harm check",
+    "name": "Must have / Buy + Must have / Trending per week",
+    "value": {
+     "2021-22": {
+      "must": 5.0,
+      "buylist": 14.6,
+      "trending": 3.83333
+     }
+    }
+   }
+  ]
+ },
+ "secondary": {
+  "cumulative_five_seasons_partly_seen_P2": {
+   "est": 1.19975,
+   "lo": 0.38818,
+   "hi": 2.0582,
+   "mean_v4": 12.96898,
+   "mean_v1": 11.76923
+  },
+  "without_2019_20_P2": {
+   "est": 1.26906,
+   "lo": -0.02879,
+   "hi": 2.59584
+  },
+  "calibration_by_position_starters": {
+   "GKP": {
+    "predicted": 8.95393,
+    "realised": 10.44306
+   },
+   "DEF": {
+    "predicted": 7.77275,
+    "realised": 7.63396
+   },
+   "MID": {
+    "predicted": 9.09384,
+    "realised": 8.16549
+   },
+   "FWD": {
+    "predicted": 10.19455,
+    "realised": 9.12065
+   }
+  }
+ }
+}

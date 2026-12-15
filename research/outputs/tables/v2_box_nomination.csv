@@ -1,0 +1,14 @@
+candidate,dev_rho_gain,dev_rho_gain_lo,dev_list_band3,dev_list_size,v1_list_band3,v1_list_size,nominated
+"Defence: team xGC per match (season) low, instead of bonus",0.0068,-0.0006,3.5972,15.2500,3.6512,13.9688,False
+"Defence: team xGC per match (last 3) low, instead of bonus",-0.0003,-0.0063,3.6897,15.0000,3.6512,13.9688,False
+"BPS (last 3) high, instead of bonus",0.0134,0.0093,3.5293,15.7188,3.6512,13.9688,False
+"xGI (last 3) high, instead of bonus (defenders)",0.0145,0.0087,3.6205,14.7812,3.6512,13.9688,False
+"Saves (last 3) high, instead of bonus (keepers)",0.0006,-0.0016,3.5675,14.3438,3.6512,13.9688,False
+"BPS (last 3) high, instead of xGI (midfielders, forwards)",0.0059,-0.0016,3.6059,14.4375,3.6512,13.9688,False
+"Bonus 1+, instead of xGI (midfielders, forwards)",-0.0194,-0.0251,3.2768,13.0312,3.6512,13.9688,False
+"Quality: season points per gameweek high, instead of Steady",0.0559,0.0455,3.4911,20.0938,3.6512,13.9688,False
+"Quality: season points per gameweek high, instead of Demand",0.0744,0.0609,3.6483,18.4688,3.6512,13.9688,False
+"Minutes: season minutes per gameweek high, instead of Starts",0.0295,0.0206,3.7207,15.4688,3.6512,13.9688,True
+"Demand: net transfers in >= x% of owners, instead of net > 0",0.0099,0.0065,3.2666,12.6562,3.6512,13.9688,False
+"Demand: transfers in >= x% of all managers, instead of net > 0",0.0536,0.0408,3.6948,18.0938,3.6512,13.9688,True
+"Fixtures: next three opponents concede a lot, instead of Demand",0.0199,0.0078,4.1197,12.1562,3.6512,13.9688,True

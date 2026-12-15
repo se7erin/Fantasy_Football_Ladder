@@ -1,0 +1,337 @@
+{
+ "name": "Single changes to v1 tested before the label meanings were set (superseded by proposal_v2.json)",
+ "status": "analysis record; the conclusion for single tweaks was that none held out of sample",
+ "same_as_v1": true,
+ "procedure": "Proposed rules v2 and the head-to-head with v1.\n\nProcedure (fixed before the holdouts were read):\n 1. Development (2024-25) picks one candidate per component:\n      boxes       greedy over the box replacements whose 2024-25 rank correlation gain has a CI above zero and\n                  whose Buy list is no worse and at least 80% of v1's size: add the replacement that most improves\n                  the 2024-25 Buy list (band-adjusted next 3, v1 state machine) while the list stays >= 80% of v1's\n                  size; stop when the gain is under 0.05 points;\n      entry rule  the grid rule chosen in Q5 (highest band-adjusted next-3 with a list >= 80% of v1's size);\n      Must have   the definition chosen in Q1;\n      Trending    the definition chosen in Q2 (v1 if v1 wins);\n      Hold, Sell  re-entry / persistence variants only if they improved 2024-25 (they did not).\n 2. Holdout 1 (2025-26) confirms or rejects each component on its own, on top of v1: established = same direction\n    as in 2024-25 and the 95% cluster-bootstrap CI excludes zero.\n 3. v2 = v1 + the established components.  Head-to-head on all seasons; 2026-27 GW1-12 is the clean second holdout\n    (2025-26 was used to confirm components, and v1 itself was tuned on 2026-27 GW7-11).",
+ "components": {
+  "boxes": {
+   "established": false,
+   "metric": "Buy list next-3 (band) minus v1",
+   "dev": {
+    "diff": 0.46846863591713683,
+    "lo": -0.04006507465388435,
+    "hi": 0.9576109634807707
+   },
+   "holdout1": {
+    "diff": -0.21515937432698395,
+    "lo": -0.7693661458087668,
+    "hi": 0.33044171628018765
+   },
+   "holdout2": {
+    "diff": -0.9642909315743857,
+    "lo": -2.8991595387290587,
+    "hi": 0.702302393247858
+   }
+  },
+  "entry rule": {
+   "established": false,
+   "metric": "Buy list next-3 (band) minus v1",
+   "dev": {
+    "diff": 0.5987897310595884,
+    "lo": 0.14548487134361196,
+    "hi": 0.9872110685174266
+   },
+   "holdout1": {
+    "diff": 0.006661940507781683,
+    "lo": -0.38518359615790315,
+    "hi": 0.3384211529038714
+   },
+   "holdout2": {
+    "diff": 0.46583741552157143,
+    "lo": -0.6659048340541123,
+    "hi": 1.636959643626306
+   }
+  },
+  "5,5,5 may enter (s3 >= 15)": {
+   "established": false,
+   "metric": "Buy list next-3 (band) minus v1",
+   "dev": {
+    "diff": 0.02377292369675299,
+    "lo": -0.3922587100354879,
+    "hi": 0.44899642625462705
+   },
+   "holdout1": {
+    "diff": 0.017522932048934958,
+    "lo": -0.30896184899181306,
+    "hi": 0.3370738627001134
+   },
+   "holdout2": {
+    "diff": -0.08173620438148976,
+    "lo": -0.9925870365896268,
+    "hi": 0.7749833735836061
+   }
+  },
+  "Must have": {
+   "established": false,
+   "metric": "Must have minus other Buys, band-adjusted next 3 (new definition)",
+   "dev": {
+    "diff": 4.189239868324905,
+    "lo": 0.5420546306587198,
+    "hi": 8.317330047841937
+   },
+   "holdout1": {
+    "diff": 0.5003983841872581,
+    "lo": -1.473347780170916,
+    "hi": 2.3892938480745634
+   },
+   "holdout2": {
+    "diff": -0.7451569007305086,
+    "lo": -4.406492480772872,
+    "hi": 3.73822554249966
+   }
+  }
+ },
+ "boxes": {
+  "count": 6,
+  "v1_boxes": [
+   {
+    "box": "Form",
+    "needs": "4.5+ points a game"
+   },
+   {
+    "box": "Returns",
+    "needs": "a goal or assist (clean sheet for keepers and defenders)"
+   },
+   {
+    "box": "Chances",
+    "needs": "expected goals and assists 0.5+ (bonus points for keepers and defenders)"
+   },
+   {
+    "box": "Starts",
+    "needs": "started all three"
+   },
+   {
+    "box": "Steady",
+    "needs": "no more than one game of 2 points or fewer"
+   },
+   {
+    "box": "Demand",
+    "needs": "more managers bought than sold him last week"
+   }
+  ],
+  "changes_from_v1": [],
+  "candidates_not_adopted": [
+   {
+    "positions": [
+     "GKP",
+     "DEF",
+     "MID",
+     "FWD"
+    ],
+    "replaces": "Demand",
+    "new_box": "Fixtures: next three opponents concede a lot, instead of Demand",
+    "condition": "opp_conc_next3 >= 1.422",
+    "fitted_on": "2024-25",
+    "quantile_on_dev": 0.4
+   }
+  ]
+ },
+ "ladder": {
+  "buy_test": {
+   "k_min": 5,
+   "k1_min": 5,
+   "s3_min": 16,
+   "text": "this week 5+ boxes, last week 5+, 16+ over the three weeks; checked first, from any state"
+  },
+  "buy_stays_while_k_at_least": 5,
+  "buy_to_hold_at_k": 4,
+  "hold_stays_while_k_at_least": 5,
+  "hold_reentry_k": null,
+  "sell_weeks": 1,
+  "watch_k_min": 5,
+  "trending": "unchanged from v1: a Watch who ticks all 6 while his price has risen over the last three gameweeks (and is not a Buy)",
+  "n_split": "unchanged from v1 (display only)",
+  "first_row": "Watch if 5+ boxes else N (unchanged)"
+ },
+ "must_have": {
+  "definition": "unchanged from v1: a Buy with (price >= 6.5 or owned by 10%+) and next opponent not among the third conceding fewest",
+  "changed": false,
+  "note": "Kept as a display label: on all three seasons its extra raw points are mostly what expensive or popular players score anyway (see Q1)."
+ },
+ "state_machine_parameters": {
+  "entry_k": 5,
+  "entry_k1": 5,
+  "entry_s3": 16,
+  "stay_k": 5,
+  "hold_k": 4,
+  "hold_stay_k": 5,
+  "hold_reentry_k": null,
+  "watch_k": 5,
+  "sell_weeks": 1,
+  "symmetric": false
+ },
+ "implementation": "v2 == v1: nothing to implement. server/ladder.py (tick, ladder2, adjust) already encodes these rules.",
+ "options_not_adopted": {
+  "5,5,5 may enter": {
+   "change": "Buy test s3 >= 15 instead of 16 (k >= 5 and k1 >= 5 unchanged)",
+   "parameters": {
+    "entry_k": 5,
+    "entry_k1": 5,
+    "entry_s3": 15,
+    "stay_k": 5,
+    "hold_k": 4,
+    "hold_stay_k": 5,
+    "hold_reentry_k": null,
+    "watch_k": 5,
+    "sell_weeks": 1,
+    "symmetric": false
+   },
+   "evidence": "Buy list about a quarter larger with no measurable change in band-adjusted next-3 points on any season (see v2_component_tests.csv); removes the entry/stay asymmetry. Not an improvement, so not part of v2."
+  },
+  "no hysteresis": {
+   "change": "a Buy stays Buy only while the Buy test holds (symmetric)",
+   "parameters": {
+    "entry_k": 5,
+    "entry_k1": 5,
+    "entry_s3": 16,
+    "stay_k": 5,
+    "hold_k": 4,
+    "hold_stay_k": 5,
+    "hold_reentry_k": null,
+    "watch_k": 5,
+    "sell_weeks": 1,
+    "symmetric": true
+   },
+   "evidence": "same list quality as v1 on every season; slightly more churn (q5_vs_v1.csv)."
+  }
+ },
+ "head_to_head_files": [
+  "tables/h2h_labels.csv",
+  "tables/h2h_counts.csv",
+  "tables/h2h_by_position.csv",
+  "tables/h2h_churn.csv",
+  "tables/h2h_buylist_paired.csv"
+ ],
+ "current_week": {
+  "gameweek": 12,
+  "note": "state-machine labels before the app's ruled-out override and N/\u2013 display split",
+  "v1": {
+   "N": 300,
+   "Watch": 34,
+   "Buy": 14,
+   "Sell": 12,
+   "Must have": 8,
+   "Hold": 3,
+   "Trending": 2
+  },
+  "option: 5,5,5 may enter (s3 >= 15)": {
+   "N": 298,
+   "Watch": 29,
+   "Buy": 18,
+   "Sell": 14,
+   "Must have": 10,
+   "Hold": 3,
+   "Trending": 1
+  },
+  "option: no hysteresis (Buy only while the Buy test holds)": {
+   "N": 300,
+   "Watch": 34,
+   "Buy": 14,
+   "Sell": 12,
+   "Must have": 8,
+   "Hold": 3,
+   "Trending": 2
+  },
+  "v2": {
+   "N": 300,
+   "Watch": 34,
+   "Buy": 14,
+   "Sell": 12,
+   "Must have": 8,
+   "Hold": 3,
+   "Trending": 2
+  }
+ },
+ "current_week_changes_under_option_555": [
+  {
+   "player": "Alysson",
+   "pos": "MID",
+   "price": 4.9,
+   "k2": 4,
+   "k1": 5,
+   "boxes": 6,
+   "v1": "Watch",
+   "option_555": "Buy"
+  },
+  {
+   "player": "Petrovi\u0107",
+   "pos": "GKP",
+   "price": 4.5,
+   "k2": 5,
+   "k1": 5,
+   "boxes": 3,
+   "v1": "N",
+   "option_555": "Sell"
+  },
+  {
+   "player": "Delap",
+   "pos": "FWD",
+   "price": 5.3,
+   "k2": 4,
+   "k1": 5,
+   "boxes": 6,
+   "v1": "Watch",
+   "option_555": "Buy"
+  },
+  {
+   "player": "Rudoni",
+   "pos": "MID",
+   "price": 5.0,
+   "k2": 4,
+   "k1": 6,
+   "boxes": 5,
+   "v1": "Hold",
+   "option_555": "Buy"
+  },
+  {
+   "player": "Barry",
+   "pos": "FWD",
+   "price": 5.7,
+   "k2": 6,
+   "k1": 6,
+   "boxes": 4,
+   "v1": "Watch",
+   "option_555": "Hold"
+  },
+  {
+   "player": "Bogle",
+   "pos": "DEF",
+   "price": 4.9,
+   "k2": 4,
+   "k1": 5,
+   "boxes": 6,
+   "v1": "Trending",
+   "option_555": "Must have"
+  },
+  {
+   "player": "Kudus",
+   "pos": "MID",
+   "price": 6.6,
+   "k2": 5,
+   "k1": 4,
+   "boxes": 2,
+   "v1": "N",
+   "option_555": "Sell"
+  },
+  {
+   "player": "O'Nien",
+   "pos": "DEF",
+   "price": 3.9,
+   "k2": 5,
+   "k1": 5,
+   "boxes": 5,
+   "v1": "Watch",
+   "option_555": "Buy"
+  },
+  {
+   "player": "Barcola",
+   "pos": "MID",
+   "price": 8.1,
+   "k2": 5,
+   "k1": 5,
+   "boxes": 5,
+   "v1": "Watch",
+   "option_555": "Must have"
+  }
+ ]
+}

@@ -1,0 +1,927 @@
+{
+ "histories": {
+  "Haaland": {
+   "pos": "FWD",
+   "price_now": 15.7,
+   "rows": [
+    {
+     "gw": 3,
+     "v1": "Watch",
+     "v5": "Must have",
+     "level": 16.1,
+     "rank_in_position": 1,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 4,
+     "v1": "Must have",
+     "v5": "Must have",
+     "level": 16.2,
+     "rank_in_position": 1,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 5,
+     "v1": "Buy",
+     "v5": "Must have",
+     "level": 16.0,
+     "rank_in_position": 1,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 6,
+     "v1": "Must have",
+     "v5": "Must have",
+     "level": 15.6,
+     "rank_in_position": 1,
+     "form": 4.9,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 7,
+     "v1": "Must have",
+     "v5": "Must have",
+     "level": 16.1,
+     "rank_in_position": 1,
+     "form": 8.8,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 8,
+     "v1": "Buy",
+     "v5": "Must have",
+     "level": 16.1,
+     "rank_in_position": 1,
+     "form": 11.0,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 9,
+     "v1": "Must have",
+     "v5": "Must have",
+     "level": 15.8,
+     "rank_in_position": 1,
+     "form": 7.4,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 10,
+     "v1": "Hold",
+     "v5": "Must have",
+     "level": 15.4,
+     "rank_in_position": 1,
+     "form": -4.1,
+     "form_cat": "cold"
+    },
+    {
+     "gw": 11,
+     "v1": "Sell",
+     "v5": "Must have",
+     "level": 15.0,
+     "rank_in_position": 1,
+     "form": -10.1,
+     "form_cat": "cold"
+    },
+    {
+     "gw": 12,
+     "v1": "N",
+     "v5": "Must have",
+     "level": 15.2,
+     "rank_in_position": 1,
+     "form": -2.8,
+     "form_cat": "as expected"
+    }
+   ]
+  },
+  "B.Fernandes": {
+   "pos": "MID",
+   "price_now": 11.6,
+   "rows": [
+    {
+     "gw": 3,
+     "v1": "Watch",
+     "v5": "Must have",
+     "level": 18.8,
+     "rank_in_position": 1,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 4,
+     "v1": "N",
+     "v5": "Must have",
+     "level": 18.1,
+     "rank_in_position": 1,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 5,
+     "v1": "N",
+     "v5": "Must have",
+     "level": 17.6,
+     "rank_in_position": 1,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 6,
+     "v1": "N",
+     "v5": "Must have",
+     "level": 17.1,
+     "rank_in_position": 1,
+     "form": -13.8,
+     "form_cat": "cold"
+    },
+    {
+     "gw": 7,
+     "v1": "N",
+     "v5": "Must have",
+     "level": 17.0,
+     "rank_in_position": 1,
+     "form": -14.1,
+     "form_cat": "cold"
+    },
+    {
+     "gw": 8,
+     "v1": "–",
+     "v5": "Must have",
+     "level": 13.0,
+     "rank_in_position": 1,
+     "form": -15.6,
+     "form_cat": "cold"
+    },
+    {
+     "gw": 9,
+     "v1": "–",
+     "v5": "Must have",
+     "level": 13.1,
+     "rank_in_position": 2,
+     "form": -14.1,
+     "form_cat": "cold"
+    },
+    {
+     "gw": 10,
+     "v1": "N",
+     "v5": "Must have",
+     "level": 14.0,
+     "rank_in_position": 1,
+     "form": -5.0,
+     "form_cat": "cold"
+    },
+    {
+     "gw": 11,
+     "v1": "N",
+     "v5": "Must have",
+     "level": 16.4,
+     "rank_in_position": 1,
+     "form": 1.0,
+     "form_cat": "as expected"
+    },
+    {
+     "gw": 12,
+     "v1": "Watch",
+     "v5": "Must have",
+     "level": 16.6,
+     "rank_in_position": 1,
+     "form": 2.9,
+     "form_cat": "as expected"
+    }
+   ]
+  },
+  "Palmer": {
+   "pos": "MID",
+   "price_now": 9.7,
+   "rows": [
+    {
+     "gw": 3,
+     "v1": "Watch",
+     "v5": "Must have",
+     "level": 14.1,
+     "rank_in_position": 3,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 4,
+     "v1": "Buy",
+     "v5": "Must have",
+     "level": 14.3,
+     "rank_in_position": 3,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 5,
+     "v1": "Hold",
+     "v5": "Must have",
+     "level": 14.2,
+     "rank_in_position": 3,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 6,
+     "v1": "Hold",
+     "v5": "Must have",
+     "level": 13.8,
+     "rank_in_position": 3,
+     "form": 0.9,
+     "form_cat": "as expected"
+    },
+    {
+     "gw": 7,
+     "v1": "Sell",
+     "v5": "Must have",
+     "level": 13.7,
+     "rank_in_position": 3,
+     "form": -2.3,
+     "form_cat": "as expected"
+    },
+    {
+     "gw": 8,
+     "v1": "N",
+     "v5": "Must have",
+     "level": 12.8,
+     "rank_in_position": 2,
+     "form": -5.2,
+     "form_cat": "cold"
+    },
+    {
+     "gw": 9,
+     "v1": "N",
+     "v5": "Must have",
+     "level": 13.6,
+     "rank_in_position": 1,
+     "form": -4.8,
+     "form_cat": "cold"
+    },
+    {
+     "gw": 10,
+     "v1": "N",
+     "v5": "Buy",
+     "level": 13.4,
+     "rank_in_position": 2,
+     "form": -4.7,
+     "form_cat": "cold"
+    },
+    {
+     "gw": 11,
+     "v1": "N",
+     "v5": "Must have",
+     "level": 13.7,
+     "rank_in_position": 2,
+     "form": -0.8,
+     "form_cat": "as expected"
+    },
+    {
+     "gw": 12,
+     "v1": "–",
+     "v5": "Must have",
+     "level": 13.6,
+     "rank_in_position": 2,
+     "form": -7.6,
+     "form_cat": "cold"
+    }
+   ]
+  },
+  "Evanilson": {
+   "pos": "FWD",
+   "price_now": 6.6,
+   "rows": [
+    {
+     "gw": 3,
+     "v1": "Watch",
+     "v5": "N",
+     "level": 10.4,
+     "rank_in_position": 10,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 4,
+     "v1": "Watch",
+     "v5": "Watch",
+     "level": 11.0,
+     "rank_in_position": 7,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 5,
+     "v1": "N",
+     "v5": "N",
+     "level": 11.0,
+     "rank_in_position": 9,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 6,
+     "v1": "Watch",
+     "v5": "Trending",
+     "level": 11.5,
+     "rank_in_position": 3,
+     "form": 3.6,
+     "form_cat": "as expected"
+    },
+    {
+     "gw": 7,
+     "v1": "Trending",
+     "v5": "Buy",
+     "level": 12.0,
+     "rank_in_position": 2,
+     "form": 10.0,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 8,
+     "v1": "Buy",
+     "v5": "Buy",
+     "level": 12.2,
+     "rank_in_position": 2,
+     "form": 14.0,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 9,
+     "v1": "Must have",
+     "v5": "Buy",
+     "level": 12.3,
+     "rank_in_position": 3,
+     "form": 15.5,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 10,
+     "v1": "Must have",
+     "v5": "Buy",
+     "level": 12.7,
+     "rank_in_position": 3,
+     "form": 12.0,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 11,
+     "v1": "Must have",
+     "v5": "Buy",
+     "level": 12.9,
+     "rank_in_position": 3,
+     "form": 11.8,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 12,
+     "v1": "Buy",
+     "v5": "Buy",
+     "level": 13.1,
+     "rank_in_position": 2,
+     "form": 9.7,
+     "form_cat": "hot"
+    }
+   ]
+  },
+  "Gabriel": {
+   "pos": "DEF",
+   "price_now": 8.1,
+   "rows": [
+    {
+     "gw": 3,
+     "v1": "N",
+     "v5": "Must have",
+     "level": 12.9,
+     "rank_in_position": 1,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 4,
+     "v1": "Watch",
+     "v5": "Must have",
+     "level": 13.5,
+     "rank_in_position": 1,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 5,
+     "v1": "N",
+     "v5": "Buy",
+     "level": 12.7,
+     "rank_in_position": 3,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 6,
+     "v1": "N",
+     "v5": "Buy",
+     "level": 12.2,
+     "rank_in_position": 5,
+     "form": -0.9,
+     "form_cat": "as expected"
+    },
+    {
+     "gw": 7,
+     "v1": "N",
+     "v5": "Buy",
+     "level": 12.5,
+     "rank_in_position": 4,
+     "form": -2.5,
+     "form_cat": "as expected"
+    },
+    {
+     "gw": 8,
+     "v1": "Watch",
+     "v5": "Must have",
+     "level": 14.0,
+     "rank_in_position": 1,
+     "form": 14.3,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 9,
+     "v1": "Trending",
+     "v5": "Must have",
+     "level": 13.9,
+     "rank_in_position": 1,
+     "form": 18.8,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 10,
+     "v1": "Must have",
+     "v5": "Must have",
+     "level": 14.1,
+     "rank_in_position": 1,
+     "form": 18.5,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 11,
+     "v1": "Must have",
+     "v5": "Must have",
+     "level": 13.5,
+     "rank_in_position": 1,
+     "form": 1.0,
+     "form_cat": "as expected"
+    },
+    {
+     "gw": 12,
+     "v1": "Sell",
+     "v5": "Must have",
+     "level": 13.1,
+     "rank_in_position": 1,
+     "form": -3.9,
+     "form_cat": "as expected"
+    }
+   ]
+  },
+  "Bogle": {
+   "pos": "DEF",
+   "price_now": 4.9,
+   "rows": [
+    {
+     "gw": 3,
+     "v1": "Watch",
+     "v5": "Watch",
+     "level": 9.9,
+     "rank_in_position": 13,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 4,
+     "v1": "Buy",
+     "v5": "Trending",
+     "level": 11.9,
+     "rank_in_position": 6,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 5,
+     "v1": "Buy",
+     "v5": "Watch",
+     "level": 11.7,
+     "rank_in_position": 6,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 6,
+     "v1": "Buy",
+     "v5": "Watch",
+     "level": 11.4,
+     "rank_in_position": 8,
+     "form": 11.1,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 7,
+     "v1": "Sell",
+     "v5": "Watch",
+     "level": 11.2,
+     "rank_in_position": 7,
+     "form": -3.9,
+     "form_cat": "as expected"
+    },
+    {
+     "gw": 8,
+     "v1": "N",
+     "v5": "Watch",
+     "level": 11.5,
+     "rank_in_position": 5,
+     "form": -3.7,
+     "form_cat": "as expected"
+    },
+    {
+     "gw": 9,
+     "v1": "N",
+     "v5": "Watch",
+     "level": 11.1,
+     "rank_in_position": 7,
+     "form": -3.4,
+     "form_cat": "as expected"
+    },
+    {
+     "gw": 10,
+     "v1": "N",
+     "v5": "Watch",
+     "level": 11.4,
+     "rank_in_position": 6,
+     "form": 1.8,
+     "form_cat": "as expected"
+    },
+    {
+     "gw": 11,
+     "v1": "Watch",
+     "v5": "Watch",
+     "level": 11.4,
+     "rank_in_position": 6,
+     "form": 0.5,
+     "form_cat": "as expected"
+    },
+    {
+     "gw": 12,
+     "v1": "Trending",
+     "v5": "Watch",
+     "level": 11.5,
+     "rank_in_position": 6,
+     "form": 4.9,
+     "form_cat": "hot"
+    }
+   ]
+  },
+  "Verbruggen": {
+   "pos": "GKP",
+   "price_now": 4.8,
+   "rows": [
+    {
+     "gw": 3,
+     "v1": "N",
+     "v5": "Watch",
+     "level": 10.0,
+     "rank_in_position": 5,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 4,
+     "v1": "N",
+     "v5": "N",
+     "level": 8.5,
+     "rank_in_position": 16,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 5,
+     "v1": "N",
+     "v5": "N",
+     "level": 9.6,
+     "rank_in_position": 8,
+     "form": null,
+     "form_cat": ""
+    },
+    {
+     "gw": 6,
+     "v1": "Watch",
+     "v5": "Buy",
+     "level": 11.0,
+     "rank_in_position": 2,
+     "form": 13.0,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 7,
+     "v1": "Trending",
+     "v5": "Buy",
+     "level": 10.7,
+     "rank_in_position": 1,
+     "form": 12.5,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 8,
+     "v1": "Buy",
+     "v5": "Buy",
+     "level": 10.5,
+     "rank_in_position": 3,
+     "form": 7.4,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 9,
+     "v1": "Buy",
+     "v5": "Sell",
+     "level": 9.7,
+     "rank_in_position": 7,
+     "form": 8.0,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 10,
+     "v1": "Buy",
+     "v5": "Trending",
+     "level": 10.4,
+     "rank_in_position": 3,
+     "form": 8.3,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 11,
+     "v1": "Must have",
+     "v5": "Watch",
+     "level": 10.3,
+     "rank_in_position": 3,
+     "form": 8.5,
+     "form_cat": "hot"
+    },
+    {
+     "gw": 12,
+     "v1": "Sell",
+     "v5": "Buy",
+     "level": 10.8,
+     "rank_in_position": 2,
+     "form": 0.3,
+     "form_cat": "as expected"
+    }
+   ]
+  }
+ },
+ "top5_by_position": {
+  "GKP": [
+   {
+    "rank": 1,
+    "player": "Trafford",
+    "price": 5.1,
+    "v1": "Must have",
+    "v5": "Buy",
+    "level": 11.9,
+    "value": 2.9,
+    "form": 9.0,
+    "form_cat": "hot",
+    "why": "base 8.9 (typical secure GKP starter) | +0.0 minutes a gameweek, last 3 = 90 (typical 90) | +1.2 team defence: xG conceded a match, last 3 = 0.647 (typical 1.39) | +1.8 demand: transfers in last gameweek (log of % of managers) = 5.56 (typical 2.81) | -0.0 next opponent: goals conceded a match = 1.33 (typical 1.38)"
+   },
+   {
+    "rank": 2,
+    "player": "Verbruggen",
+    "price": 4.8,
+    "v1": "Sell",
+    "v5": "Buy",
+    "level": 10.8,
+    "value": 3.2,
+    "form": 0.3,
+    "form_cat": "as expected",
+    "why": "base 8.9 (typical secure GKP starter) | +0.0 minutes a gameweek, last 3 = 90 (typical 90) | +0.4 team defence: xG conceded a match, last 3 = 1.14 (typical 1.39) | +1.5 demand: transfers in last gameweek (log of % of managers) = 5.14 (typical 2.81) | -0.1 next opponent: goals conceded a match = 1.25 (typical 1.38)"
+   },
+   {
+    "rank": 3,
+    "player": "Kinsky",
+    "price": 4.5,
+    "v1": "Must have",
+    "v5": "Buy",
+    "level": 10.8,
+    "value": 3.2,
+    "form": 3.8,
+    "form_cat": "as expected",
+    "why": "base 8.9 (typical secure GKP starter) | +0.0 minutes a gameweek, last 3 = 90 (typical 90) | +0.5 team defence: xG conceded a match, last 3 = 1.05 (typical 1.39) | +1.4 demand: transfers in last gameweek (log of % of managers) = 4.98 (typical 2.81) | -0.1 next opponent: goals conceded a match = 1.25 (typical 1.38)"
+   },
+   {
+    "rank": 4,
+    "player": "A.Becker",
+    "price": 5.5,
+    "v1": "Watch",
+    "v5": "Trending",
+    "level": 10.2,
+    "value": 0.9,
+    "form": 4.4,
+    "form_cat": "hot",
+    "why": "base 8.9 (typical secure GKP starter) | +0.0 minutes a gameweek, last 3 = 90 (typical 90) | +0.1 team defence: xG conceded a match, last 3 = 1.32 (typical 1.39) | +1.0 demand: transfers in last gameweek (log of % of managers) = 4.38 (typical 2.81) | +0.1 next opponent: goals conceded a match = 1.58 (typical 1.38)"
+   },
+   {
+    "rank": 5,
+    "player": "Tzolakis",
+    "price": 4.7,
+    "v1": "Watch",
+    "v5": "Trending",
+    "level": 9.9,
+    "value": 2.1,
+    "form": 8.0,
+    "form_cat": "hot",
+    "why": "base 8.9 (typical secure GKP starter) | +0.0 minutes a gameweek, last 3 = 90 (typical 90) | -0.2 team defence: xG conceded a match, last 3 = 1.54 (typical 1.39) | +1.2 demand: transfers in last gameweek (log of % of managers) = 4.63 (typical 2.81) | +0.0 next opponent: goals conceded a match = 1.42 (typical 1.38)"
+   }
+  ],
+  "DEF": [
+   {
+    "rank": 1,
+    "player": "Gabriel",
+    "price": 8.1,
+    "v1": "Sell",
+    "v5": "Must have",
+    "level": 13.1,
+    "value": 3.5,
+    "form": -3.9,
+    "form_cat": "as expected",
+    "why": "base 7.9 (typical secure DEF starter) | +0.1 minutes a gameweek, last 3 = 90 (typical 88.7) | +5.0 season points a gameweek (shrunk to his price early on) = 5.83 (typical 2.29) | +0.1 team attack: xG a match, season = 1.64 (typical 1.41)"
+   },
+   {
+    "rank": 2,
+    "player": "De Cuyper",
+    "price": 5.6,
+    "v1": "Sell",
+    "v5": "Buy",
+    "level": 13.0,
+    "value": 3.4,
+    "form": -4.6,
+    "form_cat": "cold",
+    "why": "base 7.9 (typical secure DEF starter) | -0.1 minutes a gameweek, last 3 = 87 (typical 88.7) | +4.8 season points a gameweek (shrunk to his price early on) = 5.68 (typical 2.29) | +0.4 team attack: xG a match, season = 1.97 (typical 1.41)"
+   },
+   {
+    "rank": 3,
+    "player": "Van Hecke",
+    "price": 5.2,
+    "v1": "Must have",
+    "v5": "Buy",
+    "level": 11.8,
+    "value": 2.1,
+    "form": 5.5,
+    "form_cat": "hot",
+    "why": "base 7.9 (typical secure DEF starter) | +0.1 minutes a gameweek, last 3 = 90 (typical 88.7) | +3.9 season points a gameweek (shrunk to his price early on) = 5.05 (typical 2.29) | -0.0 team attack: xG a match, season = 1.37 (typical 1.41)"
+   },
+   {
+    "rank": 4,
+    "player": "Vuskovic",
+    "price": 5.4,
+    "v1": "Hold",
+    "v5": "Buy",
+    "level": 11.7,
+    "value": 2.0,
+    "form": 0.4,
+    "form_cat": "as expected",
+    "why": "base 7.9 (typical secure DEF starter) | -0.6 minutes a gameweek, last 3 = 74.3 (typical 88.7) | +4.1 season points a gameweek (shrunk to his price early on) = 5.18 (typical 2.29) | +0.4 team attack: xG a match, season = 1.97 (typical 1.41)"
+   },
+   {
+    "rank": 5,
+    "player": "Muharemović",
+    "price": 5.2,
+    "v1": "Buy",
+    "v5": "Watch",
+    "level": 11.6,
+    "value": 1.9,
+    "form": 9.3,
+    "form_cat": "hot",
+    "why": "base 7.9 (typical secure DEF starter) | +0.1 minutes a gameweek, last 3 = 90 (typical 88.7) | +3.5 season points a gameweek (shrunk to his price early on) = 4.8 (typical 2.29) | +0.1 team attack: xG a match, season = 1.58 (typical 1.41)"
+   }
+  ],
+  "MID": [
+   {
+    "rank": 1,
+    "player": "B.Fernandes",
+    "price": 11.6,
+    "v1": "Watch",
+    "v5": "Must have",
+    "level": 16.6,
+    "value": 6.0,
+    "form": 2.9,
+    "form_cat": "as expected",
+    "why": "base 7.6 (typical secure MID starter) | +1.8 minutes a gameweek, last 3 = 90 (typical 76) | -0.0 starts in the last 3 gameweeks = 3 (typical 3) | +5.7 price = 11.6 (typical 5.3) | +1.5 chances: xGI per 90, last 6 (shrunk) = 0.482 (typical 0.249)"
+   },
+   {
+    "rank": 2,
+    "player": "Palmer",
+    "price": 9.7,
+    "v1": "–",
+    "v5": "Must have",
+    "level": 13.6,
+    "value": 2.8,
+    "form": -7.6,
+    "form_cat": "cold",
+    "why": "base 7.6 (typical secure MID starter) | +1.8 minutes a gameweek, last 3 = 90 (typical 76) | -0.0 starts in the last 3 gameweeks = 3 (typical 3) | +4.0 price = 9.7 (typical 5.3) | +0.2 chances: xGI per 90, last 6 (shrunk) = 0.277 (typical 0.249)"
+   },
+   {
+    "rank": 3,
+    "player": "Tavernier",
+    "price": 6.8,
+    "v1": "Buy",
+    "v5": "Must have",
+    "level": 13.0,
+    "value": 2.2,
+    "form": 9.7,
+    "form_cat": "hot",
+    "why": "base 7.6 (typical secure MID starter) | +1.8 minutes a gameweek, last 3 = 90 (typical 76) | -0.0 starts in the last 3 gameweeks = 3 (typical 3) | +1.4 price = 6.8 (typical 5.3) | +2.2 chances: xGI per 90, last 6 (shrunk) = 0.601 (typical 0.249)"
+   },
+   {
+    "rank": 4,
+    "player": "Gibbs-White",
+    "price": 7.8,
+    "v1": "Watch",
+    "v5": "Buy",
+    "level": 13.0,
+    "value": 2.2,
+    "form": 9.0,
+    "form_cat": "hot",
+    "why": "base 7.6 (typical secure MID starter) | +1.8 minutes a gameweek, last 3 = 90 (typical 76) | -0.0 starts in the last 3 gameweeks = 3 (typical 3) | +2.3 price = 7.8 (typical 5.3) | +1.4 chances: xGI per 90, last 6 (shrunk) = 0.462 (typical 0.249)"
+   },
+   {
+    "rank": 5,
+    "player": "Wirtz",
+    "price": 7.6,
+    "v1": "Must have",
+    "v5": "Trending",
+    "level": 12.8,
+    "value": 2.0,
+    "form": 24.1,
+    "form_cat": "hot",
+    "why": "base 7.6 (typical secure MID starter) | +1.7 minutes a gameweek, last 3 = 89.3 (typical 76) | -0.0 starts in the last 3 gameweeks = 3 (typical 3) | +2.1 price = 7.6 (typical 5.3) | +1.4 chances: xGI per 90, last 6 (shrunk) = 0.473 (typical 0.249)"
+   }
+  ],
+  "FWD": [
+   {
+    "rank": 1,
+    "player": "Haaland",
+    "price": 15.7,
+    "v1": "N",
+    "v5": "Must have",
+    "level": 15.2,
+    "value": 3.3,
+    "form": -2.8,
+    "form_cat": "as expected",
+    "why": "base 10.1 (typical secure FWD starter) | +0.8 minutes a gameweek, season = 89.1 (typical 65.9) | +3.8 season points a gameweek (shrunk to his price early on) = 7.09 (typical 3.27) | +0.5 minutes a gameweek, last 3 = 90 (typical 76)"
+   },
+   {
+    "rank": 2,
+    "player": "Evanilson",
+    "price": 6.6,
+    "v1": "Buy",
+    "v5": "Buy",
+    "level": 13.1,
+    "value": 4.8,
+    "form": 9.7,
+    "form_cat": "hot",
+    "why": "base 10.1 (typical secure FWD starter) | +0.6 minutes a gameweek, season = 84.2 (typical 65.9) | +2.0 season points a gameweek (shrunk to his price early on) = 5.29 (typical 3.27) | +0.4 minutes a gameweek, last 3 = 86 (typical 76)"
+   },
+   {
+    "rank": 3,
+    "player": "Isak",
+    "price": 9.4,
+    "v1": "Must have",
+    "v5": "Buy",
+    "level": 12.9,
+    "value": 0.3,
+    "form": 2.4,
+    "form_cat": "as expected",
+    "why": "base 10.1 (typical secure FWD starter) | +0.4 minutes a gameweek, season = 76.8 (typical 65.9) | +2.0 season points a gameweek (shrunk to his price early on) = 5.33 (typical 3.27) | +0.4 minutes a gameweek, last 3 = 88 (typical 76)"
+   },
+   {
+    "rank": 4,
+    "player": "McBurnie",
+    "price": 5.5,
+    "v1": "Buy",
+    "v5": "Watch",
+    "level": 12.4,
+    "value": 4.8,
+    "form": 15.6,
+    "form_cat": "hot",
+    "why": "base 10.1 (typical secure FWD starter) | +0.8 minutes a gameweek, season = 88.2 (typical 65.9) | +1.1 season points a gameweek (shrunk to his price early on) = 4.44 (typical 3.27) | +0.4 minutes a gameweek, last 3 = 87.7 (typical 76)"
+   },
+   {
+    "rank": 5,
+    "player": "Barry",
+    "price": 5.7,
+    "v1": "Watch",
+    "v5": "Watch",
+    "level": 11.9,
+    "value": 2.6,
+    "form": 8.5,
+    "form_cat": "hot",
+    "why": "base 10.1 (typical secure FWD starter) | +0.6 minutes a gameweek, season = 84.1 (typical 65.9) | +0.9 season points a gameweek (shrunk to his price early on) = 4.22 (typical 3.27) | +0.2 minutes a gameweek, last 3 = 82.7 (typical 76)"
+   }
+  ]
+ },
+ "gameweek": 12
+}

@@ -1,0 +1,4 @@
+variant,season,rho,rho_base,rho_diff,rho_diff_lo,rho_diff_hi,top15_band3,top15_band3_base,n,rho_GKP,rho_DEF,rho_MID,rho_FWD
+"fitted weights per position (OLS, 2024-25)",2024-25,0.4246,0.3876,0.0370,0.0240,0.0510,2.8797,3.2927,10626,0.4116,0.4068,0.4318,0.4566
+"fitted weights per position (OLS, 2024-25)",2025-26,0.4028,0.3790,0.0238,0.0133,0.0345,2.5548,3.0318,10510,0.3420,0.3768,0.4163,0.4578
+"fitted weights per position (OLS, 2024-25)",2026-27,0.4026,0.3840,0.0186,-0.0127,0.0582,4.4242,4.1532,1543,0.2964,0.3967,0.4051,0.4613

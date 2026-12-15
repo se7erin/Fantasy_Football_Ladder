@@ -1,0 +1,44 @@
+{
+ "pooled_four_seasons": {
+  "est": 1.00224,
+  "lo": 0.05659,
+  "hi": 1.97011,
+  "mean_v4": 12.51045,
+  "mean_v1": 11.50821
+ },
+ "per_season": {
+  "2022-23": {
+   "est": 0.50476,
+   "lo": -1.79387,
+   "hi": 2.93543,
+   "mean_v4": 13.14762,
+   "mean_v1": 12.64286
+  },
+  "2023-24": {
+   "est": 1.18551,
+   "lo": -0.734,
+   "hi": 3.40245,
+   "mean_v4": 12.57101,
+   "mean_v1": 11.38551
+  },
+  "2024-25": {
+   "est": 1.18883,
+   "lo": -0.4005,
+   "hi": 2.85473,
+   "mean_v4": 12.625,
+   "mean_v1": 11.43617
+  },
+  "2025-26": {
+   "est": 0.93154,
+   "lo": -0.70231,
+   "hi": 2.44161,
+   "mean_v4": 12.02689,
+   "mean_v1": 11.09535
+  }
+ },
+ "caveats": [
+  "in-sample for the card on 2024-25 and 2025-26",
+  "pooling decided after the fresh result",
+  "exploratory, not confirmatory"
+ ]
+}

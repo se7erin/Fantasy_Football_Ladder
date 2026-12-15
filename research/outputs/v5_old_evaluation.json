@@ -1,0 +1,2152 @@
+{
+ "frozen": {
+  "outputs/proposal_v5.json": "155f48165d3bdbc5a6984487390b3962b53f5500385b51b6802b3420beb1c3c0",
+  "ladderlab/v5rules.py": "a7b70e0aa789a553bbacdb422cbe8796dfa8be786389be2a561950e04e188e32",
+  "outputs/preregistration_v5.json": "76b97b6e7fa26ee9fd7588125eaff7f367c95ff293f33b6c558c1d52314d7ed3",
+  "outputs/preregistration_v5_old_seasons.json": "d560bf07b84084797d49dad9c900408f9286c63065943e856a75f0b6b679a879",
+  "ladderlab/understat.py": "dae65bfd75176eec2deebe4b4387c3e36672919abd81180b7a01e66d91963499",
+  "data/processed/feature_rows_old.csv.gz": "a4afecb4d94392f921e8ba4ad319e1e665bbf539c9a12ec4ad98ce2a3910fa2a",
+  "ladderlab/v5oldeval.py (source outside the FROZEN block)": "006f9e94c0b7ff1f1596a1c12174a0394aafef118cd060be6f7ea445e82ad841"
+ },
+ "pooled": {
+  "P1": {
+   "rho": {
+    "v4 level": 0.30296,
+    "v1 three-week box sum": 0.2197,
+    "minutes a gameweek, last 3": 0.16226,
+    "points a gameweek, season": 0.30497,
+    "price": 0.21149
+   },
+   "vs_v1": {
+    "est": 0.08326,
+    "lo": 0.05038,
+    "hi": 0.11728
+   },
+   "vs_trivial": {
+    "minutes a gameweek, last 3": {
+     "est": 0.1407,
+     "lo": 0.09548,
+     "hi": 0.18197
+    },
+    "points a gameweek, season": {
+     "est": -0.00202,
+     "lo": -0.02529,
+     "hi": 0.02576
+    },
+    "price": {
+     "est": 0.09146,
+     "lo": 0.05765,
+     "hi": 0.12702
+    }
+   },
+   "pass": false
+  },
+  "P2": {
+   "cut_size_per_week": 11.74444,
+   "pts_next3": {
+    "est": 1.34248,
+    "lo": 0.26606,
+    "hi": 2.3773,
+    "mean_v4": 13.06339,
+    "mean_v1": 11.72091
+   },
+   "adj_start3": {
+    "est": 0.34828,
+    "lo": -0.75433,
+    "hi": 1.41327,
+    "mean_v4": 2.52292,
+    "mean_v1": 2.17464
+   },
+   "pass": true
+  },
+  "P2_by_position": {
+   "GKP": {
+    "est": 0.07692,
+    "lo": -1.98456,
+    "hi": 1.94104,
+    "mean_v4": 10.83077,
+    "mean_v1": 10.75385,
+    "cut_size_per_week": 1.44444
+   },
+   "DEF": {
+    "est": 1.94788,
+    "lo": 0.34218,
+    "hi": 3.66872,
+    "mean_v4": 11.88925,
+    "mean_v1": 9.94137,
+    "cut_size_per_week": 3.41111
+   },
+   "MID": {
+    "est": 1.60734,
+    "lo": -0.33966,
+    "hi": 3.49118,
+    "mean_v4": 14.94633,
+    "mean_v1": 13.33898,
+    "cut_size_per_week": 3.93333
+   },
+   "FWD": {
+    "est": 1.49306,
+    "lo": -1.25495,
+    "hi": 4.02087,
+    "mean_v4": 13.01389,
+    "mean_v1": 11.52083,
+    "cut_size_per_week": 1.6
+   }
+  },
+  "P3": {
+   "slope": {
+    "est": 0.9116,
+    "lo": 0.84237,
+    "hi": 0.97653
+   },
+   "deciles": {
+    "predicted": [
+     2.31527,
+     3.66001,
+     4.793,
+     5.81796,
+     6.69144,
+     7.5617,
+     8.30946,
+     9.02921,
+     10.02454,
+     12.58018
+    ],
+    "realised": [
+     2.52142,
+     3.6213,
+     4.54899,
+     5.5518,
+     6.38407,
+     7.13486,
+     7.92424,
+     8.74564,
+     9.44866,
+     11.70413
+    ]
+   },
+   "mean_predicted": 7.11622,
+   "mean_realised": 6.79223,
+   "mae_actionable": 4.82217,
+   "mae_baseline_actionable": 4.8602,
+   "mae_minus_baseline": {
+    "est": -0.03804,
+    "lo": -0.10415,
+    "hi": 0.03148
+   },
+   "pass": false
+  },
+  "guardrails": {
+   "sizes": {
+    "2019-20": {
+     "must": 5.0,
+     "buylist": 14.23333,
+     "trending": 2.66667,
+     "pass": true
+    },
+    "2020-21": {
+     "must": 5.0,
+     "buylist": 14.3,
+     "trending": 3.73333,
+     "pass": true
+    },
+    "2021-22": {
+     "must": 5.0,
+     "buylist": 14.6,
+     "trending": 3.83333,
+     "pass": true
+    }
+   },
+   "churn": {
+    "est": -0.234,
+    "lo": -0.25116,
+    "hi": -0.21506,
+    "v4": 0.21025,
+    "v1": 0.35541,
+    "pass": true
+   },
+   "must_vs_v1": {
+    "est": 0.47969,
+    "lo": -1.52252,
+    "hi": 2.19224,
+    "v4": 13.48889,
+    "v1": 13.0092,
+    "pass": false
+   },
+   "sell_lag": {
+    "est": -0.17101,
+    "lo": -0.60375,
+    "hi": 0.33784,
+    "v4": 1.66092,
+    "v1": 1.83193,
+    "n_v4": 174,
+    "n_v1": 476,
+    "pass": true
+   },
+   "sell_minus_kept": {
+    "est": 2.91226,
+    "lo": 0.51731,
+    "hi": 5.36158,
+    "n_sell": 160,
+    "pass": true
+   },
+   "sell_minus_hold_secondary": {
+    "est": 3.14642,
+    "lo": -0.72666,
+    "hi": 7.07296
+   },
+   "pass": false
+  },
+  "secondary": {
+   "ladder_trend": {
+    "rho": {
+     "v4 ladder order": 0.4192,
+     "v1 ladder order": 0.34069
+    },
+    "v4_minus_v1": {
+     "est": 0.07851,
+     "lo": 0.05831,
+     "hi": 0.09832
+    }
+   },
+   "trending_v4": {
+    "conversion": null,
+    "recall": null
+   },
+   "trending_v1": {
+    "conversion": null,
+    "recall": null
+   },
+   "watch_step_up": {
+    "Watch": 0.20193,
+    "N": 0.04681
+   },
+   "price_adjusted_actionable": {
+    "rho": {
+     "v4 level": 0.14212,
+     "v1 three-week box sum": 0.13046
+    },
+    "v4_minus_v1": {
+     "est": 0.01166,
+     "lo": -0.01999,
+     "hi": 0.04533
+    }
+   },
+   "per_position_rho_actionable": {
+    "GKP": 0.08051,
+    "DEF": 0.29357,
+    "MID": 0.33513,
+    "FWD": 0.28539
+   },
+   "by_label": {
+    "Must have": {
+     "n": 450,
+     "next3": 13.48889,
+     "p_high3": 0.69111,
+     "p_high1": 0.39111,
+     "lift_high1": 2.68567
+    },
+    "Buy": {
+     "n": 844,
+     "next3": 12.04384,
+     "p_high3": 0.68365,
+     "p_high1": 0.36374,
+     "lift_high1": 1.79907
+    },
+    "Trending": {
+     "n": 307,
+     "next3": 11.12704,
+     "p_high3": 0.61564,
+     "p_high1": 0.2899,
+     "lift_high1": 1.46026
+    },
+    "Watch": {
+     "n": 1966,
+     "next3": 10.05697,
+     "p_high3": 0.55951,
+     "p_high1": 0.27467,
+     "lift_high1": 1.59373
+    },
+    "Hold": {
+     "n": 115,
+     "next3": 10.17391,
+     "p_high3": 0.6087,
+     "p_high1": 0.26087,
+     "lift_high1": 1.41976
+    },
+    "N": {
+     "n": 9827,
+     "next3": 7.84319,
+     "p_high3": 0.39351,
+     "p_high1": 0.18083,
+     "lift_high1": 1.14813
+    },
+    "Sell": {
+     "n": 174,
+     "next3": 9.83333,
+     "p_high3": 0.61494,
+     "p_high1": 0.24713,
+     "lift_high1": 1.16743
+    },
+    "–": {
+     "n": 10267,
+     "next3": 4.21691,
+     "p_high3": 0.21886,
+     "p_high1": 0.09126,
+     "lift_high1": 0.56536
+    }
+   }
+  }
+ },
+ "2019-20": {
+  "P1": {
+   "rho": {
+    "v4 level": 0.33147,
+    "v1 three-week box sum": 0.22641,
+    "minutes a gameweek, last 3": 0.18473,
+    "points a gameweek, season": 0.32226,
+    "price": 0.24325
+   },
+   "vs_v1": {
+    "est": 0.10506,
+    "lo": 0.04948,
+    "hi": 0.15328
+   },
+   "vs_trivial": {
+    "minutes a gameweek, last 3": {
+     "est": 0.14673,
+     "lo": 0.05865,
+     "hi": 0.22711
+    },
+    "points a gameweek, season": {
+     "est": 0.00921,
+     "lo": -0.03688,
+     "hi": 0.04606
+    },
+    "price": {
+     "est": 0.08822,
+     "lo": 0.03725,
+     "hi": 0.14045
+    }
+   },
+   "pass": false
+  },
+  "P2": {
+   "cut_size_per_week": 12.93333,
+   "pts_next3": {
+    "est": 1.46907,
+    "lo": 0.02737,
+    "hi": 2.89872,
+    "mean_v4": 13.23969,
+    "mean_v1": 11.77062
+   },
+   "adj_start3": {
+    "est": 0.34598,
+    "lo": -1.0952,
+    "hi": 1.73875,
+    "mean_v4": 2.2999,
+    "mean_v1": 1.95393
+   },
+   "pass": true
+  },
+  "P2_by_position": {
+   "GKP": {
+    "est": -0.19231,
+    "lo": -2.60366,
+    "hi": 2.18431,
+    "mean_v4": 10.73077,
+    "mean_v1": 10.92308,
+    "cut_size_per_week": 1.73333
+   },
+   "DEF": {
+    "est": 1.66379,
+    "lo": -0.98219,
+    "hi": 4.24531,
+    "mean_v4": 12.11207,
+    "mean_v1": 10.44828,
+    "cut_size_per_week": 3.86667
+   },
+   "MID": {
+    "est": 2.23077,
+    "lo": -1.30886,
+    "hi": 5.41603,
+    "mean_v4": 15.19658,
+    "mean_v1": 12.96581,
+    "cut_size_per_week": 3.9
+   },
+   "FWD": {
+    "est": -0.27778,
+    "lo": -5.95018,
+    "hi": 3.55025,
+    "mean_v4": 13.37037,
+    "mean_v1": 13.64815,
+    "cut_size_per_week": 1.8
+   }
+  },
+  "P3": {
+   "slope": {
+    "est": 0.93318,
+    "lo": 0.82437,
+    "hi": 1.03358
+   },
+   "deciles": {
+    "predicted": [
+     2.40255,
+     3.82334,
+     4.82917,
+     5.82145,
+     6.68535,
+     7.55363,
+     8.26769,
+     8.93507,
+     9.9294,
+     12.40426
+    ],
+    "realised": [
+     2.86182,
+     4.08057,
+     4.66507,
+     5.63306,
+     6.53425,
+     6.90515,
+     8.03182,
+     8.36404,
+     9.54861,
+     12.34332
+    ]
+   },
+   "mean_predicted": 7.10312,
+   "mean_realised": 6.9303,
+   "mae_actionable": 4.60992,
+   "mae_baseline_actionable": 4.66983,
+   "mae_minus_baseline": {
+    "est": -0.05991,
+    "lo": -0.16687,
+    "hi": 0.03877
+   },
+   "pass": false
+  },
+  "guardrails": {
+   "sizes": {
+    "2019-20": {
+     "must": 5.0,
+     "buylist": 14.23333,
+     "trending": 2.66667,
+     "pass": true
+    }
+   },
+   "churn": {
+    "est": -0.25426,
+    "lo": -0.28529,
+    "hi": -0.22664,
+    "v4": 0.18456,
+    "v1": 0.35106,
+    "pass": true
+   },
+   "must_vs_v1": {
+    "est": -0.15743,
+    "lo": -3.23561,
+    "hi": 2.30125,
+    "v4": 13.86667,
+    "v1": 14.0241,
+    "pass": false
+   },
+   "sell_lag": {
+    "est": 0.05662,
+    "lo": -0.35239,
+    "hi": 0.58807,
+    "v4": 1.52174,
+    "v1": 1.46512,
+    "n_v4": 46,
+    "n_v1": 172,
+    "pass": true
+   },
+   "sell_minus_kept": {
+    "est": 0.41789,
+    "lo": -4.11984,
+    "hi": 4.93331,
+    "n_sell": 44,
+    "pass": false
+   },
+   "sell_minus_hold_secondary": {
+    "est": 2.68598,
+    "lo": -3.52414,
+    "hi": 9.03948
+   },
+   "pass": false
+  },
+  "secondary": {
+   "ladder_trend": {
+    "rho": {
+     "v4 ladder order": 0.42467,
+     "v1 ladder order": 0.34173
+    },
+    "v4_minus_v1": {
+     "est": 0.08294,
+     "lo": 0.04923,
+     "hi": 0.11773
+    }
+   },
+   "trending_v4": {
+    "conversion": 0.2375,
+    "recall": 0.28358
+   },
+   "trending_v1": {
+    "conversion": 0.82143,
+    "recall": 0.25126
+   },
+   "watch_step_up": {
+    "Watch": 0.18222,
+    "N": 0.03716
+   },
+   "price_adjusted_actionable": {
+    "rho": {
+     "v4 level": 0.12966,
+     "v1 three-week box sum": 0.13331
+    },
+    "v4_minus_v1": {
+     "est": -0.00364,
+     "lo": -0.07055,
+     "hi": 0.05647
+    }
+   },
+   "per_position_rho_actionable": {
+    "GKP": -0.02384,
+    "DEF": 0.31991,
+    "MID": 0.34789,
+    "FWD": 0.32779
+   },
+   "by_label": {
+    "Must have": {
+     "n": 150,
+     "next3": 13.86667,
+     "p_high3": 0.74667,
+     "p_high1": 0.39333,
+     "lift_high1": 2.71529
+    },
+    "Buy": {
+     "n": 277,
+     "next3": 12.65704,
+     "p_high3": 0.72924,
+     "p_high1": 0.38628,
+     "lift_high1": 1.95728
+    },
+    "Trending": {
+     "n": 80,
+     "next3": 11.7375,
+     "p_high3": 0.6375,
+     "p_high1": 0.3875,
+     "lift_high1": 1.95746
+    },
+    "Watch": {
+     "n": 686,
+     "next3": 10.85714,
+     "p_high3": 0.59767,
+     "p_high1": 0.27697,
+     "lift_high1": 1.63006
+    },
+    "Hold": {
+     "n": 42,
+     "next3": 11.30952,
+     "p_high3": 0.7619,
+     "p_high1": 0.30952,
+     "lift_high1": 1.65033
+    },
+    "N": {
+     "n": 3633,
+     "next3": 7.79246,
+     "p_high3": 0.38756,
+     "p_high1": 0.17258,
+     "lift_high1": 1.111
+    },
+    "Sell": {
+     "n": 46,
+     "next3": 11.45652,
+     "p_high3": 0.71739,
+     "p_high1": 0.26087,
+     "lift_high1": 1.25771
+    },
+    "–": {
+     "n": 3694,
+     "next3": 4.43178,
+     "p_high3": 0.23308,
+     "p_high1": 0.09394,
+     "lift_high1": 0.58277
+    }
+   }
+  }
+ },
+ "2020-21": {
+  "P1": {
+   "rho": {
+    "v4 level": 0.28791,
+    "v1 three-week box sum": 0.25698,
+    "minutes a gameweek, last 3": 0.17471,
+    "points a gameweek, season": 0.30765,
+    "price": 0.169
+   },
+   "vs_v1": {
+    "est": 0.03093,
+    "lo": -0.01688,
+    "hi": 0.08926
+   },
+   "vs_trivial": {
+    "minutes a gameweek, last 3": {
+     "est": 0.1132,
+     "lo": 0.04531,
+     "hi": 0.1799
+    },
+    "points a gameweek, season": {
+     "est": -0.01974,
+     "lo": -0.05875,
+     "hi": 0.02143
+    },
+    "price": {
+     "est": 0.1189,
+     "lo": 0.06121,
+     "hi": 0.18421
+    }
+   },
+   "pass": false
+  },
+  "P2": {
+   "cut_size_per_week": 11.3,
+   "pts_next3": {
+    "est": 1.23009,
+    "lo": -0.64006,
+    "hi": 3.06837,
+    "mean_v4": 12.77286,
+    "mean_v1": 11.54277
+   },
+   "adj_start3": {
+    "est": 0.491,
+    "lo": -1.39607,
+    "hi": 2.3809,
+    "mean_v4": 2.64826,
+    "mean_v1": 2.15726
+   },
+   "pass": false
+  },
+  "P2_by_position": {
+   "GKP": {
+    "est": 0.48936,
+    "lo": -3.51057,
+    "hi": 4.17407,
+    "mean_v4": 12.02128,
+    "mean_v1": 11.53191,
+    "cut_size_per_week": 1.56667
+   },
+   "DEF": {
+    "est": 2.07527,
+    "lo": -0.77892,
+    "hi": 4.96208,
+    "mean_v4": 11.78495,
+    "mean_v1": 9.70968,
+    "cut_size_per_week": 3.1
+   },
+   "MID": {
+    "est": 1.61157,
+    "lo": -2.97169,
+    "hi": 5.72269,
+    "mean_v4": 13.67769,
+    "mean_v1": 12.06612,
+    "cut_size_per_week": 4.03333
+   },
+   "FWD": {
+    "est": 3.33333,
+    "lo": -0.88969,
+    "hi": 7.66972,
+    "mean_v4": 14.91667,
+    "mean_v1": 11.58333,
+    "cut_size_per_week": 1.6
+   }
+  },
+  "P3": {
+   "slope": {
+    "est": 0.90087,
+    "lo": 0.79002,
+    "hi": 1.01777
+   },
+   "deciles": {
+    "predicted": [
+     2.34489,
+     3.59621,
+     4.70907,
+     5.77275,
+     6.65785,
+     7.51465,
+     8.30588,
+     8.97661,
+     9.90269,
+     12.62837
+    ],
+    "realised": [
+     2.36828,
+     3.40025,
+     4.53023,
+     5.64234,
+     6.20612,
+     7.2904,
+     7.88486,
+     8.67411,
+     9.3199,
+     11.38221
+    ]
+   },
+   "mean_predicted": 7.09751,
+   "mean_realised": 6.71999,
+   "mae_actionable": 4.80976,
+   "mae_baseline_actionable": 4.86908,
+   "mae_minus_baseline": {
+    "est": -0.05932,
+    "lo": -0.19091,
+    "hi": 0.07557
+   },
+   "pass": false
+  },
+  "guardrails": {
+   "sizes": {
+    "2020-21": {
+     "must": 5.0,
+     "buylist": 14.3,
+     "trending": 3.73333,
+     "pass": true
+    }
+   },
+   "churn": {
+    "est": -0.20648,
+    "lo": -0.23786,
+    "hi": -0.17449,
+    "v4": 0.22377,
+    "v1": 0.34419,
+    "pass": true
+   },
+   "must_vs_v1": {
+    "est": 0.20545,
+    "lo": -3.45436,
+    "hi": 3.36426,
+    "v4": 12.37333,
+    "v1": 12.16788,
+    "pass": false
+   },
+   "sell_lag": {
+    "est": -0.30044,
+    "lo": -1.05834,
+    "hi": 0.34611,
+    "v4": 1.66667,
+    "v1": 1.96711,
+    "n_v4": 63,
+    "n_v1": 152,
+    "pass": true
+   },
+   "sell_minus_kept": {
+    "est": 3.45916,
+    "lo": -0.42223,
+    "hi": 7.50411,
+    "n_sell": 56,
+    "pass": false
+   },
+   "sell_minus_hold_secondary": {
+    "est": 4.61875,
+    "lo": -2.20888,
+    "hi": 12.13903
+   },
+   "pass": false
+  },
+  "secondary": {
+   "ladder_trend": {
+    "rho": {
+     "v4 ladder order": 0.42229,
+     "v1 ladder order": 0.37255
+    },
+    "v4_minus_v1": {
+     "est": 0.04973,
+     "lo": 0.01455,
+     "hi": 0.08314
+    }
+   },
+   "trending_v4": {
+    "conversion": 0.23214,
+    "recall": 0.25217
+   },
+   "trending_v1": {
+    "conversion": 0.68519,
+    "recall": 0.21978
+   },
+   "watch_step_up": {
+    "Watch": 0.23298,
+    "N": 0.04355
+   },
+   "price_adjusted_actionable": {
+    "rho": {
+     "v4 level": 0.1665,
+     "v1 three-week box sum": 0.17404
+    },
+    "v4_minus_v1": {
+     "est": -0.00754,
+     "lo": -0.05589,
+     "hi": 0.05243
+    }
+   },
+   "per_position_rho_actionable": {
+    "GKP": 0.11111,
+    "DEF": 0.26773,
+    "MID": 0.32213,
+    "FWD": 0.34681
+   },
+   "by_label": {
+    "Must have": {
+     "n": 150,
+     "next3": 12.37333,
+     "p_high3": 0.68,
+     "p_high1": 0.35333,
+     "lift_high1": 2.52817
+    },
+    "Buy": {
+     "n": 279,
+     "next3": 11.80645,
+     "p_high3": 0.681,
+     "p_high1": 0.37634,
+     "lift_high1": 1.85797
+    },
+    "Trending": {
+     "n": 112,
+     "next3": 11.19643,
+     "p_high3": 0.65179,
+     "p_high1": 0.29464,
+     "lift_high1": 1.42769
+    },
+    "Watch": {
+     "n": 661,
+     "next3": 10.20272,
+     "p_high3": 0.57186,
+     "p_high1": 0.29047,
+     "lift_high1": 1.67317
+    },
+    "Hold": {
+     "n": 31,
+     "next3": 8.51613,
+     "p_high3": 0.51613,
+     "p_high1": 0.19355,
+     "lift_high1": 1.13538
+    },
+    "N": {
+     "n": 3192,
+     "next3": 7.78947,
+     "p_high3": 0.3938,
+     "p_high1": 0.18358,
+     "lift_high1": 1.15719
+    },
+    "Sell": {
+     "n": 63,
+     "next3": 9.03175,
+     "p_high3": 0.57143,
+     "p_high1": 0.2381,
+     "lift_high1": 1.12886
+    },
+    "–": {
+     "n": 3419,
+     "next3": 4.17958,
+     "p_high3": 0.21527,
+     "p_high1": 0.08921,
+     "lift_high1": 0.54986
+    }
+   }
+  }
+ },
+ "2021-22": {
+  "P1": {
+   "rho": {
+    "v4 level": 0.2885,
+    "v1 three-week box sum": 0.17399,
+    "minutes a gameweek, last 3": 0.12944,
+    "points a gameweek, season": 0.28163,
+    "price": 0.21507
+   },
+   "vs_v1": {
+    "est": 0.1145,
+    "lo": 0.06862,
+    "hi": 0.16238
+   },
+   "vs_trivial": {
+    "minutes a gameweek, last 3": {
+     "est": 0.15905,
+     "lo": 0.09179,
+     "hi": 0.2241
+    },
+    "points a gameweek, season": {
+     "est": 0.00687,
+     "lo": -0.03646,
+     "hi": 0.05233
+    },
+    "price": {
+     "est": 0.07343,
+     "lo": 0.02533,
+     "hi": 0.12943
+    }
+   },
+   "pass": false
+  },
+  "P2": {
+   "cut_size_per_week": 11.0,
+   "pts_next3": {
+    "est": 1.30909,
+    "lo": -0.46946,
+    "hi": 3.10545,
+    "mean_v4": 13.15455,
+    "mean_v1": 11.84545
+   },
+   "adj_start3": {
+    "est": 0.20438,
+    "lo": -1.57531,
+    "hi": 1.99207,
+    "mean_v4": 2.65637,
+    "mean_v1": 2.45199
+   },
+   "pass": false
+  },
+  "P2_by_position": {
+   "GKP": {
+    "est": -0.09677,
+    "lo": -2.89293,
+    "hi": 2.86425,
+    "mean_v4": 9.19355,
+    "mean_v1": 9.29032,
+    "cut_size_per_week": 1.03333
+   },
+   "DEF": {
+    "est": 2.16327,
+    "lo": -2.04606,
+    "hi": 5.81094,
+    "mean_v4": 11.72449,
+    "mean_v1": 9.56122,
+    "cut_size_per_week": 3.26667
+   },
+   "MID": {
+    "est": 0.97414,
+    "lo": -2.15534,
+    "hi": 4.36242,
+    "mean_v4": 16.01724,
+    "mean_v1": 15.0431,
+    "cut_size_per_week": 3.86667
+   },
+   "FWD": {
+    "est": 1.66667,
+    "lo": -2.15375,
+    "hi": 7.67882,
+    "mean_v4": 10.38095,
+    "mean_v1": 8.71429,
+    "cut_size_per_week": 1.4
+   }
+  },
+  "P3": {
+   "slope": {
+    "est": 0.90683,
+    "lo": 0.7814,
+    "hi": 1.02854
+   },
+   "deciles": {
+    "predicted": [
+     2.26846,
+     3.55588,
+     4.70134,
+     5.76364,
+     6.68699,
+     7.56877,
+     8.35399,
+     9.139,
+     10.17936,
+     12.66706
+    ],
+    "realised": [
+     2.41424,
+     3.32893,
+     4.31317,
+     5.20839,
+     6.27778,
+     7.23979,
+     8.0076,
+     8.98143,
+     9.32051,
+     11.45882
+    ]
+   },
+   "mean_predicted": 7.15128,
+   "mean_realised": 6.70921,
+   "mae_actionable": 5.08909,
+   "mae_baseline_actionable": 5.07837,
+   "mae_minus_baseline": {
+    "est": 0.01072,
+    "lo": -0.10881,
+    "hi": 0.13711
+   },
+   "pass": false
+  },
+  "guardrails": {
+   "sizes": {
+    "2021-22": {
+     "must": 5.0,
+     "buylist": 14.6,
+     "trending": 3.83333,
+     "pass": true
+    }
+   },
+   "churn": {
+    "est": -0.23809,
+    "lo": -0.26686,
+    "hi": -0.20864,
+    "v4": 0.22761,
+    "v1": 0.37256,
+    "pass": true
+   },
+   "must_vs_v1": {
+    "est": 1.62061,
+    "lo": -1.91661,
+    "hi": 5.0956,
+    "v4": 14.22667,
+    "v1": 12.60606,
+    "pass": false
+   },
+   "sell_lag": {
+    "est": -0.358,
+    "lo": -1.25754,
+    "hi": 0.77966,
+    "v4": 1.75385,
+    "v1": 2.11184,
+    "n_v4": 65,
+    "n_v1": 152,
+    "pass": true
+   },
+   "sell_minus_kept": {
+    "est": 4.44135,
+    "lo": 0.60032,
+    "hi": 8.08173,
+    "n_sell": 60,
+    "pass": true
+   },
+   "sell_minus_hold_secondary": {
+    "est": -0.58083,
+    "lo": -6.49222,
+    "hi": 6.14798
+   },
+   "pass": false
+  },
+  "secondary": {
+   "ladder_trend": {
+    "rho": {
+     "v4 ladder order": 0.41261,
+     "v1 ladder order": 0.30733
+    },
+    "v4_minus_v1": {
+     "est": 0.10527,
+     "lo": 0.06848,
+     "hi": 0.14302
+    }
+   },
+   "trending_v4": {
+    "conversion": 0.32174,
+    "recall": 0.34545
+   },
+   "trending_v1": {
+    "conversion": 0.68966,
+    "recall": 0.21925
+   },
+   "watch_step_up": {
+    "Watch": 0.19063,
+    "N": 0.06196
+   },
+   "price_adjusted_actionable": {
+    "rho": {
+     "v4 level": 0.13182,
+     "v1 three-week box sum": 0.08131
+    },
+    "v4_minus_v1": {
+     "est": 0.05051,
+     "lo": 0.00121,
+     "hi": 0.10433
+    }
+   },
+   "per_position_rho_actionable": {
+    "GKP": 0.1545,
+    "DEF": 0.2889,
+    "MID": 0.33636,
+    "FWD": 0.14371
+   },
+   "by_label": {
+    "Must have": {
+     "n": 150,
+     "next3": 14.22667,
+     "p_high3": 0.64667,
+     "p_high1": 0.42667,
+     "lift_high1": 2.80205
+    },
+    "Buy": {
+     "n": 288,
+     "next3": 11.68403,
+     "p_high3": 0.64236,
+     "p_high1": 0.32986,
+     "lift_high1": 1.59763
+    },
+    "Trending": {
+     "n": 115,
+     "next3": 10.63478,
+     "p_high3": 0.56522,
+     "p_high1": 0.21739,
+     "lift_high1": 1.13652
+    },
+    "Watch": {
+     "n": 619,
+     "next3": 9.01454,
+     "p_high3": 0.50404,
+     "p_high1": 0.25525,
+     "lift_high1": 1.46957
+    },
+    "Hold": {
+     "n": 42,
+     "next3": 10.2619,
+     "p_high3": 0.52381,
+     "p_high1": 0.2619,
+     "lift_high1": 1.38043
+    },
+    "N": {
+     "n": 3002,
+     "next3": 7.96169,
+     "p_high3": 0.4004,
+     "p_high1": 0.18787,
+     "lift_high1": 1.18246
+    },
+    "Sell": {
+     "n": 65,
+     "next3": 9.46154,
+     "p_high3": 0.58462,
+     "p_high1": 0.24615,
+     "lift_high1": 1.14252
+    },
+    "–": {
+     "n": 3154,
+     "next3": 4.00571,
+     "p_high3": 0.20609,
+     "p_high1": 0.09036,
+     "lift_high1": 0.56186
+    }
+   }
+  }
+ },
+ "adoption": {
+  "primary": {
+   "P2 same-size Buy list, v5 - v1: interval > 0": true,
+   "P1 v5 - v1 rank among starters: interval > 0": true,
+   "P1 v5 - each trivial comparator: interval > -0.03": true,
+   "P3 calibration slope 0.8-1.2": true,
+   "P3 MAE - baseline: interval < 0": false
+  },
+  "harm_checks": {
+   "list sizes on each old season": true,
+   "churn <= 1.25 x v1: interval < 0": true,
+   "Must have v5 - v1: point >= -1.0": true,
+   "Sell lag - v1: interval < +1 week": true,
+   "Sell gap - kept in-form: point >= 0": true
+  },
+  "adopt_v5_as_default": false
+ },
+ "calibration_by_position_starters": {
+  "GKP": {
+   "predicted": 8.95393,
+   "realised": 10.44306
+  },
+  "DEF": {
+   "predicted": 7.77275,
+   "realised": 7.63396
+  },
+  "MID": {
+   "predicted": 9.09384,
+   "realised": 8.16549
+  },
+  "FWD": {
+   "predicted": 10.19455,
+   "realised": 9.12065
+  }
+ },
+ "sensitivity_without_2019_20": {
+  "P1": {
+   "rho": {
+    "v4 level": 0.28755,
+    "v1 three-week box sum": 0.21643,
+    "minutes a gameweek, last 3": 0.15228,
+    "points a gameweek, season": 0.2947,
+    "price": 0.19277
+   },
+   "vs_v1": {
+    "est": 0.07112,
+    "lo": 0.03538,
+    "hi": 0.10817
+   },
+   "vs_trivial": {
+    "minutes a gameweek, last 3": {
+     "est": 0.13526,
+     "lo": 0.08602,
+     "hi": 0.18536
+    },
+    "points a gameweek, season": {
+     "est": -0.00716,
+     "lo": -0.03831,
+     "hi": 0.02296
+    },
+    "price": {
+     "est": 0.09477,
+     "lo": 0.0521,
+     "hi": 0.13801
+    }
+   },
+   "pass": false
+  },
+  "P2": {
+   "cut_size_per_week": 11.15,
+   "pts_next3": {
+    "est": 1.26906,
+    "lo": -0.02879,
+    "hi": 2.59584,
+    "mean_v4": 12.96114,
+    "mean_v1": 11.69208
+   },
+   "adj_start3": {
+    "est": 0.34962,
+    "lo": -0.92374,
+    "hi": 1.70082,
+    "mean_v4": 2.65226,
+    "mean_v1": 2.30264
+   },
+   "pass": false
+  },
+  "P2_by_position": {
+   "GKP": {
+    "est": 0.25641,
+    "lo": -2.57823,
+    "hi": 3.02047,
+    "mean_v4": 10.89744,
+    "mean_v1": 10.64103,
+    "cut_size_per_week": 1.3
+   },
+   "DEF": {
+    "est": 2.12042,
+    "lo": -0.16172,
+    "hi": 4.45924,
+    "mean_v4": 11.75393,
+    "mean_v1": 9.63351,
+    "cut_size_per_week": 3.18333
+   },
+   "MID": {
+    "est": 1.29958,
+    "lo": -1.33692,
+    "hi": 4.01117,
+    "mean_v4": 14.82278,
+    "mean_v1": 13.52321,
+    "cut_size_per_week": 3.95
+   },
+   "FWD": {
+    "est": 2.55556,
+    "lo": -0.94922,
+    "hi": 5.67764,
+    "mean_v4": 12.8,
+    "mean_v1": 10.24444,
+    "cut_size_per_week": 1.5
+   }
+  },
+  "P3": {
+   "slope": {
+    "est": 0.90052,
+    "lo": 0.81847,
+    "hi": 0.98738
+   },
+   "deciles": {
+    "predicted": [
+     2.33865,
+     3.60216,
+     4.70533,
+     5.76851,
+     6.69511,
+     7.56639,
+     8.30781,
+     9.02943,
+     10.05585,
+     12.69628
+    ],
+    "realised": [
+     2.37583,
+     3.42347,
+     4.42523,
+     5.44047,
+     6.29352,
+     7.26858,
+     7.85524,
+     8.88023,
+     9.40539,
+     11.35897
+    ]
+   },
+   "mean_predicted": 7.12357,
+   "mean_realised": 6.71477,
+   "mae_actionable": 4.94521,
+   "mae_baseline_actionable": 4.97056,
+   "mae_minus_baseline": {
+    "est": -0.02536,
+    "lo": -0.11502,
+    "hi": 0.07673
+   },
+   "pass": false
+  },
+  "guardrails": {
+   "sizes": {
+    "2020-21": {
+     "must": 5.0,
+     "buylist": 14.3,
+     "trending": 3.73333,
+     "pass": true
+    },
+    "2021-22": {
+     "must": 5.0,
+     "buylist": 14.6,
+     "trending": 3.83333,
+     "pass": true
+    }
+   },
+   "churn": {
+    "est": -0.22187,
+    "lo": -0.24446,
+    "hi": -0.20096,
+    "v4": 0.22564,
+    "v1": 0.35801,
+    "pass": true
+   },
+   "must_vs_v1": {
+    "est": 0.9171,
+    "lo": -1.41524,
+    "hi": 3.2542,
+    "v4": 13.3,
+    "v1": 12.3829,
+    "pass": false
+   },
+   "sell_lag": {
+    "est": -0.32854,
+    "lo": -0.91565,
+    "hi": 0.28299,
+    "v4": 1.71094,
+    "v1": 2.03947,
+    "n_v4": 128,
+    "n_v1": 304,
+    "pass": true
+   },
+   "sell_minus_kept": {
+    "est": 3.94876,
+    "lo": 0.78426,
+    "hi": 6.6248,
+    "n_sell": 116,
+    "pass": true
+   },
+   "sell_minus_hold_secondary": {
+    "est": 2.0102,
+    "lo": -3.29626,
+    "hi": 7.53521
+   },
+   "pass": false
+  }
+ },
+ "rows_with_matched_expected_stats": {
+  "share_of_evaluation_rows": 0.99933,
+  "endpoints": {
+   "P1": {
+    "rho": {
+     "v4 level": 0.30296,
+     "v1 three-week box sum": 0.2197,
+     "minutes a gameweek, last 3": 0.16226,
+     "points a gameweek, season": 0.30497,
+     "price": 0.21149
+    },
+    "vs_v1": {
+     "est": 0.08326,
+     "lo": 0.05038,
+     "hi": 0.11728
+    },
+    "vs_trivial": {
+     "minutes a gameweek, last 3": {
+      "est": 0.1407,
+      "lo": 0.09548,
+      "hi": 0.18197
+     },
+     "points a gameweek, season": {
+      "est": -0.00202,
+      "lo": -0.02529,
+      "hi": 0.02576
+     },
+     "price": {
+      "est": 0.09146,
+      "lo": 0.05765,
+      "hi": 0.12702
+     }
+    },
+    "pass": false
+   },
+   "P2": {
+    "cut_size_per_week": 11.74444,
+    "pts_next3": {
+     "est": 1.34248,
+     "lo": 0.26606,
+     "hi": 2.3773,
+     "mean_v4": 13.06339,
+     "mean_v1": 11.72091
+    },
+    "adj_start3": {
+     "est": 0.34828,
+     "lo": -0.75433,
+     "hi": 1.41327,
+     "mean_v4": 2.52292,
+     "mean_v1": 2.17464
+    },
+    "pass": true
+   },
+   "P2_by_position": {
+    "GKP": {
+     "est": 0.07692,
+     "lo": -1.98456,
+     "hi": 1.94104,
+     "mean_v4": 10.83077,
+     "mean_v1": 10.75385,
+     "cut_size_per_week": 1.44444
+    },
+    "DEF": {
+     "est": 1.94788,
+     "lo": 0.34218,
+     "hi": 3.66872,
+     "mean_v4": 11.88925,
+     "mean_v1": 9.94137,
+     "cut_size_per_week": 3.41111
+    },
+    "MID": {
+     "est": 1.60734,
+     "lo": -0.33966,
+     "hi": 3.49118,
+     "mean_v4": 14.94633,
+     "mean_v1": 13.33898,
+     "cut_size_per_week": 3.93333
+    },
+    "FWD": {
+     "est": 1.49306,
+     "lo": -1.25495,
+     "hi": 4.02087,
+     "mean_v4": 13.01389,
+     "mean_v1": 11.52083,
+     "cut_size_per_week": 1.6
+    }
+   },
+   "P3": {
+    "slope": {
+     "est": 0.91135,
+     "lo": 0.84794,
+     "hi": 0.97416
+    },
+    "deciles": {
+     "predicted": [
+      2.31553,
+      3.65942,
+      4.79307,
+      5.8181,
+      6.69144,
+      7.56185,
+      8.3095,
+      9.02921,
+      10.02454,
+      12.58018
+     ],
+     "realised": [
+      2.52581,
+      3.62109,
+      4.55083,
+      5.55427,
+      6.38407,
+      7.14286,
+      7.92667,
+      8.74564,
+      9.44866,
+      11.70413
+     ]
+    },
+    "mean_predicted": 7.11783,
+    "mean_realised": 6.79552,
+    "mae_actionable": 4.82217,
+    "mae_baseline_actionable": 4.8602,
+    "mae_minus_baseline": {
+     "est": -0.03804,
+     "lo": -0.10415,
+     "hi": 0.03148
+    },
+    "pass": false
+   },
+   "guardrails": {
+    "sizes": {
+     "2019-20": {
+      "must": 5.0,
+      "buylist": 14.23333,
+      "trending": 2.66667,
+      "pass": true
+     },
+     "2020-21": {
+      "must": 5.0,
+      "buylist": 14.3,
+      "trending": 3.73333,
+      "pass": true
+     },
+     "2021-22": {
+      "must": 5.0,
+      "buylist": 14.6,
+      "trending": 3.83333,
+      "pass": true
+     }
+    },
+    "churn": {
+     "est": -0.23408,
+     "lo": -0.25179,
+     "hi": -0.21546,
+     "v4": 0.21033,
+     "v1": 0.35553,
+     "pass": true
+    },
+    "must_vs_v1": {
+     "est": 0.47969,
+     "lo": -1.52252,
+     "hi": 2.19224,
+     "v4": 13.48889,
+     "v1": 13.0092,
+     "pass": false
+    },
+    "sell_lag": {
+     "est": -0.17101,
+     "lo": -0.60375,
+     "hi": 0.33784,
+     "v4": 1.66092,
+     "v1": 1.83193,
+     "n_v4": 174,
+     "n_v1": 476,
+     "pass": true
+    },
+    "sell_minus_kept": {
+     "est": 2.91226,
+     "lo": 0.51731,
+     "hi": 5.36158,
+     "n_sell": 160,
+     "pass": true
+    },
+    "sell_minus_hold_secondary": {
+     "est": 3.14642,
+     "lo": -0.72666,
+     "hi": 7.07296
+    },
+    "pass": false
+   }
+  }
+ },
+ "variant_v5_with_v1_trending_watch": {
+  "pooled": {
+   "P1": {
+    "rho": {
+     "v4 level": 0.30296,
+     "v1 three-week box sum": 0.2197,
+     "minutes a gameweek, last 3": 0.16226,
+     "points a gameweek, season": 0.30497,
+     "price": 0.21149
+    },
+    "vs_v1": {
+     "est": 0.08326,
+     "lo": 0.05038,
+     "hi": 0.11728
+    },
+    "vs_trivial": {
+     "minutes a gameweek, last 3": {
+      "est": 0.1407,
+      "lo": 0.09548,
+      "hi": 0.18197
+     },
+     "points a gameweek, season": {
+      "est": -0.00202,
+      "lo": -0.02529,
+      "hi": 0.02576
+     },
+     "price": {
+      "est": 0.09146,
+      "lo": 0.05765,
+      "hi": 0.12702
+     }
+    },
+    "pass": false
+   },
+   "P2": {
+    "cut_size_per_week": 11.74444,
+    "pts_next3": {
+     "est": 1.34248,
+     "lo": 0.26606,
+     "hi": 2.3773,
+     "mean_v4": 13.06339,
+     "mean_v1": 11.72091
+    },
+    "adj_start3": {
+     "est": 0.34828,
+     "lo": -0.75433,
+     "hi": 1.41327,
+     "mean_v4": 2.52292,
+     "mean_v1": 2.17464
+    },
+    "pass": true
+   },
+   "P2_by_position": {
+    "GKP": {
+     "est": 0.07692,
+     "lo": -1.98456,
+     "hi": 1.94104,
+     "mean_v4": 10.83077,
+     "mean_v1": 10.75385,
+     "cut_size_per_week": 1.44444
+    },
+    "DEF": {
+     "est": 1.94788,
+     "lo": 0.34218,
+     "hi": 3.66872,
+     "mean_v4": 11.88925,
+     "mean_v1": 9.94137,
+     "cut_size_per_week": 3.41111
+    },
+    "MID": {
+     "est": 1.60734,
+     "lo": -0.33966,
+     "hi": 3.49118,
+     "mean_v4": 14.94633,
+     "mean_v1": 13.33898,
+     "cut_size_per_week": 3.93333
+    },
+    "FWD": {
+     "est": 1.49306,
+     "lo": -1.25495,
+     "hi": 4.02087,
+     "mean_v4": 13.01389,
+     "mean_v1": 11.52083,
+     "cut_size_per_week": 1.6
+    }
+   },
+   "P3": {
+    "slope": {
+     "est": 0.9116,
+     "lo": 0.84237,
+     "hi": 0.97653
+    },
+    "deciles": {
+     "predicted": [
+      2.31527,
+      3.66001,
+      4.793,
+      5.81796,
+      6.69144,
+      7.5617,
+      8.30946,
+      9.02921,
+      10.02454,
+      12.58018
+     ],
+     "realised": [
+      2.52142,
+      3.6213,
+      4.54899,
+      5.5518,
+      6.38407,
+      7.13486,
+      7.92424,
+      8.74564,
+      9.44866,
+      11.70413
+     ]
+    },
+    "mean_predicted": 7.11622,
+    "mean_realised": 6.79223,
+    "mae_actionable": 4.82217,
+    "mae_baseline_actionable": 4.8602,
+    "mae_minus_baseline": {
+     "est": -0.03804,
+     "lo": -0.10415,
+     "hi": 0.03148
+    },
+    "pass": false
+   },
+   "guardrails": {
+    "sizes": {
+     "2019-20": {
+      "must": 5.0,
+      "buylist": 14.23333,
+      "trending": 1.46667,
+      "pass": true
+     },
+     "2020-21": {
+      "must": 5.0,
+      "buylist": 14.3,
+      "trending": 1.13333,
+      "pass": true
+     },
+     "2021-22": {
+      "must": 5.0,
+      "buylist": 14.6,
+      "trending": 1.23333,
+      "pass": true
+     }
+    },
+    "churn": {
+     "est": -0.20899,
+     "lo": -0.22342,
+     "hi": -0.19374,
+     "v4": 0.23527,
+     "v1": 0.35541,
+     "pass": true
+    },
+    "must_vs_v1": {
+     "est": 0.47969,
+     "lo": -1.52252,
+     "hi": 2.19224,
+     "v4": 13.48889,
+     "v1": 13.0092,
+     "pass": false
+    },
+    "sell_lag": {
+     "est": -0.17101,
+     "lo": -0.60375,
+     "hi": 0.33784,
+     "v4": 1.66092,
+     "v1": 1.83193,
+     "n_v4": 174,
+     "n_v1": 476,
+     "pass": true
+    },
+    "sell_minus_kept": {
+     "est": 2.91226,
+     "lo": 0.51731,
+     "hi": 5.36158,
+     "n_sell": 160,
+     "pass": true
+    },
+    "sell_minus_hold_secondary": {
+     "est": 3.14642,
+     "lo": -0.72666,
+     "hi": 7.07296
+    },
+    "pass": false
+   },
+   "secondary": {
+    "ladder_trend": {
+     "rho": {
+      "v4 ladder order": 0.40642,
+      "v1 ladder order": 0.34069
+     },
+     "v4_minus_v1": {
+      "est": 0.06573,
+      "lo": 0.04627,
+      "hi": 0.08362
+     }
+    },
+    "trending_v4": {
+     "conversion": null,
+     "recall": null
+    },
+    "trending_v1": {
+     "conversion": null,
+     "recall": null
+    },
+    "watch_step_up": {
+     "Watch": 0.11771,
+     "N": 0.04527
+    },
+    "price_adjusted_actionable": {
+     "rho": {
+      "v4 level": 0.14212,
+      "v1 three-week box sum": 0.13046
+     },
+     "v4_minus_v1": {
+      "est": 0.01166,
+      "lo": -0.01999,
+      "hi": 0.04533
+     }
+    },
+    "per_position_rho_actionable": {
+     "GKP": 0.08051,
+     "DEF": 0.29357,
+     "MID": 0.33513,
+     "FWD": 0.28539
+    },
+    "by_label": {
+     "Must have": {
+      "n": 450,
+      "next3": 13.48889,
+      "p_high3": 0.69111,
+      "p_high1": 0.39111,
+      "lift_high1": 2.68567
+     },
+     "Buy": {
+      "n": 844,
+      "next3": 12.04384,
+      "p_high3": 0.68365,
+      "p_high1": 0.36374,
+      "lift_high1": 1.79907
+     },
+     "Trending": {
+      "n": 115,
+      "next3": 10.08696,
+      "p_high3": 0.53913,
+      "p_high1": 0.23478,
+      "lift_high1": 1.51711
+     },
+     "Watch": {
+      "n": 1801,
+      "next3": 9.0633,
+      "p_high3": 0.5075,
+      "p_high1": 0.23931,
+      "lift_high1": 1.38036
+     },
+     "Hold": {
+      "n": 115,
+      "next3": 10.17391,
+      "p_high3": 0.6087,
+      "p_high1": 0.26087,
+      "lift_high1": 1.41976
+     },
+     "N": {
+      "n": 10271,
+      "next3": 8.10758,
+      "p_high3": 0.40999,
+      "p_high1": 0.1918,
+      "lift_high1": 1.20659
+     },
+     "Sell": {
+      "n": 174,
+      "next3": 9.83333,
+      "p_high3": 0.61494,
+      "p_high1": 0.24713,
+      "lift_high1": 1.16743
+     },
+     "–": {
+      "n": 10180,
+      "next3": 4.20452,
+      "p_high3": 0.21768,
+      "p_high1": 0.08988,
+      "lift_high1": 0.5572
+     }
+    }
+   }
+  },
+  "2019-20": {
+   "secondary": {
+    "ladder_trend": {
+     "rho": {
+      "v4 ladder order": 0.40682,
+      "v1 ladder order": 0.34173
+     },
+     "v4_minus_v1": {
+      "est": 0.06509,
+      "lo": 0.03135,
+      "hi": 0.09801
+     }
+    },
+    "trending_v4": {
+     "conversion": 0.06818,
+     "recall": 0.04478
+    },
+    "trending_v1": {
+     "conversion": 0.82143,
+     "recall": 0.25126
+    },
+    "watch_step_up": {
+     "Watch": 0.13255,
+     "N": 0.04043
+    },
+    "price_adjusted_actionable": {
+     "rho": {
+      "v4 level": 0.12966,
+      "v1 three-week box sum": 0.13331
+     },
+     "v4_minus_v1": {
+      "est": -0.00364,
+      "lo": -0.07055,
+      "hi": 0.05647
+     }
+    },
+    "per_position_rho_actionable": {
+     "GKP": -0.02384,
+     "DEF": 0.31991,
+     "MID": 0.34789,
+     "FWD": 0.32779
+    },
+    "by_label": {
+     "Must have": {
+      "n": 150,
+      "next3": 13.86667,
+      "p_high3": 0.74667,
+      "p_high1": 0.39333,
+      "lift_high1": 2.71529
+     },
+     "Buy": {
+      "n": 277,
+      "next3": 12.65704,
+      "p_high3": 0.72924,
+      "p_high1": 0.38628,
+      "lift_high1": 1.95728
+     },
+     "Trending": {
+      "n": 44,
+      "next3": 10.93182,
+      "p_high3": 0.52273,
+      "p_high1": 0.27273,
+      "lift_high1": 1.67467
+     },
+     "Watch": {
+      "n": 596,
+      "next3": 9.21141,
+      "p_high3": 0.5453,
+      "p_high1": 0.24497,
+      "lift_high1": 1.40375
+     },
+     "Hold": {
+      "n": 42,
+      "next3": 11.30952,
+      "p_high3": 0.7619,
+      "p_high1": 0.30952,
+      "lift_high1": 1.65033
+     },
+     "N": {
+      "n": 3809,
+      "next3": 8.13967,
+      "p_high3": 0.40378,
+      "p_high1": 0.18378,
+      "lift_high1": 1.17591
+     },
+     "Sell": {
+      "n": 46,
+      "next3": 11.45652,
+      "p_high3": 0.71739,
+      "p_high1": 0.26087,
+      "lift_high1": 1.25771
+     },
+     "–": {
+      "n": 3644,
+      "next3": 4.4163,
+      "p_high3": 0.23161,
+      "p_high1": 0.09248,
+      "lift_high1": 0.57535
+     }
+    }
+   }
+  },
+  "2020-21": {
+   "secondary": {
+    "ladder_trend": {
+     "rho": {
+      "v4 ladder order": 0.41312,
+      "v1 ladder order": 0.37255
+     },
+     "v4_minus_v1": {
+      "est": 0.04056,
+      "lo": 0.00898,
+      "hi": 0.07076
+     }
+    },
+    "trending_v4": {
+     "conversion": 0.08824,
+     "recall": 0.02609
+    },
+    "trending_v1": {
+     "conversion": 0.68519,
+     "recall": 0.21978
+    },
+    "watch_step_up": {
+     "Watch": 0.10368,
+     "N": 0.04711
+    },
+    "price_adjusted_actionable": {
+     "rho": {
+      "v4 level": 0.1665,
+      "v1 three-week box sum": 0.17404
+     },
+     "v4_minus_v1": {
+      "est": -0.00754,
+      "lo": -0.05589,
+      "hi": 0.05243
+     }
+    },
+    "per_position_rho_actionable": {
+     "GKP": 0.11111,
+     "DEF": 0.26773,
+     "MID": 0.32213,
+     "FWD": 0.34681
+    },
+    "by_label": {
+     "Must have": {
+      "n": 150,
+      "next3": 12.37333,
+      "p_high3": 0.68,
+      "p_high1": 0.35333,
+      "lift_high1": 2.52817
+     },
+     "Buy": {
+      "n": 279,
+      "next3": 11.80645,
+      "p_high3": 0.681,
+      "p_high1": 0.37634,
+      "lift_high1": 1.85797
+     },
+     "Trending": {
+      "n": 34,
+      "next3": 9.47059,
+      "p_high3": 0.55882,
+      "p_high1": 0.20588,
+      "lift_high1": 1.36835
+     },
+     "Watch": {
+      "n": 598,
+      "next3": 9.50334,
+      "p_high3": 0.52843,
+      "p_high1": 0.25585,
+      "lift_high1": 1.44912
+     },
+     "Hold": {
+      "n": 31,
+      "next3": 8.51613,
+      "p_high3": 0.51613,
+      "p_high1": 0.19355,
+      "lift_high1": 1.13538
+     },
+     "N": {
+      "n": 3354,
+      "next3": 8.05009,
+      "p_high3": 0.41264,
+      "p_high1": 0.19648,
+      "lift_high1": 1.2247
+     },
+     "Sell": {
+      "n": 63,
+      "next3": 9.03175,
+      "p_high3": 0.57143,
+      "p_high1": 0.2381,
+      "lift_high1": 1.12886
+     },
+     "–": {
+      "n": 3398,
+      "next3": 4.16333,
+      "p_high3": 0.21336,
+      "p_high1": 0.0874,
+      "lift_high1": 0.53984
+     }
+    }
+   }
+  },
+  "2021-22": {
+   "secondary": {
+    "ladder_trend": {
+     "rho": {
+      "v4 ladder order": 0.40114,
+      "v1 ladder order": 0.30733
+     },
+     "v4_minus_v1": {
+      "est": 0.0938,
+      "lo": 0.06217,
+      "hi": 0.12933
+     }
+    },
+    "trending_v4": {
+     "conversion": 0.16216,
+     "recall": 0.06364
+    },
+    "trending_v1": {
+     "conversion": 0.68966,
+     "recall": 0.21925
+    },
+    "watch_step_up": {
+     "Watch": 0.11697,
+     "N": 0.04923
+    },
+    "price_adjusted_actionable": {
+     "rho": {
+      "v4 level": 0.13182,
+      "v1 three-week box sum": 0.08131
+     },
+     "v4_minus_v1": {
+      "est": 0.05051,
+      "lo": 0.00121,
+      "hi": 0.10433
+     }
+    },
+    "per_position_rho_actionable": {
+     "GKP": 0.1545,
+     "DEF": 0.2889,
+     "MID": 0.33636,
+     "FWD": 0.14371
+    },
+    "by_label": {
+     "Must have": {
+      "n": 150,
+      "next3": 14.22667,
+      "p_high3": 0.64667,
+      "p_high1": 0.42667,
+      "lift_high1": 2.80205
+     },
+     "Buy": {
+      "n": 288,
+      "next3": 11.68403,
+      "p_high3": 0.64236,
+      "p_high1": 0.32986,
+      "lift_high1": 1.59763
+     },
+     "Trending": {
+      "n": 37,
+      "next3": 9.64865,
+      "p_high3": 0.54054,
+      "p_high1": 0.21622,
+      "lift_high1": 1.4504
+     },
+     "Watch": {
+      "n": 607,
+      "next3": 8.48435,
+      "p_high3": 0.44975,
+      "p_high1": 0.21746,
+      "lift_high1": 1.28594
+     },
+     "Hold": {
+      "n": 42,
+      "next3": 10.2619,
+      "p_high3": 0.52381,
+      "p_high1": 0.2619,
+      "lift_high1": 1.38043
+     },
+     "N": {
+      "n": 3108,
+      "next3": 8.13031,
+      "p_high3": 0.41474,
+      "p_high1": 0.19659,
+      "lift_high1": 1.22365
+     },
+     "Sell": {
+      "n": 65,
+      "next3": 9.46154,
+      "p_high3": 0.58462,
+      "p_high1": 0.24615,
+      "lift_high1": 1.14252
+     },
+     "–": {
+      "n": 3138,
+      "next3": 4.00319,
+      "p_high3": 0.20618,
+      "p_high1": 0.08955,
+      "lift_high1": 0.55508
+     }
+    }
+   }
+  }
+ },
+ "cumulative_five_seasons_partly_seen": {
+  "est": 1.19975,
+  "lo": 0.38818,
+  "hi": 2.0582,
+  "mean_v4": 12.96898,
+  "mean_v1": 11.76923
+ }
+}

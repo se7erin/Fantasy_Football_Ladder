@@ -1,0 +1,21 @@
+import {JSDOM} from 'jsdom'; import fs from 'fs'; import * as d3 from 'd3';
+const html=fs.readFileSync('../page3/index.html','utf8'); const js=html.match(/<script>([\s\S]*)<\/script>/)[1];
+const dom=new JSDOM('<div id="dash-root">'+html.replace(/<script>[\s\S]*<\/script>/,'')+'</div>',{pretendToBeVisual:true});
+const {window}=dom; const document=window.document;
+const L=(n,d='all/')=>JSON.parse(fs.readFileSync('../data/'+d+n+'.json')).rows; const DS={gw:L('gw','')}; for(const n of ['players','boxes','checklist','ladder_test','record','splits','next_steps','chance_check']) DS[n]=L(n);
+let st='loading'; const draws={}; const used=new Set();
+const dash={colors:['var(--a)','var(--b)'],data:(id)=>{used.add(id);if(!DS[id])throw new Error('unknown dataset '+id);return {status:st,data:st==='ok'?DS[id].map(r=>({...r})):[]};},draw:(n,fn)=>{if(fn)draws[n]=fn;else run(n);}};
+const run=(n)=>{if(!draws[n])throw new Error('no drawing '+n);document.querySelectorAll(`[data-draw="${n}"]`).forEach(el=>draws[n](el));};
+const all=()=>Object.keys(draws).forEach(run);
+new Function('dash','d3','document','window',js)(dash,d3,document,window);
+console.log('drawings without code:',[...new Set([...document.querySelectorAll('[data-draw]')].map(e=>e.getAttribute('data-draw')))].filter(n=>!draws[n]),'| code without element:',Object.keys(draws).filter(n=>!document.querySelector(`[data-draw="${n}"]`)));
+all(); console.log('loading skeletons',document.querySelectorAll('.dash-skeleton').length); st='error'; all(); st='ok'; all(); console.log('ok skeletons',document.querySelectorAll('.dash-skeleton').length,[...used].sort().join(','));
+const t=(s)=>{const e=document.querySelector(s);return e?e.textContent.replace(/\s+/g,' ').trim():'(none)';};
+console.log(t('#summary')); const row=(i=0)=>{const r=document.querySelectorAll('#gp tbody tr')[i];return r?[...r.children].map(c=>c.textContent).join(' | '):'';};
+const set=(id,v)=>{const s=document.querySelector(id);s.value=v;s.dispatchEvent(new window.Event('change',{bubbles:true}));};
+for(const v of ['Must have','Buy','Trending','Watch','Hold','Warning','Sell','N','all','yours']){set('#f-grp',v);console.log(v,t('#players .fpl-note'),'|',row().slice(0,210),'| grid rows',document.querySelectorAll('#boxes g:nth-of-type(2) text').length);}
+set('#f-grp','all'); set('#f-team','BHA'); console.log('BHA',t('#players .fpl-note'),'|',row(0).slice(0,80),'|',row(5).slice(0,80)); set('#f-pos','DEF'); console.log('BHA DEF',t('#players .fpl-note'));
+document.querySelectorAll('#gp tbody tr')[2].dispatchEvent(new window.MouseEvent('click',{bubbles:true})); console.log('picked',t('#player-games h2'),'| ck',document.querySelectorAll('#ck tbody tr').length,'| bars',document.querySelectorAll('#games rect').length);
+set('#f-bview','lines'); console.log('lines',document.querySelectorAll('#boxes path').length);
+console.log('GT',[...document.querySelectorAll('#gt tbody tr')].map(r=>[...r.children].map(c=>c.textContent).join(' ')).join(' || ')); console.log('RC',[...document.querySelectorAll('#rc tbody tr')].map(r=>[...r.children].map(c=>c.textContent).join(' ')).join(' || ').slice(0,300));
+set('#f-team','all'); set('#f-pos','all'); set('#f-grp','backed'); console.log('BACKED',t('#players .fpl-note'),'|',row(0)); console.log('SP',[...document.querySelectorAll('#sp tbody tr')].map(r=>[...r.children].map(c=>c.textContent).join(' ')).join(' || ').slice(0,260));

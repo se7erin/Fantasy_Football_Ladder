@@ -1,0 +1,14 @@
+/var/
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.log
+*.pem
+*.key
+/research/data/
+/research/outputs/tables/*_players.csv
+/research/outputs/tables/*_gw*.csv
+/research/outputs/tables/forecast_matches.csv
+/research/outputs/tables/stochastic_plans.csv

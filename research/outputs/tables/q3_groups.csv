@@ -1,0 +1,145 @@
+question,analysis,season,group,horizon,kind,n,players,mean,lo,hi
+Q3,groups,2024-25,"5, 5, 5 and not Buy",1,raw,20,17,4.4500,2.6667,6.6500
+Q3,groups,2024-25,"5, 5, 5 and not Buy",1,band,20,17,1.8374,0.0612,4.1469
+Q3,groups,2024-25,"5, 5, 5 and not Buy",3,raw,18,16,12.1111,9.1247,15.0634
+Q3,groups,2024-25,"5, 5, 5 and not Buy",3,band,18,16,5.0728,2.1408,8.3562
+Q3,groups,2024-25,"5, 5, 5 and not Buy",5,raw,17,15,19.5882,15.2644,23.6320
+Q3,groups,2024-25,"5, 5, 5 and not Buy",5,band,17,15,7.7488,3.7175,12.0797
+Q3,groups,2024-25,"5+ boxes two weeks running but under 16 over three, not Buy",1,raw,293,175,3.2321,2.8437,3.6429
+Q3,groups,2024-25,"5+ boxes two weeks running but under 16 over three, not Buy",1,band,293,175,0.7309,0.3596,1.1715
+Q3,groups,2024-25,"5+ boxes two weeks running but under 16 over three, not Buy",3,raw,280,172,9.5643,8.7959,10.4227
+Q3,groups,2024-25,"5+ boxes two weeks running but under 16 over three, not Buy",3,band,280,172,2.4238,1.5805,3.2491
+Q3,groups,2024-25,"5+ boxes two weeks running but under 16 over three, not Buy",5,raw,264,171,15.3485,14.3205,16.4675
+Q3,groups,2024-25,"5+ boxes two weeks running but under 16 over three, not Buy",5,band,264,171,3.5178,2.3969,4.7357
+Q3,groups,2024-25,"Buy staying on under 16 over three (e.g. 5, 5, 5)",1,raw,13,9,3.6923,1.7143,5.9375
+Q3,groups,2024-25,"Buy staying on under 16 over three (e.g. 5, 5, 5)",1,band,13,9,0.8515,-1.0730,3.1517
+Q3,groups,2024-25,"Buy staying on under 16 over three (e.g. 5, 5, 5)",3,raw,13,9,12.8462,8.2125,18.0942
+Q3,groups,2024-25,"Buy staying on under 16 over three (e.g. 5, 5, 5)",3,band,13,9,4.6740,0.2208,9.8437
+Q3,groups,2024-25,"Buy staying on under 16 over three (e.g. 5, 5, 5)",5,raw,13,9,21.7692,14.5333,30.9159
+Q3,groups,2024-25,"Buy staying on under 16 over three (e.g. 5, 5, 5)",5,band,13,9,8.5014,1.5925,16.9953
+Q3,groups,2024-25,Buy entrants (first week on Buy),1,raw,187,130,3.3583,2.8923,3.8441
+Q3,groups,2024-25,Buy entrants (first week on Buy),1,band,187,130,0.7595,0.3150,1.2182
+Q3,groups,2024-25,Buy entrants (first week on Buy),3,raw,180,128,10.1278,9.1353,11.1310
+Q3,groups,2024-25,Buy entrants (first week on Buy),3,band,180,128,2.5413,1.6517,3.3905
+Q3,groups,2024-25,Buy entrants (first week on Buy),5,raw,162,121,16.5000,14.9258,18.0684
+Q3,groups,2024-25,Buy entrants (first week on Buy),5,band,162,121,3.8220,2.4735,5.3158
+Q3,groups,2024-25,"Buy entrants on 6, 6",1,raw,115,93,3.5739,3.0174,4.1598
+Q3,groups,2024-25,"Buy entrants on 6, 6",1,band,115,93,0.9375,0.3811,1.5229
+Q3,groups,2024-25,"Buy entrants on 6, 6",3,raw,111,92,11.0180,9.6540,12.2932
+Q3,groups,2024-25,"Buy entrants on 6, 6",3,band,111,92,3.3361,2.1074,4.5025
+Q3,groups,2024-25,"Buy entrants on 6, 6",5,raw,104,86,17.8269,15.8201,20.0699
+Q3,groups,2024-25,"Buy entrants on 6, 6",5,band,104,86,4.9677,3.0740,7.1019
+Q3,groups,2024-25,all Buy and Must have,1,raw,447,136,4.0089,3.3941,4.7614
+Q3,groups,2024-25,all Buy and Must have,1,band,447,136,1.2515,0.7087,1.9716
+Q3,groups,2024-25,all Buy and Must have,3,raw,428,134,11.6939,9.9692,13.8395
+Q3,groups,2024-25,all Buy and Must have,3,band,428,134,3.6512,2.0959,5.5128
+Q3,groups,2024-25,all Buy and Must have,5,raw,400,128,19.4350,16.2631,22.8540
+Q3,groups,2024-25,all Buy and Must have,5,band,400,128,6.0309,3.1215,9.3050
+Q3,groups,2024-25,Watch (all),1,raw,733,241,3.1733,2.9206,3.3971
+Q3,groups,2024-25,Watch (all),1,band,733,241,0.7090,0.4412,0.9341
+Q3,groups,2024-25,Watch (all),3,raw,691,232,9.2171,8.6077,9.8674
+Q3,groups,2024-25,Watch (all),3,band,691,232,2.1582,1.5374,2.7833
+Q3,groups,2024-25,Watch (all),5,raw,662,230,15.1042,14.0476,16.0059
+Q3,groups,2024-25,Watch (all),5,band,662,230,3.4326,2.3518,4.3682
+Q3,groups,2024-25,Watch with 5 boxes,1,raw,469,212,3.1343,2.8209,3.4489
+Q3,groups,2024-25,Watch with 5 boxes,1,band,469,212,0.6543,0.3490,0.9743
+Q3,groups,2024-25,Watch with 5 boxes,3,raw,439,203,9.1048,8.4489,9.8224
+Q3,groups,2024-25,Watch with 5 boxes,3,band,439,203,2.0169,1.3578,2.7649
+Q3,groups,2024-25,Watch with 5 boxes,5,raw,422,203,14.8365,13.7586,15.9268
+Q3,groups,2024-25,Watch with 5 boxes,5,band,422,203,3.1435,2.0306,4.3131
+Q3,groups,2025-26,"5, 5, 5 and not Buy",1,raw,56,39,3.6607,2.7547,4.5424
+Q3,groups,2025-26,"5, 5, 5 and not Buy",1,band,56,39,0.9746,0.1647,1.7254
+Q3,groups,2025-26,"5, 5, 5 and not Buy",3,raw,54,37,10.1296,7.9665,12.3730
+Q3,groups,2025-26,"5, 5, 5 and not Buy",3,band,54,37,2.2833,0.5500,4.1240
+Q3,groups,2025-26,"5, 5, 5 and not Buy",5,raw,53,36,15.8113,13.2307,18.5425
+Q3,groups,2025-26,"5, 5, 5 and not Buy",5,band,53,36,2.9171,0.7202,5.3960
+Q3,groups,2025-26,"5+ boxes two weeks running but under 16 over three, not Buy",1,raw,413,225,3.4843,3.1941,3.7856
+Q3,groups,2025-26,"5+ boxes two weeks running but under 16 over three, not Buy",1,band,413,225,0.8406,0.5626,1.1416
+Q3,groups,2025-26,"5+ boxes two weeks running but under 16 over three, not Buy",3,raw,397,220,10.0982,9.4700,10.7836
+Q3,groups,2025-26,"5+ boxes two weeks running but under 16 over three, not Buy",3,band,397,220,2.4139,1.8174,3.0509
+Q3,groups,2025-26,"5+ boxes two weeks running but under 16 over three, not Buy",5,raw,376,215,16.0745,15.0778,17.1255
+Q3,groups,2025-26,"5+ boxes two weeks running but under 16 over three, not Buy",5,band,376,215,3.4911,2.6161,4.3690
+Q3,groups,2025-26,"Buy staying on under 16 over three (e.g. 5, 5, 5)",1,raw,16,10,4.7500,2.8333,6.5000
+Q3,groups,2025-26,"Buy staying on under 16 over three (e.g. 5, 5, 5)",1,band,16,10,1.6596,-0.3754,3.5268
+Q3,groups,2025-26,"Buy staying on under 16 over three (e.g. 5, 5, 5)",3,raw,16,10,14.1875,7.4279,20.9333
+Q3,groups,2025-26,"Buy staying on under 16 over three (e.g. 5, 5, 5)",3,band,16,10,5.0771,-1.6323,11.5765
+Q3,groups,2025-26,"Buy staying on under 16 over three (e.g. 5, 5, 5)",5,raw,15,10,21.7333,14.5696,28.2957
+Q3,groups,2025-26,"Buy staying on under 16 over three (e.g. 5, 5, 5)",5,band,15,10,6.6444,-0.9199,13.4091
+Q3,groups,2025-26,Buy entrants (first week on Buy),1,raw,213,158,3.7700,3.3561,4.2376
+Q3,groups,2025-26,Buy entrants (first week on Buy),1,band,213,158,1.0623,0.6636,1.5162
+Q3,groups,2025-26,Buy entrants (first week on Buy),3,raw,203,151,10.4089,9.5169,11.2741
+Q3,groups,2025-26,Buy entrants (first week on Buy),3,band,203,151,2.6053,1.7407,3.4738
+Q3,groups,2025-26,Buy entrants (first week on Buy),5,raw,199,148,16.9598,15.6486,18.3253
+Q3,groups,2025-26,Buy entrants (first week on Buy),5,band,199,148,4.1412,2.9278,5.4146
+Q3,groups,2025-26,"Buy entrants on 6, 6",1,raw,133,109,4.0526,3.4420,4.6772
+Q3,groups,2025-26,"Buy entrants on 6, 6",1,band,133,109,1.3389,0.7482,1.9676
+Q3,groups,2025-26,"Buy entrants on 6, 6",3,raw,130,107,10.4692,9.2762,11.6224
+Q3,groups,2025-26,"Buy entrants on 6, 6",3,band,130,107,2.6530,1.5065,3.7992
+Q3,groups,2025-26,"Buy entrants on 6, 6",5,raw,128,105,17.0469,15.4012,18.7000
+Q3,groups,2025-26,"Buy entrants on 6, 6",5,band,128,105,4.1697,2.5134,5.7577
+Q3,groups,2025-26,all Buy and Must have,1,raw,514,160,3.9358,3.5000,4.3370
+Q3,groups,2025-26,all Buy and Must have,1,band,514,160,1.0914,0.7055,1.4648
+Q3,groups,2025-26,all Buy and Must have,3,raw,494,153,11.1134,10.0697,12.1747
+Q3,groups,2025-26,all Buy and Must have,3,band,494,153,2.8857,1.9296,3.8890
+Q3,groups,2025-26,all Buy and Must have,5,raw,473,150,17.7378,16.1398,19.3745
+Q3,groups,2025-26,all Buy and Must have,5,band,473,150,4.2288,2.7969,5.5917
+Q3,groups,2025-26,Watch (all),1,raw,961,292,3.2685,3.0778,3.4582
+Q3,groups,2025-26,Watch (all),1,band,961,292,0.7053,0.5155,0.8888
+Q3,groups,2025-26,Watch (all),3,raw,913,288,9.5597,9.0426,10.0496
+Q3,groups,2025-26,Watch (all),3,band,913,288,2.1030,1.6038,2.5866
+Q3,groups,2025-26,Watch (all),5,raw,865,281,15.3827,14.6243,16.1651
+Q3,groups,2025-26,Watch (all),5,band,865,281,3.1822,2.4434,3.9485
+Q3,groups,2025-26,Watch with 5 boxes,1,raw,637,262,3.3234,3.0885,3.5580
+Q3,groups,2025-26,Watch with 5 boxes,1,band,637,262,0.7607,0.5189,0.9972
+Q3,groups,2025-26,Watch with 5 boxes,3,raw,608,257,9.4556,8.8792,10.0231
+Q3,groups,2025-26,Watch with 5 boxes,3,band,608,257,1.9924,1.4172,2.5637
+Q3,groups,2025-26,Watch with 5 boxes,5,raw,578,248,15.5190,14.6483,16.5405
+Q3,groups,2025-26,Watch with 5 boxes,5,band,578,248,3.3243,2.4289,4.2179
+Q3,groups,2026-27,"5, 5, 5 and not Buy",1,raw,12,9,2.5833,1.1653,3.8238
+Q3,groups,2026-27,"5, 5, 5 and not Buy",1,band,12,9,0.0925,-1.3167,1.5023
+Q3,groups,2026-27,"5, 5, 5 and not Buy",3,raw,7,6,7.7143,3.1247,13.8333
+Q3,groups,2026-27,"5, 5, 5 and not Buy",3,band,7,6,0.0475,-5.5152,7.5083
+Q3,groups,2026-27,"5, 5, 5 and not Buy",5,raw,6,5,9.6667,2.1429,20.2000
+Q3,groups,2026-27,"5, 5, 5 and not Buy",5,band,6,5,-2.1492,-11.0650,10.3331
+Q3,groups,2026-27,"5+ boxes two weeks running but under 16 over three, not Buy",1,raw,76,65,2.9079,2.3599,3.5790
+Q3,groups,2026-27,"5+ boxes two weeks running but under 16 over three, not Buy",1,band,76,65,0.3757,-0.1994,1.0794
+Q3,groups,2026-27,"5+ boxes two weeks running but under 16 over three, not Buy",3,raw,53,49,9.6981,7.9618,11.5666
+Q3,groups,2026-27,"5+ boxes two weeks running but under 16 over three, not Buy",3,band,53,49,2.1036,0.2785,4.1720
+Q3,groups,2026-27,"5+ boxes two weeks running but under 16 over three, not Buy",5,raw,32,30,16.0312,12.1753,19.7370
+Q3,groups,2026-27,"5+ boxes two weeks running but under 16 over three, not Buy",5,band,32,30,3.5910,-0.6838,7.6474
+Q3,groups,2026-27,"Buy staying on under 16 over three (e.g. 5, 5, 5)",1,raw,6,2,6.3333,6.3333,6.3333
+Q3,groups,2026-27,"Buy staying on under 16 over three (e.g. 5, 5, 5)",1,band,6,2,3.1616,2.4211,3.9022
+Q3,groups,2026-27,"Buy staying on under 16 over three (e.g. 5, 5, 5)",3,raw,4,2,17.2500,16.6667,19.0000
+Q3,groups,2026-27,"Buy staying on under 16 over three (e.g. 5, 5, 5)",3,band,4,2,8.9269,6.7366,9.6570
+Q3,groups,2026-27,"Buy staying on under 16 over three (e.g. 5, 5, 5)",5,raw,1,1,20.0000,20.0000,20.0000
+Q3,groups,2026-27,"Buy staying on under 16 over three (e.g. 5, 5, 5)",5,band,1,1,8.3499,8.3499,8.3499
+Q3,groups,2026-27,Buy entrants (first week on Buy),1,raw,43,43,4.9070,3.8372,5.9070
+Q3,groups,2026-27,Buy entrants (first week on Buy),1,band,43,43,2.3866,1.3650,3.3963
+Q3,groups,2026-27,Buy entrants (first week on Buy),3,raw,31,31,13.1290,10.4508,15.6137
+Q3,groups,2026-27,Buy entrants (first week on Buy),3,band,31,31,5.8406,3.2455,8.1431
+Q3,groups,2026-27,Buy entrants (first week on Buy),5,raw,13,13,15.7692,10.6154,21.1577
+Q3,groups,2026-27,Buy entrants (first week on Buy),5,band,13,13,3.2068,-1.6272,8.8391
+Q3,groups,2026-27,"Buy entrants on 6, 6",1,raw,35,35,4.9143,3.8000,6.0007
+Q3,groups,2026-27,"Buy entrants on 6, 6",1,band,35,35,2.4659,1.3800,3.5419
+Q3,groups,2026-27,"Buy entrants on 6, 6",3,raw,25,25,13.6000,10.8000,16.6010
+Q3,groups,2026-27,"Buy entrants on 6, 6",3,band,25,25,6.6444,3.9635,9.3407
+Q3,groups,2026-27,"Buy entrants on 6, 6",5,raw,8,8,14.3750,8.9969,20.5000
+Q3,groups,2026-27,"Buy entrants on 6, 6",5,band,8,8,2.3518,-3.3104,8.8630
+Q3,groups,2026-27,all Buy and Must have,1,raw,125,55,4.3040,3.6756,4.8138
+Q3,groups,2026-27,all Buy and Must have,1,band,125,55,1.7038,1.1411,2.2009
+Q3,groups,2026-27,all Buy and Must have,3,raw,78,43,12.2308,10.5138,13.7144
+Q3,groups,2026-27,all Buy and Must have,3,band,78,43,4.6643,3.0060,6.1800
+Q3,groups,2026-27,all Buy and Must have,5,raw,35,25,16.1143,12.5379,19.6563
+Q3,groups,2026-27,all Buy and Must have,5,band,35,25,3.2605,-0.2709,6.5337
+Q3,groups,2026-27,Watch (all),1,raw,188,123,3.2979,2.8463,3.7798
+Q3,groups,2026-27,Watch (all),1,band,188,123,0.8539,0.3947,1.3678
+Q3,groups,2026-27,Watch (all),3,raw,128,92,9.9375,8.6249,11.2910
+Q3,groups,2026-27,Watch (all),3,band,128,92,2.7595,1.3852,4.2099
+Q3,groups,2026-27,Watch (all),5,raw,68,56,15.7059,13.1157,18.0749
+Q3,groups,2026-27,Watch (all),5,band,68,56,4.0452,1.1779,6.6415
+Q3,groups,2026-27,Watch with 5 boxes,1,raw,109,85,3.3486,2.8363,3.8820
+Q3,groups,2026-27,Watch with 5 boxes,1,band,109,85,0.8735,0.3344,1.4266
+Q3,groups,2026-27,Watch with 5 boxes,3,raw,70,60,9.2714,7.7038,10.7541
+Q3,groups,2026-27,Watch with 5 boxes,3,band,70,60,2.0406,0.4374,3.6370
+Q3,groups,2026-27,Watch with 5 boxes,5,raw,38,35,13.7632,10.8459,16.9444
+Q3,groups,2026-27,Watch with 5 boxes,5,band,38,35,1.7798,-1.4974,5.3147

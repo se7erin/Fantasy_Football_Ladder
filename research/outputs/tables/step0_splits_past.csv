@@ -1,0 +1,10 @@
+split,case,player_weeks,points_next_game,player_weeks_original,points_next_game_original
+Next opponent,Next opponent concedes a lot,342,4.61,342,4.61
+Next opponent,Next opponent in the middle,336,4.06,336,4.06
+Next opponent,Next opponent concedes little,366,3.53,366,3.53
+Venue,Next game at home,514,4.21,514,4.21
+Venue,Next game away,530,3.9,530,3.9
+Price,Costs under £5.0m,269,3.32,269,3.32
+Price,Costs £5.0m to £6.5m,396,3.36,396,3.36
+Price,Costs £6.5m to £8.5m,238,4.61,238,4.61
+Price,Costs over £8.5m,141,6.46,141,6.46

@@ -1,0 +1,108 @@
+{
+ "title": "Rules v3: criteria for the one evaluation on the fresh holdout seasons 2022-23 and 2023-24",
+ "fixed_before": "any label or outcome statistic of rules v1, v2 or v3 on 2022-23 or 2023-24.  Seen on those seasons before this file: column availability and feature-level checks (tests/test_fresh_panel.py), row counts, duplicate counts, and the fixture-schedule drift (fixtures only, schedule.py)",
+ "rule_sets": {
+  "v1": "the app's rules (server/ladder.py); '-' = N with 0-1 boxes",
+  "v2": "v2.1 exactly as frozen in round 2 (ladderlab/v2rules.PARAMS)",
+  "v3": "outputs/proposal_v3.json = ladderlab/v3rules.py (sha256 of both recorded at the freeze)"
+ },
+ "data": "fresh holdouts: 2022-23 (decision rows from gameweek 18, evaluation rows from gameweek 21: expected stats and starts are missing before gameweek 16) and 2023-24 (evaluation from gameweek 6); vaastav commit 7ca01d3821a68ced454cd1f2195be40ed697629b; rows de-duplicated on (element, fixture) (no duplicates found in either season); verdicts on the two seasons pooled, each season also reported",
+ "outcomes": {
+  "next3": "points in gameweeks g+1..g+3 (double gameweeks both matches, blanks 0)",
+  "adj": "PRIMARY: next3 minus the mean next3 of regular starters (2+ starts in the previous three gameweeks) of the same season, position and price sextile, leave-player-out, minus the starters' gameweek level (adj_start3).  Replaces the round-2 adjustment (all players of the sextile) as the primary outcome: cheap sextiles are mostly non-starters (20-46% starters in the cheapest sextile, development data), so the round-2 adjustment rewards any cheap starter for playing at all; a level fitted to it became minutes plus a cheapness bonus.  The round-2 adjustment (adj_band3) is reported alongside, not judged",
+  "high3": "at least one gameweek with 6+ points among g+1..g+3; excess = the same starter-relative adjustment",
+  "actionable": "rows with 2+ starts in the previous three gameweeks (fixed before any v3 result)"
+ },
+ "intervals": "two-way pigeonhole bootstrap over player-seasons and season-gameweeks (each row weighted by its player's and its gameweek's multinomial counts), percentile 95% intervals, B = 1000 (rank correlations B = 500), seed 20261130; every comparison computed on shared weights (paired); replacement gaps therefore clustered by gameweek as well as player",
+ "decision_rules": {
+  "better": "the 95% interval of the difference lies entirely above 0",
+  "no_worse": "the 95% interval of the difference lies above -delta",
+  "no_higher": "the 95% interval of the difference lies below +delta (quantities where lower is better)",
+  "delta": {
+   "next-3 points": 1.0,
+   "rates and probabilities": 0.1,
+   "Spearman": 0.02,
+   "Sell lag (gameweeks)": 1.0,
+   "share of the drop realised": 0.1
+  }
+ },
+ "label_scores": "for rank correlations of labels, each label of each rule set scores its mean adj on the development seasons 2024-25 + 2025-26 (computed by ladderlab/v3eval.label_maps; deterministic)",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Ordering (adj)",
+   "tests": 6,
+   "pass": "v3: each adjacent difference Must have - Buy, Buy - Hold, Hold - Sell, Trending - Watch, Watch - N, N - \"-\" is better (interval above 0)"
+  },
+  {
+   "id": 2,
+   "name": "Must have on merit",
+   "tests": 5,
+   "pass": "v3 Must have minus v1 Must have: adj no worse (delta 1.0) AND excess high3 no worse (delta 0.10); v3 averages 3-7 Must haves a week; DEF, MID and FWD each have one in >= 50% of weeks; >= 20% of v3 Must-have player-weeks cost under 6.5m; the rule has no price or ownership condition"
+  },
+  {
+   "id": 3,
+   "name": "Buy list at the same size",
+   "tests": 2,
+   "pass": "each week both Buy+Must-have lists cut to the smaller size, each ranked by its own key (v1: three-week box sum; v2: score; v3: level rank; ties by points a game): v3 minus v1 is better on adj AND on excess high3"
+  },
+  {
+   "id": 4,
+   "name": "Trending",
+   "tests": 2,
+   "pass": "conversion (own Buy/Must have within 3 gameweeks) and recall (share of own Buy-list entries with a Trending row in the 3 gameweeks before): v3 minus v1 no worse (delta 0.10) on both"
+  },
+  {
+   "id": 5,
+   "name": "Watch",
+   "tests": 3,
+   "pass": "v3: P(Trending or better within 3 | Watch) minus P(same | N) is better AND the ratio is >= 2; and v3's Watch-minus-N difference minus v1's is no worse (delta 0.10)"
+  },
+  {
+   "id": 6,
+   "name": "Sell and Hold against replacements, timely",
+   "tests": 5,
+   "population": "rows of players the same rule set labelled Buy, Must have or Hold in any of the previous 3 gameweeks",
+   "gap": "realized replacement gap = mean next3 of the rule set's own Buy/Must-have players of the same position that gameweek costing <= his price + 0.5m (himself excluded) minus his own next3",
+   "pass": "v3: (a) gap(Sell) - gap(Buy/Must have/Hold) better; (b) gap(Sell) - gap(Hold) better; (c) timeliness, per Sell spell: lag = gameweeks from the run's last Buy/Must-have week to the first Sell, v3 minus v1 no higher (delta 1.0); share of the post-run shortfall already realised when Sell fires (shortfall in week t = max(0, mean points of the run's last 3 weeks - points in t), t = 1..6 weeks after the run, realised = weeks up to the Sell decision) v3 minus v1 no higher (delta 0.10); (d) sold then scored = P(6+ in one of the next 3 | Sell), v3 minus v1 no higher (delta 0.10)",
+   "reported_not_judged": "selling-price loss (budget = purchase price at the first in-form week plus half the rise, rounded down to 0.1m), three-per-club (replacements from clubs with 3 players on the rule's list that week left out), first- vs second-week Sells, share of Sells with gap > 4 (the -4 hit framing), +0.0m and +1.0m"
+  },
+  {
+   "id": 7,
+   "name": "Level beats trivial comparators",
+   "tests": 8,
+   "pass": "Spearman(v3 level, adj) minus Spearman(comparator, adj) better for each of: minutes a gameweek over the last 3, season points per gameweek, price, v1 box count; on actionable rows AND on all rows"
+  },
+  {
+   "id": 8,
+   "name": "Stability",
+   "tests": 1,
+   "pass": "weekly label churn (share of consecutive player-weeks whose label changes) v3 minus 1.25 x v1: interval entirely below 0"
+  },
+  {
+   "id": 9,
+   "name": "Level orders next-3 points",
+   "tests": 4,
+   "pass": "mean next3 over the five v3-level bands cut at the development-season quintiles of the level: each adjacent difference better"
+  },
+  {
+   "id": 10,
+   "name": "List sizes (binding), each fresh season separately",
+   "tests": 8,
+   "pass": "v3 per gameweek on average: Must have 3-7; Buy + Must have 10-20; Trending 0.3-4; and every Hold/Sell row follows a Buy/Must-have row of the same player within the previous 4 decisions"
+  },
+  {
+   "id": 11,
+   "name": "Rank quality against v1 where decisions happen",
+   "tests": 4,
+   "pass": "Spearman with adj: v3 label scores minus v1 label scores better, AND v3 level minus v1 label scores better, on actionable rows AND on all rows (the same-size Buy-list test is criterion 3)"
+  }
+ ],
+ "tests_total": 48,
+ "success_rule": "v3 succeeds if and only if, on the pooled fresh holdouts, it passes criteria 1, 3, 6, 7, 8, 9 and 11, passes criterion 10 on each fresh season, and passes the no-worse-than-v1 criteria 2, 4 and 5 (each in full as defined above).  Otherwise it fails; the failing criteria are reported and nothing is changed on the fresh seasons.  v2 is evaluated with the same tests for the side-by-side table but has no success rule.",
+ "multiplicity": "48 tests (36 interval tests, 12 property checks); the success rule is conjunctive, so multiplicity works against v3 (any one failure fails it); a single marginal pass is weak evidence and is reported as such",
+ "power_note": "in the in-sample dry run on the development seasons (outputs/tables/v3_dev_dryrun.json, B=300) the small-cell intervals are wide: Must have v3 minus v1 on adj about +-2.5 points, Hold minus Sell about +-3.5; criteria 1 and 2 are hard to pass for any rule set on two seasons",
+ "development_record": "v3 was fitted on 2024-25 and 2025-26 with leave-one-season-out checks (ladderlab/v3search.py, every configuration in outputs/v3_search_log.csv); in the in-sample dry run on those seasons v3 already fails criteria 1, 2, 3, 4 and 5 (they are in-sample and not evidence either way)",
+ "forward_test": "2026-27 from gameweek 13 on, when available, with the same criteria and code",
+ "written_utc": "2026-11-30T00:29:28Z"
+}

@@ -1,0 +1,139 @@
+{
+ "name": "FPL player ladder, rules v5.3 (the app's rule set)",
+ "selection": "leave-one-season-out over seven seasons already studied (every fold chose the same rule; effectively in-sample)",
+ "caveat": "chosen by leave-one-season-out over seven seasons already studied; effectively in-sample for the chosen rules and likely somewhat optimistic; no untouched test exists",
+ "adopted_tiers": [
+  "Hold",
+  "Sell"
+ ],
+ "unchanged_tiers": [
+  "level",
+  "in-form list (Buy)",
+  "Must have (position slots)",
+  "Trending",
+  "Watch",
+  "N",
+  "–"
+ ],
+ "base": "frozen v5: outputs/proposal_v5.json, ladderlab/v5rules.py (sha256 155f4816..., a7b70e0a...)",
+ "hold_sell": {
+  "window": "the 3 decisions after leaving the in-form list",
+  "sell": "the affordable in-form players of his position that gameweek (price <= his + 0.5m) are expected to score 2+ more over the next three on average; shown one decision, then the window closes",
+  "hold": "otherwise; with no affordable in-form player the Hold is by default (flag hold_by_default)",
+  "per_row_outputs": [
+   "label",
+   "weeks_since_form",
+   "sell_gap_expected",
+   "replacement_pool_size",
+   "hold_by_default",
+   "reason"
+  ]
+ },
+ "precedence_not_in_form": [
+  "running Sell",
+  "Hold/Sell window",
+  "Trending",
+  "Watch",
+  "–",
+  "N"
+ ],
+ "ruled_out_override": "an app concern",
+ "displayed_figures": {
+  "Must have": {
+   "player_weeks": 975,
+   "per_week": 5.0,
+   "next3_mean": 14.048205128205128,
+   "p_at_least_one_6plus_next3": 0.7087179487179487,
+   "p_6plus_next_game": 0.39282051282051283,
+   "lift_next_game_vs_position": 2.8420566634576194
+  },
+  "Buy": {
+   "player_weeks": 1857,
+   "per_week": 9.523076923076923,
+   "next3_mean": 11.483037156704363,
+   "p_at_least_one_6plus_next3": 0.6596661281637048,
+   "p_6plus_next_game": 0.3397953688745288,
+   "lift_next_game_vs_position": 1.8922064266790557
+  },
+  "Trending": {
+   "player_weeks": 598,
+   "per_week": 3.066666666666667,
+   "next3_mean": 10.996655518394649,
+   "p_at_least_one_6plus_next3": 0.6103678929765887,
+   "p_6plus_next_game": 0.3193979933110368,
+   "lift_next_game_vs_position": 1.7851085548493422
+  },
+  "Watch": {
+   "player_weeks": 4125,
+   "per_week": 21.153846153846153,
+   "next3_mean": 10.166545454545455,
+   "p_at_least_one_6plus_next3": 0.5616969696969697,
+   "p_6plus_next_game": 0.26981818181818185,
+   "lift_next_game_vs_position": 1.7121651752426061
+  },
+  "Hold": {
+   "player_weeks": 665,
+   "per_week": 3.41025641025641,
+   "next3_mean": 10.777443609022557,
+   "p_at_least_one_6plus_next3": 0.6360902255639098,
+   "p_6plus_next_game": 0.2887218045112782,
+   "lift_next_game_vs_position": 1.6099923077226352
+  },
+  "Sell": {
+   "player_weeks": 259,
+   "per_week": 1.3282051282051281,
+   "next3_mean": 8.644787644787645,
+   "p_at_least_one_6plus_next3": 0.5135135135135135,
+   "p_6plus_next_game": 0.22393822393822393,
+   "lift_next_game_vs_position": 1.2249869163159697
+  },
+  "N": {
+   "player_weeks": 22699,
+   "per_week": 116.40512820512821,
+   "next3_mean": 8.008810960835278,
+   "p_at_least_one_6plus_next3": 0.39891625181726065,
+   "p_6plus_next_game": 0.1797436010396934,
+   "lift_next_game_vs_position": 1.2256068370692244
+  },
+  "–": {
+   "player_weeks": 28321,
+   "per_week": 145.23589743589744,
+   "next3_mean": 4.0698774760778225,
+   "p_at_least_one_6plus_next3": 0.19416687263867802,
+   "p_6plus_next_game": 0.07768087285053493,
+   "lift_next_game_vs_position": 0.5330556168742872
+  }
+ },
+ "hold_split": {
+  "Hold with a computed gap": {
+   "player_weeks": 506,
+   "share_of_holds": 0.7609022556390977,
+   "p_back_in_form_within_3": 0.2964426877470356,
+   "next3_mean": 11.09288537549407,
+   "p_6plus_next_game": 0.3102766798418972,
+   "p_at_least_one_6plus_next3": 0.6679841897233202
+  },
+  "Hold by default (no affordable in-form player)": {
+   "player_weeks": 159,
+   "share_of_holds": 0.23909774436090225,
+   "p_back_in_form_within_3": 0.0880503144654088,
+   "next3_mean": 9.773584905660377,
+   "p_6plus_next_game": 0.22012578616352202,
+   "p_at_least_one_6plus_next3": 0.5345911949685535
+  },
+  "Sell": {
+   "player_weeks": 259,
+   "share_of_holds": null,
+   "p_back_in_form_within_3": 0.12355212355212356,
+   "next3_mean": 8.644787644787645,
+   "p_6plus_next_game": 0.22393822393822393,
+   "p_at_least_one_6plus_next3": 0.5135135135135135
+  }
+ },
+ "notes": [
+  "P(back in form within 3) partly reflects level persistence (it is computed from the same level that defines the labels); own next-3 points and the realised replacement gap are outcome-based",
+  "not claimed: an improvement of the replacement gap over v5; \"a Hold is twice as likely to be back\" as a general property",
+  "the expected-gap profile is not monotone above 4 points (a small cell of about 35 rows)"
+ ],
+ "reference_implementation": "ladderlab/v5_3rules.py"
+}

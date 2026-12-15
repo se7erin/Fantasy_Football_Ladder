@@ -1,0 +1,19 @@
+season,score,r2,rho_within_position,rho_GKP,rho_DEF,rho_MID,rho_FWD,n
+2024-25,ridge (raw features),0.3087,0.5670,0.5289,0.5555,0.5753,0.5884,10626
+2024-25,gradient boosting (raw features),0.5045,0.6777,0.7476,0.6543,0.6715,0.7370,10626
+2024-25,ridge trained on band-adjusted next 3,0.1858,0.5210,0.5184,0.5161,0.5249,0.5207,10626
+2024-25,gradient boosting trained on band-adjusted next 3,0.4234,0.6101,0.6734,0.5978,0.6026,0.6443,10626
+2024-25,v1 box count,,0.3876,0.3679,0.3626,0.3985,0.4293,10626
+2024-25,season points per gameweek only,,0.4895,0.4377,0.4603,0.5062,0.5385,10626
+2025-26,ridge (raw features),0.2358,0.5289,0.4127,0.5042,0.5583,0.5466,10510
+2025-26,gradient boosting (raw features),0.2253,0.5219,0.4115,0.5002,0.5470,0.5444,10510
+2025-26,ridge trained on band-adjusted next 3,0.1578,0.4679,0.3405,0.4517,0.4930,0.4832,10510
+2025-26,gradient boosting trained on band-adjusted next 3,0.1520,0.4394,0.3498,0.4108,0.4671,0.4616,10510
+2025-26,v1 box count,,0.3790,0.2743,0.3357,0.4071,0.4504,10510
+2025-26,season points per gameweek only,,0.4368,0.2870,0.4163,0.4611,0.4790,10510
+2026-27,ridge (raw features),0.2421,0.5286,0.4330,0.5145,0.5322,0.6017,1543
+2026-27,gradient boosting (raw features),0.2217,0.5127,0.3624,0.5095,0.5199,0.5638,1543
+2026-27,ridge trained on band-adjusted next 3,0.1799,0.4812,0.5206,0.4605,0.4827,0.5184,1543
+2026-27,gradient boosting trained on band-adjusted next 3,0.1590,0.4372,0.3687,0.4302,0.4365,0.4939,1543
+2026-27,v1 box count,,0.3840,0.3119,0.3586,0.3975,0.4389,1543
+2026-27,season points per gameweek only,,0.4692,0.4489,0.4662,0.4657,0.5024,1543

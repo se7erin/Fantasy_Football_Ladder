@@ -1,0 +1,19 @@
+question,analysis,season,group,horizon,kind,n,players,mean,lo,hi
+Q1,vs_same_band_nonbuy,2024-25,Must have,1,vs non-Buy same band,139,49,2.0617,0.8328,3.2728
+Q1,vs_same_band_nonbuy,2024-25,Buy,1,vs non-Buy same band,308,126,1.1344,0.6919,1.5950
+Q1,vs_same_band_nonbuy,2024-25,Must have,3,vs non-Buy same band,130,49,6.2168,2.8314,9.9215
+Q1,vs_same_band_nonbuy,2024-25,Buy,3,vs non-Buy same band,298,124,3.3242,2.1689,4.3804
+Q1,vs_same_band_nonbuy,2024-25,Must have,5,vs non-Buy same band,123,47,9.7591,4.3227,15.0591
+Q1,vs_same_band_nonbuy,2024-25,Buy,5,vs non-Buy same band,277,115,5.7545,3.6928,7.9382
+Q1,vs_same_band_nonbuy,2025-26,Must have,1,vs non-Buy same band,148,45,1.6482,0.8380,2.3256
+Q1,vs_same_band_nonbuy,2025-26,Buy,1,vs non-Buy same band,366,149,1.0648,0.6878,1.4330
+Q1,vs_same_band_nonbuy,2025-26,Must have,3,vs non-Buy same band,142,44,3.8784,1.9443,5.4670
+Q1,vs_same_band_nonbuy,2025-26,Buy,3,vs non-Buy same band,352,142,3.1197,2.2066,3.9973
+Q1,vs_same_band_nonbuy,2025-26,Must have,5,vs non-Buy same band,135,44,5.8562,2.8946,8.5144
+Q1,vs_same_band_nonbuy,2025-26,Buy,5,vs non-Buy same band,338,139,4.3933,3.0058,5.7266
+Q1,vs_same_band_nonbuy,2026-27,Must have,1,vs non-Buy same band,38,21,1.9556,0.7277,3.0225
+Q1,vs_same_band_nonbuy,2026-27,Buy,1,vs non-Buy same band,87,45,1.9871,1.3867,2.6097
+Q1,vs_same_band_nonbuy,2026-27,Must have,3,vs non-Buy same band,15,12,5.9926,1.7413,9.6113
+Q1,vs_same_band_nonbuy,2026-27,Buy,3,vs non-Buy same band,63,38,4.9892,3.1464,6.7679
+Q1,vs_same_band_nonbuy,2026-27,Must have,5,vs non-Buy same band,9,8,3.1420,-4.7134,10.1682
+Q1,vs_same_band_nonbuy,2026-27,Buy,5,vs non-Buy same band,26,22,4.5230,0.6996,8.3473

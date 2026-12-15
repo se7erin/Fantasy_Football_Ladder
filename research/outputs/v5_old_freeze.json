@@ -1,0 +1,14 @@
+{
+ "frozen_utc": "2026-11-30T05:42:04Z",
+ "sha256": {
+  "outputs/proposal_v5.json": "155f48165d3bdbc5a6984487390b3962b53f5500385b51b6802b3420beb1c3c0",
+  "ladderlab/v5rules.py": "a7b70e0aa789a553bbacdb422cbe8796dfa8be786389be2a561950e04e188e32",
+  "outputs/preregistration_v5.json": "76b97b6e7fa26ee9fd7588125eaff7f367c95ff293f33b6c558c1d52314d7ed3",
+  "outputs/preregistration_v5_old_seasons.json": "d560bf07b84084797d49dad9c900408f9286c63065943e856a75f0b6b679a879",
+  "ladderlab/understat.py": "dae65bfd75176eec2deebe4b4387c3e36672919abd81180b7a01e66d91963499",
+  "data/processed/feature_rows_old.csv.gz": "a4afecb4d94392f921e8ba4ad319e1e665bbf539c9a12ec4ad98ce2a3910fa2a",
+  "ladderlab/v5oldeval.py (source outside the FROZEN block)": "006f9e94c0b7ff1f1596a1c12174a0394aafef118cd060be6f7ea445e82ad841"
+ },
+ "old_seasons_untouched": "no outcome or label computed for 2019-20, 2020-21 or 2021-22 before this record",
+ "evaluation": "ladderlab/v5oldeval.main() (run.py old5), once, after the coordinator's reply"
+}

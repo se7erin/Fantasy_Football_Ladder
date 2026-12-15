@@ -1,0 +1,226 @@
+{
+  "built_by": "tools/build.py",
+  "snapshot": {
+    "decision_gw": 13,
+    "results_through": 11,
+    "squads_gw": 12,
+    "pulled": "28 Nov 2026",
+    "source": "saved",
+    "fetched_at": null,
+    "label_counts": {
+      "Must have": 8,
+      "Buy": 15,
+      "Trending": 2,
+      "Watch": 29,
+      "Hold": 6,
+      "Sell": 4,
+      "N": 397
+    },
+    "players": 461,
+    "study_gws": [
+      7,
+      11
+    ],
+    "season_gws": [
+      3,
+      11
+    ]
+  },
+  "datasets": {
+    "players": {
+      "rows": 461,
+      "file": "source/data/all/players.json"
+    },
+    "boxes": {
+      "rows": 2425,
+      "file": "source/data/all/boxes.json"
+    },
+    "checklist": {
+      "rows": 2262,
+      "file": "source/data/all/checklist.json"
+    },
+    "gw": {
+      "rows": 4998,
+      "file": "source/data/gw.json"
+    },
+    "ladder_test": {
+      "rows": 7,
+      "file": "source/data/all/ladder_test.json"
+    },
+    "record": {
+      "rows": 6,
+      "file": "source/data/all/record.json"
+    },
+    "splits": {
+      "rows": 11,
+      "file": "source/data/all/splits.json"
+    },
+    "next_steps": {
+      "rows": 7,
+      "file": "source/data/all/next_steps.json"
+    },
+    "chance_check": {
+      "rows": 10,
+      "file": "source/data/all/chance_check.json"
+    },
+    "myteam": {
+      "rows": 15,
+      "file": "source/data/myteam.json"
+    },
+    "mygw": {
+      "rows": 9,
+      "file": "source/data/mygw.json"
+    },
+    "follow": {
+      "rows": 8,
+      "file": "source/data/follow.json"
+    },
+    "template": {
+      "rows": 40,
+      "file": "source/data/template.json"
+    },
+    "signals": {
+      "rows": 14,
+      "file": "source/data/signals.json"
+    },
+    "habits": {
+      "rows": 11,
+      "file": "source/data/habits.json"
+    },
+    "trend": {
+      "rows": 837,
+      "file": "source/data/trend.json"
+    },
+    "p2_boxes": {
+      "rows": 645,
+      "file": "source/data/boxes.json"
+    },
+    "p2_checklist": {
+      "rows": 558,
+      "file": "source/data/checklist.json"
+    },
+    "p2_record": {
+      "rows": 12,
+      "file": "source/data/record.json"
+    },
+    "groups": {
+      "rows": 93,
+      "file": "source/data/groups.json"
+    },
+    "groups_test": {
+      "rows": 12,
+      "file": "source/data/groups_test.json"
+    },
+    "boxes_test": {
+      "rows": 7,
+      "file": "source/data/boxes_test.json"
+    }
+  },
+  "inputs_sha256": {
+    "source/data/all/players.json": "2ce5ee6eea1ae9a256c8cfad94f2451ce7907b7ed481fe34faee5b08fb856cfc",
+    "source/data/all/boxes.json": "3bf17b03aa5942fcfa03d25ebb066cb2400fe5631f334bc2f998434472f84b50",
+    "source/data/all/checklist.json": "5b6327269118e3f32b81fe47deb94b5285ace78f6568843f533bf67cd19c20cd",
+    "source/data/gw.json": "1bba9556542802fa4e84fa0186638db955de96939fa5c99344bed7e917f57a83",
+    "source/data/all/ladder_test.json": "c7c49df168579e070fdf727546bf6abcd52251022b21344aa0ceab68903b3f87",
+    "source/data/all/record.json": "258c657cd30bfcf6b046c08acdf20283208f38b5cda8ba5220a1583a9d45c695",
+    "source/data/all/splits.json": "77ce8becb5e3c0e2ae875e6f01e1cfe63f877f6ec2a10f0f0d9bb3c160e8d04a",
+    "source/data/all/next_steps.json": "ba2c8ebe65e1a863b0be3772a0ef62070f066b6047c2c201efe05a66fd73552b",
+    "source/data/all/chance_check.json": "324cdb668d98622d60a9934436bbb7a4af2bbbf1d4840ad2f916d71cc8ca709f",
+    "source/data/myteam.json": "0977617d2566bb19bc2f2cf43f3dd3c4e4eee9d6332ca4e54f9563b62f5230fa",
+    "source/data/mygw.json": "5cbb045bc351587b4e250670688b497cd88f9695c33313f15a887d245de517d9",
+    "source/data/follow.json": "860c489beaa80b47bc5d2056b3130d6e80ade34e7ae1b906f55cf9e83c6845d3",
+    "source/data/template.json": "5cbf8d6a11694c30cfd5c3580f581584ca788e23cb6693c3dc192e803dbebb96",
+    "source/data/signals.json": "512fbba12c4f92b05afbb94fbbe0bc6d28edfaf95f48ef0cea65c673104ec26d",
+    "source/data/habits.json": "d249f0d0699b96bec0b72f4ea023891ff74121e3bee2954cbad987b476504c07",
+    "source/data/trend.json": "7e546cc8e0f9b842093cc741ba0040528a883bdc71dee7ea47eaa798ee1bea89",
+    "source/data/boxes.json": "9a8e131f5482086c7708806ca926e187a8810091ef937222b2b3ebe314866a63",
+    "source/data/checklist.json": "b05ba94cf171d7ce6331440ac804dea486f8b729226858831c8f911352db7242",
+    "source/data/record.json": "984f0d886f163ac8e27be139b1c31ecd950984604f33a1073ae20df92cbc9756",
+    "source/data/groups.json": "b471cb9a7035d705e7de0efa1c6e88d8c504ac3eab067037bc48ec75732f0755",
+    "source/data/groups_test.json": "9e6eb30ff02cf789e1335dac8b7cd21d019f7224fdf52e750e745bf67cce373f",
+    "source/data/boxes_test.json": "db7bfb9e39999ad60c27d47a679c92bb24849d3cbdb32b134eeb7b73cb402b04",
+    "source/page3/index.html": "f51850b95539e02a5207df22a285e0902228d18681c76f55a16f3a80a113cbd5",
+    "source/page2/index.html": "d6ffc380bd8847dee40a29d80934e1d52b5cb9b9148ecbe3cade9df30d6b29ee",
+    "source/scripts/all_players.py": "e79015fdc3009c40a3dee4511c99481debd054cbdd9995c1cf6a4787f504afef",
+    "source/scripts/boxes.py": "754ae83caed4cd9b6ab1d97a9a503aeec539d3aac9c0c27cef62c752d078c8f2",
+    "source/README.md": "8da20401d88c1c3c5c628360d059c8d4c1a13a56e73830a94b9ad2fb50f4f30f",
+    "icon.svg": "f1691db16fa25057c5efb668849074c1002712ff6f1ae59ecd9cef1bac64eb87"
+  },
+  "checks": [
+    {
+      "check": "every player label is one of the seven ladder labels",
+      "ok": true,
+      "detail": "{\"Must have\": 8, \"Buy\": 15, \"Trending\": 2, \"Watch\": 29, \"Hold\": 6, \"Sell\": 4, \"N\": 397}"
+    },
+    {
+      "check": "myteam ids equal the players marked yours",
+      "ok": true,
+      "detail": "15 yours, 15 in myteam"
+    },
+    {
+      "check": "checklist has six boxes for each player it covers",
+      "ok": true,
+      "detail": "377 players"
+    },
+    {
+      "check": "boxes ticked after gameweek 11 match the checklist",
+      "ok": true,
+      "detail": "377 players compared"
+    },
+    {
+      "check": "the last letter of path equals the label, except for players ruled out",
+      "ok": true,
+      "detail": "Awoniyi (N, path N N N N O, avail Out); Yeremy (N, path N N N N O, avail Out)"
+    },
+    {
+      "check": "trend.json at gameweek 12 matches proven_now",
+      "ok": true,
+      "detail": "93 compared, 0 differ"
+    },
+    {
+      "check": "every player has gameweek rows",
+      "ok": true,
+      "detail": "0 without"
+    }
+  ],
+  "data_version": "c79846502cfa",
+  "files_sha256": {
+    "classic/classic.css": "67a1fec93554a6cab2b544967d48157df01a7c78f045cb5ee609c6fb2595133e",
+    "classic/data-p2.js": "12bf7025f728e203115ab09b421acb0a657c643fee43f85c3f2b37a29e2cdb9c",
+    "classic/ladder.html": "0b3b08af9b19bce49695c824bf5b9730a6d730f63c54a8d822ba85bf1a234d63",
+    "classic/runtime.js": "bedaa43129496bb5f1f1b46669c077735b7d8394e395ca82f5dc086b065eef2d",
+    "classic/squad.html": "a9a92c06a8232e8c96223ca216394bf3441a5d8fb75fb7d7b8c1c3f9dab66933",
+    "css/app.css": "3877c2a40bf2c036f9c35df632bd5ed3a2253637a0587cee0239d44a75330152",
+    "css/fonts.css": "b523578784f5aff949a0789cc5606174414ab4fc2fc11ad54084908340749d7a",
+    "data.js": "c79846502cfa5b18a2b3fe79ff7971d11246f1cafda4c3239645806217ea8684",
+    "fonts/BarlowCondensed-OFL.txt": "046ee27d8bddc6b6ee08eee53c96dbf3ec1f6df561644e018507dd8ffcb11d31",
+    "fonts/Inter-OFL.txt": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+    "fonts/barlow-condensed-latin-500-normal.woff2": "460f141ec8f6c9a1516bfd2bd9fe71656246d7a9d04a0955faf53158d8970c4c",
+    "fonts/barlow-condensed-latin-600-normal.woff2": "215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66",
+    "fonts/barlow-condensed-latin-700-normal.woff2": "3787a5a419171630e6890cfa47c4da067474d005cd0ff8dc11ec090fdc3ee2b8",
+    "fonts/barlow-condensed-latin-ext-500-normal.woff2": "a6ff9214bfa7832cb91d246454fd48b10ef921e8af052d479fdf1f0ecb903504",
+    "fonts/barlow-condensed-latin-ext-600-normal.woff2": "aef7edf54f79a5329fbca9c065b56dcec3852c680d58cf89a9ef2db6940ca4b3",
+    "fonts/barlow-condensed-latin-ext-700-normal.woff2": "9d351bd9222bfab90f943850f8039aa73cdb40e0a6cfe4127308a48bef59d5f5",
+    "fonts/inter-latin-ext-wght-normal.woff2": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+    "fonts/inter-latin-wght-normal.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+    "icon.svg": "f1691db16fa25057c5efb668849074c1002712ff6f1ae59ecd9cef1bac64eb87",
+    "index.html": "03b8d8107444f02e1afe55710f17c28f35d2d3e0debf626709c4c75138948446",
+    "js/advice.js": "fec4b5950d624f59227ed8e5b6dcf3c6b6a57a6fec9182c72c253727a10e6c5b",
+    "js/app.js": "231975ffdadda1419c25cacfcf34c0299508b4709f7f394bc39f4a7aea7b0038",
+    "js/boot.js": "8a00e47e61ecf30c93dbbc93a0f47f14b7f6ba2bc9ae26552d7f95a1fb07b24a",
+    "js/charts.js": "701229b2012036f8a7e3b6cb33002d3ca009901561e85d77515663449887ce77",
+    "js/live.js": "b8af43adb0dbe4c96061f8e1afcfe4a820d1570dabdcd2f3b52b058d516f0f2c",
+    "js/squads.js": "9438efd8120577480b8e9154712fb82b2e7c2ee093de2f35bac6d17a59096e2d",
+    "js/store.js": "282d53c6979b65366ba5f7a4cfeb13773ee279dc457b2721167537cdf03dfa01",
+    "js/ui.js": "fa671552ca21099c8ef9c3d0be93d9460d886069f453a7fcbcb29a134b10ccd1",
+    "js/util.js": "6f114b037e3ef5f10d98b5e86193fb2f239c130b9acdcf2eaef5de49b8407154",
+    "js/views/evidence.js": "83db6c880925c56fa25911bfd479cd1a796483ef9f9e0730c73cb150c98bfcf3",
+    "js/views/explore.js": "454b278a1310959dfd7e683d41a977b79d2ac94fa69553541f8195a73021be7c",
+    "js/views/ladder.js": "20e8beac4b59644c16c31aebdcb4bc741d649f1005d88ea9424251ba0db42080",
+    "js/views/player.js": "37513cf783fa152b11dd2606b9e55de934c4817a24c66cacd5cf9ffd259081e3",
+    "js/views/squad.js": "ca0b37a2d3ef3f3022b4268a84b4fe988e27bc9095b3fa0c282799c16e60e286",
+    "js/views/top.js": "3d341927ca744f57c85477274ec1eec90c90fbd396fa1e52d6d14e1006ed0f5f",
+    "vendor/d3.LICENSE.txt": "3e6849627f74ff73c257a3ae1efb574015d94fc1035c05ec3c15805165efcbc4",
+    "vendor/d3.min.js": "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539"
+  }
+}

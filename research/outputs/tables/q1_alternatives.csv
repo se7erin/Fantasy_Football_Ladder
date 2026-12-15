@@ -1,0 +1,271 @@
+question,analysis,season,a,b,horizon,kind,diff,lo,hi,n_a,n_b,mean_a,mean_b,share
+Q1,alternative_must,2024-25,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,1,raw,1.5114,0.3202,2.5138,139,308,5.0504,3.5390,0.3110
+Q1,alternative_must,2024-25,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,1,band,0.9420,-0.2554,1.9387,139,308,1.9005,0.9585,0.3110
+Q1,alternative_must,2024-25,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,1,self,0.0469,-0.8426,0.8508,139,308,-0.5188,-0.5657,0.3110
+Q1,alternative_must,2024-25,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,1,raw,1.5681,0.3606,2.8623,233,214,4.7597,3.1916,0.5213
+Q1,alternative_must,2024-25,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,1,band,0.7088,-0.4144,1.9645,233,214,1.5908,0.8820,0.5213
+Q1,alternative_must,2024-25,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,1,self,-0.5941,-1.3916,0.1239,233,214,-0.8355,-0.2414,0.5213
+Q1,alternative_must,2024-25,next opponent not Hard (only),rest of Buys,1,raw,0.9293,0.2966,1.6146,274,173,4.3686,3.4393,0.6130
+Q1,alternative_must,2024-25,next opponent not Hard (only),rest of Buys,1,band,0.9548,0.3319,1.6059,274,173,1.6210,0.6662,0.6130
+Q1,alternative_must,2024-25,next opponent not Hard (only),rest of Buys,1,self,1.0686,0.3534,1.7553,274,173,-0.1375,-1.2061,0.6130
+Q1,alternative_must,2024-25,price >= 6.5 (only),rest of Buys,1,raw,2.4022,1.0723,3.9604,169,278,5.5030,3.1007,0.3781
+Q1,alternative_must,2024-25,price >= 6.5 (only),rest of Buys,1,band,1.3552,0.0009,2.8803,169,278,2.0943,0.7391,0.3781
+Q1,alternative_must,2024-25,price >= 6.5 (only),rest of Buys,1,self,0.0465,-0.9356,0.9527,169,278,-0.5222,-0.5687,0.3781
+Q1,alternative_must,2024-25,owned >= 10% (only),rest of Buys,1,raw,1.5378,0.0595,2.9958,196,251,4.8724,3.3347,0.4385
+Q1,alternative_must,2024-25,owned >= 10% (only),rest of Buys,1,band,0.9346,-0.3910,2.3161,196,251,1.7763,0.8417,0.4385
+Q1,alternative_must,2024-25,owned >= 10% (only),rest of Buys,1,self,-0.8208,-1.7766,0.0100,196,251,-1.0120,-0.1912,0.4385
+Q1,alternative_must,2024-25,boxes over three weeks >= 17,rest of Buys,1,raw,-0.4786,-1.2358,0.2702,291,156,3.8419,4.3205,0.6510
+Q1,alternative_must,2024-25,boxes over three weeks >= 17,rest of Buys,1,band,-0.6952,-1.4107,0.0199,291,156,1.0089,1.7040,0.6510
+Q1,alternative_must,2024-25,boxes over three weeks >= 17,rest of Buys,1,self,-1.0387,-1.8324,-0.2541,291,156,-0.9136,0.1251,0.6510
+Q1,alternative_must,2024-25,"boxes 6, 6, 6",rest of Buys,1,raw,0.6586,-0.0759,1.3344,134,313,4.4701,3.8115,0.2998
+Q1,alternative_must,2024-25,"boxes 6, 6, 6",rest of Buys,1,band,0.4341,-0.2180,1.0631,134,313,1.5554,1.1213,0.2998
+Q1,alternative_must,2024-25,"boxes 6, 6, 6",rest of Buys,1,self,-0.2063,-0.8500,0.4738,134,313,-0.6955,-0.4893,0.2998
+Q1,alternative_must,2024-25,6 boxes this week,rest of Buys,1,raw,0.3319,-0.4221,1.0640,304,143,4.1151,3.7832,0.6801
+Q1,alternative_must,2024-25,6 boxes this week,rest of Buys,1,band,0.2393,-0.4975,0.9413,304,143,1.3280,1.0887,0.6801
+Q1,alternative_must,2024-25,6 boxes this week,rest of Buys,1,self,-0.0392,-0.7847,0.7447,304,143,-0.5636,-0.5245,0.6801
+Q1,alternative_must,2024-25,points a game (last 3) >= 6,rest of Buys,1,raw,0.9145,0.0643,1.7108,250,197,4.4120,3.4975,0.5593
+Q1,alternative_must,2024-25,points a game (last 3) >= 6,rest of Buys,1,band,0.5584,-0.2742,1.3450,250,197,1.4976,0.9391,0.5593
+Q1,alternative_must,2024-25,points a game (last 3) >= 6,rest of Buys,1,self,-0.3262,-1.0310,0.3971,250,197,-0.6949,-0.3687,0.5593
+Q1,alternative_must,2024-25,points a game (last 3) >= 7,rest of Buys,1,raw,1.2369,0.1339,2.2792,174,273,4.7644,3.5275,0.3893
+Q1,alternative_must,2024-25,points a game (last 3) >= 7,rest of Buys,1,band,0.8757,-0.1687,1.8995,174,273,1.7863,0.9106,0.3893
+Q1,alternative_must,2024-25,points a game (last 3) >= 7,rest of Buys,1,self,-0.0944,-0.9191,0.7085,174,273,-0.6087,-0.5144,0.3893
+Q1,alternative_must,2024-25,season points per gameweek >= 5,rest of Buys,1,raw,2.0346,0.2265,3.9190,128,319,5.4609,3.4263,0.2864
+Q1,alternative_must,2024-25,season points per gameweek >= 5,rest of Buys,1,band,1.2471,-0.5332,3.0567,128,319,2.1414,0.8944,0.2864
+Q1,alternative_must,2024-25,season points per gameweek >= 5,rest of Buys,1,self,-1.2132,-2.4262,-0.2507,128,319,-1.4169,-0.2037,0.2864
+Q1,alternative_must,2024-25,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,1,raw,1.3295,0.1567,2.7168,211,236,4.7109,3.3814,0.4720
+Q1,alternative_must,2024-25,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,1,band,0.9362,-0.1547,2.2527,211,236,1.7457,0.8095,0.4720
+Q1,alternative_must,2024-25,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,1,self,0.1641,-0.5548,0.8405,211,236,-0.4645,-0.6286,0.4720
+Q1,alternative_must,2024-25,Buy for 3+ weeks running,rest of Buys,1,raw,1.2954,-0.0908,2.9116,167,280,4.8204,3.5250,0.3736
+Q1,alternative_must,2024-25,Buy for 3+ weeks running,rest of Buys,1,band,0.9602,-0.3486,2.5263,167,280,1.8529,0.8927,0.3736
+Q1,alternative_must,2024-25,Buy for 3+ weeks running,rest of Buys,1,self,-0.4426,-1.2558,0.3377,167,280,-0.8284,-0.3857,0.3736
+Q1,alternative_must,2024-25,6 boxes this week and next opponent not Hard,rest of Buys,1,raw,1.0757,0.2497,1.8328,195,252,4.6154,3.5397,0.4362
+Q1,alternative_must,2024-25,6 boxes this week and next opponent not Hard,rest of Buys,1,band,1.0373,0.2126,1.7854,195,252,1.8362,0.7990,0.4362
+Q1,alternative_must,2024-25,6 boxes this week and next opponent not Hard,rest of Buys,1,self,0.8913,0.0788,1.6584,195,252,-0.0487,-0.9399,0.4362
+Q1,alternative_must,2024-25,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,1,raw,2.2565,-0.1282,3.9409,74,373,5.8919,3.6354,0.1655
+Q1,alternative_must,2024-25,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,1,band,1.6280,-0.6870,3.3266,74,373,2.6099,0.9820,0.1655
+Q1,alternative_must,2024-25,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,1,self,-0.6162,-2.3181,0.6452,74,373,-1.0653,-0.4491,0.1655
+Q1,alternative_must,2024-25,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,3,raw,4.1296,1.1897,7.3881,130,298,14.5692,10.4396,0.3037
+Q1,alternative_must,2024-25,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,3,band,2.4612,-0.4785,5.7236,130,298,5.3649,2.9037,0.3037
+Q1,alternative_must,2024-25,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,3,self,-0.3642,-2.0834,1.3032,130,298,-2.2818,-1.9176,0.3037
+Q1,alternative_must,2024-25,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,3,raw,4.8100,1.7849,8.1963,222,206,14.0090,9.1990,0.5187
+Q1,alternative_must,2024-25,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,3,band,2.3333,-0.6622,5.5830,222,206,4.7743,2.4410,0.5187
+Q1,alternative_must,2024-25,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,3,self,-1.7483,-3.5111,0.2758,222,206,-2.8697,-1.1214,0.5187
+Q1,alternative_must,2024-25,next opponent not Hard (only),rest of Buys,3,raw,0.8728,-0.4484,2.2859,261,167,12.0345,11.1617,0.6098
+Q1,alternative_must,2024-25,next opponent not Hard (only),rest of Buys,3,band,0.9843,-0.2576,2.2025,261,167,4.0353,3.0510,0.6098
+Q1,alternative_must,2024-25,next opponent not Hard (only),rest of Buys,3,self,1.3997,0.1896,2.6350,261,167,-1.4821,-2.8818,0.6098
+Q1,alternative_must,2024-25,price >= 6.5 (only),rest of Buys,3,raw,7.2761,3.7695,11.3453,160,268,16.2500,8.9739,0.3738
+Q1,alternative_must,2024-25,price >= 6.5 (only),rest of Buys,3,band,4.1892,0.5421,8.3173,160,268,6.2744,2.0852,0.3738
+Q1,alternative_must,2024-25,price >= 6.5 (only),rest of Buys,3,self,0.0974,-2.1816,2.3688,160,268,-1.9673,-2.0646,0.3738
+Q1,alternative_must,2024-25,owned >= 10% (only),rest of Buys,3,raw,5.0043,1.2657,8.7048,185,243,14.5351,9.5309,0.4322
+Q1,alternative_must,2024-25,owned >= 10% (only),rest of Buys,3,band,3.3159,-0.1247,6.8657,185,243,5.5339,2.2180,0.4322
+Q1,alternative_must,2024-25,owned >= 10% (only),rest of Buys,3,self,-2.2077,-4.4689,0.1474,185,243,-3.2817,-1.0740,0.4322
+Q1,alternative_must,2024-25,boxes over three weeks >= 17,rest of Buys,3,raw,-0.2254,-1.6469,1.1107,282,146,11.6170,11.8425,0.6589
+Q1,alternative_must,2024-25,boxes over three weeks >= 17,rest of Buys,3,band,-0.7482,-2.0515,0.5050,282,146,3.3960,4.1442,0.6589
+Q1,alternative_must,2024-25,boxes over three weeks >= 17,rest of Buys,3,self,-1.8990,-3.3416,-0.3509,282,146,-2.6760,-0.7770,0.6589
+Q1,alternative_must,2024-25,"boxes 6, 6, 6",rest of Buys,3,raw,1.3729,-0.2839,2.8729,128,300,12.6562,11.2833,0.2991
+Q1,alternative_must,2024-25,"boxes 6, 6, 6",rest of Buys,3,band,0.7382,-0.7687,2.1770,128,300,4.1687,3.4305,0.2991
+Q1,alternative_must,2024-25,"boxes 6, 6, 6",rest of Buys,3,self,-1.2778,-3.4183,0.7724,128,300,-2.9239,-1.6461,0.2991
+Q1,alternative_must,2024-25,6 boxes this week,rest of Buys,3,raw,0.1805,-1.6112,1.7460,293,135,11.7509,11.5704,0.6846
+Q1,alternative_must,2024-25,6 boxes this week,rest of Buys,3,band,-0.0351,-1.6838,1.4206,293,135,3.6402,3.6753,0.6846
+Q1,alternative_must,2024-25,6 boxes this week,rest of Buys,3,self,-0.9763,-2.8312,0.6717,293,135,-2.3362,-1.3599,0.6846
+Q1,alternative_must,2024-25,points a game (last 3) >= 6,rest of Buys,3,raw,1.2553,-0.5576,3.0635,244,184,12.2336,10.9783,0.5701
+Q1,alternative_must,2024-25,points a game (last 3) >= 6,rest of Buys,3,band,0.1896,-1.6069,2.0273,244,184,3.7328,3.5432,0.5701
+Q1,alternative_must,2024-25,points a game (last 3) >= 6,rest of Buys,3,self,-2.6715,-4.3319,-0.9815,244,184,-3.1767,-0.5052,0.5701
+Q1,alternative_must,2024-25,points a game (last 3) >= 7,rest of Buys,3,raw,2.4810,0.2542,4.5930,169,259,13.1953,10.7143,0.3949
+Q1,alternative_must,2024-25,points a game (last 3) >= 7,rest of Buys,3,band,1.4020,-0.7592,3.4674,169,259,4.4997,3.0976,0.3949
+Q1,alternative_must,2024-25,points a game (last 3) >= 7,rest of Buys,3,self,-1.7297,-3.4842,-0.0177,169,259,-3.0749,-1.3453,0.3949
+Q1,alternative_must,2024-25,season points per gameweek >= 5,rest of Buys,3,raw,6.1616,1.1647,10.9027,125,303,16.0560,9.8944,0.2921
+Q1,alternative_must,2024-25,season points per gameweek >= 5,rest of Buys,3,band,3.9156,-0.9503,8.8197,125,303,6.4233,2.5077,0.2921
+Q1,alternative_must,2024-25,season points per gameweek >= 5,rest of Buys,3,self,-3.6792,-6.4953,-1.3286,125,303,-4.6329,-0.9537,0.2921
+Q1,alternative_must,2024-25,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,3,raw,3.2703,-0.0302,7.0046,202,226,13.4208,10.1504,0.4720
+Q1,alternative_must,2024-25,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,3,band,2.1929,-0.8503,5.7433,202,226,4.8092,2.6163,0.4720
+Q1,alternative_must,2024-25,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,3,self,-0.3308,-2.0142,1.5431,202,226,-2.2029,-1.8721,0.4720
+Q1,alternative_must,2024-25,Buy for 3+ weeks running,rest of Buys,3,raw,4.0394,0.3402,8.3835,159,269,14.2327,10.1933,0.3715
+Q1,alternative_must,2024-25,Buy for 3+ weeks running,rest of Buys,3,band,3.0865,-0.3696,7.1891,159,269,5.5912,2.5046,0.3715
+Q1,alternative_must,2024-25,Buy for 3+ weeks running,rest of Buys,3,self,-1.4150,-3.2651,0.2687,159,269,-2.9176,-1.5026,0.3715
+Q1,alternative_must,2024-25,6 boxes this week and next opponent not Hard,rest of Buys,3,raw,1.4637,-0.1203,3.0167,186,242,12.5215,11.0579,0.4346
+Q1,alternative_must,2024-25,6 boxes this week and next opponent not Hard,rest of Buys,3,band,1.4014,-0.0301,2.8733,186,242,4.4436,3.0422,0.4346
+Q1,alternative_must,2024-25,6 boxes this week and next opponent not Hard,rest of Buys,3,self,0.9493,-0.6274,2.4559,186,242,-1.4915,-2.4408,0.4346
+Q1,alternative_must,2024-25,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,3,raw,6.2623,0.6181,11.0557,72,356,16.9028,10.6404,0.1682
+Q1,alternative_must,2024-25,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,3,band,4.4894,-1.1965,9.4867,72,356,7.3854,2.8960,0.1682
+Q1,alternative_must,2024-25,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,3,self,-2.4110,-6.0265,0.1739,72,356,-4.0337,-1.6226,0.1682
+Q1,alternative_must,2025-26,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,1,raw,1.1624,0.3079,1.9127,148,366,4.7635,3.6011,0.2879
+Q1,alternative_must,2025-26,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,1,band,0.5277,-0.3680,1.3129,148,366,1.4672,0.9395,0.2879
+Q1,alternative_must,2025-26,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,1,self,0.2521,-0.7047,1.0364,148,366,-0.2518,-0.5039,0.2879
+Q1,alternative_must,2025-26,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,1,raw,1.3886,0.5929,2.0841,256,258,4.6328,3.2442,0.4981
+Q1,alternative_must,2025-26,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,1,band,0.4800,-0.3132,1.1779,256,258,1.3324,0.8523,0.4981
+Q1,alternative_must,2025-26,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,1,self,0.0417,-0.7333,0.7614,256,258,-0.4104,-0.4521,0.4981
+Q1,alternative_must,2025-26,next opponent not Hard (only),rest of Buys,1,raw,0.4032,-0.2485,1.0475,308,206,4.0974,3.6942,0.5992
+Q1,alternative_must,2025-26,next opponent not Hard (only),rest of Buys,1,band,0.4091,-0.2041,1.0173,308,206,1.2554,0.8462,0.5992
+Q1,alternative_must,2025-26,next opponent not Hard (only),rest of Buys,1,self,0.4354,-0.2194,1.0968,308,206,-0.2569,-0.6922,0.5992
+Q1,alternative_must,2025-26,price >= 6.5 (only),rest of Buys,1,raw,1.4668,0.6159,2.1931,195,319,4.8462,3.3793,0.3794
+Q1,alternative_must,2025-26,price >= 6.5 (only),rest of Buys,1,band,0.5207,-0.3680,1.2243,195,319,1.4145,0.8939,0.3794
+Q1,alternative_must,2025-26,price >= 6.5 (only),rest of Buys,1,self,0.3085,-0.5531,1.0615,195,319,-0.2399,-0.5484,0.3794
+Q1,alternative_must,2025-26,owned >= 10% (only),rest of Buys,1,raw,0.9972,0.0712,1.8351,207,307,4.5314,3.5342,0.4027
+Q1,alternative_must,2025-26,owned >= 10% (only),rest of Buys,1,band,0.3159,-0.6137,1.1482,207,307,1.2801,0.9642,0.4027
+Q1,alternative_must,2025-26,owned >= 10% (only),rest of Buys,1,self,-0.5326,-1.4188,0.3170,207,307,-0.7495,-0.2168,0.4027
+Q1,alternative_must,2025-26,boxes over three weeks >= 17,rest of Buys,1,raw,0.0845,-0.5494,0.6959,360,154,3.9611,3.8766,0.7004
+Q1,alternative_must,2025-26,boxes over three weeks >= 17,rest of Buys,1,band,0.0653,-0.5379,0.6330,360,154,1.1110,1.0457,0.7004
+Q1,alternative_must,2025-26,boxes over three weeks >= 17,rest of Buys,1,self,-0.2936,-0.9397,0.3081,360,154,-0.5193,-0.2257,0.7004
+Q1,alternative_must,2025-26,"boxes 6, 6, 6",rest of Buys,1,raw,-0.1046,-0.8985,0.7091,162,352,3.8642,3.9688,0.3152
+Q1,alternative_must,2025-26,"boxes 6, 6, 6",rest of Buys,1,band,-0.1619,-0.9539,0.6047,162,352,0.9806,1.1424,0.3152
+Q1,alternative_must,2025-26,"boxes 6, 6, 6",rest of Buys,1,self,-0.8129,-1.6173,0.0858,162,352,-0.9881,-0.1751,0.3152
+Q1,alternative_must,2025-26,6 boxes this week,rest of Buys,1,raw,0.3607,-0.1811,0.9107,359,155,4.0446,3.6839,0.6984
+Q1,alternative_must,2025-26,6 boxes this week,rest of Buys,1,band,0.4325,-0.1106,0.9421,359,155,1.2218,0.7894,0.6984
+Q1,alternative_must,2025-26,6 boxes this week,rest of Buys,1,self,0.1779,-0.3738,0.7412,359,155,-0.3777,-0.5556,0.6984
+Q1,alternative_must,2025-26,points a game (last 3) >= 6,rest of Buys,1,raw,-0.2018,-0.7388,0.3170,287,227,3.8467,4.0485,0.5584
+Q1,alternative_must,2025-26,points a game (last 3) >= 6,rest of Buys,1,band,-0.3098,-0.8191,0.2058,287,227,0.9546,1.2644,0.5584
+Q1,alternative_must,2025-26,points a game (last 3) >= 6,rest of Buys,1,self,-0.9596,-1.5185,-0.3535,287,227,-0.8551,0.1045,0.5584
+Q1,alternative_must,2025-26,points a game (last 3) >= 7,rest of Buys,1,raw,-0.3451,-0.9373,0.2486,169,345,3.7041,4.0493,0.3288
+Q1,alternative_must,2025-26,points a game (last 3) >= 7,rest of Buys,1,band,-0.5894,-1.1567,-0.0330,169,345,0.6958,1.2852,0.3288
+Q1,alternative_must,2025-26,points a game (last 3) >= 7,rest of Buys,1,self,-1.3438,-1.8518,-0.7952,169,345,-1.3333,0.0105,0.3288
+Q1,alternative_must,2025-26,season points per gameweek >= 5,rest of Buys,1,raw,1.0812,0.0952,1.8501,142,372,4.7183,3.6371,0.2763
+Q1,alternative_must,2025-26,season points per gameweek >= 5,rest of Buys,1,band,0.7025,-0.2335,1.4449,142,372,1.5999,0.8973,0.2763
+Q1,alternative_must,2025-26,season points per gameweek >= 5,rest of Buys,1,self,-1.2683,-2.2861,-0.3868,142,372,-1.3492,-0.0810,0.2763
+Q1,alternative_must,2025-26,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,1,raw,0.4472,-0.2358,1.0512,207,307,4.2029,3.7557,0.4027
+Q1,alternative_must,2025-26,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,1,band,0.1988,-0.4841,0.7626,207,307,1.2102,1.0113,0.4027
+Q1,alternative_must,2025-26,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,1,self,-0.2780,-0.9708,0.3535,207,307,-0.5974,-0.3194,0.4027
+Q1,alternative_must,2025-26,Buy for 3+ weeks running,rest of Buys,1,raw,0.7616,-0.0730,1.5045,183,331,4.4262,3.6647,0.3560
+Q1,alternative_must,2025-26,Buy for 3+ weeks running,rest of Buys,1,band,0.4717,-0.3118,1.1517,183,331,1.3952,0.9235,0.3560
+Q1,alternative_must,2025-26,Buy for 3+ weeks running,rest of Buys,1,self,-0.3769,-1.1916,0.3246,183,331,-0.6741,-0.2971,0.3560
+Q1,alternative_must,2025-26,6 boxes this week and next opponent not Hard,rest of Buys,1,raw,0.5574,-0.0715,1.1752,219,295,4.2557,3.6983,0.4261
+Q1,alternative_must,2025-26,6 boxes this week and next opponent not Hard,rest of Buys,1,band,0.5942,-0.0154,1.1757,219,295,1.4325,0.8382,0.4261
+Q1,alternative_must,2025-26,6 boxes this week and next opponent not Hard,rest of Buys,1,self,0.4579,-0.2300,1.1074,219,295,-0.1686,-0.6264,0.4261
+Q1,alternative_must,2025-26,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,1,raw,1.3878,0.2533,2.2626,85,429,5.0941,3.7063,0.1654
+Q1,alternative_must,2025-26,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,1,band,1.1270,0.0400,1.9985,85,429,2.0321,0.9050,0.1654
+Q1,alternative_must,2025-26,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,1,self,-0.6207,-1.8333,0.3513,85,429,-0.9494,-0.3287,0.1654
+Q1,alternative_must,2025-26,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,3,raw,2.3018,0.5699,3.7470,142,352,12.7535,10.4517,0.2874
+Q1,alternative_must,2025-26,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,3,band,0.5099,-1.2448,2.0123,142,352,3.2490,2.7392,0.2874
+Q1,alternative_must,2025-26,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,3,self,-0.4918,-2.6757,1.3451,142,352,-2.3797,-1.8879,0.2874
+Q1,alternative_must,2025-26,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,3,raw,3.3624,1.4482,5.0785,245,249,12.8082,9.4458,0.4960
+Q1,alternative_must,2025-26,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,3,band,0.7413,-1.0864,2.5185,245,249,3.2594,2.5181,0.4960
+Q1,alternative_must,2025-26,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,3,self,-0.6664,-2.9250,1.2339,245,249,-2.3652,-1.6988,0.4960
+Q1,alternative_must,2025-26,next opponent not Hard (only),rest of Buys,3,raw,0.0038,-1.1775,1.2041,296,198,11.1149,11.1111,0.5992
+Q1,alternative_must,2025-26,next opponent not Hard (only),rest of Buys,3,band,0.0834,-1.0216,1.2095,296,198,2.9192,2.8358,0.5992
+Q1,alternative_must,2025-26,next opponent not Hard (only),rest of Buys,3,self,0.0152,-1.3210,1.3141,296,198,-2.0232,-2.0384,0.5992
+Q1,alternative_must,2025-26,price >= 6.5 (only),rest of Buys,3,raw,3.2197,1.2704,5.1123,190,304,13.0947,9.8750,0.3846
+Q1,alternative_must,2025-26,price >= 6.5 (only),rest of Buys,3,band,0.5004,-1.4733,2.3893,190,304,3.1937,2.6933,0.3846
+Q1,alternative_must,2025-26,price >= 6.5 (only),rest of Buys,3,self,-0.1602,-2.6724,2.1141,190,304,-2.1279,-1.9677,0.3846
+Q1,alternative_must,2025-26,owned >= 10% (only),rest of Buys,3,raw,2.7469,0.5482,4.6680,196,298,12.7704,10.0235,0.3968
+Q1,alternative_must,2025-26,owned >= 10% (only),rest of Buys,3,band,0.7299,-1.4637,2.6188,196,298,3.3261,2.5961,0.3968
+Q1,alternative_must,2025-26,owned >= 10% (only),rest of Buys,3,self,-1.8857,-4.1414,0.1010,196,298,-3.1669,-1.2811,0.3968
+Q1,alternative_must,2025-26,boxes over three weeks >= 17,rest of Buys,3,raw,-0.9717,-2.7699,0.6851,347,147,10.8242,11.7959,0.7024
+Q1,alternative_must,2025-26,boxes over three weeks >= 17,rest of Buys,3,band,-1.0374,-2.7483,0.6217,347,147,2.5770,3.6144,0.7024
+Q1,alternative_must,2025-26,boxes over three weeks >= 17,rest of Buys,3,self,-1.9913,-3.9071,-0.1775,347,147,-2.6219,-0.6305,0.7024
+Q1,alternative_must,2025-26,"boxes 6, 6, 6",rest of Buys,3,raw,-0.8011,-2.3542,0.8084,157,337,10.5669,11.3680,0.3178
+Q1,alternative_must,2025-26,"boxes 6, 6, 6",rest of Buys,3,band,-0.9673,-2.4570,0.6126,157,337,2.2259,3.1931,0.3178
+Q1,alternative_must,2025-26,"boxes 6, 6, 6",rest of Buys,3,self,-2.9210,-4.6440,-1.2456,157,337,-4.0220,-1.1010,0.3178
+Q1,alternative_must,2025-26,6 boxes this week,rest of Buys,3,raw,0.1628,-1.3424,1.6742,344,150,11.1628,11.0000,0.6964
+Q1,alternative_must,2025-26,6 boxes this week,rest of Buys,3,band,0.3076,-1.2187,1.7667,344,150,2.9791,2.6715,0.6964
+Q1,alternative_must,2025-26,6 boxes this week,rest of Buys,3,self,-0.3962,-2.0688,1.2276,344,150,-2.1496,-1.7534,0.6964
+Q1,alternative_must,2025-26,points a game (last 3) >= 6,rest of Buys,3,raw,0.1954,-1.0473,1.5009,275,219,11.2000,11.0046,0.5567
+Q1,alternative_must,2025-26,points a game (last 3) >= 6,rest of Buys,3,band,-0.1525,-1.4318,1.1157,275,219,2.8181,2.9707,0.5567
+Q1,alternative_must,2025-26,points a game (last 3) >= 6,rest of Buys,3,self,-2.1409,-3.7485,-0.5658,275,219,-2.9784,-0.8375,0.5567
+Q1,alternative_must,2025-26,points a game (last 3) >= 7,rest of Buys,3,raw,-0.5721,-1.7392,0.6041,163,331,10.7301,11.3021,0.3300
+Q1,alternative_must,2025-26,points a game (last 3) >= 7,rest of Buys,3,band,-1.2748,-2.4221,-0.0592,163,331,2.0315,3.3064,0.3300
+Q1,alternative_must,2025-26,points a game (last 3) >= 7,rest of Buys,3,self,-3.5294,-4.9784,-2.1067,163,331,-4.3941,-0.8648,0.3300
+Q1,alternative_must,2025-26,season points per gameweek >= 5,rest of Buys,3,raw,1.9443,-0.0267,3.6779,138,356,12.5145,10.5702,0.2794
+Q1,alternative_must,2025-26,season points per gameweek >= 5,rest of Buys,3,band,0.7487,-1.1296,2.4557,138,356,3.4253,2.6766,0.2794
+Q1,alternative_must,2025-26,season points per gameweek >= 5,rest of Buys,3,self,-5.1030,-7.3726,-3.2407,138,356,-5.7068,-0.6038,0.2794
+Q1,alternative_must,2025-26,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,3,raw,0.3824,-1.0757,1.6779,199,295,11.3417,10.9593,0.4028
+Q1,alternative_must,2025-26,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,3,band,-0.4041,-1.7324,0.8424,199,295,2.6444,3.0485,0.4028
+Q1,alternative_must,2025-26,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,3,self,-1.6952,-3.4477,-0.1282,199,295,-3.0416,-1.3464,0.4028
+Q1,alternative_must,2025-26,Buy for 3+ weeks running,rest of Buys,3,raw,1.4568,-0.2298,2.9606,176,318,12.0511,10.5943,0.3563
+Q1,alternative_must,2025-26,Buy for 3+ weeks running,rest of Buys,3,band,0.5142,-1.1675,1.9926,176,318,3.2167,2.7025,0.3563
+Q1,alternative_must,2025-26,Buy for 3+ weeks running,rest of Buys,3,self,-1.8691,-3.6955,-0.3063,176,318,-3.2325,-1.3634,0.3563
+Q1,alternative_must,2025-26,6 boxes this week and next opponent not Hard,rest of Buys,3,raw,-0.0812,-1.3489,1.1778,210,284,11.0667,11.1479,0.4251
+Q1,alternative_must,2025-26,6 boxes this week and next opponent not Hard,rest of Buys,3,band,0.0030,-1.2737,1.2443,210,284,2.8875,2.8845,0.4251
+Q1,alternative_must,2025-26,6 boxes this week and next opponent not Hard,rest of Buys,3,self,-0.4552,-1.9021,0.9289,210,284,-2.2910,-1.8358,0.4251
+Q1,alternative_must,2025-26,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,3,raw,1.5990,-0.5441,3.7232,84,410,12.4405,10.8415,0.1700
+Q1,alternative_must,2025-26,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,3,band,0.7875,-1.3657,2.8258,84,410,3.5393,2.7518,0.1700
+Q1,alternative_must,2025-26,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,3,self,-4.4226,-7.0278,-1.9803,84,410,-5.6999,-1.2773,0.1700
+Q1,alternative_must,2026-27,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,1,raw,0.0547,-1.6329,1.2887,38,87,4.3421,4.2874,0.3040
+Q1,alternative_must,2026-27,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,1,band,-0.2437,-1.8140,0.9720,38,87,1.5342,1.7779,0.3040
+Q1,alternative_must,2026-27,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,1,self,-0.8745,-2.5716,0.3705,38,87,-1.6625,-0.7880,0.3040
+Q1,alternative_must,2026-27,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,1,raw,0.0342,-1.0646,1.0814,59,66,4.3220,4.2879,0.4720
+Q1,alternative_must,2026-27,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,1,band,-0.2646,-1.4100,0.6955,59,66,1.5641,1.8287,0.4720
+Q1,alternative_must,2026-27,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,1,self,-1.4708,-2.6606,-0.3376,59,66,-1.8304,-0.3596,0.4720
+Q1,alternative_must,2026-27,next opponent not Hard (only),rest of Buys,1,raw,0.5154,-0.6875,1.6548,79,46,4.4937,3.9783,0.6320
+Q1,alternative_must,2026-27,next opponent not Hard (only),rest of Buys,1,band,0.3705,-0.8230,1.5065,79,46,1.8401,1.4697,0.6320
+Q1,alternative_must,2026-27,next opponent not Hard (only),rest of Buys,1,self,0.8474,-0.4822,2.0019,79,46,-0.7420,-1.5894,0.6320
+Q1,alternative_must,2026-27,price >= 6.5 (only),rest of Buys,1,raw,0.2960,-1.2534,1.6411,26,99,4.5385,4.2424,0.2080
+Q1,alternative_must,2026-27,price >= 6.5 (only),rest of Buys,1,band,-0.1717,-1.7336,1.1083,26,99,1.5678,1.7395,0.2080
+Q1,alternative_must,2026-27,price >= 6.5 (only),rest of Buys,1,self,-0.3903,-2.0575,1.0762,26,99,-1.3629,-0.9727,0.2080
+Q1,alternative_must,2026-27,owned >= 10% (only),rest of Buys,1,raw,0.1168,-1.0933,1.1787,54,71,4.3704,4.2535,0.4320
+Q1,alternative_must,2026-27,owned >= 10% (only),rest of Buys,1,band,-0.1588,-1.3494,0.8832,54,71,1.6136,1.7724,0.4320
+Q1,alternative_must,2026-27,owned >= 10% (only),rest of Buys,1,self,-1.4558,-2.7120,-0.2406,54,71,-1.8807,-0.4249,0.4320
+Q1,alternative_must,2026-27,boxes over three weeks >= 17,rest of Buys,1,raw,0.7408,-0.4880,1.9447,91,34,4.5055,3.7647,0.7280
+Q1,alternative_must,2026-27,boxes over three weeks >= 17,rest of Buys,1,band,0.6626,-0.5442,1.8596,91,34,1.8840,1.2214,0.7280
+Q1,alternative_must,2026-27,boxes over three weeks >= 17,rest of Buys,1,self,0.2588,-0.9299,1.4490,91,34,-0.9835,-1.2423,0.7280
+Q1,alternative_must,2026-27,"boxes 6, 6, 6",rest of Buys,1,raw,1.3564,0.2798,2.4377,52,73,5.0962,3.7397,0.4160
+Q1,alternative_must,2026-27,"boxes 6, 6, 6",rest of Buys,1,band,1.3490,0.3217,2.3618,52,73,2.4916,1.1426,0.4160
+Q1,alternative_must,2026-27,"boxes 6, 6, 6",rest of Buys,1,self,0.6395,-0.7319,1.9880,52,73,-0.6804,-1.3199,0.4160
+Q1,alternative_must,2026-27,6 boxes this week,rest of Buys,1,raw,0.4900,-1.0664,2.2121,94,31,4.4255,3.9355,0.7520
+Q1,alternative_must,2026-27,6 boxes this week,rest of Buys,1,band,0.6097,-0.9344,2.1021,94,31,1.8550,1.2453,0.7520
+Q1,alternative_must,2026-27,6 boxes this week,rest of Buys,1,self,0.4528,-0.9293,2.0870,94,31,-0.9416,-1.3943,0.7520
+Q1,alternative_must,2026-27,points a game (last 3) >= 6,rest of Buys,1,raw,0.1121,-1.2312,1.4511,78,47,4.3462,4.2340,0.6240
+Q1,alternative_must,2026-27,points a game (last 3) >= 6,rest of Buys,1,band,0.1336,-1.1781,1.4715,78,47,1.7540,1.6204,0.6240
+Q1,alternative_must,2026-27,points a game (last 3) >= 6,rest of Buys,1,self,-0.6994,-2.0447,0.7624,78,47,-1.3168,-0.6174,0.6240
+Q1,alternative_must,2026-27,points a game (last 3) >= 7,rest of Buys,1,raw,0.8949,-0.3993,2.2228,46,79,4.8696,3.9747,0.3680
+Q1,alternative_must,2026-27,points a game (last 3) >= 7,rest of Buys,1,band,0.7405,-0.5357,1.9881,46,79,2.1718,1.4313,0.3680
+Q1,alternative_must,2026-27,points a game (last 3) >= 7,rest of Buys,1,self,-0.1901,-1.6140,1.2547,46,79,-1.1740,-0.9839,0.3680
+Q1,alternative_must,2026-27,season points per gameweek >= 5,rest of Buys,1,raw,-0.3125,-1.7045,0.8979,71,54,4.1690,4.4815,0.5680
+Q1,alternative_must,2026-27,season points per gameweek >= 5,rest of Buys,1,band,-0.5583,-1.9061,0.7377,71,54,1.4626,2.0209,0.5680
+Q1,alternative_must,2026-27,season points per gameweek >= 5,rest of Buys,1,self,-2.3625,-3.6783,-1.1216,71,54,-2.0744,0.2880,0.5680
+Q1,alternative_must,2026-27,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,1,raw,0.4845,-1.0275,1.8208,56,69,4.5714,4.0870,0.4480
+Q1,alternative_must,2026-27,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,1,band,0.2336,-1.3014,1.5363,56,69,1.8328,1.5991,0.4480
+Q1,alternative_must,2026-27,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,1,self,-0.3498,-1.9661,1.0238,56,69,-1.2469,-0.8972,0.4480
+Q1,alternative_must,2026-27,Buy for 3+ weeks running,rest of Buys,1,raw,-0.7785,-1.9952,0.2932,51,74,3.8431,4.6216,0.4080
+Q1,alternative_must,2026-27,Buy for 3+ weeks running,rest of Buys,1,band,-0.9499,-2.1298,0.1674,51,74,1.1414,2.0913,0.4080
+Q1,alternative_must,2026-27,Buy for 3+ weeks running,rest of Buys,1,self,-2.3385,-3.5218,-1.1935,51,74,-2.4382,-0.0998,0.4080
+Q1,alternative_must,2026-27,6 boxes this week and next opponent not Hard,rest of Buys,1,raw,1.0935,-0.2120,2.3586,59,66,4.8814,3.7879,0.4720
+Q1,alternative_must,2026-27,6 boxes this week and next opponent not Hard,rest of Buys,1,band,1.0209,-0.1807,2.2542,59,66,2.2428,1.2219,0.4720
+Q1,alternative_must,2026-27,6 boxes this week and next opponent not Hard,rest of Buys,1,self,1.1660,-0.1700,2.4184,59,66,-0.4382,-1.6042,0.4720
+Q1,alternative_must,2026-27,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,1,raw,-0.3925,-1.7383,0.7505,43,82,4.0465,4.4390,0.3440
+Q1,alternative_must,2026-27,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,1,band,-0.6345,-1.9586,0.5278,43,82,1.2876,1.9220,0.3440
+Q1,alternative_must,2026-27,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,1,self,-1.6042,-2.9106,-0.4610,43,82,-2.1062,-0.5020,0.3440
+Q1,alternative_must,2026-27,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,3,raw,1.9429,-2.0850,5.1730,15,63,13.8000,11.8571,0.1923
+Q1,alternative_must,2026-27,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,3,band,0.7860,-3.2224,4.2296,15,63,5.2991,4.5131,0.1923
+Q1,alternative_must,2026-27,v1: (price >= 6.5 or owned >= 10%) and next opponent not Hard,rest of Buys,3,self,-2.0456,-6.9134,2.5485,15,63,-5.8643,-3.8187,0.1923
+Q1,alternative_must,2026-27,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,3,raw,0.4251,-2.4232,3.4846,34,44,12.4706,12.0455,0.4359
+Q1,alternative_must,2026-27,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,3,band,-0.7354,-3.6442,2.2330,34,44,4.2494,4.9848,0.4359
+Q1,alternative_must,2026-27,price >= 6.5 or owned >= 10% (no fixture condition),rest of Buys,3,self,-4.8287,-8.5049,-1.0262,34,44,-6.9359,-2.1073,0.4359
+Q1,alternative_must,2026-27,next opponent not Hard (only),rest of Buys,3,raw,0.4737,-2.2235,3.0566,38,40,12.4737,12.0000,0.4872
+Q1,alternative_must,2026-27,next opponent not Hard (only),rest of Buys,3,band,0.2201,-2.2052,2.7147,38,40,4.7771,4.5570,0.4872
+Q1,alternative_must,2026-27,next opponent not Hard (only),rest of Buys,3,self,1.0617,-1.7365,3.8235,38,40,-3.6676,-4.7293,0.4872
+Q1,alternative_must,2026-27,price >= 6.5 (only),rest of Buys,3,raw,0.7385,-3.0341,5.0019,13,65,12.8462,12.1077,0.1667
+Q1,alternative_must,2026-27,price >= 6.5 (only),rest of Buys,3,band,-0.7452,-4.4065,3.7382,13,65,4.0433,4.7885,0.1667
+Q1,alternative_must,2026-27,price >= 6.5 (only),rest of Buys,3,self,-1.3768,-5.9827,5.6641,13,65,-5.3594,-3.9826,0.1667
+Q1,alternative_must,2026-27,owned >= 10% (only),rest of Buys,3,raw,0.6542,-2.1195,3.5626,30,48,12.6333,11.9792,0.3846
+Q1,alternative_must,2026-27,owned >= 10% (only),rest of Buys,3,band,-0.4442,-3.0544,2.2857,30,48,4.3909,4.8351,0.3846
+Q1,alternative_must,2026-27,owned >= 10% (only),rest of Buys,3,self,-5.1198,-8.3396,-1.6705,30,48,-7.3627,-2.2429,0.3846
+Q1,alternative_must,2026-27,boxes over three weeks >= 17,rest of Buys,3,raw,-0.6611,-4.0314,2.8550,53,25,12.0189,12.6800,0.6795
+Q1,alternative_must,2026-27,boxes over three weeks >= 17,rest of Buys,3,band,-1.0960,-4.3769,2.5099,53,25,4.3130,5.4090,0.6795
+Q1,alternative_must,2026-27,boxes over three weeks >= 17,rest of Buys,3,self,-2.6560,-6.6990,1.4294,53,25,-5.0633,-2.4073,0.6795
+Q1,alternative_must,2026-27,"boxes 6, 6, 6",rest of Buys,3,raw,2.3875,-0.6493,5.5368,30,48,13.7000,11.3125,0.3846
+Q1,alternative_must,2026-27,"boxes 6, 6, 6",rest of Buys,3,band,2.1302,-0.7958,5.3092,30,48,5.9752,3.8449,0.3846
+Q1,alternative_must,2026-27,"boxes 6, 6, 6",rest of Buys,3,self,-0.9077,-5.0161,3.7622,30,48,-4.7706,-3.8629,0.3846
+Q1,alternative_must,2026-27,6 boxes this week,rest of Buys,3,raw,1.2711,-2.0494,5.2542,56,22,12.5893,11.3182,0.7179
+Q1,alternative_must,2026-27,6 boxes this week,rest of Buys,3,band,1.5577,-1.3032,4.9943,56,22,5.1036,3.5459,0.7179
+Q1,alternative_must,2026-27,6 boxes this week,rest of Buys,3,self,1.4728,-2.3517,5.4236,56,22,-3.7967,-5.2694,0.7179
+Q1,alternative_must,2026-27,points a game (last 3) >= 6,rest of Buys,3,raw,-0.8932,-4.1885,2.2615,51,27,11.9216,12.8148,0.6538
+Q1,alternative_must,2026-27,points a game (last 3) >= 6,rest of Buys,3,band,-0.8974,-4.0060,2.2607,51,27,4.3536,5.2510,0.6538
+Q1,alternative_must,2026-27,points a game (last 3) >= 6,rest of Buys,3,self,-4.1688,-7.5723,-0.7982,51,27,-5.6551,-1.4863,0.6538
+Q1,alternative_must,2026-27,points a game (last 3) >= 7,rest of Buys,3,raw,1.9542,-1.5204,5.2902,30,48,13.4333,11.4792,0.3846
+Q1,alternative_must,2026-27,points a game (last 3) >= 7,rest of Buys,3,band,1.3865,-2.0256,4.8159,30,48,5.5175,4.1310,0.3846
+Q1,alternative_must,2026-27,points a game (last 3) >= 7,rest of Buys,3,self,-2.5846,-6.4088,1.5339,30,48,-5.8026,-3.2180,0.3846
+Q1,alternative_must,2026-27,season points per gameweek >= 5,rest of Buys,3,raw,0.1595,-3.1564,3.3444,43,35,12.3023,12.1429,0.5513
+Q1,alternative_must,2026-27,season points per gameweek >= 5,rest of Buys,3,band,-0.6647,-4.0243,2.4057,43,35,4.3660,5.0307,0.5513
+Q1,alternative_must,2026-27,season points per gameweek >= 5,rest of Buys,3,self,-6.7107,-10.2122,-3.3830,43,35,-7.2233,-0.5126,0.5513
+Q1,alternative_must,2026-27,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,3,raw,2.1457,-1.2965,5.3201,34,44,13.4412,11.2955,0.4359
+Q1,alternative_must,2026-27,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,3,band,1.2006,-2.3312,4.3700,34,44,5.3415,4.1409,0.4359
+Q1,alternative_must,2026-27,"xGI (last 3) >= 1.5, or 3+ bonus for GKP/DEF",rest of Buys,3,self,-0.2864,-4.1536,3.5133,34,44,-4.3736,-4.0872,0.4359
+Q1,alternative_must,2026-27,Buy for 3+ weeks running,rest of Buys,3,raw,-0.3043,-3.2713,2.3332,28,50,12.0357,12.3400,0.3590
+Q1,alternative_must,2026-27,Buy for 3+ weeks running,rest of Buys,3,band,-1.0322,-4.2653,1.7983,28,50,4.0026,5.0348,0.3590
+Q1,alternative_must,2026-27,Buy for 3+ weeks running,rest of Buys,3,self,-6.9903,-10.1095,-3.9129,28,50,-8.6930,-1.7027,0.3590
+Q1,alternative_must,2026-27,6 boxes this week and next opponent not Hard,rest of Buys,3,raw,1.7996,-1.0188,4.4310,27,51,13.4074,11.6078,0.3462
+Q1,alternative_must,2026-27,6 boxes this week and next opponent not Hard,rest of Buys,3,band,1.5566,-1.1256,4.1212,27,51,5.6821,4.1254,0.3462
+Q1,alternative_must,2026-27,6 boxes this week and next opponent not Hard,rest of Buys,3,self,1.7509,-1.5476,4.9362,27,51,-3.0672,-4.8181,0.3462
+Q1,alternative_must,2026-27,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,3,raw,0.4222,-2.9942,3.4173,18,60,12.5556,12.1333,0.2308
+Q1,alternative_must,2026-27,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,3,band,-0.2240,-3.6527,2.6417,18,60,4.4920,4.7159,0.2308
+Q1,alternative_must,2026-27,season points per gameweek >= 5 and next opponent not Hard,rest of Buys,3,self,-4.4944,-8.3716,-1.1668,18,60,-7.6693,-3.1749,0.2308

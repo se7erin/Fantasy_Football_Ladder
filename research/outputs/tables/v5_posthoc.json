@@ -1,0 +1,136 @@
+{
+ "note": "post-hoc description of the fresh seasons, not judged",
+ "calibration_by_position_starters": {
+  "GKP": {
+   "predicted": 8.59895,
+   "realised": 8.63399,
+   "rows": 765
+  },
+  "DEF": {
+   "predicted": 7.3673,
+   "realised": 6.40807,
+   "rows": 3220
+  },
+  "MID": {
+   "predicted": 8.53112,
+   "realised": 8.41995,
+   "rows": 3679
+  },
+  "FWD": {
+   "predicted": 9.51019,
+   "realised": 9.33409,
+   "rows": 883
+  }
+ },
+ "calibration_by_label": {
+  "Must have": {
+   "predicted": 14.79067,
+   "realised": 15.30222
+  },
+  "Buy": {
+   "predicted": 11.62975,
+   "realised": 10.63311
+  },
+  "Trending": {
+   "predicted": 10.93816,
+   "realised": 10.58553
+  },
+  "Watch": {
+   "predicted": 10.24008,
+   "realised": 9.96118
+  },
+  "Hold": {
+   "predicted": 10.0,
+   "realised": 9.2
+  },
+  "Sell": {
+   "predicted": 9.52796,
+   "realised": 9.8172
+  },
+  "N": {
+   "predicted": 8.15052,
+   "realised": 7.8554
+  },
+  "–": {
+   "predicted": 4.11328,
+   "realised": 3.91063
+  }
+ },
+ "mae": {
+  "v5": 4.74988,
+  "baseline": 4.9036,
+  "relative_gain": 0.03135
+ },
+ "trending": {
+  "2022-23": {
+   "v5_conversion": 0.4,
+   "v5_recall": 0.38889,
+   "v1_conversion": 0.78571,
+   "v1_recall": 0.12605
+  },
+  "2023-24": {
+   "v5_conversion": 0.25773,
+   "v5_recall": 0.27368,
+   "v1_conversion": 0.70968,
+   "v1_recall": 0.24747
+  }
+ },
+ "form": {
+  "slope_from_development": 0.0109,
+  "rho_level": 0.36752,
+  "rho_level_plus_form": 0.36827,
+  "hot_minus_as_expected_residual": {
+   "est": 0.45833,
+   "lo": -0.15492,
+   "hi": 1.08002
+  }
+ },
+ "must_have_mean_price": {
+  "v5": 9.53956,
+  "v1": 8.00625
+ },
+ "pooled_exploratory": {
+  "pooled_four_seasons": {
+   "est": 1.00224,
+   "lo": 0.05659,
+   "hi": 1.97011,
+   "mean_v4": 12.51045,
+   "mean_v1": 11.50821
+  },
+  "per_season": {
+   "2022-23": {
+    "est": 0.50476,
+    "lo": -1.79387,
+    "hi": 2.93543,
+    "mean_v4": 13.14762,
+    "mean_v1": 12.64286
+   },
+   "2023-24": {
+    "est": 1.18551,
+    "lo": -0.734,
+    "hi": 3.40245,
+    "mean_v4": 12.57101,
+    "mean_v1": 11.38551
+   },
+   "2024-25": {
+    "est": 1.18883,
+    "lo": -0.4005,
+    "hi": 2.85473,
+    "mean_v4": 12.625,
+    "mean_v1": 11.43617
+   },
+   "2025-26": {
+    "est": 0.93154,
+    "lo": -0.70231,
+    "hi": 2.44161,
+    "mean_v4": 12.02689,
+    "mean_v1": 11.09535
+   }
+  },
+  "caveats": [
+   "in-sample for the card on 2024-25 and 2025-26",
+   "pooling decided after the fresh result",
+   "exploratory, not confirmatory"
+  ]
+ }
+}

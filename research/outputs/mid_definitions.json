@@ -1,0 +1,27 @@
+{
+ "written_utc": "2026-11-30T11:00:07Z",
+ "note": "fixed before any outcome of the cold-premium analysis or the MID-card family was computed; seasons are the seven already examined",
+ "common": "evaluation rows (GW6 on, next 3 known), secure starter = 2+ starts in the last 3, at least 6 gameweeks played this season",
+ "cold_premium_definitions": {
+  "D1": "MID, price >= 9.0, points a gameweek over the last 6 < 3.5",
+  "D2": "MID, price >= 8.0, points a gameweek over the last 6 < 3.5",
+  "D3": "MID, price >= 9.0, season points a gameweek at least 1.0 below the mean of secure-starter MIDs priced >= 9.0 that season-gameweek"
+ },
+ "comparison_groups": {
+  "other_premium": "MID, price >= 9.0, not cold under the same definition",
+  "non_premium_same_ppg": "MID, price < 7.0, season points a gameweek within the 10th-90th percentile range of the cold rows"
+ },
+ "other_positions": {
+  "DEF": "price >= 6.0, last-6 points a gameweek < 3.0",
+  "FWD": "price >= 9.0, last-6 points a gameweek < 3.5"
+ },
+ "mid_card_family": {
+  "v5": "v5's MID components (minutes last 3, starts last 3, price, shrunk xGI/90 last 6), refitted per fold",
+  "ppg_shr_k4/k8/k12": "price replaced by season points a gameweek shrunk to the price prior with k = 4, 8 or 12 gameweeks of weight",
+  "price_plus_ppg_gap": "v5's components plus (season points a gameweek minus the price-implied points a gameweek)",
+  "decaying_price_k4/k8": "price x k/(k + gameweeks played) plus season points a gameweek x gameweeks/(k + gameweeks played), k = 4 or 8",
+  "v5_plus_pts6": "v5's components plus points a gameweek over the last 6"
+ },
+ "mid_card_evaluation": "leave-one-season-out over the seven seasons (fit on six, score the seventh): Spearman with next 3 among MID secure starters; next 3 of the weekly top 4 MIDs by level (the MID in-form quota); MID calibration slope; residual on D1 rows; Spearman in gameweeks 6-8; weeks a premium MID stays in the weekly top 4",
+ "qualification": "a variant qualifies if its Spearman and top-4 next-3 are not below v5's by more than the interval allows (difference interval upper bound >= 0) AND its D1 residual is closer to zero than v5's with the difference interval excluding zero"
+}

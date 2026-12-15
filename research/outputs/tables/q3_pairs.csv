@@ -1,0 +1,13 @@
+question,analysis,season,a,b,horizon,kind,diff,lo,hi,n_a,n_b,mean_a,mean_b
+Q3,pairs,2024-25,"5+ boxes two weeks running but under 16 over three, not Buy",Buy entrants (first week on Buy),3,band,-0.1175,-1.1152,0.7912,280,180,2.4238,2.5413
+Q3,pairs,2024-25,"5+ boxes two weeks running but under 16 over three, not Buy",Watch (all),3,band,0.2656,-0.2684,0.7481,280,691,2.4238,2.1582
+Q3,pairs,2024-25,"5+ boxes two weeks running but under 16 over three, not Buy",all Buy and Must have,3,band,-1.2274,-3.4862,0.5469,280,428,2.4238,3.6512
+Q3,pairs,2024-25,"Buy staying on under 16 over three (e.g. 5, 5, 5)","5+ boxes two weeks running but under 16 over three, not Buy",3,band,2.2502,-2.8853,8.4411,13,280,4.6740,2.4238
+Q3,pairs,2025-26,"5+ boxes two weeks running but under 16 over three, not Buy",Buy entrants (first week on Buy),3,band,-0.1914,-0.9876,0.7209,397,203,2.4139,2.6053
+Q3,pairs,2025-26,"5+ boxes two weeks running but under 16 over three, not Buy",Watch (all),3,band,0.3110,-0.0766,0.7275,397,913,2.4139,2.1030
+Q3,pairs,2025-26,"5+ boxes two weeks running but under 16 over three, not Buy",all Buy and Must have,3,band,-0.4718,-1.5092,0.5441,397,494,2.4139,2.8857
+Q3,pairs,2025-26,"Buy staying on under 16 over three (e.g. 5, 5, 5)","5+ boxes two weeks running but under 16 over three, not Buy",3,band,2.6632,-4.7356,9.9657,16,397,5.0771,2.4139
+Q3,pairs,2026-27,"5+ boxes two weeks running but under 16 over three, not Buy",Buy entrants (first week on Buy),3,band,-3.7370,-6.6002,-1.2556,53,31,2.1036,5.8406
+Q3,pairs,2026-27,"5+ boxes two weeks running but under 16 over three, not Buy",Watch (all),3,band,-0.6559,-2.0153,0.7634,53,128,2.1036,2.7595
+Q3,pairs,2026-27,"5+ boxes two weeks running but under 16 over three, not Buy",all Buy and Must have,3,band,-2.5606,-4.4535,-0.3406,53,78,2.1036,4.6643
+Q3,pairs,2026-27,"Buy staying on under 16 over three (e.g. 5, 5, 5)","5+ boxes two weeks running but under 16 over three, not Buy",3,band,6.8233,3.4050,8.8413,4,53,8.9269,2.1036

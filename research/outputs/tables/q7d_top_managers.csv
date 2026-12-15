@@ -1,0 +1,9 @@
+test,gws,kind,diff,lo,hi,n_a,n_b,players_a,players_b,mean_a,mean_b,p_le_0,rho_beyond_boxes
+(a) 700-manager panel (picked with hindsight): 5%+ of it bought him for GW g -> GW g+1 points,4-11 (outcomes GW5-12),raw,2.0029,0.9709,2.8392,59,2966.0000,34.0000,452.0000,4.2881,2.2852,0.0000,
+"(a) same, among players on 5 boxes",,raw,-1.1071,-3.5300,1.6069,4,196.0000,4.0000,118.0000,2.5000,3.6071,0.8284,
+"(a) same, among players on 6 boxes",,raw,1.2030,0.0271,2.2857,36,205.0000,22.0000,99.0000,4.9444,3.7415,0.0250,
+(a) 700-manager panel (picked with hindsight): 5%+ of it bought him for GW g -> GW g+1 points,4-11 (outcomes GW5-12),band,1.6172,0.5554,2.4212,59,2966.0000,34.0000,452.0000,1.5920,-0.0251,0.0010,
+"(a) same, among players on 5 boxes",,band,-1.3532,-3.9719,1.5475,4,196.0000,4.0000,118.0000,-0.2637,1.0895,0.8528,
+"(a) same, among players on 6 boxes",,band,0.9164,-0.3035,2.0405,36,205.0000,22.0000,99.0000,2.1631,1.2467,0.0720,
+"(b) proven panel (ranked through GW11, 1353 squads): change 11->12 of proven-manager ownership vs GW12 points",GW12 only (provisional bonus),Spearman,0.1309,,,377,,,,,,,0.0721
+"(b) proven panel (ranked through GW11, 1353 squads): proven-manager ownership GW12 vs GW12 points",GW12 only (provisional bonus),Spearman,0.2548,,,377,,,,,,,-0.0574

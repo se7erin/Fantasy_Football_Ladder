@@ -1,0 +1,163 @@
+team,gw,strategy,free,moves,transfers,points,bank
+0,7,short,1,Jacob Murphy → Enzo Fernández,1,78.0,0.0
+0,7,adaptive,1,Jacob Murphy → Enzo Fernández,1,78.0,0.0
+1,7,short,1,Pedro Porro Sauceda → Jurriën Timber,1,78.0,0.0
+1,7,adaptive,1,Pedro Porro Sauceda → Jurriën Timber,1,78.0,0.0
+2,7,short,1,Gianluigi Donnarumma → David Raya Martín,1,71.0,0.5
+2,7,adaptive,1,Gianluigi Donnarumma → Đorđe Petrović,1,68.0,1.6
+0,8,short,1,Kevin Schade → Mohammed Kudus,1,75.0,0.3
+0,8,adaptive,1,Roll,0,79.0,0.0
+1,8,short,1,Jean-Philippe Mateta → Nick Woltemade,1,69.0,0.4
+1,8,adaptive,1,Roll,0,78.0,0.0
+2,8,short,1,Bruno Borges Fernandes → Antoine Semenyo,1,60.0,1.7
+2,8,adaptive,1,Roll,0,64.0,1.6
+0,9,short,1,Jack Grealish → Iliman Ndiaye,1,44.0,0.7
+0,9,adaptive,2,Roll,0,50.0,0.0
+1,9,short,1,Enzo Fernández → Iliman Ndiaye,1,43.0,0.6
+1,9,adaptive,2,David Raya Martín → Ármin Pécsi / Jean-Philippe Mateta → Viktor Gyökeres,2,46.0,0.1
+2,9,short,1,Jack Grealish → Phil Foden,1,38.0,0.5
+2,9,adaptive,2,Jack Grealish → Antoine Semenyo,1,43.0,0.5
+0,10,short,1,Richarlison de Andrade → Danny Welbeck,1,80.0,1.0
+0,10,adaptive,3,Jack Grealish → Mohamed Salah / Erling Haaland → Danny Welbeck,2,67.0,0.8
+1,10,short,1,David Raya Martín → Robert Lynch Sánchez,1,76.0,1.3
+1,10,adaptive,1,Roll,0,75.0,0.1
+2,10,short,1,Phil Foden → Bryan Mbeumo,1,71.0,0.6
+2,10,adaptive,2,Erling Haaland → Danny Welbeck / Lucas Tolentino Coelho de Lima → Mohamed Salah,2,60.0,0.3
+0,11,short,1,Dan Burn → Reece James,1,28.0,0.6
+0,11,adaptive,2,Roll,0,40.0,0.8
+1,11,short,1,Nick Woltemade → Jean-Philippe Mateta,1,40.0,0.8
+1,11,adaptive,2,Erling Haaland → Jean-Philippe Mateta,1,27.0,6.8
+2,11,short,1,Lucas Tolentino Coelho de Lima → Bruno Guimarães Rodriguez Moura,1,36.0,0.0
+2,11,adaptive,1,Roll,0,29.0,0.3
+0,12,short,1,Mohammed Kudus → Declan Rice,1,51.0,0.4
+0,12,adaptive,3,Roll,0,46.0,0.8
+1,12,short,1,Mohammed Kudus → Enzo Fernández,1,45.0,0.7
+1,12,adaptive,2,Reece James → Lucas Digne / Mohammed Kudus → Mohamed Salah,2,42.0,0.1
+2,12,short,1,Viktor Gyökeres → Jean-Philippe Mateta,1,38.0,0.9
+2,12,adaptive,2,Roll,0,35.0,0.3
+0,13,short,1,Antoine Semenyo → Phil Foden,1,52.0,0.2
+0,13,adaptive,4,Antoine Semenyo → Bruno Borges Fernandes / Dan Burn → Daniel Ballard,2,32.0,0.1
+1,13,short,1,Reece James → Vitalii Mykolenko,1,46.0,1.3
+1,13,adaptive,1,Roll,0,46.0,0.1
+2,13,short,1,Antoine Semenyo → Phil Foden,1,67.0,0.8
+2,13,adaptive,3,Antoine Semenyo → Bukayo Saka / Viktor Gyökeres → Igor Thiago Nascimento Rodrigues,2,54.0,0.6
+0,14,short,1,Danny Welbeck → Igor Thiago Nascimento Rodrigues,1,68.0,0.0
+0,14,adaptive,3,Roll,0,27.0,0.1
+1,14,short,1,Antoine Semenyo → Bryan Mbeumo,1,44.0,0.5
+1,14,adaptive,2,Roll,0,30.0,0.1
+2,14,short,1,Mohammed Kudus → Declan Rice,1,57.0,0.3
+2,14,adaptive,2,Roll,0,30.0,0.6
+0,15,short,1,Gabriel dos Santos Magalhães → Daniel Muñoz Mejía,1,60.0,0.2
+0,15,adaptive,4,Gabriel dos Santos Magalhães → Daniel Muñoz Mejía / Richarlison de Andrade → Igor Thiago Nascimento Rodrigues,2,69.0,0.0
+1,15,short,1,Vitalii Mykolenko → Pedro Porro Sauceda,1,77.0,0.0
+1,15,adaptive,3,Roll,0,59.0,0.1
+2,15,short,1,Bruno Guimarães Rodriguez Moura → Enzo Fernández,1,63.0,0.2
+2,15,adaptive,3,Roll,0,80.0,0.6
+0,16,short,1,Rúben dos Santos Gato Alves Dias → Nico O'Reilly,1,52.0,0.5
+0,16,adaptive,3,Roll,0,52.0,0.0
+1,16,short,1,Erling Haaland → Viktor Gyökeres,1,47.0,5.8
+1,16,adaptive,4,Roll,0,59.0,0.1
+2,16,short,1,Jean-Philippe Mateta → Igor Thiago Nascimento Rodrigues,1,51.0,1.4
+2,16,adaptive,4,Roll,0,65.0,0.6
+0,17,short,1,Jean-Philippe Mateta → João Pedro Junqueira de Jesus,1,61.0,0.9
+0,17,adaptive,4,Kevin Schade → Iliman Ndiaye,1,33.0,0.6
+1,17,short,1,Yankuba Minteh → Phil Foden,1,29.0,3.1
+1,17,adaptive,5,Lucas Digne → Ezri Konsa Ngoyo,1,47.0,0.2
+2,17,short,1,Bryan Mbeumo → Bruno Borges Fernandes,1,62.0,0.3
+2,17,adaptive,5,Norberto Bercique Gomes Betuncal → Ollie Watkins / Bukayo Saka → Enzo Fernández,2,40.0,0.6
+0,18,short,1,Iliman Ndiaye → Dominik Szoboszlai,1,41.0,0.5
+0,18,adaptive,4,Mohamed Salah → Phil Foden / Danny Welbeck → Hugo Ekitiké,2,30.0,3.4
+1,18,short,1,Viktor Gyökeres → Hugo Ekitiké,1,29.0,3.2
+1,18,adaptive,5,Viktor Gyökeres → Hugo Ekitiké,1,38.0,0.3
+2,18,short,1,Iliman Ndiaye → Jack Grealish,1,29.0,0.1
+2,18,adaptive,4,Danny Welbeck → Hugo Ekitiké / Mohamed Salah → Phil Foden,2,44.0,3.4
+0,19,short,1,Dominik Szoboszlai → Kevin Schade,1,50.0,0.1
+0,19,adaptive,3,Daniel Muñoz Mejía → Vitalii Mykolenko / Jaidon Anthony → Morgan Rogers,2,61.0,2.3
+1,19,short,1,Bryan Mbeumo → Morgan Rogers,1,57.0,4.0
+1,19,adaptive,5,Bruno Borges Fernandes → Phil Foden,1,54.0,0.4
+2,19,short,1,Bruno Borges Fernandes → Morgan Rogers,1,44.0,2.0
+2,19,adaptive,3,Iliman Ndiaye → Morgan Rogers / Tino Livramento → Vitalii Mykolenko,2,56.0,2.4
+0,20,short,1,Reece James → Ezri Konsa Ngoyo,1,67.0,1.3
+0,20,adaptive,2,Bruno Borges Fernandes → Bukayo Saka,1,54.0,1.0
+1,20,short,1,Bruno Borges Fernandes → Bukayo Saka,1,55.0,2.7
+1,20,adaptive,5,Mohamed Salah → Rayan Cherki,1,47.0,7.7
+2,20,short,1,Jack Grealish → Kevin Schade,1,73.0,1.5
+2,20,adaptive,2,Roll,0,57.0,2.4
+0,21,short,1,João Pedro Junqueira de Jesus → Jean-Philippe Mateta,1,51.0,0.9
+0,21,adaptive,2,Iliman Ndiaye → Pedro Lomba Neto,1,41.0,0.0
+1,21,short,1,Hugo Ekitiké → Ollie Watkins,1,35.0,3.0
+1,21,adaptive,5,Hugo Ekitiké → Erling Haaland / Jayden Bogle → Vitalii Mykolenko,2,48.0,1.0
+2,21,short,1,Kevin Schade → Pedro Lomba Neto,1,53.0,1.3
+2,21,adaptive,3,Bruno Borges Fernandes → Enzo Le Fée,1,50.0,6.5
+0,22,short,1,Erling Haaland → Ollie Watkins,1,27.0,6.9
+0,22,adaptive,2,Rúben dos Santos Gato Alves Dias → Ezri Konsa Ngoyo / Hugo Ekitiké → Ollie Watkins,2,32.0,1.3
+1,22,short,1,Riccardo Calafiori → Gabriel dos Santos Magalhães,1,36.0,2.0
+1,22,adaptive,4,Roll,0,27.0,1.0
+2,22,short,1,Erling Haaland → Ollie Watkins,1,34.0,7.3
+2,22,adaptive,3,Roll,0,39.0,6.5
+0,23,short,1,Jaidon Anthony → Antoine Semenyo,1,45.0,4.4
+0,23,adaptive,1,Bukayo Saka → Antoine Semenyo,1,48.0,3.9
+1,23,short,1,Bukayo Saka → Antoine Semenyo,1,49.0,4.6
+1,23,adaptive,5,Erling Haaland → Ollie Watkins,1,50.0,7.3
+2,23,short,1,Morgan Rogers → Antoine Semenyo,1,50.0,7.2
+2,23,adaptive,4,Mohammed Kudus → Antoine Semenyo,1,51.0,5.3
+0,24,short,1,Phil Foden → Bruno Borges Fernandes,1,37.0,3.4
+0,24,adaptive,1,Phil Foden → Bruno Borges Fernandes,1,47.0,3.2
+1,24,short,1,Phil Foden → Bruno Borges Fernandes,1,50.0,3.9
+1,24,adaptive,5,Yankuba Minteh → Mohamed Salah / Phil Foden → Morgan Rogers,2,38.0,0.0
+2,24,short,1,Phil Foden → Bruno Borges Fernandes,1,53.0,6.2
+2,24,adaptive,4,Hugo Ekitiké → Jean-Philippe Mateta / Phil Foden → Mohamed Salah,2,52.0,1.2
+0,25,short,1,Kevin Schade → Pedro Lomba Neto,1,53.0,3.3
+0,25,adaptive,1,Roll,0,55.0,3.2
+1,25,short,1,Pedro Porro Sauceda → Matty Cash,1,59.0,4.3
+1,25,adaptive,4,Roll,0,43.0,0.0
+2,25,short,1,Marcos Senesi Barón → Matty Cash,1,55.0,6.2
+2,25,adaptive,3,Roll,0,38.0,1.2
+0,26,short,1,Declan Rice → Morgan Rogers,1,38.0,2.8
+0,26,adaptive,2,Roll,0,41.0,3.2
+1,26,short,1,Iliman Ndiaye → Florian Wirtz,1,41.0,2.2
+1,26,adaptive,5,Jean-Philippe Mateta → João Pedro Junqueira de Jesus,1,56.0,0.0
+2,26,short,1,Bruno Borges Fernandes → Mohamed Salah,1,59.0,1.7
+2,26,adaptive,4,Roll,0,48.0,1.2
+0,27,short,1,Pedro Lomba Neto → Florian Wirtz,1,51.0,1.4
+0,27,adaptive,3,Roll,0,54.0,3.2
+1,27,short,1,Matty Cash → Nico O'Reilly,1,40.0,2.1
+1,27,adaptive,5,Riccardo Calafiori → Nico O'Reilly,1,56.0,0.7
+2,27,short,1,Pedro Lomba Neto → Florian Wirtz,1,32.0,0.3
+2,27,adaptive,5,Jean-Philippe Mateta → João Pedro Junqueira de Jesus,1,41.0,1.1
+0,28,short,1,Jean-Philippe Mateta → Hugo Ekitiké,1,68.0,0.0
+0,28,adaptive,4,Roll,0,54.0,3.2
+1,28,short,1,Jean-Philippe Mateta → Hugo Ekitiké,1,79.0,0.7
+1,28,adaptive,5,Jurriën Timber → Marcos Senesi Barón,1,38.0,2.0
+2,28,short,1,Florian Wirtz → Harry Wilson,1,50.0,2.8
+2,28,adaptive,5,Rúben dos Santos Gato Alves Dias → Nico O'Reilly / João Pedro Junqueira de Jesus → Hugo Ekitiké,2,49.0,0.4
+0,29,short,1,Jordan Pickford → Robert Lynch Sánchez,1,46.0,0.6
+0,29,adaptive,5,Jean-Philippe Mateta → Raúl Jiménez Rodríguez / Bruno Borges Fernandes → Mohamed Salah,2,57.0,0.2
+1,29,short,1,Gabriel dos Santos Magalhães → Virgil van Dijk,1,47.0,1.5
+1,29,adaptive,5,Omar Alderete → Virgil van Dijk,1,61.0,0.0
+2,29,short,1,Declan Rice → Bruno Borges Fernandes,1,57.0,0.2
+2,29,adaptive,4,Roll,0,58.0,0.4
+0,30,short,1,Daniel Muñoz Mejía → Virgil van Dijk,1,39.0,0.4
+0,30,adaptive,4,Roll,0,32.0,0.2
+1,30,short,1,Nico O'Reilly → Marc Guéhi,1,33.0,1.3
+1,30,adaptive,5,Nico O'Reilly → Sepp van den Berg,1,31.0,0.5
+2,30,short,1,Jurriën Timber → Virgil van Dijk,1,34.0,0.1
+2,30,adaptive,5,Nico O'Reilly → Marc Guéhi,1,27.0,0.2
+0,31,short,1,Dean Henderson → Caoimhín Kelleher,1,57.0,0.6
+0,31,adaptive,5,Pedro Lomba Neto → Anthony Gordon,1,59.0,0.0
+1,31,short,1,Jayden Bogle → Sepp van den Berg,1,50.0,1.2
+1,31,adaptive,5,Ollie Watkins → Jarrod Bowen,1,37.0,1.5
+2,31,short,1,Rúben dos Santos Gato Alves Dias → Sepp van den Berg,1,65.0,1.1
+2,31,adaptive,5,Jurriën Timber → Sepp van den Berg,1,47.0,1.7
+0,32,short,1,Antoine Semenyo → Morgan Gibbs-White,1,47.0,1.1
+0,32,adaptive,5,Raúl Jiménez Rodríguez → Jarrod Bowen / Mohamed Salah → Bruno Borges Fernandes,2,48.0,2.4
+1,32,short,1,Antoine Semenyo → Morgan Gibbs-White,1,56.0,1.7
+1,32,adaptive,5,Mohamed Salah → Morgan Gibbs-White / Rayan Cherki → Bruno Borges Fernandes,2,56.0,4.3
+2,32,short,1,Antoine Semenyo → Morgan Gibbs-White,1,49.0,1.6
+2,32,adaptive,5,Hugo Ekitiké → Jarrod Bowen / Antoine Semenyo → Bruno Borges Fernandes,2,58.0,0.9
+0,33,short,1,Hugo Ekitiké → Dominic Calvert-Lewin,1,111.0,4.6
+0,33,adaptive,4,Jurriën Timber → Neco Williams,1,61.0,3.7
+1,33,short,1,Hugo Ekitiké → Dominic Calvert-Lewin,1,97.0,5.2
+1,33,adaptive,4,Roll,0,63.0,4.3
+2,33,short,1,Norberto Bercique Gomes Betuncal → Dominic Calvert-Lewin,1,95.0,1.0
+2,33,adaptive,4,Roll,0,74.0,0.9

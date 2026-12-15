@@ -1,0 +1,10 @@
+rules,season,list_size_per_week,entries_per_week,exits_per_week,list_next3,list_band3,n3
+v1,2024-25,13.9688,5.7188,5.7500,11.6939,3.6512,428
+v1,2025-26,16.0625,6.5938,6.7188,11.1134,2.8857,494
+v1,2026-27,21.0000,7.2857,8.1429,12.2308,4.6643,78
+"option: 5,5,5 may enter (s3 >= 15)",2024-25,17.0938,7.0938,7.0625,11.5687,3.6750,524
+"option: 5,5,5 may enter (s3 >= 15)",2025-26,21.0000,8.9375,9.1875,11.0417,2.9033,648
+"option: 5,5,5 may enter (s3 >= 15)",2026-27,26.8571,10.0000,10.2857,12.1748,4.5825,103
+option: no hysteresis (Buy only while the Buy test holds),2024-25,13.5625,5.8125,5.8438,11.6578,3.6192,415
+option: no hysteresis (Buy only while the Buy test holds),2025-26,15.5625,6.6875,6.8125,11.0105,2.8124,478
+option: no hysteresis (Buy only while the Buy test holds),2026-27,20.1429,7.5714,8.4286,11.9595,4.4338,74

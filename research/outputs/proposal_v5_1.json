@@ -1,0 +1,503 @@
+{
+ "name": "FPL player ladder, rules v5.1",
+ "caveat": "nested leave-one-season-out over seven seasons that had all been looked at for v5: it estimates the performance of the selection procedure; the candidate families were written by people who had seen results on these seasons; weaker than an untouched test",
+ "base": "v5's level and in-form rule unchanged (outputs/proposal_v5.json, ladderlab/v5rules.py); in-form list identical",
+ "families_written_utc": "2026-11-30T10:29:50Z",
+ "families": {
+  "must": [
+   {
+    "key": "level",
+    "mode": "slots"
+   },
+   {
+    "key": "level",
+    "mode": "top5"
+   },
+   {
+    "key": "rel",
+    "mode": "slots"
+   },
+   {
+    "key": "rel",
+    "mode": "top5"
+   },
+   {
+    "key": "rel_home",
+    "mode": "slots"
+   },
+   {
+    "key": "rel_home",
+    "mode": "top5"
+   },
+   {
+    "key": "rel_ease",
+    "mode": "slots"
+   },
+   {
+    "key": "rel_ease",
+    "mode": "top5"
+   },
+   {
+    "key": "rel_secure",
+    "mode": "slots"
+   },
+   {
+    "key": "rel_secure",
+    "mode": "top5"
+   },
+   {
+    "key": "rel_attack",
+    "mode": "slots"
+   },
+   {
+    "key": "rel_attack",
+    "mode": "top5"
+   }
+  ],
+  "trending": [
+   {
+    "kind": "v5",
+    "below": 2,
+    "rise": 0.5,
+    "demand": "none"
+   },
+   {
+    "kind": "v5",
+    "below": 2,
+    "rise": 0.5,
+    "demand": "price_or_transfers"
+   },
+   {
+    "kind": "v5",
+    "below": 2,
+    "rise": 1.0,
+    "demand": "none"
+   },
+   {
+    "kind": "v5",
+    "below": 2,
+    "rise": 1.0,
+    "demand": "price_or_transfers"
+   },
+   {
+    "kind": "v5",
+    "below": 4,
+    "rise": 0.5,
+    "demand": "none"
+   },
+   {
+    "kind": "v5",
+    "below": 4,
+    "rise": 0.5,
+    "demand": "price_or_transfers"
+   },
+   {
+    "kind": "v5",
+    "below": 4,
+    "rise": 1.0,
+    "demand": "none"
+   },
+   {
+    "kind": "v5",
+    "below": 4,
+    "rise": 1.0,
+    "demand": "price_or_transfers"
+   },
+   {
+    "kind": "starter",
+    "below": 4
+   },
+   {
+    "kind": "starter",
+    "below": 8
+   },
+   {
+    "kind": "xgi",
+    "below": 4
+   },
+   {
+    "kind": "xgi",
+    "below": 8
+   },
+   {
+    "kind": "v1"
+   },
+   {
+    "kind": "outside",
+    "below": 1
+   },
+   {
+    "kind": "outside",
+    "below": 2
+   },
+   {
+    "kind": "boxjump"
+   },
+   {
+    "kind": "tin",
+    "below": 8
+   }
+  ],
+  "watch": [
+   {
+    "k": 1.5
+   },
+   {
+    "k": 2.0
+   },
+   {
+    "k": 2.5
+   },
+   {
+    "k": 3.0
+   },
+   {
+    "k": 3.5
+   },
+   {
+    "k": 4.0
+   },
+   {
+    "k": 5.0
+   }
+  ],
+  "holdsell": [
+   {
+    "kind": "gap",
+    "G": 0.0,
+    "P": 1
+   },
+   {
+    "kind": "gap",
+    "G": 0.0,
+    "P": 2
+   },
+   {
+    "kind": "gap",
+    "G": 0.0,
+    "P": 3
+   },
+   {
+    "kind": "gap",
+    "G": 1.0,
+    "P": 1
+   },
+   {
+    "kind": "gap",
+    "G": 1.0,
+    "P": 2
+   },
+   {
+    "kind": "gap",
+    "G": 1.0,
+    "P": 3
+   },
+   {
+    "kind": "gap",
+    "G": 2.0,
+    "P": 1
+   },
+   {
+    "kind": "gap",
+    "G": 2.0,
+    "P": 2
+   },
+   {
+    "kind": "gap",
+    "G": 2.0,
+    "P": 3
+   },
+   {
+    "kind": "gap",
+    "G": 3.0,
+    "P": 1
+   },
+   {
+    "kind": "gap",
+    "G": 3.0,
+    "P": 2
+   },
+   {
+    "kind": "gap",
+    "G": 3.0,
+    "P": 3
+   },
+   {
+    "kind": "minutes",
+    "m": 45,
+    "G": 1.0,
+    "P": 1
+   },
+   {
+    "kind": "minutes",
+    "m": 45,
+    "G": 2.0,
+    "P": 1
+   },
+   {
+    "kind": "minutes",
+    "m": 60,
+    "G": 1.0,
+    "P": 1
+   },
+   {
+    "kind": "minutes",
+    "m": 60,
+    "G": 2.0,
+    "P": 1
+   },
+   {
+    "kind": "fall",
+    "d": 1.5,
+    "P": 1
+   },
+   {
+    "kind": "fall",
+    "d": 2.5,
+    "P": 1
+   }
+  ]
+ },
+ "selection_rules": {
+  "must": "max P(6+ next game) of Must-have rows on the training seasons; tie-break mean next-game points",
+  "trending": "max F1 of conversion and recall on training, conversion >= 0.25 and 2-5 a week",
+  "watch": "max ratio of P(Trending or in form within 3) Watch vs N on training, 10-25 a week; tie-break difference",
+  "holdsell": "max P(back in form within 3) Hold minus Sell on training, with Hold next 3 > Sell next 3 and Sell replacement gap > Hold gap, Hold and Sell each >= 0.5 a week; tie-break gap difference"
+ },
+ "chosen": {
+  "must": {
+   "key": "level",
+   "mode": "top5"
+  },
+  "trending": {
+   "kind": "v5",
+   "below": 4,
+   "rise": 0.5,
+   "demand": "none"
+  },
+  "watch": {
+   "k": 3.5
+  },
+  "holdsell": {
+   "kind": "gap",
+   "G": 2.0,
+   "P": 1
+  }
+ },
+ "chosen_by_held_out_season": {
+  "2019-20": {
+   "must": {
+    "key": "level",
+    "mode": "top5"
+   },
+   "trending": {
+    "kind": "v5",
+    "below": 4,
+    "rise": 0.5,
+    "demand": "none"
+   },
+   "holdsell": {
+    "kind": "gap",
+    "G": 2.0,
+    "P": 1
+   },
+   "watch": {
+    "k": 3.5
+   }
+  },
+  "2020-21": {
+   "must": {
+    "key": "level",
+    "mode": "top5"
+   },
+   "trending": {
+    "kind": "v5",
+    "below": 4,
+    "rise": 0.5,
+    "demand": "none"
+   },
+   "holdsell": {
+    "kind": "gap",
+    "G": 2.0,
+    "P": 1
+   },
+   "watch": {
+    "k": 3.5
+   }
+  },
+  "2021-22": {
+   "must": {
+    "key": "level",
+    "mode": "top5"
+   },
+   "trending": {
+    "kind": "v5",
+    "below": 4,
+    "rise": 0.5,
+    "demand": "none"
+   },
+   "holdsell": {
+    "kind": "gap",
+    "G": 2.0,
+    "P": 1
+   },
+   "watch": {
+    "k": 3.5
+   }
+  },
+  "2022-23": {
+   "must": {
+    "key": "level",
+    "mode": "top5"
+   },
+   "trending": {
+    "kind": "v5",
+    "below": 4,
+    "rise": 0.5,
+    "demand": "none"
+   },
+   "holdsell": {
+    "kind": "gap",
+    "G": 2.0,
+    "P": 1
+   },
+   "watch": {
+    "k": 3.5
+   }
+  },
+  "2023-24": {
+   "must": {
+    "key": "level",
+    "mode": "top5"
+   },
+   "trending": {
+    "kind": "v5",
+    "below": 4,
+    "rise": 0.5,
+    "demand": "none"
+   },
+   "holdsell": {
+    "kind": "gap",
+    "G": 2.0,
+    "P": 1
+   },
+   "watch": {
+    "k": 3.5
+   }
+  },
+  "2024-25": {
+   "must": {
+    "key": "level",
+    "mode": "top5"
+   },
+   "trending": {
+    "kind": "v5",
+    "below": 4,
+    "rise": 0.5,
+    "demand": "none"
+   },
+   "holdsell": {
+    "kind": "gap",
+    "G": 2.0,
+    "P": 1
+   },
+   "watch": {
+    "k": 3.5
+   }
+  },
+  "2025-26": {
+   "must": {
+    "key": "level",
+    "mode": "top5"
+   },
+   "trending": {
+    "kind": "v5",
+    "below": 4,
+    "rise": 0.5,
+    "demand": "none"
+   },
+   "holdsell": {
+    "kind": "gap",
+    "G": 2.0,
+    "P": 1
+   },
+   "watch": {
+    "k": 3.5
+   }
+  }
+ },
+ "rules_in_order": [
+  "in form, Must have/Buy split: the five in-form players with the highest level each gameweek are Must have",
+  "Hold/Sell: within 3 decisions of leaving form, Sell when affordable in-form players of his position are expected to score 2+ more over the next three (shown one decision), else Hold",
+  "Trending: not in form, within 4 places below his position's entry rank, expected points up 0.5+ on last week",
+  "Watch: within 3.5 x the in-form quota of his position",
+  "N and –: as v5"
+ ],
+ "displayed_figures_nested_held_out": {
+  "Must have": {
+   "player_weeks": 975,
+   "per_week": 5.0,
+   "next3_mean": 14.90359,
+   "p_at_least_one_6plus_next3": 0.72821,
+   "p_6plus_next_game": 0.41128,
+   "lift_next_game_vs_position": 3.1301
+  },
+  "Buy": {
+   "player_weeks": 1857,
+   "per_week": 9.52308,
+   "next3_mean": 11.03393,
+   "p_at_least_one_6plus_next3": 0.64943,
+   "p_6plus_next_game": 0.3301,
+   "lift_next_game_vs_position": 1.80229
+  },
+  "Trending": {
+   "player_weeks": 787,
+   "per_week": 4.0359,
+   "next3_mean": 10.75731,
+   "p_at_least_one_6plus_next3": 0.59212,
+   "p_6plus_next_game": 0.30241,
+   "lift_next_game_vs_position": 1.6937
+  },
+  "Watch": {
+   "player_weeks": 3936,
+   "per_week": 20.18462,
+   "next3_mean": 10.17454,
+   "p_at_least_one_6plus_next3": 0.56301,
+   "p_6plus_next_game": 0.27083,
+   "lift_next_game_vs_position": 1.72903
+  },
+  "Hold": {
+   "player_weeks": 665,
+   "per_week": 3.41026,
+   "next3_mean": 10.77744,
+   "p_at_least_one_6plus_next3": 0.63609,
+   "p_6plus_next_game": 0.28872,
+   "lift_next_game_vs_position": 1.60999
+  },
+  "Sell": {
+   "player_weeks": 259,
+   "per_week": 1.32821,
+   "next3_mean": 8.64479,
+   "p_at_least_one_6plus_next3": 0.51351,
+   "p_6plus_next_game": 0.22394,
+   "lift_next_game_vs_position": 1.22499
+  },
+  "N": {
+   "player_weeks": 22699,
+   "per_week": 116.40513,
+   "next3_mean": 8.00881,
+   "p_at_least_one_6plus_next3": 0.39892,
+   "p_6plus_next_game": 0.17974,
+   "lift_next_game_vs_position": 1.22561
+  },
+  "–": {
+   "player_weeks": 28321,
+   "per_week": 145.2359,
+   "next3_mean": 4.06988,
+   "p_at_least_one_6plus_next3": 0.19417,
+   "p_6plus_next_game": 0.07768,
+   "lift_next_game_vs_position": 0.53306
+  }
+ },
+ "reference_implementation": "ladderlab/v5_1rules.py"
+}

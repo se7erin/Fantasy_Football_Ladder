@@ -1,0 +1,42 @@
+/* Host styles for the original dashboard fragments: the CSS variables and the two classes
+   (dash-select, dash-skeleton) the fragments expect from their original host, in the app's two themes. */
+@import url('../css/fonts.css');
+:root {
+  color-scheme: dark;
+  --font-anthropic-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --font-anthropic-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Noto Serif', Georgia, serif;
+  --color-bg: #07110d; --color-panel: #0d1913; --color-fg: #eef4ef; --color-fg-muted: #9fb1a6; --color-border-line: rgba(209, 240, 222, 0.12);
+  --cds-border: rgba(209, 240, 222, 0.18); --cds-chart-grid: rgba(209, 240, 222, 0.12); --cds-text-secondary: #9fb1a6;
+  --cds-surface-popover: #12211a; --cds-shadow-popover: 0 12px 32px -10px rgba(0, 0, 0, 0.7);
+  --cds-font-size-caption: 12.5px; --cds-font-size-body: 15px; --cds-font-size-heading: 17px; --cds-font-size-title: 30px; --cds-font-weight-medium: 600;
+  --cds-gap-xs: 6px; --cds-gap-sm: 12px; --cds-gap-lg: 22px; --cds-pad-lg: 20px; --cds-radius: 10px;
+  --dash-c1: #05afc1; --dash-c2: #c49209; --dash-c3: #e0822a; --dash-c4: #566aad; --dash-c5: #c83841;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #eef2ec; --color-panel: #ffffff; --color-fg: #0f1d16; --color-fg-muted: #4f6458; --color-border-line: rgba(14, 44, 28, 0.13);
+  --cds-border: rgba(14, 44, 28, 0.2); --cds-chart-grid: rgba(14, 44, 28, 0.12); --cds-text-secondary: #4f6458;
+  --cds-surface-popover: #ffffff; --cds-shadow-popover: 0 12px 32px -12px rgba(14, 44, 28, 0.35);
+  --dash-c1: #0c9aaf; --dash-c2: #bb8800; --dash-c3: #db7213; --dash-c4: #48589b; --dash-c5: #be2e31;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-bg); color: var(--color-fg); font: 400 15px/1.5 var(--font-anthropic-sans); }
+.classic-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 20px; border-bottom: 1px solid var(--color-border-line); background: var(--color-panel); font-size: 13px; }
+.classic-bar a { color: var(--color-fg); }
+.classic-bar nav { display: flex; gap: 14px; }
+.classic-bar nav a[aria-current="page"] { font-weight: 700; text-decoration: none; }
+.classic-back { font-weight: 600; }
+.classic-note { color: var(--color-fg-muted); margin-left: auto; }
+.classic-main { max-width: 1200px; margin: 0 auto; padding: 22px 20px 60px; }
+.classic-error { border: 1px solid #c83841; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; background: rgba(200, 56, 65, 0.12); }
+.classic-error p { margin: 0; }
+.dash-select {
+  appearance: none; -webkit-appearance: none; height: 34px; padding: 0 30px 0 10px; border-radius: 8px; border: 1px solid var(--cds-border); background-color: var(--color-panel);
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-fg-muted) 50%), linear-gradient(135deg, var(--color-fg-muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 15px, calc(100% - 10px) 15px; background-size: 5px 5px; background-repeat: no-repeat;
+  color: var(--color-fg); font: 500 13px var(--font-anthropic-sans); min-width: 0; max-width: 100%;
+}
+.dash-skeleton { color: transparent !important; background: linear-gradient(90deg, var(--color-border-line), var(--cds-chart-grid), var(--color-border-line)); background-size: 200% 100%; border-radius: 6px; animation: classic-shimmer 1.2s linear infinite; }
+@keyframes classic-shimmer { to { background-position: -200% 0; } }
+@media (max-width: 640px) { .classic-main { padding: 14px 12px 40px; } .classic-note { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .dash-skeleton { animation: none; } }

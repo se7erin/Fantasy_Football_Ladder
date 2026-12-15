@@ -1,0 +1,43 @@
+Reference data copied (as JSON data only) from the research project "FPL player ladder" saved 28 Nov 2026.
+Both files carry "season": "2026-27". FPL reuses entry ids every season, so deep.py ignores them in any other
+season (proven-manager fields stay null and the zero-minutes rule uses its proxy).
+
+proven_panel.json  proven-manager panels for squads gameweeks 4-12 (research data/rnd/proven.json): for
+                   gameweek g, the top tenth (1,420) of 14,207 sampled managers active all season, ranked by
+                   total points through g-1. The sample itself is rebuilt from its seeds in deep.py
+                   (random.seed(7): 6,000 and random.seed(11): 12,000 entry numbers from range(1, 11340412));
+                   all 2,796 saved panel ids are inside the rebuilt sample.
+adopt_panel.json   the 700 managers (top 200 overall and 500 ranked 100k-1M at the time) whose weekly squads
+                   adopt.py used for its zero-minutes rule (research data/mgr_summary.json, entry ids only).
+
+Rules v5 (research/ study, frozen 30 Nov 2026; the app's default model since the user's decision that day), copied verbatim:
+proposal_v5.json          the frozen spec (sha256 155f48165d3bdbc5a6984487390b3962b53f5500385b51b6802b3420beb1c3c0)
+v5_fresh_evaluation.json  its one fresh-season evaluation (2022-23 + 2023-24): headline numbers and verdict
+../v5ref/v5rules.py       the frozen standard-library reference implementation
+                          (sha256 a7b70e0aa789a553bbacdb422cbe8796dfa8be786389be2a561950e04e188e32), used as is
+v5_label_figures_fresh.json  research/outputs/tables, written 30 Nov 2026 02:53 UTC: per-label figures on the fresh
+                          seasons (sha256 b0d6c4e8448a743a80707dfdb2b944814cd3c9b1292dc781769cd84d888f0621)
+v5_posthoc.json           research/outputs/tables, same time: post-hoc description of the fresh seasons, not judged
+                          (calibration by position, MAE, Trending, Must-have prices, the exploratory four-season pooling)
+                          (sha256 a5449fcdfae85fa355b6728759450a6c040b0ef7ba11e0963c231600cd3c10b5)
+v5_old_seasons_result.json  research/outputs/tables, written 30 Nov 2026 05:45 UTC: the second confirmatory test of the
+                          frozen rules on 2019-20 to 2021-22 (Understat-substituted expected stats): pre-registered
+                          adoption checks, pooled and per-season results, sensitivity, calibration by position
+                          (sha256 in server/v5.py REFERENCE_SHA256)
+v5_old_posthoc.json       research/outputs/tables, written 30 Nov 2026 09:48 UTC: the independent review of the
+                          old-season test (reviewer's figures: reproduction, the fixture-275 erratum re-run, a trivial
+                          season-points list, the starts proxy, the two tests combined); sha256 in server/v5.py
+proposal_v5_3.json        research/outputs, written 30 Nov 2026 10:54 UTC: rules v5.3, the app's rule set (frozen v5
+                          except Hold/Sell), its displayed figures, Hold split and caveat (sha256 6e71f948...a9acbf)
+v5_3_result.json          research/outputs/tables, same time: v5.3 against frozen v5 and v1 per tier (exposed as
+                          models[v5].study_tiers) (sha256 80ac3736...ef0e0)
+../v5ref/v5_1rules.py, ../v5ref/v5_3rules.py   the v5.3 reference implementation and the v5.1 machinery it uses
+mid_definitions.json      research/outputs, written 30 Nov 2026 11:00 UTC: the cold-premium definitions (D1 midfielders,
+                          DEF and FWD analogues), fixed before the outcomes were computed (sha256 e412d0dc...bdf01)
+mid_check.json            research/outputs/tables, 11:01 UTC: how cold premium players scored against v5's level, how
+                          long premium midfielders stay in form and why they leave, and the midfielder cards tested
+                          (sha256 293b2b71...daa502); exposed as models[v5].cold_premium
+elite_phase1_definitions.json  research/outputs, written 30 Nov 2026 11:40 UTC: the elite phase-1 precursor
+                          definitions (fixed before the outcomes were computed); the app's elite_watch follows them
+elite_phase1.json         research/outputs/tables, 13:19 UTC: the phase-1 results (precursor hit and false-alarm rates,
+                          core persistence, punt-to-core rates) read into elite_meta; hashes in server/elite.py

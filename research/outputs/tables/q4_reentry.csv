@@ -1,0 +1,19 @@
+question,season,rule,horizon,list_size_per_week,raw_mean,band_mean,band_lo,band_hi,n
+Q4,2024-25,"v1 (needs the Buy test again, e.g. 6, 6)",1,13.9688,4.0089,1.2515,0.7087,1.9716,447
+Q4,2024-25,"v1 (needs the Buy test again, e.g. 6, 6)",3,13.9688,11.6939,3.6512,2.0959,5.5128,428
+Q4,2025-26,"v1 (needs the Buy test again, e.g. 6, 6)",1,16.0625,3.9358,1.0914,0.7055,1.4648,514
+Q4,2025-26,"v1 (needs the Buy test again, e.g. 6, 6)",3,16.0625,11.1134,2.8857,1.9296,3.8890,494
+Q4,2026-27,"v1 (needs the Buy test again, e.g. 6, 6)",1,21.0000,4.3040,1.7038,1.1411,2.2009,125
+Q4,2026-27,"v1 (needs the Buy test again, e.g. 6, 6)",3,21.0000,12.2308,4.6643,3.0060,6.1800,78
+Q4,2024-25,Hold back to Buy on one week of 5+,1,14.5000,3.9935,1.2276,0.6956,1.9396,464
+Q4,2024-25,Hold back to Buy on one week of 5+,3,14.5000,11.6599,3.5891,2.0600,5.3816,444
+Q4,2025-26,Hold back to Buy on one week of 5+,1,16.9375,3.9262,1.0851,0.7106,1.4292,542
+Q4,2025-26,Hold back to Buy on one week of 5+,3,16.9375,11.0888,2.8535,1.9188,3.8083,518
+Q4,2026-27,Hold back to Buy on one week of 5+,1,22.4286,4.2030,1.6275,1.1210,2.0712,133
+Q4,2026-27,Hold back to Buy on one week of 5+,3,22.4286,11.9398,4.4452,2.9035,5.8711,83
+Q4,2024-25,Hold back to Buy on one week of 6,1,14.2500,3.9846,1.2223,0.6736,1.9404,456
+Q4,2024-25,Hold back to Buy on one week of 6,3,14.2500,11.6950,3.6331,2.0917,5.4555,436
+Q4,2025-26,Hold back to Buy on one week of 6,1,16.3750,3.8950,1.0611,0.6735,1.4325,524
+Q4,2025-26,Hold back to Buy on one week of 6,3,16.3750,11.0517,2.8484,1.9079,3.8361,503
+Q4,2026-27,Hold back to Buy on one week of 6,1,21.5714,4.2266,1.6418,1.1249,2.1223,128
+Q4,2026-27,Hold back to Buy on one week of 6,3,21.5714,12.0886,4.5594,2.8530,6.1398,79

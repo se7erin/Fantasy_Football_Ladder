@@ -1,0 +1,71 @@
+{
+ "fixed_before": "v2 design (2024-25 only) and before any v2 number on 2025-26 or 2026-27 was computed",
+ "outcomes": {
+  "HIGH": "points in gameweek g+1 >= 6 (one threshold for every position)",
+  "GOOD": "points in gameweek g+1 >= 5 (one threshold for every position)",
+  "why_these": "6 points is a return-level game in every position under FPL scoring (GKP/DEF clean sheet with 60+ minutes = 6, FWD goal with 60+ minutes = 6, MID goal = 7, any assist with 60+ minutes = 5). On 2024-25 (development) the share of 60+-minute games reaching 6+ was GKP 24%, DEF 26%, MID 19%, FWD 35%: the same order of magnitude, so one threshold excludes no position. Position-specific thresholds would equalise base rates but make \"Must have\" mean a different number of points per position, while a manager banks points. GOOD = 5+ is \"a return\": every goal, assist or defender clean sheet with 60+ minutes reaches it. FPL scoring is lumpy, so GOOD and HIGH differ mainly by assist-only games.",
+  "sensitivity": "HIGH at 5+ and 7+, GOOD at 4+ and 6+ are reported beside the main results",
+  "next_game": "gameweek g+1; both matches of a double gameweek count; decision rows need a fixture in g+1",
+  "good_form": "label Buy or Must have"
+ },
+ "seasons": {
+  "fit": "2024-25 only",
+  "primary_holdout": "2025-26",
+  "second_check": "2026-27 GW1-12 (small)",
+  "note": "v2 components may draw on Q7 results that held out of sample (the coordinator allowed this), so 2025-26 is not perfectly clean for the choice of components; weights and thresholds are fitted on 2024-25 only. If any rule is changed after reading 2025-26 results, 2025-26 is burned and 2026-27 is the clean check."
+ },
+ "labels_compared": "v1 = the app rules (server/ladder.py) with the app display split of N applied as a label: an N with 0-1 boxes this week is \"\u2013\". v2 = the proposed rules. Evaluation rows: gameweek 6 onward.",
+ "uncertainty": "player-clustered bootstrap, 1000 replicates, 95% percentile intervals; pass rules use point estimates unless stated",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Ordering",
+   "metric": "P(HIGH) per label",
+   "pass": "point estimates strictly ordered Must have > Buy > Hold > Sell and Trending > Watch > N > \u2013"
+  },
+  {
+   "id": 2,
+   "name": "Must have",
+   "metric": "P(HIGH) and mean next-game points of Must have; Must have list size per week; weeks with a DEF, MID and FWD Must have",
+   "pass": "v2 Must have P(HIGH) > v1 Must have P(HIGH) AND v2 mean next-game points > v1's AND v2 averages >= 4 Must haves per week AND DEF, MID and FWD each have at least one Must have in >= 50% of weeks"
+  },
+  {
+   "id": 3,
+   "name": "Buy list quality at comparable size",
+   "metric": "each week both Buy+Must-have lists are cut to N_w = min(|v1|, |v2|) players, each ranked by its own rule set (v1: boxes over three weeks, then points a game; v2: v2 score, then points a game); mean next-3 points and P(GOOD) over the cut lists; paired player-clustered bootstrap",
+   "pass": "v2 cut list has higher mean next-3 points AND higher P(GOOD) than v1 cut list"
+  },
+  {
+   "id": 4,
+   "name": "Trending",
+   "metric": "conversion = P(Buy or Must have in any of the next 3 gameweeks | Trending), rows with 3 observable weeks; recall = share of form-run entries (first week of Buy/Must have after a week without) whose player was Trending in at least one of the 3 previous gameweeks; lead time = weeks from the first such Trending week to the entry",
+   "pass": "v2 conversion > v1 conversion AND v2 recall > v1 recall"
+  },
+  {
+   "id": 5,
+   "name": "Watch",
+   "metric": "P(Trending, Buy or Must have in any of the next 3 gameweeks | Watch) versus | N",
+   "pass": "Watch rate >= 2 x N rate AND the 95% interval of the difference excludes zero (judged for v2; v1 reported)"
+  },
+  {
+   "id": 6,
+   "name": "Hold versus Sell",
+   "metric": "P(GOOD) of Hold and Sell; P(Buy or Must have within 3 | Hold) and | Sell; mean next-3 and next-5 points; \"sold then immediately scored\" = share of Sell player-weeks followed by HIGH next game",
+   "pass": "v2: Hold P(GOOD) - Sell P(GOOD) >= 5 percentage points AND Hold's return-to-form rate > Sell's AND Sell's mean next-3 and next-5 < Hold's AND v2's sold-then-scored share < v1's"
+  },
+  {
+   "id": 7,
+   "name": "Overall discrimination",
+   "metric": "label score = each label's mean next-3 points on 2024-25 under the same rule set; Spearman(label score, next-3 points) and AUC(label score, HIGH) over all evaluation rows; share of the ceiling = Spearman of the label score / Spearman of the ridge reference model (fitted on 2024-25)",
+   "pass": "v2 > v1 on both Spearman and AUC, on each holdout"
+  },
+  {
+   "id": 8,
+   "name": "Stability",
+   "metric": "weekly label churn = share of players' consecutive-week rows whose label changes; Buy-list entries + exits per week reported",
+   "pass": "v2 churn <= 1.25 x v1 churn"
+  }
+ ],
+ "verdict_rule": "Each criterion is reported pass/fail literally for 2025-26 (primary) and 2026-27 (second check). A label whose criterion fails keeps v1 behaviour unless a 2024-25-only iteration fixes it; any iteration after reading 2025-26 is disclosed and 2026-27 then serves as the clean check.",
+ "written_utc": "2026-11-29T22:38:59Z"
+}

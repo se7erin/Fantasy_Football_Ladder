@@ -1,0 +1,553 @@
+{
+ "selection": "leave-one-season-out over seven seasons already studied (every fold chose the same rule; effectively in-sample)",
+ "caveat": "chosen by leave-one-season-out over seven seasons already studied; effectively in-sample for the chosen rules and likely somewhat optimistic; no untouched test exists",
+ "adopted_tiers": [
+  "Hold",
+  "Sell"
+ ],
+ "unchanged_tiers": [
+  "level",
+  "in-form list (Buy)",
+  "Must have (position slots)",
+  "Trending",
+  "Watch",
+  "N",
+  "–"
+ ],
+ "identical_to_v5": {
+  "in_form_and_must_have": true
+ },
+ "all": {
+  "must_p6_next_game": {
+   "means": {
+    "v5.3": 0.39282,
+    "v5": 0.39282,
+    "v1": 0.37923
+   },
+   "v5.3 - v5": {
+    "est": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "v5.3 - v1": {
+    "est": 0.01359,
+    "lo": -0.05031,
+    "hi": 0.0812
+   }
+  },
+  "must_next_game_points": {
+   "means": {
+    "v5.3": 5.07179,
+    "v5": 5.07179,
+    "v1": 4.97268
+   },
+   "v5.3 - v5": {
+    "est": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "v5.3 - v1": {
+    "est": 0.09912,
+    "lo": -0.47259,
+    "hi": 0.68723
+   }
+  },
+  "must_next3": {
+   "means": {
+    "v5.3": 14.04821,
+    "v5": 14.04821,
+    "v1": 13.40984
+   },
+   "v5.3 - v5": {
+    "est": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "v5.3 - v1": {
+    "est": 0.63837,
+    "lo": -0.63086,
+    "hi": 1.79179
+   }
+  },
+  "must_lift_vs_position": {
+   "v5.3": 2.84206,
+   "v5": 2.84206,
+   "v1": 2.54811
+  },
+  "trending_conversion": {
+   "means": {
+    "v5.3": 0.27258,
+    "v5": 0.2848,
+    "v1": 0.75066
+   },
+   "v5.3 - v5": {
+    "est": -0.01222,
+    "lo": -0.03298,
+    "hi": 0.00303
+   },
+   "v5.3 - v1": {
+    "est": -0.47808,
+    "lo": -0.57232,
+    "hi": -0.3703
+   }
+  },
+  "trending_recall": {
+   "means": {
+    "v5.3": 0.27622,
+    "v5": 0.2972,
+    "v1": 0.24331
+   },
+   "v5.3 - v5": {
+    "est": -0.02098,
+    "lo": -0.04699,
+    "hi": -0.00473
+   },
+   "v5.3 - v1": {
+    "est": 0.03291,
+    "lo": -0.04306,
+    "hi": 0.10856
+   }
+  },
+  "trending_f1": {
+   "v5.3": 0.27439,
+   "v5": 0.29087,
+   "v1": 0.3675
+  },
+  "trending_lead_weeks": {
+   "v5.3": 1.56962,
+   "v5": 1.56471,
+   "v1": 1.0
+  },
+  "trending_next3": {
+   "v5.3": 10.99666,
+   "v5": 11.0784,
+   "v1": 11.18635
+  },
+  "watch_step_up": {
+   "v5.3": {
+    "watch": 0.19491,
+    "n": 0.04313,
+    "ratio": 4.51914,
+    "difference": {
+     "est": 0.15178,
+     "lo": 0.12625,
+     "hi": 0.17725
+    }
+   },
+   "v5": {
+    "watch": 0.20254,
+    "n": 0.04415,
+    "ratio": 4.58716,
+    "difference": {
+     "est": 0.15839,
+     "lo": 0.13353,
+     "hi": 0.1861
+    }
+   },
+   "v1": {
+    "watch": 0.37222,
+    "n": 0.06059,
+    "ratio": 6.1433,
+    "difference": {
+     "est": 0.31163,
+     "lo": 0.28469,
+     "hi": 0.33639
+    }
+   }
+  },
+  "hold_sell": {
+   "v5.3": {
+    "p_back_hold": 0.24662,
+    "p_back_sell": 0.12355,
+    "back_hold_minus_sell": {
+     "est": 0.12306,
+     "lo": 0.03114,
+     "hi": 0.21041
+    },
+    "next3_hold": 10.77744,
+    "next3_sell": 8.64479,
+    "next3_hold_minus_sell": {
+     "est": 2.13266,
+     "lo": 0.47539,
+     "hi": 3.87655
+    },
+    "gap_sell_minus_hold": {
+     "est": 3.86932,
+     "lo": 1.56048,
+     "hi": 6.01777
+    },
+    "gap_sell_minus_kept": {
+     "est": 4.25229,
+     "lo": 2.33368,
+     "hi": 6.19142
+    }
+   },
+   "v5": {
+    "p_back_hold": 0.17508,
+    "p_back_sell": 0.19372,
+    "back_hold_minus_sell": {
+     "est": -0.01863,
+     "lo": -0.1157,
+     "hi": 0.08647
+    },
+    "next3_hold": 9.96296,
+    "next3_sell": 9.83246,
+    "next3_hold_minus_sell": {
+     "est": 0.1305,
+     "lo": -1.69981,
+     "hi": 2.07322
+    },
+    "gap_sell_minus_hold": {
+     "est": 2.24986,
+     "lo": -0.42178,
+     "hi": 4.79875
+    },
+    "gap_sell_minus_kept": {
+     "est": 2.67331,
+     "lo": 0.91053,
+     "hi": 4.31234
+    }
+   },
+   "v1": {
+    "p_back_hold": 0.15034,
+    "p_back_sell": 0.05364,
+    "back_hold_minus_sell": {
+     "est": 0.0967,
+     "lo": 0.03793,
+     "hi": 0.16268
+    },
+    "next3_hold": 10.14696,
+    "next3_sell": 9.15636,
+    "next3_hold_minus_sell": {
+     "est": 0.9906,
+     "lo": -0.16996,
+     "hi": 2.23377
+    },
+    "gap_sell_minus_hold": {
+     "est": 0.77265,
+     "lo": -0.70273,
+     "hi": 2.25736
+    },
+    "gap_sell_minus_kept": {
+     "est": 2.15565,
+     "lo": 0.96673,
+     "hi": 3.38018
+    }
+   }
+  },
+  "per_week": {
+   "v5.3": {
+    "Must have": 5.0,
+    "Buy": 9.52308,
+    "Trending": 3.06667,
+    "Watch": 21.15385,
+    "Hold": 3.41026,
+    "Sell": 1.32821,
+    "N": 116.40513,
+    "–": 145.2359
+   },
+   "v5": {
+    "Must have": 5.0,
+    "Buy": 9.52308,
+    "Trending": 3.20513,
+    "Watch": 21.8,
+    "Hold": 1.52308,
+    "Sell": 1.95897,
+    "N": 116.84103,
+    "–": 145.27179
+   },
+   "v1": {
+    "Must have": 4.69231,
+    "Buy": 9.51795,
+    "Trending": 1.95385,
+    "Watch": 24.70256,
+    "Hold": 3.0359,
+    "Sell": 5.64103,
+    "N": 97.84103,
+    "–": 157.73846
+   }
+  },
+  "churn": {
+   "v5.3": 0.19105,
+   "v5": 0.19252,
+   "v1": 0.34222
+  }
+ },
+ "separation_difference_v5_3_minus_v5": {
+  "back": {
+   "est": 0.1417,
+   "lo": 0.02992,
+   "hi": 0.25804
+  },
+  "next3": {
+   "est": 2.00215,
+   "lo": 0.03105,
+   "hi": 3.94458
+  },
+  "gap": {
+   "est": 1.61946,
+   "lo": -1.08197,
+   "hi": 4.1326
+  }
+ },
+ "separation_by_season": {
+  "2019-20": {
+   "back": 0.10878,
+   "next3": 2.53302
+  },
+  "2020-21": {
+   "back": 0.09697,
+   "next3": 2.22576
+  },
+  "2021-22": {
+   "back": 0.06305,
+   "next3": 1.87069
+  },
+  "2022-23": {
+   "back": 0.22166,
+   "next3": 3.2834
+  },
+  "2023-24": {
+   "back": 0.0633,
+   "next3": 0.68675
+  },
+  "2024-25": {
+   "back": 0.16271,
+   "next3": 1.66441
+  },
+  "2025-26": {
+   "back": 0.18888,
+   "next3": 3.27361
+  }
+ },
+ "hold_split": {
+  "Hold with a computed gap": {
+   "player_weeks": 506,
+   "share_of_holds": 0.7609,
+   "p_back_in_form_within_3": 0.29644,
+   "next3_mean": 11.09289,
+   "p_6plus_next_game": 0.31028,
+   "p_at_least_one_6plus_next3": 0.66798
+  },
+  "Hold by default (no affordable in-form player)": {
+   "player_weeks": 159,
+   "share_of_holds": 0.2391,
+   "p_back_in_form_within_3": 0.08805,
+   "next3_mean": 9.77358,
+   "p_6plus_next_game": 0.22013,
+   "p_at_least_one_6plus_next3": 0.53459
+  },
+  "Sell": {
+   "player_weeks": 259,
+   "share_of_holds": null,
+   "p_back_in_form_within_3": 0.12355,
+   "next3_mean": 8.64479,
+   "p_6plus_next_game": 0.22394,
+   "p_at_least_one_6plus_next3": 0.51351
+  }
+ },
+ "displayed_figures": {
+  "Must have": {
+   "player_weeks": 975,
+   "per_week": 5.0,
+   "next3_mean": 14.04821,
+   "p_at_least_one_6plus_next3": 0.70872,
+   "p_6plus_next_game": 0.39282,
+   "lift_next_game_vs_position": 2.84206
+  },
+  "Buy": {
+   "player_weeks": 1857,
+   "per_week": 9.52308,
+   "next3_mean": 11.48304,
+   "p_at_least_one_6plus_next3": 0.65967,
+   "p_6plus_next_game": 0.3398,
+   "lift_next_game_vs_position": 1.89221
+  },
+  "Trending": {
+   "player_weeks": 598,
+   "per_week": 3.06667,
+   "next3_mean": 10.99666,
+   "p_at_least_one_6plus_next3": 0.61037,
+   "p_6plus_next_game": 0.3194,
+   "lift_next_game_vs_position": 1.78511
+  },
+  "Watch": {
+   "player_weeks": 4125,
+   "per_week": 21.15385,
+   "next3_mean": 10.16655,
+   "p_at_least_one_6plus_next3": 0.5617,
+   "p_6plus_next_game": 0.26982,
+   "lift_next_game_vs_position": 1.71217
+  },
+  "Hold": {
+   "player_weeks": 665,
+   "per_week": 3.41026,
+   "next3_mean": 10.77744,
+   "p_at_least_one_6plus_next3": 0.63609,
+   "p_6plus_next_game": 0.28872,
+   "lift_next_game_vs_position": 1.60999
+  },
+  "Sell": {
+   "player_weeks": 259,
+   "per_week": 1.32821,
+   "next3_mean": 8.64479,
+   "p_at_least_one_6plus_next3": 0.51351,
+   "p_6plus_next_game": 0.22394,
+   "lift_next_game_vs_position": 1.22499
+  },
+  "N": {
+   "player_weeks": 22699,
+   "per_week": 116.40513,
+   "next3_mean": 8.00881,
+   "p_at_least_one_6plus_next3": 0.39892,
+   "p_6plus_next_game": 0.17974,
+   "lift_next_game_vs_position": 1.22561
+  },
+  "–": {
+   "player_weeks": 28321,
+   "per_week": 145.2359,
+   "next3_mean": 4.06988,
+   "p_at_least_one_6plus_next3": 0.19417,
+   "p_6plus_next_game": 0.07768,
+   "lift_next_game_vs_position": 0.53306
+  }
+ },
+ "per_week": {
+  "v5.3": {
+   "Must have": 5.0,
+   "Buy": 9.52308,
+   "Trending": 3.06667,
+   "Watch": 21.15385,
+   "Hold": 3.41026,
+   "Sell": 1.32821,
+   "N": 116.40513,
+   "–": 145.2359
+  },
+  "v5": {
+   "Must have": 5.0,
+   "Buy": 9.52308,
+   "Trending": 3.20513,
+   "Watch": 21.8,
+   "Hold": 1.52308,
+   "Sell": 1.95897,
+   "N": 116.84103,
+   "–": 145.27179
+  }
+ },
+ "notes": [
+  "P(back in form within 3) partly reflects level persistence (it is computed from the same level that defines the labels); own next-3 points and the realised replacement gap are outcome-based",
+  "not claimed: an improvement of the replacement gap over v5; \"a Hold is twice as likely to be back\" as a general property",
+  "the expected-gap profile is not monotone above 4 points (a small cell of about 35 rows)"
+ ],
+ "app_table": [
+  {
+   "label": "Must have",
+   "measure": "P(6+ next game)",
+   "v5.3": 0.39282,
+   "v5": 0.39282,
+   "v1": 0.37923,
+   "v5.3_minus_v5": {
+    "est": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "v5.3_minus_v1": {
+    "est": 0.01359,
+    "lo": -0.05031,
+    "hi": 0.0812
+   },
+   "verdict": "unchanged from v5 (same rule)",
+   "caveat": "chosen by leave-one-season-out over seven seasons already studied; effectively in-sample for the chosen rules and likely somewhat optimistic; no untouched test exists"
+  },
+  {
+   "label": "Must have",
+   "measure": "next 3",
+   "v5.3": 14.04821,
+   "v5": 14.04821,
+   "v1": 13.40984,
+   "v5.3_minus_v5": {
+    "est": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "v5.3_minus_v1": {
+    "est": 0.63837,
+    "lo": -0.63086,
+    "hi": 1.79179
+   },
+   "verdict": "unchanged from v5 (same rule)",
+   "caveat": "chosen by leave-one-season-out over seven seasons already studied; effectively in-sample for the chosen rules and likely somewhat optimistic; no untouched test exists"
+  },
+  {
+   "label": "Trending",
+   "measure": "conversion",
+   "v5.3": 0.27258,
+   "v5": 0.2848,
+   "v1": 0.75066,
+   "v5.3_minus_v5": {
+    "est": -0.01222,
+    "lo": -0.03298,
+    "hi": 0.00303
+   },
+   "v5.3_minus_v1": {
+    "est": -0.47808,
+    "lo": -0.57232,
+    "hi": -0.3703
+   },
+   "verdict": "v5 rule; slightly fewer flags because the Hold window stays open more often",
+   "caveat": "chosen by leave-one-season-out over seven seasons already studied; effectively in-sample for the chosen rules and likely somewhat optimistic; no untouched test exists"
+  },
+  {
+   "label": "Trending",
+   "measure": "recall",
+   "v5.3": 0.27622,
+   "v5": 0.2972,
+   "v1": 0.24331,
+   "v5.3_minus_v5": {
+    "est": -0.02098,
+    "lo": -0.04699,
+    "hi": -0.00473
+   },
+   "v5.3_minus_v1": {
+    "est": 0.03291,
+    "lo": -0.04306,
+    "hi": 0.10856
+   },
+   "verdict": "v5 rule; slightly lower recall for the same reason",
+   "caveat": "chosen by leave-one-season-out over seven seasons already studied; effectively in-sample for the chosen rules and likely somewhat optimistic; no untouched test exists"
+  },
+  {
+   "label": "Hold/Sell",
+   "measure": "Hold minus Sell: P(back in form within 3), difference from v5",
+   "v5.3_minus_v5": {
+    "est": 0.1417,
+    "lo": 0.02992,
+    "hi": 0.25804
+   },
+   "verdict": "separation better than v5 (partly definitional)",
+   "caveat": "chosen by leave-one-season-out over seven seasons already studied; effectively in-sample for the chosen rules and likely somewhat optimistic; no untouched test exists"
+  },
+  {
+   "label": "Hold/Sell",
+   "measure": "Hold minus Sell: own next 3, difference from v5",
+   "v5.3_minus_v5": {
+    "est": 2.00215,
+    "lo": 0.03105,
+    "hi": 3.94458
+   },
+   "verdict": "separation better than v5 (outcome-based)",
+   "caveat": "chosen by leave-one-season-out over seven seasons already studied; effectively in-sample for the chosen rules and likely somewhat optimistic; no untouched test exists"
+  },
+  {
+   "label": "Hold/Sell",
+   "measure": "Sell minus Hold: realised replacement gap, difference from v5",
+   "v5.3_minus_v5": {
+    "est": 1.61946,
+    "lo": -1.08197,
+    "hi": 4.1326
+   },
+   "verdict": "not distinguishable from v5",
+   "caveat": "chosen by leave-one-season-out over seven seasons already studied; effectively in-sample for the chosen rules and likely somewhat optimistic; no untouched test exists"
+  }
+ ]
+}

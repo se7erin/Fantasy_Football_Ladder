@@ -1,0 +1,133 @@
+# Sorts players into Trending, Buy, Hold, Warning and Sell from six boxes and what proven managers do.
+#   boxes           = how many of six things a player's last three games share with players just before good managers bought them (boxes.py)
+#   proven managers = top tenth of a random sample of active managers by points through the previous gameweek (no hindsight)
+# Rules, first match wins:
+#   Sell     : ruled out, or proven managers' ownership fell 8+ points last week, or 2 or fewer boxes while under 20% of proven managers own him
+#   Buy      : 5 or 6 boxes, and 30%+ of proven managers own him or their ownership rose 8+ points last week
+#   Warning  : 20%+ of proven managers own him but he ticks 3 or fewer boxes
+#   Trending : all 6 boxes and proven managers' ownership rose 1.5+ points last week
+#   Hold     : everything else
+# Labels are the same whether or not you own the player.
+# The thresholds were chosen on 28 Nov 2026 after replaying gameweeks 7 to 11, so those weeks flatter them; later weeks are the real test.
+import json, os, sys, numpy as np, pandas as pd
+from collections import Counter
+A = pd.read_pickle('data/adopt_all.pkl'); b = json.load(open('data/bootstrap.json')); EL = {e['id']: e for e in b['elements']}; LAST = int(A.g.max())
+from boxes import tick, BOX
+TK = tick(A); NAMES = [n for n, _ in BOX]; A['boxes'] = TK[NAMES].sum(axis=1)
+for n in NAMES: A['bx_' + n] = TK[n]
+A = A.sort_values(['id', 'g']); A['boxes_prev'] = A.groupby('id').boxes.shift(1); A.loc[A.g - A.groupby('id').g.shift(1) != 1, 'boxes_prev'] = np.nan
+A['bought'] = (A.buy_rate >= 5).astype(float); A['sold'] = (A.sell_rate >= 5).astype(float)
+def squad(e, gw):
+    p = f'data/rnd/p_{e}_{gw}.json'
+    if not os.path.exists(p): return None
+    d = json.load(open(p))
+    return None if 'picks' not in d or d.get('active_chip') == 'freehit' else {x['element'] for x in d['picks']}
+PROVEN = {int(g): v for g, v in json.load(open('data/rnd/proven.json')).items()}       # top tenth of ~14,000 active managers by points through g-1
+OWN = {}; CHG = {}
+for g, es in PROVEN.items():
+    now = Counter(); a = Counter(); bfr = Counter(); n = nb = 0
+    for e in es:
+        s1 = squad(e, g); s0 = squad(e, g - 1)
+        if s1 is None: continue
+        n += 1; now.update(s1)
+        if s0 is not None: nb += 1; a.update(s1); bfr.update(s0)      # change is measured on the same managers in both weeks
+    OWN[g] = {i: 100 * v / n for i, v in now.items()}; CHG[g] = {i: 100 * (a[i] - bfr[i]) / nb for i in set(a) | set(bfr)}
+EO = OWN
+def label(k, own, chg, out=False):
+    if out or chg <= -8 or (k <= 2 and own < 20): return 'Sell'
+    if k >= 5 and (own >= 30 or chg >= 8): return 'Buy'
+    if own >= 20 and k <= 3: return 'Warning'
+    if k == 6 and chg >= 1.5: return 'Trending'
+    return 'Hold'
+GROUPS = ['Trending', 'Buy', 'Hold', 'Warning', 'Sell']
+# --- test without hindsight: at each gameweek, signals trained only on earlier weeks, ownership as it stood, then what the players scored next
+test = []; HIST = []
+for g in range(6, LAST + 1):
+    cur = A[A.g == g].copy()
+    cur['own'] = [OWN[g].get(i, 0) for i in cur.id]; cur['chg'] = [CHG[g].get(i, 0) for i in cur.id]
+    cur['group'] = [label(k, o, c) for k, o, c in zip(cur.boxes, cur.own, cur.chg)]
+    HIST.append(cur[['id', 'g', 'group']].assign(gw=g + 1))           # the label a manager would have seen before gameweek g+1
+    if g < LAST: test.append(cur)
+TA = pd.concat(test); T = TA[(TA.own >= 3) | TA.group.isin(['Buy', 'Trending'])]          # holds only count if somebody good owns them
+def edge(grp, T=None, col='group'):
+    T = globals()['T'] if T is None else T
+    d = []; H_ = T[T[col] == 'Hold']
+    for r in T[T[col] == grp].itertuples():
+        m = H_[(H_.g == r.g) & (H_.pos == r.pos) & ((H_.price - r.price).abs() <= 1.0)]
+        if len(m): d.append(r.pts_next - m.pts_next.mean())
+    return round(float(np.mean(d)), 1) + 0.0 if d else None
+res = T.groupby('group').agg(players=('id', 'nunique'), player_weeks=('g', 'size'), points_next_game=('pts_next', 'mean'), points_next_3=('pts_after3', 'mean'), points_last_3=('pts_before3', 'mean')).round(2).reindex(GROUPS).reset_index()
+res['vs_similar_holds'] = [None if g == 'Hold' else edge(g) for g in res.group]
+print(res.to_string(index=False)); print('gameweeks tested:', sorted(T.g.unique() + 1))
+D = A[A.buy_rate.notna()]; O = D[D.panel_own_before >= 10]
+bt = D.groupby('boxes').agg(players=('id', 'nunique'), player_weeks=('id', 'size'), bought_pct=('bought', lambda v: 100 * v.mean()), points_next_game=('pts_next', 'mean'), points_next_3=('pts_after3', 'mean')).round(1).reset_index()
+so = O.groupby('boxes').agg(owned_weeks=('id', 'size'), sold_pct=('sold', lambda v: 100 * v.mean())).round(0).reset_index(); bt = bt.merge(so, how='left'); print(bt.to_string(index=False))
+rec = []
+for g, f in T.groupby('g'):
+    a = f.groupby('group').pts_next.mean(); c = f.groupby('group').size()
+    rec.append({'gw': int(g) + 1, 'kind': 'Replayed', 'buy_players': int(c.get('Buy', 0)), 'trending_players': int(c.get('Trending', 0)), 'trending_points': (round(float(a['Trending']), 1) if 'Trending' in a else None), 'buy_points': round(float(a.get('Buy', np.nan)), 1), 'warning_points': (round(float(a['Warning']), 1) if 'Warning' in a else None), 'hold_points': round(float(a.get('Hold', np.nan)), 1), 'sell_points': round(float(a.get('Sell', np.nan)), 1),
+                'buy_beat_hold': 'Yes' if a.get('Buy', 0) > a.get('Hold', 0) else 'No'})
+# --- today
+NOW = A[A.g == LAST].copy()
+NOW['proven_now'] = [OWN[LAST + 1].get(i, 0) for i in NOW.id]; NOW['proven_change'] = [CHG[LAST + 1].get(i, 0) for i in NOW.id]
+P = {p['id']: p for p in json.load(open('data/players.json'))['rows']}; mine = {r['id'] for r in json.load(open('data/myteam.json'))['rows']}
+NOW['avail'] = [P.get(i, {}).get('avail', '') for i in NOW.id]; NOW['next'] = [P.get(i, {}).get('next', '') for i in NOW.id]; NOW['xp_5'] = [P.get(i, {}).get('xp_5') for i in NOW.id]; NOW['yours'] = ['Yes' if i in mine else '' for i in NOW.id]
+out = lambda a: a == 'Out' or a in ('25%',)
+NOW['group'] = [label(k, o, c, out(a)) for k, o, c, a in zip(NOW.boxes, NOW.proven_now, NOW.proven_change, NOW.avail)]
+def why(r):
+    k = int(r.boxes)
+    if r.group == 'Sell': return 'Ruled out or a major doubt' if out(r.avail) else f'Proven managers down {abs(r.proven_change):.0f} points this week' if r.proven_change <= -8 else f'{k} of 6 boxes and few proven managers own him'
+    if r.group == 'Buy': return f'{k} of 6 boxes, proven managers up {r.proven_change:.0f} points this week' if r.proven_now < 30 else f'{k} of 6 boxes, {r.proven_now:.0f}% of proven managers own him'
+    if r.group == 'Warning': return f'{k} of 6 boxes, though {r.proven_now:.0f}% of proven managers own him'
+    if r.group == 'Trending': return f'All 6 boxes, proven managers up {r.proven_change:.1f} points this week'
+    return f'{k} of 6 boxes, proven managers not moving' if k >= 5 else f'{k} of 6 boxes'
+NOW['reason'] = [why(r) for r in NOW.itertuples()]
+bank = json.load(open('data/entry/entry_999999999_history_.json'))['current'][-1]['bank'] / 10
+def swap(r):
+    if r.yours == 'Yes' or r.group not in ('Buy', 'Trending'): return ''
+    c = NOW[(NOW.yours == 'Yes') & (NOW.pos == r.pos) & (NOW.price + bank >= r.price - 1e-9)].sort_values('proven_now')
+    return c.iloc[0].player if len(c) else 'Not affordable'
+NOW['could_replace'] = [swap(r) for r in NOW.itertuples()]
+NOW['results_through'] = LAST; NOW['squads_gw'] = LAST + 1; NOW['pulled'] = '28 Nov 2026'
+NOW['boxes_text'] = [f'{int(k)} of 6' for k in NOW.boxes]; NOW['missing'] = [', '.join(n for n in NAMES if not getattr(r, 'bx_' + n)) or 'None' for r in NOW.itertuples()]
+NOW['signal_group'] = NOW['group']
+keep = NOW[(NOW.group != 'Hold') | (NOW.yours == 'Yes') | (NOW.proven_now >= 10)].copy()
+keep = keep[(keep.group != 'Sell') | (keep.yours == 'Yes') | (keep.proven_now >= 10) | (keep.own_all >= 10)]
+order = {'Trending': 0, 'Buy': 1, 'Hold': 2, 'Warning': 3, 'Sell': 4}; keep['order'] = keep.group.map(order)
+keep = keep.sort_values(['order', 'proven_now', 'boxes'], ascending=[True, False, False])
+# --- how each listed player has moved: proven managers' ownership by gameweek, and the label he carried each week
+H = pd.concat(HIST); lab = {(i, g): v for i, g, v in zip(H.id, H.gw, H.group)}; NXT = LAST + 2
+for i, v in zip(NOW.id, NOW.signal_group): lab[(i, NXT)] = v
+ini = {'Trending': 'T', 'Buy': 'B', 'Hold': 'H', 'Warning': 'W', 'Sell': 'S'}
+keep['decision_gw'] = NXT
+keep['path'] = [' '.join(ini.get(lab.get((i, g)), '\u00b7') for g in range(NXT - 4, NXT + 1)) for i in keep.id]
+trend = []
+for r in keep.itertuples():
+    for g in sorted(EO):
+        trend.append({'id': r.id, 'player': r.player, 'gw': g, 'proven': round(EO[g].get(r.id, 0.0), 1), 'label': lab.get((r.id, g + 1), ''), 'group': r.group, 'yours': r.yours})
+json.dump({'rows': trend, 'meta': [{'label': 'How this was made', 'value': 'groups.py, the same script as the groups source: ownership among proven managers each gameweek, and the label each player carried the week after'}]}, open('data/trend.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+# --- boxes ticked by each listed player after each gameweek, and the checklist behind the latest count
+bx = []; chk = []
+VAL = {'Form': lambda r: f'{r.pts_3:.1f} points a game', 'Returns': lambda r: f'{int(r.returns_3)} goals or assists, {int(r.cs_3)} clean sheet' + ('' if r.cs_3 == 1 else 's'), 'Chances': lambda r: (f'{int(r.bonus_3)} bonus points' if r.pos in ('GKP', 'DEF') else f'{r.xgi_3:.2f} expected goals and assists'),
+       'Starts': lambda r: f'{int(r.starts_3)} of 3 started', 'Steady': lambda r: f'{int(r.blanks_3)} blank' + ('' if r.blanks_3 == 1 else 's'), 'Demand': lambda r: ('More bought than sold' if r.crowd_net_prev > 0 else 'More sold than bought')}
+for r in keep.itertuples():
+    h = A[(A.id == r.id) & (A.g >= LAST - 6)]
+    for q in h.itertuples():
+        bx.append({'id': r.id, 'player': r.player, 'gw': int(q.g), 'boxes': int(q.boxes), 'ticked': ', '.join(n for n in NAMES if getattr(q, 'bx_' + n)) or 'None', 'label': lab.get((r.id, int(q.g) + (2 if q.g == LAST else 1)), ''), 'group': r.group, 'yours': r.yours})
+        if q.g == LAST:
+            for o, (n, need) in enumerate(BOX[:6]): chk.append({'key': f'{r.id}-{o}', 'id': r.id, 'player': r.player, 'order': o, 'box': n, 'needs': need[0].upper() + need[1:], 'value': VAL[n](q), 'ticked': 'Yes' if getattr(q, 'bx_' + n) else 'No'})
+bmeta = [{'label': 'boxes.py', 'value': open('scripts/boxes.py').read(), 'type': 'code', 'lang': 'python'}, {'label': 'How the boxes were set', 'value': 'Each box is a round number that about three quarters or more of the 59 purchases by good managers in gameweeks 3 to 10 cleared, measured over the three games before the purchase. The thresholds were set after seeing those weeks.'}]
+for nm, rows_ in (('boxes', bx), ('checklist', chk), ('boxes_test', json.loads(bt.to_json(orient='records')))):
+    json.dump({'rows': rows_, 'meta': bmeta}, open(f'data/{nm}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+cols = ['id', 'player', 'team', 'pos', 'price', 'group', 'signal_group', 'decision_gw', 'path', 'reason', 'could_replace', 'boxes', 'boxes_text', 'missing', 'results_through', 'squads_gw', 'pulled', 'proven_now', 'proven_change', 'own_all', 'pts_3', 'xgi_3', 'mins_3', 'mins_rise', 'next', 'xp_5', 'yours', 'avail']
+rows = json.loads(keep[cols].round(1).to_json(orient='records'))
+meta = [{'label': 'groups.py', 'value': open(sys.argv[0]).read(), 'type': 'code', 'lang': 'python'}, {'label': 'Input', 'value': 'weekly squads of 700 good managers for the boxes; a random sample of about 14,200 active managers for proven-manager ownership; player match data from the game'}]
+json.dump({'rows': rows, 'meta': meta}, open('data/groups.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'rows': json.loads(res.to_json(orient='records')), 'meta': meta}, open('data/groups_test.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+rec.append({'gw': NXT, 'kind': 'Live, awaiting results', 'buy_players': int((NOW.signal_group == 'Buy').sum()), 'trending_players': int((NOW.signal_group == 'Trending').sum()), 'trending_points': None, 'buy_points': None, 'warning_points': None, 'hold_points': None, 'sell_points': None, 'buy_beat_hold': ''})
+json.dump({'rows': rec, 'meta': meta}, open('data/record.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'pulled': '28 Nov 2026', 'decision_gw': NXT, 'labels': {str(i): g for i, g in zip(NOW.id, NOW.signal_group)}}, open(f'data/live_labels_gw{NXT}.json', 'w'))
+print(keep.group.value_counts().to_dict())
+for gname in order:
+    print('==', gname); print(keep[keep.group == gname][['player', 'team', 'pos', 'price', 'boxes', 'proven_now', 'proven_change', 'own_all', 'pts_3', 'yours', 'reason']].head(14).round(1).to_string(index=False))
+print('== YOUR SQUAD'); print(keep[keep.yours == 'Yes'][['player', 'group', 'signal_group', 'reason', 'boxes', 'proven_now', 'proven_change']].round(1).to_string(index=False))

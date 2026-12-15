@@ -1,0 +1,181 @@
+question,analysis,season,a,b,horizon,kind,diff,lo,hi,n_a,n_b,mean_a,mean_b,population
+Q1,must_vs_buy,2024-25,Must have,Buy,1,raw,1.5114,0.3202,2.5138,139,308.0000,5.0504,3.5390,
+Q1,must_vs_buy_twoway,2024-25,Must have,Buy,1,raw,1.5114,-0.0650,2.9356,139,308.0000,5.0504,3.5390,
+Q1,must_vs_buy,2024-25,Must have,Buy,1,band,0.9420,-0.2554,1.9387,139,308.0000,1.9005,0.9585,
+Q1,must_vs_buy,2024-25,Must have,Buy,1,self,0.0469,-0.8426,0.8508,139,308.0000,-0.5188,-0.5657,
+Q1,must_vs_buy,2024-25,Must have,Buy,1,cell,0.5238,-0.5372,1.4636,139,308.0000,1.4931,0.9693,
+Q1,must_vs_buy,2024-25,Must have,Buy,3,raw,4.1296,1.1897,7.3881,130,298.0000,14.5692,10.4396,
+Q1,must_vs_buy,2024-25,Must have,Buy,3,band,2.4612,-0.4785,5.7236,130,298.0000,5.3649,2.9037,
+Q1,must_vs_buy,2024-25,Must have,Buy,3,self,-0.3642,-2.0834,1.3032,130,298.0000,-2.2818,-1.9176,
+Q1,must_vs_buy,2024-25,Must have,Buy,3,cell,1.0188,-1.1075,3.6112,130,298.0000,3.9246,2.9058,
+Q1,must_vs_buy,2024-25,Must have,Buy,5,raw,5.9698,1.0986,10.2370,123,277.0000,23.5691,17.5993,
+Q1,must_vs_buy,2024-25,Must have,Buy,5,band,3.3043,-1.4115,7.5180,123,277.0000,8.3191,5.0148,
+Q1,must_vs_buy,2024-25,Must have,Buy,5,self,-1.4609,-4.3231,1.3786,123,277.0000,-4.7439,-3.2829,
+Q1,must_vs_buy,2024-25,Must have,Buy,5,cell,1.0074,-2.4346,4.5158,123,277.0000,5.9994,4.9920,
+Q1,must_vs_buy,2025-26,Must have,Buy,1,raw,1.1624,0.3079,1.9127,148,366.0000,4.7635,3.6011,
+Q1,must_vs_buy_twoway,2025-26,Must have,Buy,1,raw,1.1624,-0.2196,2.4962,148,366.0000,4.7635,3.6011,
+Q1,must_vs_buy,2025-26,Must have,Buy,1,band,0.5277,-0.3680,1.3129,148,366.0000,1.4672,0.9395,
+Q1,must_vs_buy,2025-26,Must have,Buy,1,self,0.2521,-0.7047,1.0364,148,366.0000,-0.2518,-0.5039,
+Q1,must_vs_buy,2025-26,Must have,Buy,1,cell,0.1521,-0.6444,0.8671,148,366.0000,1.1212,0.9691,
+Q1,must_vs_buy,2025-26,Must have,Buy,3,raw,2.3018,0.5699,3.7470,142,352.0000,12.7535,10.4517,
+Q1,must_vs_buy,2025-26,Must have,Buy,3,band,0.5099,-1.2448,2.0123,142,352.0000,3.2490,2.7392,
+Q1,must_vs_buy,2025-26,Must have,Buy,3,self,-0.4918,-2.6757,1.3451,142,352.0000,-2.3797,-1.8879,
+Q1,must_vs_buy,2025-26,Must have,Buy,3,cell,-0.2616,-1.7571,0.9748,142,352.0000,2.5865,2.8481,
+Q1,must_vs_buy,2025-26,Must have,Buy,5,raw,3.9431,1.0597,6.2587,135,338.0000,20.5556,16.6124,
+Q1,must_vs_buy,2025-26,Must have,Buy,5,band,0.9466,-2.0604,3.3407,135,338.0000,4.9053,3.9586,
+Q1,must_vs_buy,2025-26,Must have,Buy,5,self,-0.6129,-3.7524,1.8804,135,338.0000,-4.6555,-4.0426,
+Q1,must_vs_buy,2025-26,Must have,Buy,5,cell,-0.1163,-2.6869,1.8583,135,338.0000,4.0588,4.1751,
+Q1,must_vs_buy,2026-27,Must have,Buy,1,raw,0.0547,-1.6329,1.2887,38,87.0000,4.3421,4.2874,
+Q1,must_vs_buy_twoway,2026-27,Must have,Buy,1,raw,0.0547,-2.0070,2.0582,38,87.0000,4.3421,4.2874,
+Q1,must_vs_buy,2026-27,Must have,Buy,1,band,-0.2437,-1.8140,0.9720,38,87.0000,1.5342,1.7779,
+Q1,must_vs_buy,2026-27,Must have,Buy,1,self,-0.8745,-2.5716,0.3705,38,87.0000,-1.6625,-0.7880,
+Q1,must_vs_buy,2026-27,Must have,Buy,1,cell,-0.6254,-2.0144,0.6097,38,87.0000,1.1160,1.7414,
+Q1,must_vs_buy,2026-27,Must have,Buy,3,raw,1.9429,-2.0850,5.1730,15,63.0000,13.8000,11.8571,
+Q1,must_vs_buy,2026-27,Must have,Buy,3,band,0.7860,-3.2224,4.2296,15,63.0000,5.2991,4.5131,
+Q1,must_vs_buy,2026-27,Must have,Buy,3,self,-2.0456,-6.9134,2.5485,15,63.0000,-5.8643,-3.8187,
+Q1,must_vs_buy,2026-27,Must have,Buy,3,cell,-0.6108,-4.0529,3.5015,15,63.0000,3.8783,4.4892,
+Q1,must_vs_buy,2026-27,Must have,Buy,5,raw,0.5940,-7.8161,7.2890,9,26.0000,16.5556,15.9615,
+Q1,must_vs_buy,2026-27,Must have,Buy,5,band,-1.3074,-9.8449,5.2314,9,26.0000,2.2893,3.5967,
+Q1,must_vs_buy,2026-27,Must have,Buy,5,self,-8.3065,-16.0956,-1.3371,9,26.0000,-19.7804,-11.4739,
+Q1,must_vs_buy,2026-27,Must have,Buy,5,cell,-3.3254,-9.1600,2.8638,9,26.0000,0.4356,3.7610,
+Q1,condition_lift,2024-25,price >= 6.5,not price >= 6.5,1,raw,2.4022,1.0723,3.9604,169,278.0000,5.5030,3.1007,Buys (state Buy)
+Q1,condition_lift,2024-25,price >= 6.5,not price >= 6.5,1,band,1.3552,0.0009,2.8803,169,278.0000,2.0943,0.7391,Buys (state Buy)
+Q1,condition_lift,2024-25,price >= 6.5,not price >= 6.5,1,self,0.0465,-0.9356,0.9527,169,278.0000,-0.5222,-0.5687,Buys (state Buy)
+Q1,condition_lift,2024-25,owned >= 10%,not owned >= 10%,1,raw,1.5378,0.0595,2.9958,196,251.0000,4.8724,3.3347,Buys (state Buy)
+Q1,condition_lift,2024-25,owned >= 10%,not owned >= 10%,1,band,0.9346,-0.3910,2.3161,196,251.0000,1.7763,0.8417,Buys (state Buy)
+Q1,condition_lift,2024-25,owned >= 10%,not owned >= 10%,1,self,-0.8208,-1.7766,0.0100,196,251.0000,-1.0120,-0.1912,Buys (state Buy)
+Q1,condition_lift,2024-25,next opponent not Hard,not next opponent not Hard,1,raw,0.9293,0.2966,1.6146,274,173.0000,4.3686,3.4393,Buys (state Buy)
+Q1,condition_lift,2024-25,next opponent not Hard,not next opponent not Hard,1,band,0.9548,0.3319,1.6059,274,173.0000,1.6210,0.6662,Buys (state Buy)
+Q1,condition_lift,2024-25,next opponent not Hard,not next opponent not Hard,1,self,1.0686,0.3534,1.7553,274,173.0000,-0.1375,-1.2061,Buys (state Buy)
+Q1,condition_lift,2024-25,price >= 6.5,not price >= 6.5,1,raw,1.2901,0.7073,1.8902,301,1287.0000,4.3422,3.0521,non-Buys with 4+ boxes
+Q1,condition_lift,2024-25,price >= 6.5,not price >= 6.5,1,band,0.0340,-0.5594,0.6601,301,1287.0000,0.8520,0.8180,non-Buys with 4+ boxes
+Q1,condition_lift,2024-25,price >= 6.5,not price >= 6.5,1,self,-0.3366,-0.9055,0.2960,301,1287.0000,-0.1926,0.1440,non-Buys with 4+ boxes
+Q1,condition_lift,2024-25,owned >= 10%,not owned >= 10%,1,raw,0.8420,0.3389,1.3410,310,1278.0000,3.9742,3.1322,non-Buys with 4+ boxes
+Q1,condition_lift,2024-25,owned >= 10%,not owned >= 10%,1,band,0.2345,-0.2719,0.7196,310,1278.0000,1.0132,0.7787,non-Buys with 4+ boxes
+Q1,condition_lift,2024-25,owned >= 10%,not owned >= 10%,1,self,-0.9158,-1.3562,-0.4978,310,1278.0000,-0.6568,0.2590,non-Buys with 4+ boxes
+Q1,condition_lift,2024-25,next opponent not Hard,not next opponent not Hard,1,raw,0.4902,0.1821,0.7972,966,622.0000,3.4886,2.9984,non-Buys with 4+ boxes
+Q1,condition_lift,2024-25,next opponent not Hard,not next opponent not Hard,1,band,0.4728,0.1743,0.7789,966,622.0000,1.0097,0.5369,non-Buys with 4+ boxes
+Q1,condition_lift,2024-25,next opponent not Hard,not next opponent not Hard,1,self,0.4655,0.1579,0.7940,966,622.0000,0.2625,-0.2030,non-Buys with 4+ boxes
+Q1,condition_lift,2024-25,price >= 6.5,not price >= 6.5,3,raw,7.2761,3.7695,11.3453,160,268.0000,16.2500,8.9739,Buys (state Buy)
+Q1,condition_lift,2024-25,price >= 6.5,not price >= 6.5,3,band,4.1892,0.5421,8.3173,160,268.0000,6.2744,2.0852,Buys (state Buy)
+Q1,condition_lift,2024-25,price >= 6.5,not price >= 6.5,3,self,0.0974,-2.1816,2.3688,160,268.0000,-1.9673,-2.0646,Buys (state Buy)
+Q1,condition_lift,2024-25,owned >= 10%,not owned >= 10%,3,raw,5.0043,1.2657,8.7048,185,243.0000,14.5351,9.5309,Buys (state Buy)
+Q1,condition_lift,2024-25,owned >= 10%,not owned >= 10%,3,band,3.3159,-0.1247,6.8657,185,243.0000,5.5339,2.2180,Buys (state Buy)
+Q1,condition_lift,2024-25,owned >= 10%,not owned >= 10%,3,self,-2.2077,-4.4689,0.1474,185,243.0000,-3.2817,-1.0740,Buys (state Buy)
+Q1,condition_lift,2024-25,next opponent not Hard,not next opponent not Hard,3,raw,0.8728,-0.4484,2.2859,261,167.0000,12.0345,11.1617,Buys (state Buy)
+Q1,condition_lift,2024-25,next opponent not Hard,not next opponent not Hard,3,band,0.9843,-0.2576,2.2025,261,167.0000,4.0353,3.0510,Buys (state Buy)
+Q1,condition_lift,2024-25,next opponent not Hard,not next opponent not Hard,3,self,1.3997,0.1896,2.6350,261,167.0000,-1.4821,-2.8818,Buys (state Buy)
+Q1,condition_lift,2024-25,price >= 6.5,not price >= 6.5,3,raw,3.1773,1.7387,4.6073,287,1198.0000,11.8676,8.6903,non-Buys with 4+ boxes
+Q1,condition_lift,2024-25,price >= 6.5,not price >= 6.5,3,band,-0.4892,-2.0555,1.0086,287,1198.0000,1.7870,2.2762,non-Buys with 4+ boxes
+Q1,condition_lift,2024-25,price >= 6.5,not price >= 6.5,3,self,-1.6613,-3.1151,-0.1773,287,1198.0000,-1.7555,-0.0942,non-Buys with 4+ boxes
+Q1,condition_lift,2024-25,owned >= 10%,not owned >= 10%,3,raw,2.5327,1.1811,3.9488,292,1193.0000,11.3390,8.8064,non-Buys with 4+ boxes
+Q1,condition_lift,2024-25,owned >= 10%,not owned >= 10%,3,band,0.9237,-0.4374,2.2727,292,1193.0000,2.9237,2.0001,non-Buys with 4+ boxes
+Q1,condition_lift,2024-25,owned >= 10%,not owned >= 10%,3,self,-2.7388,-4.0927,-1.5223,292,1193.0000,-2.6155,0.1233,non-Buys with 4+ boxes
+Q1,condition_lift,2024-25,next opponent not Hard,not next opponent not Hard,3,raw,1.0198,0.3668,1.6857,906,579.0000,9.7020,8.6822,non-Buys with 4+ boxes
+Q1,condition_lift,2024-25,next opponent not Hard,not next opponent not Hard,3,band,1.0083,0.3565,1.6390,906,579.0000,2.5748,1.5665,non-Buys with 4+ boxes
+Q1,condition_lift,2024-25,next opponent not Hard,not next opponent not Hard,3,self,0.9186,0.2219,1.6075,906,579.0000,-0.0571,-0.9757,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,price >= 6.5,not price >= 6.5,1,raw,1.4668,0.6159,2.1931,195,319.0000,4.8462,3.3793,Buys (state Buy)
+Q1,condition_lift,2025-26,price >= 6.5,not price >= 6.5,1,band,0.5207,-0.3680,1.2243,195,319.0000,1.4145,0.8939,Buys (state Buy)
+Q1,condition_lift,2025-26,price >= 6.5,not price >= 6.5,1,self,0.3085,-0.5531,1.0615,195,319.0000,-0.2399,-0.5484,Buys (state Buy)
+Q1,condition_lift,2025-26,owned >= 10%,not owned >= 10%,1,raw,0.9972,0.0712,1.8351,207,307.0000,4.5314,3.5342,Buys (state Buy)
+Q1,condition_lift,2025-26,owned >= 10%,not owned >= 10%,1,band,0.3159,-0.6137,1.1482,207,307.0000,1.2801,0.9642,Buys (state Buy)
+Q1,condition_lift,2025-26,owned >= 10%,not owned >= 10%,1,self,-0.5326,-1.4188,0.3170,207,307.0000,-0.7495,-0.2168,Buys (state Buy)
+Q1,condition_lift,2025-26,next opponent not Hard,not next opponent not Hard,1,raw,0.4032,-0.2485,1.0475,308,206.0000,4.0974,3.6942,Buys (state Buy)
+Q1,condition_lift,2025-26,next opponent not Hard,not next opponent not Hard,1,band,0.4091,-0.2041,1.0173,308,206.0000,1.2554,0.8462,Buys (state Buy)
+Q1,condition_lift,2025-26,next opponent not Hard,not next opponent not Hard,1,self,0.4354,-0.2194,1.0968,308,206.0000,-0.2569,-0.6922,Buys (state Buy)
+Q1,condition_lift,2025-26,price >= 6.5,not price >= 6.5,1,raw,1.0141,0.5863,1.4337,377,1523.0000,4.1645,3.1504,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,price >= 6.5,not price >= 6.5,1,band,-0.0015,-0.4367,0.4188,377,1523.0000,0.7762,0.7777,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,price >= 6.5,not price >= 6.5,1,self,0.1500,-0.3318,0.5759,377,1523.0000,0.1838,0.0338,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,owned >= 10%,not owned >= 10%,1,raw,0.9308,0.4690,1.3759,347,1553.0000,4.1124,3.1816,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,owned >= 10%,not owned >= 10%,1,band,0.2844,-0.1490,0.7302,347,1553.0000,1.0099,0.7255,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,owned >= 10%,not owned >= 10%,1,self,-0.6520,-1.0732,-0.1803,347,1553.0000,-0.4694,0.1827,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,next opponent not Hard,not next opponent not Hard,1,raw,0.4665,0.2034,0.7288,1231,669.0000,3.5158,3.0493,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,next opponent not Hard,not next opponent not Hard,1,band,0.4103,0.1601,0.6800,1231,669.0000,0.9219,0.5116,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,next opponent not Hard,not next opponent not Hard,1,self,0.3994,0.1299,0.6688,1231,669.0000,0.2042,-0.1952,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,price >= 6.5,not price >= 6.5,3,raw,3.2197,1.2704,5.1123,190,304.0000,13.0947,9.8750,Buys (state Buy)
+Q1,condition_lift,2025-26,price >= 6.5,not price >= 6.5,3,band,0.5004,-1.4733,2.3893,190,304.0000,3.1937,2.6933,Buys (state Buy)
+Q1,condition_lift,2025-26,price >= 6.5,not price >= 6.5,3,self,-0.1602,-2.6724,2.1141,190,304.0000,-2.1279,-1.9677,Buys (state Buy)
+Q1,condition_lift,2025-26,owned >= 10%,not owned >= 10%,3,raw,2.7469,0.5482,4.6680,196,298.0000,12.7704,10.0235,Buys (state Buy)
+Q1,condition_lift,2025-26,owned >= 10%,not owned >= 10%,3,band,0.7299,-1.4637,2.6188,196,298.0000,3.3261,2.5961,Buys (state Buy)
+Q1,condition_lift,2025-26,owned >= 10%,not owned >= 10%,3,self,-1.8857,-4.1414,0.1010,196,298.0000,-3.1669,-1.2811,Buys (state Buy)
+Q1,condition_lift,2025-26,next opponent not Hard,not next opponent not Hard,3,raw,0.0038,-1.1775,1.2041,296,198.0000,11.1149,11.1111,Buys (state Buy)
+Q1,condition_lift,2025-26,next opponent not Hard,not next opponent not Hard,3,band,0.0834,-1.0216,1.2095,296,198.0000,2.9192,2.8358,Buys (state Buy)
+Q1,condition_lift,2025-26,next opponent not Hard,not next opponent not Hard,3,self,0.0152,-1.3210,1.3141,296,198.0000,-2.0232,-2.0384,Buys (state Buy)
+Q1,condition_lift,2025-26,price >= 6.5,not price >= 6.5,3,raw,2.9496,1.6029,4.2693,352,1438.0000,12.0852,9.1356,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,price >= 6.5,not price >= 6.5,3,band,0.0001,-1.2671,1.3123,352,1438.0000,2.2200,2.2199,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,price >= 6.5,not price >= 6.5,3,self,0.3924,-0.9090,1.6419,352,1438.0000,0.1483,-0.2441,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,owned >= 10%,not owned >= 10%,3,raw,2.2967,1.1562,3.4219,328,1462.0000,11.5915,9.2948,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,owned >= 10%,not owned >= 10%,3,band,0.3975,-0.7218,1.4736,328,1462.0000,2.5446,2.1470,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,owned >= 10%,not owned >= 10%,3,self,-2.4637,-3.5890,-1.3762,328,1462.0000,-2.1791,0.2846,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,next opponent not Hard,not next opponent not Hard,3,raw,0.7430,0.1949,1.2273,1161,629.0000,9.9767,9.2337,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,next opponent not Hard,not next opponent not Hard,3,band,0.4902,-0.0619,0.9866,1161,629.0000,2.3921,1.9019,non-Buys with 4+ boxes
+Q1,condition_lift,2025-26,next opponent not Hard,not next opponent not Hard,3,self,0.4368,-0.1897,0.9942,1161,629.0000,-0.0134,-0.4502,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,price >= 6.5,not price >= 6.5,1,raw,0.2960,-1.2534,1.6411,26,99.0000,4.5385,4.2424,Buys (state Buy)
+Q1,condition_lift,2026-27,price >= 6.5,not price >= 6.5,1,band,-0.1717,-1.7336,1.1083,26,99.0000,1.5678,1.7395,Buys (state Buy)
+Q1,condition_lift,2026-27,price >= 6.5,not price >= 6.5,1,self,-0.3903,-2.0575,1.0762,26,99.0000,-1.3629,-0.9727,Buys (state Buy)
+Q1,condition_lift,2026-27,owned >= 10%,not owned >= 10%,1,raw,0.1168,-1.0933,1.1787,54,71.0000,4.3704,4.2535,Buys (state Buy)
+Q1,condition_lift,2026-27,owned >= 10%,not owned >= 10%,1,band,-0.1588,-1.3494,0.8832,54,71.0000,1.6136,1.7724,Buys (state Buy)
+Q1,condition_lift,2026-27,owned >= 10%,not owned >= 10%,1,self,-1.4558,-2.7120,-0.2406,54,71.0000,-1.8807,-0.4249,Buys (state Buy)
+Q1,condition_lift,2026-27,next opponent not Hard,not next opponent not Hard,1,raw,0.5154,-0.6875,1.6548,79,46.0000,4.4937,3.9783,Buys (state Buy)
+Q1,condition_lift,2026-27,next opponent not Hard,not next opponent not Hard,1,band,0.3705,-0.8230,1.5065,79,46.0000,1.8401,1.4697,Buys (state Buy)
+Q1,condition_lift,2026-27,next opponent not Hard,not next opponent not Hard,1,self,0.8474,-0.4822,2.0019,79,46.0000,-0.7420,-1.5894,Buys (state Buy)
+Q1,condition_lift,2026-27,price >= 6.5,not price >= 6.5,1,raw,0.4843,-0.4530,1.5434,73,309.0000,3.6849,3.2006,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,price >= 6.5,not price >= 6.5,1,band,-0.1827,-1.1903,0.9201,73,309.0000,0.6835,0.8662,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,price >= 6.5,not price >= 6.5,1,self,-0.2427,-1.5998,0.9964,73,309.0000,-0.6478,-0.4050,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,owned >= 10%,not owned >= 10%,1,raw,0.3712,-0.5058,1.3993,63,319.0000,3.6032,3.2320,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,owned >= 10%,not owned >= 10%,1,band,-0.0118,-0.9680,1.0904,63,319.0000,0.8214,0.8332,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,owned >= 10%,not owned >= 10%,1,self,-1.6596,-2.6677,-0.5291,63,319.0000,-1.8373,-0.1777,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,next opponent not Hard,not next opponent not Hard,1,raw,0.4290,-0.2264,1.0787,242,140.0000,3.4504,3.0214,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,next opponent not Hard,not next opponent not Hard,1,band,0.4466,-0.2186,1.1140,242,140.0000,0.9949,0.5483,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,next opponent not Hard,not next opponent not Hard,1,self,0.4526,-0.2395,1.1332,242,140.0000,-0.2856,-0.7382,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,price >= 6.5,not price >= 6.5,3,raw,0.7385,-3.0341,5.0019,13,65.0000,12.8462,12.1077,Buys (state Buy)
+Q1,condition_lift,2026-27,price >= 6.5,not price >= 6.5,3,band,-0.7452,-4.4065,3.7382,13,65.0000,4.0433,4.7885,Buys (state Buy)
+Q1,condition_lift,2026-27,price >= 6.5,not price >= 6.5,3,self,-1.3768,-5.9827,5.6641,13,65.0000,-5.3594,-3.9826,Buys (state Buy)
+Q1,condition_lift,2026-27,owned >= 10%,not owned >= 10%,3,raw,0.6542,-2.1195,3.5626,30,48.0000,12.6333,11.9792,Buys (state Buy)
+Q1,condition_lift,2026-27,owned >= 10%,not owned >= 10%,3,band,-0.4442,-3.0544,2.2857,30,48.0000,4.3909,4.8351,Buys (state Buy)
+Q1,condition_lift,2026-27,owned >= 10%,not owned >= 10%,3,self,-5.1198,-8.3396,-1.6705,30,48.0000,-7.3627,-2.2429,Buys (state Buy)
+Q1,condition_lift,2026-27,next opponent not Hard,not next opponent not Hard,3,raw,0.4737,-2.2235,3.0566,38,40.0000,12.4737,12.0000,Buys (state Buy)
+Q1,condition_lift,2026-27,next opponent not Hard,not next opponent not Hard,3,band,0.2201,-2.2052,2.7147,38,40.0000,4.7771,4.5570,Buys (state Buy)
+Q1,condition_lift,2026-27,next opponent not Hard,not next opponent not Hard,3,self,1.0617,-1.7365,3.8235,38,40.0000,-3.6676,-4.7293,Buys (state Buy)
+Q1,condition_lift,2026-27,price >= 6.5,not price >= 6.5,3,raw,1.1364,-2.0297,4.3316,53,208.0000,10.9057,9.7692,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,price >= 6.5,not price >= 6.5,3,band,-0.7032,-4.2312,2.9134,53,208.0000,2.1693,2.8725,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,price >= 6.5,not price >= 6.5,3,self,-0.9554,-5.2943,3.0537,53,208.0000,-2.3433,-1.3879,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,owned >= 10%,not owned >= 10%,3,raw,1.3694,-1.5690,4.4145,45,216.0000,11.1333,9.7639,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,owned >= 10%,not owned >= 10%,3,band,0.0511,-3.2624,3.5423,45,216.0000,2.7720,2.7209,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,owned >= 10%,not owned >= 10%,3,self,-4.5934,-8.0839,-0.9774,45,216.0000,-5.3833,-0.7899,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,next opponent not Hard,not next opponent not Hard,3,raw,-1.8878,-3.5726,-0.2186,162,99.0000,9.2840,11.1717,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,next opponent not Hard,not next opponent not Hard,3,band,-1.8327,-3.7317,-0.0714,162,99.0000,2.0346,3.8672,non-Buys with 4+ boxes
+Q1,condition_lift,2026-27,next opponent not Hard,not next opponent not Hard,3,self,-1.7575,-3.6092,0.0661,162,99.0000,-2.2485,-0.4910,non-Buys with 4+ boxes
+Q1,joint_regression_buys,2024-25,intercept,,3,raw,7.8208,6.3759,9.4149,428,,,,
+Q1,joint_regression_buys,2024-25,price >= 6.5,,3,raw,6.3487,3.4643,9.5256,428,,,,
+Q1,joint_regression_buys,2024-25,owned >= 10%,,3,raw,1.8041,-0.6130,4.5722,428,,,,
+Q1,joint_regression_buys,2024-25,next opponent not Hard,,3,raw,1.1807,-0.2753,2.4607,428,,,,
+Q1,joint_regression_buys,2024-25,intercept,,3,band,0.9665,-0.4309,2.6175,428,,,,
+Q1,joint_regression_buys,2024-25,price >= 6.5,,3,band,3.3404,0.2618,6.6682,428,,,,
+Q1,joint_regression_buys,2024-25,owned >= 10%,,3,band,1.6577,-0.9502,4.5033,428,,,,
+Q1,joint_regression_buys,2024-25,next opponent not Hard,,3,band,1.1797,-0.2523,2.4379,428,,,,
+Q1,joint_regression_buys,2025-26,intercept,,3,raw,9.5317,8.3220,10.7674,494,,,,
+Q1,joint_regression_buys,2025-26,price >= 6.5,,3,raw,2.4388,0.1021,4.5513,494,,,,
+Q1,joint_regression_buys,2025-26,owned >= 10%,,3,raw,1.4003,-0.8219,3.6031,494,,,,
+Q1,joint_regression_buys,2025-26,next opponent not Hard,,3,raw,0.1470,-1.0185,1.2854,494,,,,
+Q1,joint_regression_buys,2025-26,intercept,,3,band,2.5014,1.2948,3.7421,494,,,,
+Q1,joint_regression_buys,2025-26,price >= 6.5,,3,band,0.1330,-2.1001,2.1460,494,,,,
+Q1,joint_regression_buys,2025-26,owned >= 10%,,3,band,0.6616,-1.5850,2.8419,494,,,,
+Q1,joint_regression_buys,2025-26,next opponent not Hard,,3,band,0.1180,-0.9999,1.2161,494,,,,
+Q1,joint_regression_buys,2026-27,intercept,,3,raw,11.6607,8.8976,14.4717,78,,,,
+Q1,joint_regression_buys,2026-27,price >= 6.5,,3,raw,0.4230,-3.9470,5.4269,78,,,,
+Q1,joint_regression_buys,2026-27,owned >= 10%,,3,raw,0.6366,-2.7344,3.7226,78,,,,
+Q1,joint_regression_buys,2026-27,next opponent not Hard,,3,raw,0.5230,-2.5880,3.1812,78,,,,
+Q1,joint_regression_buys,2026-27,intercept,,3,band,4.7603,1.7879,7.5999,78,,,,
+Q1,joint_regression_buys,2026-27,price >= 6.5,,3,band,-0.6863,-4.9191,4.3743,78,,,,
+Q1,joint_regression_buys,2026-27,owned >= 10%,,3,band,-0.2610,-3.6899,2.8406,78,,,,
+Q1,joint_regression_buys,2026-27,next opponent not Hard,,3,band,0.2437,-2.7889,2.9571,78,,,,
+Q1,vs_same_band_nonbuy_diff,2024-25,Must have,Buy,1,vs non-Buy same band,0.9273,-0.2846,1.9372,139,308.0000,2.0617,1.1344,
+Q1,vs_same_band_nonbuy_diff,2024-25,Must have,Buy,3,vs non-Buy same band,2.8925,0.0785,5.9222,130,298.0000,6.2168,3.3242,
+Q1,vs_same_band_nonbuy_diff,2024-25,Must have,Buy,5,vs non-Buy same band,4.0046,-0.6335,8.1215,123,277.0000,9.7591,5.7545,
+Q1,vs_same_band_nonbuy_diff,2025-26,Must have,Buy,1,vs non-Buy same band,0.5834,-0.3208,1.3294,148,366.0000,1.6482,1.0648,
+Q1,vs_same_band_nonbuy_diff,2025-26,Must have,Buy,3,vs non-Buy same band,0.7586,-1.0443,2.2804,142,352.0000,3.8784,3.1197,
+Q1,vs_same_band_nonbuy_diff,2025-26,Must have,Buy,5,vs non-Buy same band,1.4630,-1.6809,3.8656,135,338.0000,5.8562,4.3933,
+Q1,vs_same_band_nonbuy_diff,2026-27,Must have,Buy,1,vs non-Buy same band,-0.0315,-1.7178,1.1309,38,87.0000,1.9556,1.9871,
+Q1,vs_same_band_nonbuy_diff,2026-27,Must have,Buy,3,vs non-Buy same band,1.0034,-3.3284,5.1486,15,63.0000,5.9926,4.9892,
+Q1,vs_same_band_nonbuy_diff,2026-27,Must have,Buy,5,vs non-Buy same band,-1.3810,-10.8991,6.0613,9,26.0000,3.1420,4.5230,

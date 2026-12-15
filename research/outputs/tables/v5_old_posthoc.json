@@ -1,0 +1,99 @@
+{
+ "source": "independent review of the old-season test (figures as reported by the reviewer; not recomputed here; frozen result unchanged)",
+ "reproduction": {
+  "P2_v5": 13.063,
+  "P2_v1": 11.721,
+  "P2_diff": 1.342,
+  "MAE_diff": -0.038,
+  "own_bootstrap_intervals": [
+   [
+    0.35,
+    2.32
+   ],
+   [
+    0.37,
+    2.4
+   ]
+  ]
+ },
+ "starts_proxy": {
+  "note": "starts = 60+ minutes was never validated at Gate A (label agreement kept real starts); applying it alone to seasons with real starts moves v5 MAE minus baseline by about +0.08, mostly midfielders, and does not help v5 on P2 (-0.01 to -0.11)",
+  "mae_minus_baseline_real_vs_proxy": {
+   "2023-24": [
+    -0.152,
+    -0.07
+   ],
+   "2024-25": [
+    -0.158,
+    -0.072
+   ],
+   "2025-26": [
+    -0.233,
+    -0.158
+   ]
+  },
+  "mse_diff": [
+   -1.3,
+   -2.34,
+   -0.29
+  ],
+  "mae_diff_position_mean_error_removed": [
+   -0.107,
+   -0.172,
+   -0.046
+  ],
+  "top_decile_predicted_vs_realised": [
+   12.6,
+   11.7
+  ]
+ },
+ "erratum_fixture_275_2019_20": {
+  "note": "Man City v Arsenal (played 17 June 2020) appears twice in 2019-20 merged_gw: 59 phantom GW29 rows with 0 minutes and the real rows in GW39; panel.py keep-first de-duplication keeps the phantoms; no evaluated target changes, 50 feature rows are wrong",
+  "patched_rerun_on_a_copy": {
+   "P2_pooled": [
+    1.28,
+    0.2,
+    2.32
+   ],
+   "P2_2019_20": [
+    1.3,
+    -0.16,
+    2.75
+   ],
+   "MAE_diff": -0.039,
+   "cumulative_five_seasons": [
+    1.16,
+    0.35,
+    2.02
+   ],
+   "verdicts": "identical"
+  }
+ },
+ "trivial_list_exploratory": {
+  "note": "same-size weekly list of regular starters with the best season points per game (not pre-registered)",
+  "trivial_mean": 13.05,
+  "v5_mean": 13.06,
+  "v5_minus_trivial": [
+   0.02,
+   -0.81,
+   0.8
+  ],
+  "trivial_minus_v1": [
+   1.33,
+   0.31,
+   2.37
+  ]
+ },
+ "guard": "a convention: features.build_rows with targets=True is not gated; the reviewer found no old-season outcome computed before the freeze and one old5 run",
+ "multiplicity": {
+  "old_season_P2_97_5_interval": [
+   0.2,
+   2.5
+  ],
+  "inverse_variance_combination_two_tests": [
+   1.2,
+   0.3,
+   2.1
+  ]
+ }
+}

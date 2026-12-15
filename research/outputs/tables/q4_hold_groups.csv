@@ -1,0 +1,91 @@
+question,analysis,season,group,horizon,kind,n,players,mean,lo,hi
+Q4,hold_groups,2024-25,"Hold, first week (fell to 4)",1,raw,66,56,4.3030,3.0833,5.5834
+Q4,hold_groups,2024-25,"Hold, first week (fell to 4)",1,band,66,56,1.4369,0.2947,2.6204
+Q4,hold_groups,2024-25,"Hold, first week (fell to 4)",3,raw,64,54,9.8125,8.0686,11.5737
+Q4,hold_groups,2024-25,"Hold, first week (fell to 4)",3,band,64,54,1.4666,-0.0976,3.0311
+Q4,hold_groups,2024-25,"Hold, first week (fell to 4)",5,raw,62,52,16.6935,14.2582,19.2309
+Q4,hold_groups,2024-25,"Hold, first week (fell to 4)",5,band,62,52,2.9088,0.7203,5.1791
+Q4,hold_groups,2024-25,"Hold, later week (5+ again)",1,raw,15,11,3.8000,2.4993,5.6679
+Q4,hold_groups,2024-25,"Hold, later week (5+ again)",1,band,15,11,0.8032,-0.4787,2.6633
+Q4,hold_groups,2024-25,"Hold, later week (5+ again)",3,raw,14,10,11.4286,7.4604,16.5016
+Q4,hold_groups,2024-25,"Hold, later week (5+ again)",3,band,14,10,2.6309,-1.3148,7.6741
+Q4,hold_groups,2024-25,"Hold, later week (5+ again)",5,raw,13,10,16.0000,10.0750,23.8356
+Q4,hold_groups,2024-25,"Hold, later week (5+ again)",5,band,13,10,1.6489,-4.2673,9.2468
+Q4,hold_groups,2024-25,Buy (not Must have),1,raw,308,126,3.5390,3.1166,4.0001
+Q4,hold_groups,2024-25,Buy (not Must have),1,band,308,126,0.9585,0.5235,1.4147
+Q4,hold_groups,2024-25,Buy (not Must have),3,raw,298,124,10.4396,9.3101,11.5752
+Q4,hold_groups,2024-25,Buy (not Must have),3,band,298,124,2.9037,1.8472,3.9210
+Q4,hold_groups,2024-25,Buy (not Must have),5,raw,277,115,17.5993,15.6167,19.7828
+Q4,hold_groups,2024-25,Buy (not Must have),5,band,277,115,5.0148,3.1491,7.1427
+Q4,hold_groups,2024-25,Must have,1,raw,139,49,5.0504,3.7541,6.3214
+Q4,hold_groups,2024-25,Must have,1,band,139,49,1.9005,0.6823,3.1254
+Q4,hold_groups,2024-25,Must have,3,raw,130,49,14.5692,11.0840,18.5038
+Q4,hold_groups,2024-25,Must have,3,band,130,49,5.3649,1.9831,9.1906
+Q4,hold_groups,2024-25,Must have,5,raw,123,47,23.5691,17.7345,29.1248
+Q4,hold_groups,2024-25,Must have,5,band,123,47,8.3191,2.8321,13.9030
+Q4,hold_groups,2024-25,Watch,1,raw,733,241,3.1733,2.9206,3.3971
+Q4,hold_groups,2024-25,Watch,1,band,733,241,0.7090,0.4412,0.9341
+Q4,hold_groups,2024-25,Watch,3,raw,691,232,9.2171,8.6077,9.8674
+Q4,hold_groups,2024-25,Watch,3,band,691,232,2.1582,1.5374,2.7833
+Q4,hold_groups,2024-25,Watch,5,raw,662,230,15.1042,14.0476,16.0059
+Q4,hold_groups,2024-25,Watch,5,band,662,230,3.4326,2.3518,4.3682
+Q4,hold_groups,2025-26,"Hold, first week (fell to 4)",1,raw,92,79,3.8478,3.0999,4.6593
+Q4,hold_groups,2025-26,"Hold, first week (fell to 4)",1,band,92,79,1.1283,0.3635,1.9275
+Q4,hold_groups,2025-26,"Hold, first week (fell to 4)",3,raw,83,73,9.9157,8.6934,11.3151
+Q4,hold_groups,2025-26,"Hold, first week (fell to 4)",3,band,83,73,2.1322,0.8028,3.5897
+Q4,hold_groups,2025-26,"Hold, first week (fell to 4)",5,raw,81,71,16.7407,14.7192,18.5829
+Q4,hold_groups,2025-26,"Hold, first week (fell to 4)",5,band,81,71,4.0232,2.0874,5.8385
+Q4,hold_groups,2025-26,"Hold, later week (5+ again)",1,raw,28,16,3.7500,2.3200,5.0625
+Q4,hold_groups,2025-26,"Hold, later week (5+ again)",1,band,28,16,0.9691,-0.2408,2.1160
+Q4,hold_groups,2025-26,"Hold, later week (5+ again)",3,raw,24,13,10.5833,6.3808,14.0314
+Q4,hold_groups,2025-26,"Hold, later week (5+ again)",3,band,24,13,2.1890,-1.2056,4.9766
+Q4,hold_groups,2025-26,"Hold, later week (5+ again)",5,raw,19,11,20.4211,14.8118,24.7603
+Q4,hold_groups,2025-26,"Hold, later week (5+ again)",5,band,19,11,6.6467,2.5564,9.5192
+Q4,hold_groups,2025-26,Buy (not Must have),1,raw,366,149,3.6011,3.2105,3.9576
+Q4,hold_groups,2025-26,Buy (not Must have),1,band,366,149,0.9395,0.5659,1.2804
+Q4,hold_groups,2025-26,Buy (not Must have),3,raw,352,142,10.4517,9.5321,11.3667
+Q4,hold_groups,2025-26,Buy (not Must have),3,band,352,142,2.7392,1.8523,3.6229
+Q4,hold_groups,2025-26,Buy (not Must have),5,raw,338,139,16.6124,15.3037,17.9975
+Q4,hold_groups,2025-26,Buy (not Must have),5,band,338,139,3.9586,2.6243,5.2947
+Q4,hold_groups,2025-26,Must have,1,raw,148,45,4.7635,3.9473,5.4330
+Q4,hold_groups,2025-26,Must have,1,band,148,45,1.4672,0.6312,2.1389
+Q4,hold_groups,2025-26,Must have,3,raw,142,44,12.7535,10.8701,14.3939
+Q4,hold_groups,2025-26,Must have,3,band,142,44,3.2490,1.3490,4.8677
+Q4,hold_groups,2025-26,Must have,5,raw,135,44,20.5556,17.7206,23.1145
+Q4,hold_groups,2025-26,Must have,5,band,135,44,4.9053,2.0692,7.4117
+Q4,hold_groups,2025-26,Watch,1,raw,961,292,3.2685,3.0778,3.4582
+Q4,hold_groups,2025-26,Watch,1,band,961,292,0.7053,0.5155,0.8888
+Q4,hold_groups,2025-26,Watch,3,raw,913,288,9.5597,9.0426,10.0496
+Q4,hold_groups,2025-26,Watch,3,band,913,288,2.1030,1.6038,2.5866
+Q4,hold_groups,2025-26,Watch,5,raw,865,281,15.3827,14.6243,16.1651
+Q4,hold_groups,2025-26,Watch,5,band,865,281,3.1822,2.4434,3.9485
+Q4,hold_groups,2026-27,"Hold, first week (fell to 4)",1,raw,22,22,3.7727,2.5455,5.1375
+Q4,hold_groups,2026-27,"Hold, first week (fell to 4)",1,band,22,22,1.2774,-0.0040,2.7114
+Q4,hold_groups,2026-27,"Hold, first week (fell to 4)",3,raw,13,13,9.8462,6.7673,13.1538
+Q4,hold_groups,2026-27,"Hold, first week (fell to 4)",3,band,13,13,2.5362,-0.6024,5.9279
+Q4,hold_groups,2026-27,"Hold, first week (fell to 4)",5,raw,9,9,19.3333,14.1056,23.7778
+Q4,hold_groups,2026-27,"Hold, first week (fell to 4)",5,band,9,9,6.8271,0.9095,11.3851
+Q4,hold_groups,2026-27,"Hold, later week (5+ again)",1,raw,7,6,2.1429,1.2479,3.2857
+Q4,hold_groups,2026-27,"Hold, later week (5+ again)",1,band,7,6,0.0116,-1.0302,1.0575
+Q4,hold_groups,2026-27,"Hold, later week (5+ again)",3,raw,5,4,7.4000,3.7143,11.5000
+Q4,hold_groups,2026-27,"Hold, later week (5+ again)",3,band,5,4,1.0271,-1.2623,4.3452
+Q4,hold_groups,2026-27,"Hold, later week (5+ again)",5,raw,4,3,11.7500,6.0000,22.0000
+Q4,hold_groups,2026-27,"Hold, later week (5+ again)",5,band,4,3,1.5481,-1.6591,10.0890
+Q4,hold_groups,2026-27,Buy (not Must have),1,raw,87,45,4.2874,3.6374,4.9001
+Q4,hold_groups,2026-27,Buy (not Must have),1,band,87,45,1.7779,1.1824,2.3597
+Q4,hold_groups,2026-27,Buy (not Must have),3,raw,63,38,11.8571,10.0171,13.5077
+Q4,hold_groups,2026-27,Buy (not Must have),3,band,63,38,4.5131,2.6845,6.1341
+Q4,hold_groups,2026-27,Buy (not Must have),5,raw,26,22,15.9615,12.1188,19.6824
+Q4,hold_groups,2026-27,Buy (not Must have),5,band,26,22,3.5967,-0.0842,7.2523
+Q4,hold_groups,2026-27,Must have,1,raw,38,21,4.3421,3.0000,5.4445
+Q4,hold_groups,2026-27,Must have,1,band,38,21,1.5342,0.2407,2.5903
+Q4,hold_groups,2026-27,Must have,3,raw,15,12,13.8000,10.1429,16.6004
+Q4,hold_groups,2026-27,Must have,3,band,15,12,5.2991,1.6830,8.2525
+Q4,hold_groups,2026-27,Must have,5,raw,9,8,16.5556,9.5000,22.1823
+Q4,hold_groups,2026-27,Must have,5,band,9,8,2.2893,-4.7733,7.9767
+Q4,hold_groups,2026-27,Watch,1,raw,188,123,3.2979,2.8463,3.7798
+Q4,hold_groups,2026-27,Watch,1,band,188,123,0.8539,0.3947,1.3678
+Q4,hold_groups,2026-27,Watch,3,raw,128,92,9.9375,8.6249,11.2910
+Q4,hold_groups,2026-27,Watch,3,band,128,92,2.7595,1.3852,4.2099
+Q4,hold_groups,2026-27,Watch,5,raw,68,56,15.7059,13.1157,18.0749
+Q4,hold_groups,2026-27,Watch,5,band,68,56,4.0452,1.1779,6.6415

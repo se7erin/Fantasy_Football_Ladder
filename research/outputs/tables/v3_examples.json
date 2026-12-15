@@ -1,0 +1,1577 @@
+{
+ "Evanilson": {
+  "pos": "FWD",
+  "rows": [
+   {
+    "gw": 3,
+    "v1": "Watch",
+    "v1_boxes_last3": "5, 5, 5",
+    "v3": "N",
+    "level": 1.5,
+    "rank": 52,
+    "expected_next3": 10.74,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 81.333,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 4.136,
+      "points": 0.0
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.5 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 81.3 (band 76 to 88)\n  +0.0  transfers in last gameweek: log(1 + 100 x % of managers) = 4.14 (band 3.6 to 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nN: rank 52",
+    "price": 6.0,
+    "pts_next3": 14.0
+   },
+   {
+    "gw": 4,
+    "v1": "Watch",
+    "v1_boxes_last3": "5, 5, 5",
+    "v3": "N",
+    "level": 1.5,
+    "rank": 51,
+    "expected_next3": 10.74,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 86.667,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 3.79,
+      "points": 0.0
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.5 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 86.7 (band 76 to 88)\n  +0.0  transfers in last gameweek: log(1 + 100 x % of managers) = 3.79 (band 3.6 to 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nN: rank 51",
+    "price": 6.0,
+    "pts_next3": 21.0
+   },
+   {
+    "gw": 5,
+    "v1": "N",
+    "v1_boxes_last3": "5, 5, 3",
+    "v3": "N",
+    "level": 1.5,
+    "rank": 54,
+    "expected_next3": 10.74,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 3.696,
+      "points": 0.0
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.5 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 90 (band >= 88)\n  +0.0  transfers in last gameweek: log(1 + 100 x % of managers) = 3.7 (band 3.6 to 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nN: rank 54",
+    "price": 6.0,
+    "pts_next3": 25.0
+   },
+   {
+    "gw": 6,
+    "v1": "Watch",
+    "v1_boxes_last3": "5, 3, 6",
+    "v3": "N",
+    "level": 1.5,
+    "rank": 45,
+    "expected_next3": 10.79,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 3.748,
+      "points": 0.0
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.5 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 90 (band >= 88)\n  +0.0  transfers in last gameweek: log(1 + 100 x % of managers) = 3.75 (band 3.6 to 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nN: rank 45",
+    "price": 6.1,
+    "pts_next3": 27.0
+   },
+   {
+    "gw": 7,
+    "v1": "Trending",
+    "v1_boxes_last3": "3, 6, 6",
+    "v3": "Watch",
+    "level": 1.5,
+    "rank": 40,
+    "expected_next3": 10.79,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 86.0,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 4.419,
+      "points": 0.0
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.5 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 86 (band 76 to 88)\n  +0.0  transfers in last gameweek: log(1 + 100 x % of managers) = 4.42 (band 3.6 to 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nWatch: rank 40: within the top 44",
+    "price": 6.1,
+    "pts_next3": 24.0
+   },
+   {
+    "gw": 8,
+    "v1": "Buy",
+    "v1_boxes_last3": "6, 6, 6",
+    "v3": "Trending",
+    "level": 3.0,
+    "rank": 8,
+    "expected_next3": 12.38,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 84.667,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 5.307,
+      "points": 1.5
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +3.0 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 84.7 (band 76 to 88)\n  +1.5  transfers in last gameweek: log(1 + 100 x % of managers) = 5.31 (band >= 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nTrending: rank 8: first week in the top 19 and his price is rising",
+    "price": 6.3,
+    "pts_next3": 24.0
+   },
+   {
+    "gw": 9,
+    "v1": "Must have",
+    "v1_boxes_last3": "6, 6, 6",
+    "v3": "Buy",
+    "level": 3.0,
+    "rank": 7,
+    "expected_next3": 12.43,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 79.667,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 6.747,
+      "points": 1.5
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +3.0 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 79.7 (band 76 to 88)\n  +1.5  transfers in last gameweek: log(1 + 100 x % of managers) = 6.75 (band >= 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nBuy: rank 7 this gameweek; in form (top 19 by level two weeks running, stays while in the top 34)",
+    "price": 6.4,
+    "pts_next3": 22.0
+   },
+   {
+    "gw": 10,
+    "v1": "Must have",
+    "v1_boxes_last3": "6, 6, 6",
+    "v3": "Must have",
+    "level": 3.0,
+    "rank": 3,
+    "expected_next3": 12.47,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 81.667,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 6.645,
+      "points": 1.5
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +3.0 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 81.7 (band 76 to 88)\n  +1.5  transfers in last gameweek: log(1 + 100 x % of managers) = 6.64 (band >= 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nMust have: rank 3 this gameweek; in form (top 19 by level two weeks running, stays while in the top 34); Must have: the best in-form player of his position or one of the next best by rank",
+    "price": 6.5,
+    "pts_next3": null
+   },
+   {
+    "gw": 11,
+    "v1": "Must have",
+    "v1_boxes_last3": "6, 6, 6",
+    "v3": "Must have",
+    "level": 3.0,
+    "rank": 2,
+    "expected_next3": 12.52,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 83.0,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 6.068,
+      "points": 1.5
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +3.0 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 83 (band 76 to 88)\n  +1.5  transfers in last gameweek: log(1 + 100 x % of managers) = 6.07 (band >= 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nMust have: rank 2 this gameweek; in form (top 19 by level two weeks running, stays while in the top 34); Must have: the best in-form player of his position or one of the next best by rank",
+    "price": 6.6,
+    "pts_next3": null
+   },
+   {
+    "gw": 12,
+    "v1": "Buy",
+    "v1_boxes_last3": "6, 6, 6",
+    "v3": "Must have",
+    "level": 3.0,
+    "rank": 2,
+    "expected_next3": 12.52,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 86.0,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 5.733,
+      "points": 1.5
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +3.0 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 86 (band 76 to 88)\n  +1.5  transfers in last gameweek: log(1 + 100 x % of managers) = 5.73 (band >= 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nMust have: rank 2 this gameweek; in form (top 19 by level two weeks running, stays while in the top 34); Must have: the best in-form player of his position or one of the next best by rank",
+    "price": 6.6,
+    "pts_next3": null
+   }
+  ]
+ },
+ "Haaland": {
+  "pos": "FWD",
+  "rows": [
+   {
+    "gw": 3,
+    "v1": "Watch",
+    "v1_boxes_last3": "6, 6, 6",
+    "v3": "Watch",
+    "level": 3.0,
+    "rank": 4,
+    "expected_next3": 16.7,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 5.873,
+      "points": 1.5
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +3.0 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 90 (band >= 88)\n  +1.5  transfers in last gameweek: log(1 + 100 x % of managers) = 5.87 (band >= 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nWatch: rank 4: within the top 44",
+    "price": 15.5,
+    "pts_next3": 21.0
+   },
+   {
+    "gw": 4,
+    "v1": "Must have",
+    "v1_boxes_last3": "6, 6, 6",
+    "v3": "Buy",
+    "level": 3.0,
+    "rank": 9,
+    "expected_next3": 16.75,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 5.067,
+      "points": 1.5
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +3.0 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 90 (band >= 88)\n  +1.5  transfers in last gameweek: log(1 + 100 x % of managers) = 5.07 (band >= 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nBuy: rank 9 this gameweek; in form (top 19 by level two weeks running, stays while in the top 34)",
+    "price": 15.6,
+    "pts_next3": 25.0
+   },
+   {
+    "gw": 5,
+    "v1": "Buy",
+    "v1_boxes_last3": "6, 6, 6",
+    "v3": "Must have",
+    "level": 3.0,
+    "rank": 6,
+    "expected_next3": 16.75,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 5.166,
+      "points": 1.5
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +3.0 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 90 (band >= 88)\n  +1.5  transfers in last gameweek: log(1 + 100 x % of managers) = 5.17 (band >= 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nMust have: rank 6 this gameweek; in form (top 19 by level two weeks running, stays while in the top 34); Must have: the best in-form player of his position or one of the next best by rank",
+    "price": 15.6,
+    "pts_next3": 27.0
+   },
+   {
+    "gw": 6,
+    "v1": "Must have",
+    "v1_boxes_last3": "6, 6, 6",
+    "v3": "Must have",
+    "level": 3.0,
+    "rank": 6,
+    "expected_next3": 16.8,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 86.333,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 5.084,
+      "points": 1.5
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +3.0 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 86.3 (band 76 to 88)\n  +1.5  transfers in last gameweek: log(1 + 100 x % of managers) = 5.08 (band >= 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nMust have: rank 6 this gameweek; in form (top 19 by level two weeks running, stays while in the top 34); Must have: the best in-form player of his position or one of the next best by rank",
+    "price": 15.7,
+    "pts_next3": 23.0
+   },
+   {
+    "gw": 7,
+    "v1": "Must have",
+    "v1_boxes_last3": "6, 6, 6",
+    "v3": "Must have",
+    "level": 3.0,
+    "rank": 7,
+    "expected_next3": 16.8,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 86.333,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 5.259,
+      "points": 1.5
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +3.0 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 86.3 (band 76 to 88)\n  +1.5  transfers in last gameweek: log(1 + 100 x % of managers) = 5.26 (band >= 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nMust have: rank 7 this gameweek; in form (top 19 by level two weeks running, stays while in the top 34); Must have: the best in-form player of his position or one of the next best by rank",
+    "price": 15.7,
+    "pts_next3": 12.0
+   },
+   {
+    "gw": 8,
+    "v1": "Buy",
+    "v1_boxes_last3": "6, 6, 6",
+    "v3": "Must have",
+    "level": 3.0,
+    "rank": 7,
+    "expected_next3": 16.85,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 86.333,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 4.937,
+      "points": 1.5
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +3.0 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 86.3 (band 76 to 88)\n  +1.5  transfers in last gameweek: log(1 + 100 x % of managers) = 4.94 (band >= 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nMust have: rank 7 this gameweek; in form (top 19 by level two weeks running, stays while in the top 34); Must have: the best in-form player of his position or one of the next best by rank",
+    "price": 15.8,
+    "pts_next3": 6.0
+   },
+   {
+    "gw": 9,
+    "v1": "Must have",
+    "v1_boxes_last3": "6, 6, 6",
+    "v3": "Must have",
+    "level": 3.0,
+    "rank": 5,
+    "expected_next3": 16.85,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 5.049,
+      "points": 1.5
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +3.0 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 90 (band >= 88)\n  +1.5  transfers in last gameweek: log(1 + 100 x % of managers) = 5.05 (band >= 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nMust have: rank 5 this gameweek; in form (top 19 by level two weeks running, stays while in the top 34); Must have: the best in-form player of his position or one of the next best by rank",
+    "price": 15.8,
+    "pts_next3": 13.0
+   },
+   {
+    "gw": 10,
+    "v1": "Hold",
+    "v1_boxes_last3": "6, 6, 4",
+    "v3": "Buy",
+    "level": 1.5,
+    "rank": 34,
+    "expected_next3": 15.35,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 4.06,
+      "points": 0.0
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.5 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 90 (band >= 88)\n  +0.0  transfers in last gameweek: log(1 + 100 x % of managers) = 4.06 (band 3.6 to 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nBuy: rank 34 this gameweek; in form (top 19 by level two weeks running, stays while in the top 34)",
+    "price": 15.8,
+    "pts_next3": null
+   },
+   {
+    "gw": 11,
+    "v1": "Sell",
+    "v1_boxes_last3": "6, 4, 2",
+    "v3": "Buy",
+    "level": 1.5,
+    "rank": 31,
+    "expected_next3": 15.3,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 3.758,
+      "points": 0.0
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.5 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 90 (band >= 88)\n  +0.0  transfers in last gameweek: log(1 + 100 x % of managers) = 3.76 (band 3.6 to 4.9)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nBuy: rank 31 this gameweek; in form (top 19 by level two weeks running, stays while in the top 34)",
+    "price": 15.7,
+    "pts_next3": null
+   },
+   {
+    "gw": 12,
+    "v1": "N",
+    "v1_boxes_last3": "4, 2, 3",
+    "v3": "Buy",
+    "level": 1.5,
+    "rank": 32,
+    "expected_next3": 15.3,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 2.758,
+      "points": 0.0
+     },
+     {
+      "component": "share of team matches started, season",
+      "value": 1.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.5 = base -1.0\n  +1.0  minutes a gameweek, last 3 = 90 (band >= 88)\n  +0.0  transfers in last gameweek: log(1 + 100 x % of managers) = 2.76 (band 2 to 3.6)\n  +1.5  share of team matches started, season = 1 (band >= 0.96)\nBuy: rank 32 this gameweek; in form (top 19 by level two weeks running, stays while in the top 34)",
+    "price": 15.7,
+    "pts_next3": null
+   }
+  ]
+ },
+ "Palmer": {
+  "pos": "MID",
+  "rows": [
+   {
+    "gw": 3,
+    "v1": "Watch",
+    "v1_boxes_last3": "6, 6, 6",
+    "v3": "N",
+    "level": 1.5,
+    "rank": 46,
+    "expected_next3": 14.96,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 87.333,
+      "points": 2.5
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 9.7,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, last 6",
+      "value": 7.0,
+      "points": 0.5
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 5.841,
+      "points": 2.0
+     }
+    ],
+    "why": "level +1.5 = base -2.5\n  +2.5  minutes a gameweek, last 3 = 87.3 (band 79 to 90)\n  -1.0  price (value: what his price already buys) = 9.7 (band >= 6.8)\n  +0.5  points a gameweek, last 6 = 7 (band >= 4.5)\n  +2.0  transfers in last gameweek: log(1 + 100 x % of managers) = 5.84 (band >= 3.7)\nN: rank 46",
+    "price": 9.7,
+    "pts_next3": 15.0
+   },
+   {
+    "gw": 4,
+    "v1": "Buy",
+    "v1_boxes_last3": "6, 6, 5",
+    "v3": "Watch",
+    "level": 2.0,
+    "rank": 22,
+    "expected_next3": 15.46,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 3.0
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 9.7,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, last 6",
+      "value": 6.5,
+      "points": 0.5
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 6.731,
+      "points": 2.0
+     }
+    ],
+    "why": "level +2.0 = base -2.5\n  +3.0  minutes a gameweek, last 3 = 90 (band >= 90)\n  -1.0  price (value: what his price already buys) = 9.7 (band >= 6.8)\n  +0.5  points a gameweek, last 6 = 6.5 (band >= 4.5)\n  +2.0  transfers in last gameweek: log(1 + 100 x % of managers) = 6.73 (band >= 3.7)\nWatch: rank 22: within the top 44",
+    "price": 9.7,
+    "pts_next3": 12.0
+   },
+   {
+    "gw": 5,
+    "v1": "Hold",
+    "v1_boxes_last3": "6, 5, 4",
+    "v3": "Watch",
+    "level": 2.0,
+    "rank": 20,
+    "expected_next3": 15.46,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 3.0
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 9.7,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, last 6",
+      "value": 5.6,
+      "points": 0.5
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 5.144,
+      "points": 2.0
+     }
+    ],
+    "why": "level +2.0 = base -2.5\n  +3.0  minutes a gameweek, last 3 = 90 (band >= 90)\n  -1.0  price (value: what his price already buys) = 9.7 (band >= 6.8)\n  +0.5  points a gameweek, last 6 = 5.6 (band >= 4.5)\n  +2.0  transfers in last gameweek: log(1 + 100 x % of managers) = 5.14 (band >= 3.7)\nWatch: rank 20: within the top 44",
+    "price": 9.7,
+    "pts_next3": 9.0
+   },
+   {
+    "gw": 6,
+    "v1": "Hold",
+    "v1_boxes_last3": "5, 4, 5",
+    "v3": "Watch",
+    "level": 1.5,
+    "rank": 36,
+    "expected_next3": 14.96,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 89.0,
+      "points": 2.5
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 9.7,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, last 6",
+      "value": 6.0,
+      "points": 0.5
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 4.821,
+      "points": 2.0
+     }
+    ],
+    "why": "level +1.5 = base -2.5\n  +2.5  minutes a gameweek, last 3 = 89 (band 79 to 90)\n  -1.0  price (value: what his price already buys) = 9.7 (band >= 6.8)\n  +0.5  points a gameweek, last 6 = 6 (band >= 4.5)\n  +2.0  transfers in last gameweek: log(1 + 100 x % of managers) = 4.82 (band >= 3.7)\nWatch: rank 36: within the top 44",
+    "price": 9.7,
+    "pts_next3": 9.0
+   },
+   {
+    "gw": 7,
+    "v1": "Sell",
+    "v1_boxes_last3": "4, 5, 4",
+    "v3": "Watch",
+    "level": 1.5,
+    "rank": 38,
+    "expected_next3": 15.08,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 89.0,
+      "points": 2.5
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 9.8,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, last 6",
+      "value": 4.167,
+      "points": 0.5
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 5.486,
+      "points": 2.0
+     }
+    ],
+    "why": "level +1.5 = base -2.5\n  +2.5  minutes a gameweek, last 3 = 89 (band 79 to 90)\n  -1.0  price (value: what his price already buys) = 9.8 (band >= 6.8)\n  +0.5  points a gameweek, last 6 = 4.17 (band 3.2 to 4.5)\n  +2.0  transfers in last gameweek: log(1 + 100 x % of managers) = 5.49 (band >= 3.7)\nWatch: rank 38: within the top 44",
+    "price": 9.8,
+    "pts_next3": 9.0
+   },
+   {
+    "gw": 8,
+    "v1": "N",
+    "v1_boxes_last3": "5, 4, 3",
+    "v3": "N",
+    "level": 1.0,
+    "rank": 63,
+    "expected_next3": 14.58,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 85.333,
+      "points": 2.5
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 9.8,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, last 6",
+      "value": 2.833,
+      "points": 0.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 5.761,
+      "points": 2.0
+     }
+    ],
+    "why": "level +1.0 = base -2.5\n  +2.5  minutes a gameweek, last 3 = 85.3 (band 79 to 90)\n  -1.0  price (value: what his price already buys) = 9.8 (band >= 6.8)\n  +0.0  points a gameweek, last 6 = 2.83 (band 1.8 to 3.2)\n  +2.0  transfers in last gameweek: log(1 + 100 x % of managers) = 5.76 (band >= 3.7)\nN: rank 63",
+    "price": 9.8,
+    "pts_next3": 12.0
+   },
+   {
+    "gw": 9,
+    "v1": "N",
+    "v1_boxes_last3": "4, 3, 3",
+    "v3": "Watch",
+    "level": 1.5,
+    "rank": 41,
+    "expected_next3": 15.08,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 86.333,
+      "points": 2.5
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 9.8,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, last 6",
+      "value": 4.0,
+      "points": 0.5
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 4.798,
+      "points": 2.0
+     }
+    ],
+    "why": "level +1.5 = base -2.5\n  +2.5  minutes a gameweek, last 3 = 86.3 (band 79 to 90)\n  -1.0  price (value: what his price already buys) = 9.8 (band >= 6.8)\n  +0.5  points a gameweek, last 6 = 4 (band 3.2 to 4.5)\n  +2.0  transfers in last gameweek: log(1 + 100 x % of managers) = 4.8 (band >= 3.7)\nWatch: rank 41: within the top 44",
+    "price": 9.8,
+    "pts_next3": 6.0
+   },
+   {
+    "gw": 10,
+    "v1": "N",
+    "v1_boxes_last3": "3, 3, 4",
+    "v3": "Watch",
+    "level": 1.5,
+    "rank": 41,
+    "expected_next3": 15.08,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 86.333,
+      "points": 2.5
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 9.8,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, last 6",
+      "value": 3.5,
+      "points": 0.5
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 5.17,
+      "points": 2.0
+     }
+    ],
+    "why": "level +1.5 = base -2.5\n  +2.5  minutes a gameweek, last 3 = 86.3 (band 79 to 90)\n  -1.0  price (value: what his price already buys) = 9.8 (band >= 6.8)\n  +0.5  points a gameweek, last 6 = 3.5 (band 3.2 to 4.5)\n  +2.0  transfers in last gameweek: log(1 + 100 x % of managers) = 5.17 (band >= 3.7)\nWatch: rank 41: within the top 44",
+    "price": 9.8,
+    "pts_next3": null
+   },
+   {
+    "gw": 11,
+    "v1": "N",
+    "v1_boxes_last3": "3, 4, 3",
+    "v3": "Watch",
+    "level": 2.0,
+    "rank": 15,
+    "expected_next3": 15.58,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 3.0
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 9.8,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, last 6",
+      "value": 3.5,
+      "points": 0.5
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 4.318,
+      "points": 2.0
+     }
+    ],
+    "why": "level +2.0 = base -2.5\n  +3.0  minutes a gameweek, last 3 = 90 (band >= 90)\n  -1.0  price (value: what his price already buys) = 9.8 (band >= 6.8)\n  +0.5  points a gameweek, last 6 = 3.5 (band 3.2 to 4.5)\n  +2.0  transfers in last gameweek: log(1 + 100 x % of managers) = 4.32 (band >= 3.7)\nWatch: rank 15: within the top 44",
+    "price": 9.8,
+    "pts_next3": null
+   },
+   {
+    "gw": 12,
+    "v1": "–",
+    "v1_boxes_last3": "4, 3, 1",
+    "v3": "Watch",
+    "level": 1.5,
+    "rank": 41,
+    "expected_next3": 14.96,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 3.0
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 9.7,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, last 6",
+      "value": 2.5,
+      "points": 0.0
+     },
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 3.753,
+      "points": 2.0
+     }
+    ],
+    "why": "level +1.5 = base -2.5\n  +3.0  minutes a gameweek, last 3 = 90 (band >= 90)\n  -1.0  price (value: what his price already buys) = 9.7 (band >= 6.8)\n  +0.0  points a gameweek, last 6 = 2.5 (band 1.8 to 3.2)\n  +2.0  transfers in last gameweek: log(1 + 100 x % of managers) = 3.75 (band >= 3.7)\nWatch: rank 41: within the top 44",
+    "price": 9.7,
+    "pts_next3": null
+   }
+  ]
+ },
+ "Gabriel": {
+  "pos": "DEF",
+  "rows": [
+   {
+    "gw": 3,
+    "v1": "N",
+    "v1_boxes_last3": "4, 4, 4",
+    "v3": "N",
+    "level": 1.0,
+    "rank": 70,
+    "expected_next3": 17.61,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.5
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 8.0,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, season",
+      "value": 5.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.0 = base -1.0\n  +1.5  minutes a gameweek, last 3 = 90 (band >= 90)\n  -1.0  price (value: what his price already buys) = 8 (band >= 5.4)\n  +1.5  points a gameweek, season = 5 (band >= 3.8)\nN: rank 70",
+    "price": 8.0,
+    "pts_next3": 12.0
+   },
+   {
+    "gw": 4,
+    "v1": "Watch",
+    "v1_boxes_last3": "4, 4, 5",
+    "v3": "N",
+    "level": 1.0,
+    "rank": 68,
+    "expected_next3": 17.61,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.5
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 8.0,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, season",
+      "value": 6.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.0 = base -1.0\n  +1.5  minutes a gameweek, last 3 = 90 (band >= 90)\n  -1.0  price (value: what his price already buys) = 8 (band >= 5.4)\n  +1.5  points a gameweek, season = 6 (band >= 3.8)\nN: rank 68",
+    "price": 8.0,
+    "pts_next3": 11.0
+   },
+   {
+    "gw": 5,
+    "v1": "N",
+    "v1_boxes_last3": "4, 5, 3",
+    "v3": "N",
+    "level": 1.0,
+    "rank": 74,
+    "expected_next3": 17.61,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.5
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 8.0,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, season",
+      "value": 5.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.0 = base -1.0\n  +1.5  minutes a gameweek, last 3 = 90 (band >= 90)\n  -1.0  price (value: what his price already buys) = 8 (band >= 5.4)\n  +1.5  points a gameweek, season = 5 (band >= 3.8)\nN: rank 74",
+    "price": 8.0,
+    "pts_next3": 27.0
+   },
+   {
+    "gw": 6,
+    "v1": "N",
+    "v1_boxes_last3": "5, 3, 3",
+    "v3": "N",
+    "level": 1.0,
+    "rank": 63,
+    "expected_next3": 17.33,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.5
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 7.9,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, season",
+      "value": 4.5,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.0 = base -1.0\n  +1.5  minutes a gameweek, last 3 = 90 (band >= 90)\n  -1.0  price (value: what his price already buys) = 7.9 (band >= 5.4)\n  +1.5  points a gameweek, season = 4.5 (band >= 3.8)\nN: rank 63",
+    "price": 7.9,
+    "pts_next3": 31.0
+   },
+   {
+    "gw": 7,
+    "v1": "N",
+    "v1_boxes_last3": "3, 3, 2",
+    "v3": "N",
+    "level": 1.0,
+    "rank": 57,
+    "expected_next3": 17.33,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.5
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 7.9,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, season",
+      "value": 5.0,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.0 = base -1.0\n  +1.5  minutes a gameweek, last 3 = 90 (band >= 90)\n  -1.0  price (value: what his price already buys) = 7.9 (band >= 5.4)\n  +1.5  points a gameweek, season = 5 (band >= 3.8)\nN: rank 57",
+    "price": 7.9,
+    "pts_next3": 31.0
+   },
+   {
+    "gw": 8,
+    "v1": "Watch",
+    "v1_boxes_last3": "3, 2, 5",
+    "v3": "N",
+    "level": 1.0,
+    "rank": 53,
+    "expected_next3": 17.61,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.5
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 8.0,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, season",
+      "value": 6.5,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.0 = base -1.0\n  +1.5  minutes a gameweek, last 3 = 90 (band >= 90)\n  -1.0  price (value: what his price already buys) = 8 (band >= 5.4)\n  +1.5  points a gameweek, season = 6.5 (band >= 3.8)\nN: rank 53",
+    "price": 8.0,
+    "pts_next3": 15.0
+   },
+   {
+    "gw": 9,
+    "v1": "Trending",
+    "v1_boxes_last3": "2, 5, 6",
+    "v3": "N",
+    "level": 1.0,
+    "rank": 60,
+    "expected_next3": 17.61,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.5
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 8.0,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, season",
+      "value": 6.444,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.0 = base -1.0\n  +1.5  minutes a gameweek, last 3 = 90 (band >= 90)\n  -1.0  price (value: what his price already buys) = 8 (band >= 5.4)\n  +1.5  points a gameweek, season = 6.44 (band >= 3.8)\nN: rank 60",
+    "price": 8.0,
+    "pts_next3": 10.0
+   },
+   {
+    "gw": 10,
+    "v1": "Must have",
+    "v1_boxes_last3": "5, 6, 6",
+    "v3": "N",
+    "level": 1.0,
+    "rank": 56,
+    "expected_next3": 17.89,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.5
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 8.1,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, season",
+      "value": 6.6,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.0 = base -1.0\n  +1.5  minutes a gameweek, last 3 = 90 (band >= 90)\n  -1.0  price (value: what his price already buys) = 8.1 (band >= 5.4)\n  +1.5  points a gameweek, season = 6.6 (band >= 3.8)\nN: rank 56",
+    "price": 8.1,
+    "pts_next3": null
+   },
+   {
+    "gw": 11,
+    "v1": "Must have",
+    "v1_boxes_last3": "6, 6, 5",
+    "v3": "N",
+    "level": 1.0,
+    "rank": 54,
+    "expected_next3": 17.89,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.5
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 8.1,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, season",
+      "value": 6.091,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.0 = base -1.0\n  +1.5  minutes a gameweek, last 3 = 90 (band >= 90)\n  -1.0  price (value: what his price already buys) = 8.1 (band >= 5.4)\n  +1.5  points a gameweek, season = 6.09 (band >= 3.8)\nN: rank 54",
+    "price": 8.1,
+    "pts_next3": null
+   },
+   {
+    "gw": 12,
+    "v1": "Sell",
+    "v1_boxes_last3": "6, 5, 3",
+    "v3": "N",
+    "level": 1.0,
+    "rank": 57,
+    "expected_next3": 17.89,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 1.5
+     },
+     {
+      "component": "price (value: what his price already buys)",
+      "value": 8.1,
+      "points": -1.0
+     },
+     {
+      "component": "points a gameweek, season",
+      "value": 5.667,
+      "points": 1.5
+     }
+    ],
+    "why": "level +1.0 = base -1.0\n  +1.5  minutes a gameweek, last 3 = 90 (band >= 90)\n  -1.0  price (value: what his price already buys) = 8.1 (band >= 5.4)\n  +1.5  points a gameweek, season = 5.67 (band >= 3.8)\nN: rank 57",
+    "price": 8.1,
+    "pts_next3": null
+   }
+  ]
+ },
+ "Pickford": {
+  "pos": "GKP",
+  "rows": [
+   {
+    "gw": 3,
+    "v1": "N",
+    "v1_boxes_last3": "3, 3, 3",
+    "v3": "N",
+    "level": 1.0,
+    "rank": 79,
+    "expected_next3": 10.29,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 3.931,
+      "points": 0.5
+     },
+     {
+      "component": "team xG conceded per match, last 3",
+      "value": 1.603,
+      "points": 0.0
+     },
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 0.0
+     }
+    ],
+    "why": "level +1.0 = base +0.5\n  +0.5  transfers in last gameweek: log(1 + 100 x % of managers) = 3.93 (band 3.5 to 4.3)\n  +0.0  team xG conceded per match, last 3 = 1.6 (band 1.4 to 1.8)\n  +0.0  minutes a gameweek, last 3 = 90 (band >= 90)\nN: rank 79",
+    "price": 5.5,
+    "pts_next3": 15.0
+   },
+   {
+    "gw": 4,
+    "v1": "N",
+    "v1_boxes_last3": "3, 3, 4",
+    "v3": "N",
+    "level": 1.5,
+    "rank": 49,
+    "expected_next3": 10.79,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 4.139,
+      "points": 0.5
+     },
+     {
+      "component": "team xG conceded per match, last 3",
+      "value": 1.18,
+      "points": 0.5
+     },
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 0.0
+     }
+    ],
+    "why": "level +1.5 = base +0.5\n  +0.5  transfers in last gameweek: log(1 + 100 x % of managers) = 4.14 (band 3.5 to 4.3)\n  +0.5  team xG conceded per match, last 3 = 1.18 (band 1.1 to 1.4)\n  +0.0  minutes a gameweek, last 3 = 90 (band >= 90)\nN: rank 49",
+    "price": 5.5,
+    "pts_next3": 11.0
+   },
+   {
+    "gw": 5,
+    "v1": "Watch",
+    "v1_boxes_last3": "3, 4, 6",
+    "v3": "Watch",
+    "level": 2.0,
+    "rank": 27,
+    "expected_next3": 11.29,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 4.245,
+      "points": 0.5
+     },
+     {
+      "component": "team xG conceded per match, last 3",
+      "value": 0.94,
+      "points": 1.0
+     },
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 0.0
+     }
+    ],
+    "why": "level +2.0 = base +0.5\n  +0.5  transfers in last gameweek: log(1 + 100 x % of managers) = 4.25 (band 3.5 to 4.3)\n  +1.0  team xG conceded per match, last 3 = 0.94 (band < 1.1)\n  +0.0  minutes a gameweek, last 3 = 90 (band >= 90)\nWatch: rank 27: within the top 44",
+    "price": 5.5,
+    "pts_next3": 4.0
+   },
+   {
+    "gw": 6,
+    "v1": "Buy",
+    "v1_boxes_last3": "4, 6, 6",
+    "v3": "Watch",
+    "level": 1.5,
+    "rank": 44,
+    "expected_next3": 10.79,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 3.909,
+      "points": 0.5
+     },
+     {
+      "component": "team xG conceded per match, last 3",
+      "value": 1.153,
+      "points": 0.5
+     },
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 0.0
+     }
+    ],
+    "why": "level +1.5 = base +0.5\n  +0.5  transfers in last gameweek: log(1 + 100 x % of managers) = 3.91 (band 3.5 to 4.3)\n  +0.5  team xG conceded per match, last 3 = 1.15 (band 1.1 to 1.4)\n  +0.0  minutes a gameweek, last 3 = 90 (band >= 90)\nWatch: rank 44: within the top 44",
+    "price": 5.5,
+    "pts_next3": 10.0
+   },
+   {
+    "gw": 7,
+    "v1": "Sell",
+    "v1_boxes_last3": "6, 6, 3",
+    "v3": "N",
+    "level": 0.5,
+    "rank": 92,
+    "expected_next3": 9.79,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 2.538,
+      "points": 0.0
+     },
+     {
+      "component": "team xG conceded per match, last 3",
+      "value": 1.413,
+      "points": 0.0
+     },
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 0.0
+     }
+    ],
+    "why": "level +0.5 = base +0.5\n  +0.0  transfers in last gameweek: log(1 + 100 x % of managers) = 2.54 (band 2.5 to 3.5)\n  +0.0  team xG conceded per match, last 3 = 1.41 (band 1.4 to 1.8)\n  +0.0  minutes a gameweek, last 3 = 90 (band >= 90)\nN: rank 92",
+    "price": 5.5,
+    "pts_next3": 11.0
+   },
+   {
+    "gw": 8,
+    "v1": "–",
+    "v1_boxes_last3": "6, 3, 1",
+    "v3": "N",
+    "level": 0.0,
+    "rank": 118,
+    "expected_next3": 9.29,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 2.38,
+      "points": -0.5
+     },
+     {
+      "component": "team xG conceded per match, last 3",
+      "value": 1.587,
+      "points": 0.0
+     },
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 0.0
+     }
+    ],
+    "why": "level +0.0 = base +0.5\n  -0.5  transfers in last gameweek: log(1 + 100 x % of managers) = 2.38 (band 1.5 to 2.5)\n  +0.0  team xG conceded per match, last 3 = 1.59 (band 1.4 to 1.8)\n  +0.0  minutes a gameweek, last 3 = 90 (band >= 90)\nN: rank 118",
+    "price": 5.5,
+    "pts_next3": 11.0
+   },
+   {
+    "gw": 9,
+    "v1": "N",
+    "v1_boxes_last3": "3, 1, 3",
+    "v3": "N",
+    "level": 0.5,
+    "rank": 96,
+    "expected_next3": 9.79,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 2.887,
+      "points": 0.0
+     },
+     {
+      "component": "team xG conceded per match, last 3",
+      "value": 1.573,
+      "points": 0.0
+     },
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 0.0
+     }
+    ],
+    "why": "level +0.5 = base +0.5\n  +0.0  transfers in last gameweek: log(1 + 100 x % of managers) = 2.89 (band 2.5 to 3.5)\n  +0.0  team xG conceded per match, last 3 = 1.57 (band 1.4 to 1.8)\n  +0.0  minutes a gameweek, last 3 = 90 (band >= 90)\nN: rank 96",
+    "price": 5.5,
+    "pts_next3": 6.0
+   },
+   {
+    "gw": 10,
+    "v1": "Watch",
+    "v1_boxes_last3": "1, 3, 5",
+    "v3": "N",
+    "level": 0.5,
+    "rank": 89,
+    "expected_next3": 9.79,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 3.099,
+      "points": 0.0
+     },
+     {
+      "component": "team xG conceded per match, last 3",
+      "value": 1.487,
+      "points": 0.0
+     },
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 0.0
+     }
+    ],
+    "why": "level +0.5 = base +0.5\n  +0.0  transfers in last gameweek: log(1 + 100 x % of managers) = 3.1 (band 2.5 to 3.5)\n  +0.0  team xG conceded per match, last 3 = 1.49 (band 1.4 to 1.8)\n  +0.0  minutes a gameweek, last 3 = 90 (band >= 90)\nN: rank 89",
+    "price": 5.5,
+    "pts_next3": null
+   },
+   {
+    "gw": 11,
+    "v1": "N",
+    "v1_boxes_last3": "3, 5, 4",
+    "v3": "N",
+    "level": 0.0,
+    "rank": 111,
+    "expected_next3": 9.29,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 2.232,
+      "points": -0.5
+     },
+     {
+      "component": "team xG conceded per match, last 3",
+      "value": 1.69,
+      "points": 0.0
+     },
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 0.0
+     }
+    ],
+    "why": "level +0.0 = base +0.5\n  -0.5  transfers in last gameweek: log(1 + 100 x % of managers) = 2.23 (band 1.5 to 2.5)\n  +0.0  team xG conceded per match, last 3 = 1.69 (band 1.4 to 1.8)\n  +0.0  minutes a gameweek, last 3 = 90 (band >= 90)\nN: rank 111",
+    "price": 5.5,
+    "pts_next3": null
+   },
+   {
+    "gw": 12,
+    "v1": "–",
+    "v1_boxes_last3": "5, 4, 1",
+    "v3": "N",
+    "level": 0.5,
+    "rank": 91,
+    "expected_next3": 9.79,
+    "expected_gap": null,
+    "card": [
+     {
+      "component": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "value": 2.748,
+      "points": 0.0
+     },
+     {
+      "component": "team xG conceded per match, last 3",
+      "value": 1.79,
+      "points": 0.0
+     },
+     {
+      "component": "minutes a gameweek, last 3",
+      "value": 90.0,
+      "points": 0.0
+     }
+    ],
+    "why": "level +0.5 = base +0.5\n  +0.0  transfers in last gameweek: log(1 + 100 x % of managers) = 2.75 (band 2.5 to 3.5)\n  +0.0  team xG conceded per match, last 3 = 1.79 (band 1.4 to 1.8)\n  +0.0  minutes a gameweek, last 3 = 90 (band >= 90)\nN: rank 91",
+    "price": 5.5,
+    "pts_next3": null
+   }
+  ]
+ }
+}

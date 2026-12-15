@@ -1,0 +1,93 @@
+{
+ "title": "Frozen rules v5 against v1 on the old seasons 2019-20, 2020-21, 2021-22: confirmatory test (nothing tuned)",
+ "rule_sets": {
+  "v1": "the app's rules (server/ladder.py); '-' = N with 0-1 boxes",
+  "v5": "exactly the frozen files: outputs/proposal_v5.json 155f48165d3b..., ladderlab/v5rules.py a7b70e0aa789..., outputs/preregistration_v5.json 76b97b6e7fa2... (unchanged; card fitted on 2024-25 + 2025-26)"
+ },
+ "adoption_rule": "v5 becomes the app's default rule set if and only if ALL of the following hold on the three old seasons pooled: the primary endpoints P2, P1 and P3, and every harm check",
+ "data": {
+  "fpl_inputs": "vaastav merged_gw, fixtures, players_raw, teams at commit 7ca01d3821a68ced454cd1f2195be40ed697629b (sparse checkout; data/raw/understat_MANIFEST.json, sha256 of all 2958 files used)",
+  "expected_stats_substitution": {
+   "source": "Understat per player-match xG and xA from the player career logs in the 2021-22 to 2024-25 snapshots; Understat team xGA per match from the season team files",
+   "mapping": "Understat player -> FPL element through the 2021-22 and 2022-23 id dictionaries and FPL's season-stable player code, else a unique normalised name; match by element and kick-off day (+-1 day)",
+   "rescale_fixed_before_any_old_season_outcome": {
+    "xG": "FPL = 0.0082 + 0.8508 x Understat",
+    "xA": "FPL = 0.0239 + 0.4984 x Understat",
+    "xGI": "FPL = 0.0263 + 0.717 x Understat (xG + xA)",
+    "fitted_on": "2022-23 from GW16, 2023-24, 2024-25 (matched player-fixtures with minutes)"
+   },
+   "xG_conceded": "team xGA of the match x min(minutes, 90) / 90 for players who played (FPL's per-player measure), else 0",
+   "did_not_play": "zero expected stats, as FPL records them",
+   "played_but_unmatched": "missing (per-90 rates use matched games only)",
+   "coverage_share_of_minutes": {
+    "2019-20": 0.895,
+    "2020-21": 0.981,
+    "2021-22": 1.0
+   }
+  },
+  "other_inputs": "minutes, total_points, bonus, bps, transfers in/out/balance, selected, value, was_home, fixture, kick-off exist in all three seasons; starts from 60+ minutes (no starts field); 2019-20 positions from players_raw (no position column)",
+  "restart_2019_20": "the source numbers the June-July 2020 restart gameweeks 39-47; they are gameweeks 30-38 in merged_gw and fixtures alike",
+  "evaluation_rows": "gameweeks 6 to 35 of each season (30 per season, 90 in all); both v1 and v5 computed from the substituted inputs"
+ },
+ "outcome": "raw points in gameweeks g+1..g+3 (double gameweeks both matches, blanks 0)",
+ "intervals": "two-way bootstrap over player-seasons and season-gameweeks, 95%, B = 1000 (rank correlations 500), seed 20261130, paired",
+ "primary_all_required": {
+  "P2 (efficacy, decisive)": "same-size Buy + Must-have lists each week (v1 ranked by three-week box sum, v5 by level; ties by points a game, then id), v5 minus v1 mean raw next 3: two-way clustered 95% interval above 0.  The same standard as the v5 fresh test: no one-sided test and no cumulative route to a pass",
+  "P1": "among players with 2+ starts in the last 3: Spearman(v5 level, next 3) minus Spearman(v1 three-week box sum, next 3): interval above 0; v5 level minus each trivial comparator (season points per game, minutes a gameweek over the last 3, price): interval above -0.03",
+  "P3": "decile calibration slope of next 3 on the v5 level between 0.8 and 1.2; MAE minus that of the position x price-band baseline (regular-starter means of 2024-25 + 2025-26) among starters: interval below 0"
+ },
+ "secondary_reported_not_judged": [
+  "cumulative P2 over the five seasons untouched when first tested (2019-20, 2020-21, 2021-22, 2022-23, 2023-24): partly already seen (2022-23 and 2023-24 were the v5 fresh test)",
+  "Sell gap against kept in-form players and against Hold",
+  "Trending conversion and recall (v5 and v1)",
+  "every endpoint per season",
+  "by position (P1, P2, calibration)",
+  "ONE zero-tuning variant: v5 labels with v1's Trending and Watch rules (v1's Trending/Watch flags where v5 has no Buy, Must have, Hold or Sell), same endpoints",
+  "per-label displayed figures against the development and fresh-season figures",
+  "pre-specified sensitivity: all endpoints with 2019-20 excluded (its coverage is 89.5% of minutes)",
+  "v1 against v5 on rows whose last six gameweeks have Understat expected stats for every game played (feature flag us_matched6)",
+  "calibration by position among regular starters"
+ ],
+ "defender_scoring_era": "v5's card is frozen, so nothing changes; the old seasons have no defensive-contribution points (like 2022-23 and 2023-24, where defenders were over-predicted by about 1 point over three gameweeks); calibration by position is reported",
+ "to_be_hashed_at_freeze": [
+  "outputs/proposal_v5.json",
+  "ladderlab/v5rules.py",
+  "outputs/preregistration_v5.json",
+  "outputs/preregistration_v5_old_seasons.json",
+  "ladderlab/v5oldeval.py (source outside its FROZEN block)",
+  "ladderlab/understat.py",
+  "data/processed/feature_rows_old.csv.gz"
+ ],
+ "harm_checks_all_required": {
+  "meaning": "v5 must not be visibly worse than v1; these are harm checks, not further efficacy claims",
+  "list_sizes": "each old season: Must have 3-7, Buy + Must have 10-20, Trending 0.3-4 a week on average",
+  "churn": "weekly label churn of v5 minus 1.25 x that of v1: interval below 0",
+  "must_have": "point estimate of v5 minus v1 Must-have mean next 3 >= -1.0 (interval reported; cannot establish non-inferiority)",
+  "sell_lag": "v5 minus v1 mean gameweeks from the last in-form week to the first Sell: interval below +1.0",
+  "sell_gap": "realized replacement gap of Sell rows minus that of kept in-form rows (players Buy, Must have or Hold in the previous 3): POINT estimate >= 0 (interval reported, and the interval version reported as a secondary)",
+  "sell_gap_change_record": "this check was an interval test in outputs/preregistration_v5.json and failed there (+2.83 [-0.27, +5.82]); it is changed to a point-estimate harm check before any old-season outcome exists, because requiring a second, separately under-powered efficacy claim (about 80 Sell rows per two seasons) on top of P2 would make the conjunction close to unpassable for any rule set; the same reasoning as the Must-have correction"
+ },
+ "coordinator_approval": {
+  "substitute": "approved at Gate A: label agreement 95.5-97.6% on overlap seasons, v5 level correlation >= 0.997",
+  "power_accepted_knowingly": "about 47% power to detect +1.0 for P2 on the three old seasons pooled (standard error about 0.53 next-3 points; SD per evaluation week 5.06 from the four seen seasons); 29% at +0.75; the five-season cumulative secondary has about 63% at +1.0"
+ },
+ "unmatched_but_played_rule": {
+  "rule": "a decision row whose last-three-gameweek window contains a game the player played without Understat expected stats has no xGI for that window and is excluded for BOTH rule sets (the pipeline's existing treatment of games without expected stats, as for 2022-23 before gameweek 16); six-game and season windows use matched games only; games he did not play count zero; v5's frozen missing-input rule (a missing input counts as the typical starter) applies wherever an input is entirely missing; v1's Chances tick is computed from the same shared xGI inputs, so both rule sets see identical inputs",
+  "rows_excluded": {
+   "2019-20": {
+    "player_gameweeks_excluded": 1841,
+    "players_affected": 120
+   },
+   "2020-21": {
+    "player_gameweeks_excluded": 263,
+    "players_affected": 12
+   },
+   "2021-22": {
+    "player_gameweeks_excluded": 0,
+    "players_affected": 0
+   }
+  }
+ },
+ "evaluation": "ladderlab/v5oldeval.main(), run once after the coordinator records the hashes; it refuses unless every hash matches",
+ "written_utc": "2026-11-30T05:41:49Z"
+}

@@ -1,0 +1,844 @@
+{
+ "histories": {
+  "Haaland": {
+   "pos": "FWD",
+   "price_now": 15.7,
+   "rows": [
+    {
+     "gw": 3,
+     "v1": "Watch",
+     "v4": "Buy",
+     "level": 13.6,
+     "rank": 6,
+     "value": 1.2,
+     "pts_next3": 21.0
+    },
+    {
+     "gw": 4,
+     "v1": "Must have",
+     "v4": "Buy",
+     "level": 13.6,
+     "rank": 7,
+     "value": 1.2,
+     "pts_next3": 25.0
+    },
+    {
+     "gw": 5,
+     "v1": "Buy",
+     "v4": "Buy",
+     "level": 13.6,
+     "rank": 6,
+     "value": 1.4,
+     "pts_next3": 27.0
+    },
+    {
+     "gw": 6,
+     "v1": "Must have",
+     "v4": "Must have",
+     "level": 13.6,
+     "rank": 5,
+     "value": 1.6,
+     "pts_next3": 23.0
+    },
+    {
+     "gw": 7,
+     "v1": "Must have",
+     "v4": "Must have",
+     "level": 13.6,
+     "rank": 4,
+     "value": 1.8,
+     "pts_next3": 12.0
+    },
+    {
+     "gw": 8,
+     "v1": "Buy",
+     "v4": "Must have",
+     "level": 13.6,
+     "rank": 1,
+     "value": 2.1,
+     "pts_next3": 6.0
+    },
+    {
+     "gw": 9,
+     "v1": "Must have",
+     "v4": "Must have",
+     "level": 13.6,
+     "rank": 2,
+     "value": 1.8,
+     "pts_next3": 13.0
+    },
+    {
+     "gw": 10,
+     "v1": "Hold",
+     "v4": "Must have",
+     "level": 13.6,
+     "rank": 1,
+     "value": 2.0,
+     "pts_next3": null
+    },
+    {
+     "gw": 11,
+     "v1": "Sell",
+     "v4": "Must have",
+     "level": 13.6,
+     "rank": 4,
+     "value": 1.7,
+     "pts_next3": null
+    },
+    {
+     "gw": 12,
+     "v1": "N",
+     "v4": "Must have",
+     "level": 13.6,
+     "rank": 4,
+     "value": 1.6,
+     "pts_next3": null
+    }
+   ]
+  },
+  "B.Fernandes": {
+   "pos": "MID",
+   "price_now": 11.6,
+   "rows": [
+    {
+     "gw": 3,
+     "v1": "Watch",
+     "v4": "Must have",
+     "level": 15.5,
+     "rank": 1,
+     "value": 4.5,
+     "pts_next3": 5.0
+    },
+    {
+     "gw": 4,
+     "v1": "N",
+     "v4": "Must have",
+     "level": 15.5,
+     "rank": 1,
+     "value": 4.5,
+     "pts_next3": 4.0
+    },
+    {
+     "gw": 5,
+     "v1": "N",
+     "v4": "Must have",
+     "level": 15.5,
+     "rank": 1,
+     "value": 4.3,
+     "pts_next3": 2.0
+    },
+    {
+     "gw": 6,
+     "v1": "N",
+     "v4": "Must have",
+     "level": 15.5,
+     "rank": 1,
+     "value": 4.4,
+     "pts_next3": 3.0
+    },
+    {
+     "gw": 7,
+     "v1": "N",
+     "v4": "Must have",
+     "level": 14.8,
+     "rank": 1,
+     "value": 4.5,
+     "pts_next3": 12.0
+    },
+    {
+     "gw": 8,
+     "v1": "–",
+     "v4": "Hold",
+     "level": 11.2,
+     "rank": 22,
+     "value": 0.9,
+     "pts_next3": 14.0
+    },
+    {
+     "gw": 9,
+     "v1": "–",
+     "v4": "Hold",
+     "level": 11.2,
+     "rank": 25,
+     "value": 0.6,
+     "pts_next3": 16.0
+    },
+    {
+     "gw": 10,
+     "v1": "N",
+     "v4": "Buy",
+     "level": 12.0,
+     "rank": 11,
+     "value": 1.3,
+     "pts_next3": null
+    },
+    {
+     "gw": 11,
+     "v1": "N",
+     "v4": "Must have",
+     "level": 14.8,
+     "rank": 1,
+     "value": 4.1,
+     "pts_next3": null
+    },
+    {
+     "gw": 12,
+     "v1": "Watch",
+     "v4": "Must have",
+     "level": 14.8,
+     "rank": 1,
+     "value": 3.9,
+     "pts_next3": null
+    }
+   ]
+  },
+  "Palmer": {
+   "pos": "MID",
+   "price_now": 9.7,
+   "rows": [
+    {
+     "gw": 3,
+     "v1": "Watch",
+     "v4": "Must have",
+     "level": 14.0,
+     "rank": 5,
+     "value": 2.9,
+     "pts_next3": 15.0
+    },
+    {
+     "gw": 4,
+     "v1": "Buy",
+     "v4": "Must have",
+     "level": 14.7,
+     "rank": 3,
+     "value": 3.6,
+     "pts_next3": 12.0
+    },
+    {
+     "gw": 5,
+     "v1": "Hold",
+     "v4": "Must have",
+     "level": 14.7,
+     "rank": 3,
+     "value": 3.5,
+     "pts_next3": 9.0
+    },
+    {
+     "gw": 6,
+     "v1": "Hold",
+     "v4": "Must have",
+     "level": 13.9,
+     "rank": 4,
+     "value": 2.7,
+     "pts_next3": 9.0
+    },
+    {
+     "gw": 7,
+     "v1": "Sell",
+     "v4": "Must have",
+     "level": 13.2,
+     "rank": 5,
+     "value": 2.8,
+     "pts_next3": 9.0
+    },
+    {
+     "gw": 8,
+     "v1": "N",
+     "v4": "Must have",
+     "level": 13.2,
+     "rank": 4,
+     "value": 3.0,
+     "pts_next3": 12.0
+    },
+    {
+     "gw": 9,
+     "v1": "N",
+     "v4": "Must have",
+     "level": 13.9,
+     "rank": 1,
+     "value": 3.5,
+     "pts_next3": 6.0
+    },
+    {
+     "gw": 10,
+     "v1": "N",
+     "v4": "Buy",
+     "level": 13.2,
+     "rank": 8,
+     "value": 2.5,
+     "pts_next3": null
+    },
+    {
+     "gw": 11,
+     "v1": "N",
+     "v4": "Must have",
+     "level": 14.0,
+     "rank": 3,
+     "value": 3.3,
+     "pts_next3": null
+    },
+    {
+     "gw": 12,
+     "v1": "–",
+     "v4": "Must have",
+     "level": 14.0,
+     "rank": 3,
+     "value": 3.1,
+     "pts_next3": null
+    }
+   ]
+  },
+  "Evanilson": {
+   "pos": "FWD",
+   "price_now": 6.6,
+   "rows": [
+    {
+     "gw": 3,
+     "v1": "Watch",
+     "v4": "Watch",
+     "level": 11.4,
+     "rank": 17,
+     "value": 1.0,
+     "pts_next3": 14.0
+    },
+    {
+     "gw": 4,
+     "v1": "Watch",
+     "v4": "Watch",
+     "level": 11.4,
+     "rank": 19,
+     "value": 0.8,
+     "pts_next3": 21.0
+    },
+    {
+     "gw": 5,
+     "v1": "N",
+     "v4": "Watch",
+     "level": 11.4,
+     "rank": 21,
+     "value": 1.5,
+     "pts_next3": 25.0
+    },
+    {
+     "gw": 6,
+     "v1": "Watch",
+     "v4": "Watch",
+     "level": 11.4,
+     "rank": 15,
+     "value": 1.2,
+     "pts_next3": 27.0
+    },
+    {
+     "gw": 7,
+     "v1": "Trending",
+     "v4": "Buy",
+     "level": 11.4,
+     "rank": 13,
+     "value": 0.8,
+     "pts_next3": 24.0
+    },
+    {
+     "gw": 8,
+     "v1": "Buy",
+     "v4": "Must have",
+     "level": 13.3,
+     "rank": 2,
+     "value": 3.3,
+     "pts_next3": 24.0
+    },
+    {
+     "gw": 9,
+     "v1": "Must have",
+     "v4": "Must have",
+     "level": 13.3,
+     "rank": 4,
+     "value": 4.1,
+     "pts_next3": 22.0
+    },
+    {
+     "gw": 10,
+     "v1": "Must have",
+     "v4": "Must have",
+     "level": 13.3,
+     "rank": 4,
+     "value": 2.1,
+     "pts_next3": null
+    },
+    {
+     "gw": 11,
+     "v1": "Must have",
+     "v4": "Buy",
+     "level": 13.3,
+     "rank": 6,
+     "value": 4.1,
+     "pts_next3": null
+    },
+    {
+     "gw": 12,
+     "v1": "Buy",
+     "v4": "Buy",
+     "level": 13.3,
+     "rank": 6,
+     "value": 4.1,
+     "pts_next3": null
+    }
+   ]
+  },
+  "Gabriel": {
+   "pos": "DEF",
+   "price_now": 8.1,
+   "rows": [
+    {
+     "gw": 3,
+     "v1": "N",
+     "v4": "Watch",
+     "level": 11.3,
+     "rank": 25,
+     "value": 2.3,
+     "pts_next3": 12.0
+    },
+    {
+     "gw": 4,
+     "v1": "Watch",
+     "v4": "Watch",
+     "level": 11.3,
+     "rank": 26,
+     "value": 2.5,
+     "pts_next3": 11.0
+    },
+    {
+     "gw": 5,
+     "v1": "N",
+     "v4": "Watch",
+     "level": 11.3,
+     "rank": 30,
+     "value": 2.3,
+     "pts_next3": 27.0
+    },
+    {
+     "gw": 6,
+     "v1": "N",
+     "v4": "Watch",
+     "level": 11.3,
+     "rank": 24,
+     "value": 2.0,
+     "pts_next3": 31.0
+    },
+    {
+     "gw": 7,
+     "v1": "N",
+     "v4": "Watch",
+     "level": 11.3,
+     "rank": 21,
+     "value": 2.1,
+     "pts_next3": 31.0
+    },
+    {
+     "gw": 8,
+     "v1": "Watch",
+     "v4": "Watch",
+     "level": 11.3,
+     "rank": 16,
+     "value": 2.0,
+     "pts_next3": 15.0
+    },
+    {
+     "gw": 9,
+     "v1": "Trending",
+     "v4": "Watch",
+     "level": 11.3,
+     "rank": 17,
+     "value": 2.1,
+     "pts_next3": 10.0
+    },
+    {
+     "gw": 10,
+     "v1": "Must have",
+     "v4": "Watch",
+     "level": 11.3,
+     "rank": 16,
+     "value": 2.1,
+     "pts_next3": null
+    },
+    {
+     "gw": 11,
+     "v1": "Must have",
+     "v4": "Watch",
+     "level": 11.3,
+     "rank": 19,
+     "value": 2.0,
+     "pts_next3": null
+    },
+    {
+     "gw": 12,
+     "v1": "Sell",
+     "v4": "Watch",
+     "level": 11.3,
+     "rank": 18,
+     "value": 2.0,
+     "pts_next3": null
+    }
+   ]
+  },
+  "Bogle": {
+   "pos": "DEF",
+   "price_now": 4.9,
+   "rows": [
+    {
+     "gw": 3,
+     "v1": "Watch",
+     "v4": "N",
+     "level": 9.1,
+     "rank": 77,
+     "value": 1.6,
+     "pts_next3": 21.0
+    },
+    {
+     "gw": 4,
+     "v1": "Buy",
+     "v4": "N",
+     "level": 9.9,
+     "rank": 58,
+     "value": 2.1,
+     "pts_next3": 8.0
+    },
+    {
+     "gw": 5,
+     "v1": "Buy",
+     "v4": "N",
+     "level": 9.9,
+     "rank": 59,
+     "value": 1.3,
+     "pts_next3": 8.0
+    },
+    {
+     "gw": 6,
+     "v1": "Buy",
+     "v4": "N",
+     "level": 9.9,
+     "rank": 59,
+     "value": 1.8,
+     "pts_next3": 8.0
+    },
+    {
+     "gw": 7,
+     "v1": "Sell",
+     "v4": "N",
+     "level": 9.9,
+     "rank": 62,
+     "value": 1.9,
+     "pts_next3": 13.0
+    },
+    {
+     "gw": 8,
+     "v1": "N",
+     "v4": "N",
+     "level": 9.8,
+     "rank": 61,
+     "value": 2.2,
+     "pts_next3": 12.0
+    },
+    {
+     "gw": 9,
+     "v1": "N",
+     "v4": "Trending",
+     "level": 11.2,
+     "rank": 22,
+     "value": 3.4,
+     "pts_next3": 16.0
+    },
+    {
+     "gw": 10,
+     "v1": "N",
+     "v4": "Watch",
+     "level": 11.2,
+     "rank": 19,
+     "value": 3.9,
+     "pts_next3": null
+    },
+    {
+     "gw": 11,
+     "v1": "Watch",
+     "v4": "N",
+     "level": 9.9,
+     "rank": 53,
+     "value": 2.7,
+     "pts_next3": null
+    },
+    {
+     "gw": 12,
+     "v1": "Trending",
+     "v4": "N",
+     "level": 9.9,
+     "rank": 54,
+     "value": 2.5,
+     "pts_next3": null
+    }
+   ]
+  },
+  "Verbruggen": {
+   "pos": "GKP",
+   "price_now": 4.8,
+   "rows": [
+    {
+     "gw": 3,
+     "v1": "N",
+     "v4": "N",
+     "level": 9.5,
+     "rank": 61,
+     "value": 1.3,
+     "pts_next3": 23.0
+    },
+    {
+     "gw": 4,
+     "v1": "N",
+     "v4": "N",
+     "level": 8.7,
+     "rank": 94,
+     "value": -0.3,
+     "pts_next3": 21.0
+    },
+    {
+     "gw": 5,
+     "v1": "N",
+     "v4": "N",
+     "level": 9.7,
+     "rank": 67,
+     "value": 1.9,
+     "pts_next3": 17.0
+    },
+    {
+     "gw": 6,
+     "v1": "Watch",
+     "v4": "Trending",
+     "level": 10.8,
+     "rank": 29,
+     "value": 2.2,
+     "pts_next3": 19.0
+    },
+    {
+     "gw": 7,
+     "v1": "Trending",
+     "v4": "Watch",
+     "level": 10.5,
+     "rank": 29,
+     "value": 3.1,
+     "pts_next3": 19.0
+    },
+    {
+     "gw": 8,
+     "v1": "Buy",
+     "v4": "Watch",
+     "level": 10.5,
+     "rank": 30,
+     "value": 3.4,
+     "pts_next3": 19.0
+    },
+    {
+     "gw": 9,
+     "v1": "Buy",
+     "v4": "N",
+     "level": 9.3,
+     "rank": 79,
+     "value": 0.7,
+     "pts_next3": 10.0
+    },
+    {
+     "gw": 10,
+     "v1": "Buy",
+     "v4": "N",
+     "level": 10.0,
+     "rank": 51,
+     "value": 3.5,
+     "pts_next3": null
+    },
+    {
+     "gw": 11,
+     "v1": "Must have",
+     "v4": "Watch",
+     "level": 10.6,
+     "rank": 30,
+     "value": 4.0,
+     "pts_next3": null
+    },
+    {
+     "gw": 12,
+     "v1": "Sell",
+     "v4": "Watch",
+     "level": 10.5,
+     "rank": 31,
+     "value": 2.7,
+     "pts_next3": null
+    }
+   ]
+  }
+ },
+ "top15": [
+  {
+   "rank": 1,
+   "player": "B.Fernandes",
+   "pos": "MID",
+   "price": 11.6,
+   "v4": "Must have",
+   "v1": "Watch",
+   "level": 14.8,
+   "value": 3.9,
+   "why": "expected next-3 points 14.8 | base MID +6.2 | +4.0 minutes a gameweek, last 3 = 90 | +0.1 starts in the last 3 gameweeks = 3 | +3.7 price = 11.6 | +0.8 chances: xGI per 90, last 6 (shrunk) = 0.482"
+  },
+  {
+   "rank": 2,
+   "player": "Tavernier",
+   "pos": "MID",
+   "price": 6.8,
+   "v4": "Must have",
+   "v1": "Buy",
+   "level": 14.1,
+   "value": 3.2,
+   "why": "expected next-3 points 14.1 | base MID +6.2 | +4.0 minutes a gameweek, last 3 = 90 | +0.1 starts in the last 3 gameweeks = 3 | +2.3 price = 6.8 | +1.5 chances: xGI per 90, last 6 (shrunk) = 0.601"
+  },
+  {
+   "rank": 3,
+   "player": "Palmer",
+   "pos": "MID",
+   "price": 9.7,
+   "v4": "Must have",
+   "v1": "–",
+   "level": 14.0,
+   "value": 3.1,
+   "why": "expected next-3 points 14.0 | base MID +6.2 | +4.0 minutes a gameweek, last 3 = 90 | +0.1 starts in the last 3 gameweeks = 3 | +3.7 price = 9.7 | +0.0 chances: xGI per 90, last 6 (shrunk) = 0.277"
+  },
+  {
+   "rank": 4,
+   "player": "Haaland",
+   "pos": "FWD",
+   "price": 15.7,
+   "v4": "Must have",
+   "v1": "N",
+   "level": 13.6,
+   "value": 1.6,
+   "why": "expected next-3 points 13.6 | base FWD +6.8 | +2.0 minutes a gameweek, season = 89.1 | +4.0 season points a gameweek (shrunk to his price early on) = 7.09 | +0.8 minutes a gameweek, last 3 = 90"
+  },
+  {
+   "rank": 5,
+   "player": "Gibbs-White",
+   "pos": "MID",
+   "price": 7.8,
+   "v4": "Must have",
+   "v1": "Watch",
+   "level": 13.4,
+   "value": 2.4,
+   "why": "expected next-3 points 13.4 | base MID +6.2 | +4.0 minutes a gameweek, last 3 = 90 | +0.1 starts in the last 3 gameweeks = 3 | +2.3 price = 7.8 | +0.8 chances: xGI per 90, last 6 (shrunk) = 0.462"
+  },
+  {
+   "rank": 6,
+   "player": "Evanilson",
+   "pos": "FWD",
+   "price": 6.6,
+   "v4": "Buy",
+   "v1": "Buy",
+   "level": 13.3,
+   "value": 4.1,
+   "why": "expected next-3 points 13.3 | base FWD +6.8 | +2.0 minutes a gameweek, season = 84.2 | +3.7 season points a gameweek (shrunk to his price early on) = 5.29 | +0.8 minutes a gameweek, last 3 = 86"
+  },
+  {
+   "rank": 7,
+   "player": "Isak",
+   "pos": "FWD",
+   "price": 9.4,
+   "v4": "Buy",
+   "v1": "Must have",
+   "level": 13.3,
+   "value": 1.2,
+   "why": "expected next-3 points 13.3 | base FWD +6.8 | +2.0 minutes a gameweek, season = 76.8 | +3.7 season points a gameweek (shrunk to his price early on) = 5.33 | +0.8 minutes a gameweek, last 3 = 88"
+  },
+  {
+   "rank": 8,
+   "player": "McBurnie",
+   "pos": "FWD",
+   "price": 5.5,
+   "v4": "Buy",
+   "v1": "Buy",
+   "level": 13.3,
+   "value": 6.0,
+   "why": "expected next-3 points 13.3 | base FWD +6.8 | +2.0 minutes a gameweek, season = 88.2 | +3.7 season points a gameweek (shrunk to his price early on) = 4.44 | +0.8 minutes a gameweek, last 3 = 87.7"
+  },
+  {
+   "rank": 9,
+   "player": "Wirtz",
+   "pos": "MID",
+   "price": 7.6,
+   "v4": "Buy",
+   "v1": "Must have",
+   "level": 12.6,
+   "value": 1.6,
+   "why": "expected next-3 points 12.6 | base MID +6.2 | +3.2 minutes a gameweek, last 3 = 89.3 | +0.1 starts in the last 3 gameweeks = 3 | +2.3 price = 7.6 | +0.8 chances: xGI per 90, last 6 (shrunk) = 0.473"
+  },
+  {
+   "rank": 10,
+   "player": "Rogers",
+   "pos": "MID",
+   "price": 8.3,
+   "v4": "Buy",
+   "v1": "N",
+   "level": 12.6,
+   "value": 1.6,
+   "why": "expected next-3 points 12.6 | base MID +6.2 | +4.0 minutes a gameweek, last 3 = 90 | +0.1 starts in the last 3 gameweeks = 3 | +2.3 price = 8.3 | +0.0 chances: xGI per 90, last 6 (shrunk) = 0.291"
+  },
+  {
+   "rank": 11,
+   "player": "Szoboszlai",
+   "pos": "MID",
+   "price": 6.8,
+   "v4": "Buy",
+   "v1": "Trending",
+   "level": 12.5,
+   "value": 1.5,
+   "why": "expected next-3 points 12.5 | base MID +6.2 | +3.2 minutes a gameweek, last 3 = 82.7 | +0.1 starts in the last 3 gameweeks = 3 | +2.3 price = 6.8 | +0.7 chances: xGI per 90, last 6 (shrunk) = 0.377"
+  },
+  {
+   "rank": 12,
+   "player": "Doku",
+   "pos": "MID",
+   "price": 7.5,
+   "v4": "Buy",
+   "v1": "–",
+   "level": 12.5,
+   "value": 1.5,
+   "why": "expected next-3 points 12.5 | base MID +6.2 | +3.2 minutes a gameweek, last 3 = 82 | +0.1 starts in the last 3 gameweeks = 3 | +2.3 price = 7.5 | +0.7 chances: xGI per 90, last 6 (shrunk) = 0.328"
+  },
+  {
+   "rank": 13,
+   "player": "Barry",
+   "pos": "FWD",
+   "price": 5.7,
+   "v4": "Buy",
+   "v1": "Watch",
+   "level": 11.4,
+   "value": 1.9,
+   "why": "expected next-3 points 11.4 | base FWD +6.8 | +2.0 minutes a gameweek, season = 84.1 | +1.8 season points a gameweek (shrunk to his price early on) = 4.22 | +0.8 minutes a gameweek, last 3 = 82.7"
+  },
+  {
+   "rank": 14,
+   "player": "N.Jackson",
+   "pos": "FWD",
+   "price": 7.3,
+   "v4": "Buy",
+   "v1": "Must have",
+   "level": 11.4,
+   "value": -1.4,
+   "why": "expected next-3 points 11.4 | base FWD +6.8 | +2.0 minutes a gameweek, season = 73 | +1.8 season points a gameweek (shrunk to his price early on) = 4.39 | +0.8 minutes a gameweek, last 3 = 79.7"
+  },
+  {
+   "rank": 15,
+   "player": "Calvert-Lewin",
+   "pos": "FWD",
+   "price": 6.1,
+   "v4": "Buy",
+   "v1": "Watch",
+   "level": 11.4,
+   "value": 1.9,
+   "why": "expected next-3 points 11.4 | base FWD +6.8 | +2.0 minutes a gameweek, season = 85.8 | +1.8 season points a gameweek (shrunk to his price early on) = 4.03 | +0.8 minutes a gameweek, last 3 = 85.3"
+  }
+ ],
+ "gameweek": 12
+}

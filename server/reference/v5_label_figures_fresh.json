@@ -1,0 +1,69 @@
+{
+ "by_label": {
+  "Must have": {
+   "player_weeks": 225,
+   "per_week": 5.0,
+   "next3_mean": 15.30222,
+   "p_at_least_one_6plus_next3": 0.76,
+   "p_6plus_next_game": 0.41333,
+   "lift_next_game_vs_position": 3.11041
+  },
+  "Buy": {
+   "player_weeks": 447,
+   "per_week": 9.93333,
+   "next3_mean": 10.63311,
+   "p_at_least_one_6plus_next3": 0.60626,
+   "p_6plus_next_game": 0.31096,
+   "lift_next_game_vs_position": 1.94746
+  },
+  "Trending": {
+   "player_weeks": 152,
+   "per_week": 3.37778,
+   "next3_mean": 10.58553,
+   "p_at_least_one_6plus_next3": 0.59211,
+   "p_6plus_next_game": 0.36842,
+   "lift_next_game_vs_position": 2.16804
+  },
+  "Watch": {
+   "player_weeks": 953,
+   "per_week": 21.17778,
+   "next3_mean": 9.96118,
+   "p_at_least_one_6plus_next3": 0.54145,
+   "p_6plus_next_game": 0.25498,
+   "lift_next_game_vs_position": 1.79111
+  },
+  "Hold": {
+   "player_weeks": 75,
+   "per_week": 1.66667,
+   "next3_mean": 9.2,
+   "p_at_least_one_6plus_next3": 0.52,
+   "p_6plus_next_game": 0.2,
+   "lift_next_game_vs_position": 1.3219
+  },
+  "Sell": {
+   "player_weeks": 93,
+   "per_week": 2.06667,
+   "next3_mean": 9.8172,
+   "p_at_least_one_6plus_next3": 0.55914,
+   "p_6plus_next_game": 0.2043,
+   "lift_next_game_vs_position": 1.17271
+  },
+  "N": {
+   "player_weeks": 5083,
+   "per_week": 112.95556,
+   "next3_mean": 7.8554,
+   "p_at_least_one_6plus_next3": 0.39091,
+   "p_6plus_next_game": 0.17962,
+   "lift_next_game_vs_position": 1.29051
+  },
+  "–": {
+   "player_weeks": 7385,
+   "per_week": 164.11111,
+   "next3_mean": 3.91063,
+   "p_at_least_one_6plus_next3": 0.18199,
+   "p_6plus_next_game": 0.07285,
+   "lift_next_game_vs_position": 0.52838
+  }
+ },
+ "note": "fresh seasons 2022-23 (GW21 on) + 2023-24, frozen rules v5"
+}

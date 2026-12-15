@@ -1,0 +1,8 @@
+group,player_weeks,next_week,buy_next_week,buy_within_3,sell_within_3,player_weeks_original,next_week_original,buy_next_week_original,buy_within_3_original,sell_within_3_original
+Must have,314,"Must have 41%, Buy 26%",67.0,67.0,59.0,314,"Must have 41%, Buy 26%",67.0,67.0,59.0
+Buy,647,"Buy 41%, Sell 29%",54.0,56.0,74.0,647,"Buy 41%, Sell 29%",54.0,56.0,74.0
+Trending,136,"Buy 51%, Must have 29%",80.0,80.0,39.0,136,"Buy 51%, Must have 29%",80.0,80.0,39.0
+Watch,1740,"N 41%, Watch 33%",18.0,36.0,16.0,1740,"N 41%, Watch 33%",18.0,36.0,16.0
+Hold,181,"Sell 73%, Hold 22%",6.0,15.0,90.0,181,"Sell 73%, Hold 22%",6.0,15.0,90.0
+Sell,358,"N 91%, Watch 9%",0.0,5.0,0.0,358,"N 91%, Watch 9%",0.0,5.0,0.0
+N,18523,"N 94%, Watch 6%",0.0,2.0,0.0,18523,"N 94%, Watch 6%",0.0,2.0,0.0

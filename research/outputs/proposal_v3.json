@@ -1,0 +1,705 @@
+{
+ "development": {
+  "configurations_tried": 433,
+  "leave_one_season_out_spearman": {
+   "full ridge (all candidates of the position)": {
+    "by_direction": {
+     "2024-25->2025-26": {
+      "rho_band": 0.376,
+      "rho_band_act": 0.2107,
+      "rho_raw": 0.4189,
+      "rho_raw_act": 0.2067,
+      "rho_start": 0.4011,
+      "rho_start_act": 0.2128
+     },
+     "2025-26->2024-25": {
+      "rho_band": 0.364,
+      "rho_band_act": 0.2177,
+      "rho_raw": 0.4765,
+      "rho_raw_act": 0.2899,
+      "rho_start": 0.3838,
+      "rho_start_act": 0.2197
+     }
+    },
+    "mean": {
+     "rho_band": 0.37,
+     "rho_band_act": 0.2142,
+     "rho_raw": 0.4477,
+     "rho_raw_act": 0.2483,
+     "rho_start": 0.3924,
+     "rho_start_act": 0.2163
+    }
+   },
+   "minutes a gameweek, last 3": {
+    "by_direction": {
+     "2024-25->2025-26": {
+      "rho_band": 0.3744,
+      "rho_band_act": 0.2159,
+      "rho_raw": 0.4639,
+      "rho_raw_act": 0.2512,
+      "rho_start": 0.4111,
+      "rho_start_act": 0.2366
+     },
+     "2025-26->2024-25": {
+      "rho_band": 0.3403,
+      "rho_band_act": 0.1992,
+      "rho_raw": 0.4472,
+      "rho_raw_act": 0.2308,
+      "rho_start": 0.3676,
+      "rho_start_act": 0.2159
+     }
+    },
+    "mean": {
+     "rho_band": 0.3574,
+     "rho_band_act": 0.2076,
+     "rho_raw": 0.4555,
+     "rho_raw_act": 0.241,
+     "rho_start": 0.3894,
+     "rho_start_act": 0.2262
+    }
+   },
+   "points a gameweek, season": {
+    "by_direction": {
+     "2024-25->2025-26": {
+      "rho_band": 0.3057,
+      "rho_band_act": 0.1542,
+      "rho_raw": 0.4448,
+      "rho_raw_act": 0.2789,
+      "rho_start": 0.3415,
+      "rho_start_act": 0.1784
+     },
+     "2025-26->2024-25": {
+      "rho_band": 0.275,
+      "rho_band_act": 0.1751,
+      "rho_raw": 0.5035,
+      "rho_raw_act": 0.3921,
+      "rho_start": 0.2891,
+      "rho_start_act": 0.1721
+     }
+    },
+    "mean": {
+     "rho_band": 0.2904,
+     "rho_band_act": 0.1646,
+     "rho_raw": 0.4741,
+     "rho_raw_act": 0.3355,
+     "rho_start": 0.3153,
+     "rho_start_act": 0.1752
+    }
+   },
+   "points card (v3 level)": {
+    "by_direction": {
+     "2024-25->2025-26": {
+      "rho_band": 0.3785,
+      "rho_band_act": 0.2344,
+      "rho_raw": 0.4153,
+      "rho_raw_act": 0.231,
+      "rho_start": 0.4007,
+      "rho_start_act": 0.237
+     },
+     "2025-26->2024-25": {
+      "rho_band": 0.3367,
+      "rho_band_act": 0.2268,
+      "rho_raw": 0.4985,
+      "rho_raw_act": 0.3673,
+      "rho_start": 0.3462,
+      "rho_start_act": 0.2199
+     }
+    },
+    "mean": {
+     "rho_band": 0.3576,
+     "rho_band_act": 0.2306,
+     "rho_raw": 0.4569,
+     "rho_raw_act": 0.2991,
+     "rho_start": 0.3734,
+     "rho_start_act": 0.2285
+    }
+   },
+   "price": {
+    "by_direction": {
+     "2024-25->2025-26": {
+      "rho_band": 0.0022,
+      "rho_band_act": -0.0134,
+      "rho_raw": 0.2197,
+      "rho_raw_act": 0.178,
+      "rho_start": 0.0275,
+      "rho_start_act": 0.0065
+     },
+     "2025-26->2024-25": {
+      "rho_band": -0.0362,
+      "rho_band_act": -0.0049,
+      "rho_raw": 0.2976,
+      "rho_raw_act": 0.274,
+      "rho_start": -0.0485,
+      "rho_start_act": -0.0233
+     }
+    },
+    "mean": {
+     "rho_band": -0.017,
+     "rho_band_act": -0.0092,
+     "rho_raw": 0.2587,
+     "rho_raw_act": 0.226,
+     "rho_start": -0.0105,
+     "rho_start_act": -0.0084
+    }
+   },
+   "reduced ridge (kept components)": {
+    "by_direction": {
+     "2024-25->2025-26": {
+      "rho_band": 0.3748,
+      "rho_band_act": 0.2153,
+      "rho_raw": 0.4515,
+      "rho_raw_act": 0.2511,
+      "rho_start": 0.4106,
+      "rho_start_act": 0.231
+     },
+     "2025-26->2024-25": {
+      "rho_band": 0.3691,
+      "rho_band_act": 0.2391,
+      "rho_raw": 0.4934,
+      "rho_raw_act": 0.3367,
+      "rho_start": 0.3846,
+      "rho_start_act": 0.2336
+     }
+    },
+    "mean": {
+     "rho_band": 0.3719,
+     "rho_band_act": 0.2272,
+     "rho_raw": 0.4725,
+     "rho_raw_act": 0.2939,
+     "rho_start": 0.3976,
+     "rho_start_act": 0.2323
+    }
+   },
+   "v1 box count": {
+    "by_direction": {
+     "2024-25->2025-26": {
+      "rho_band": 0.3037,
+      "rho_band_act": 0.1451,
+      "rho_raw": 0.3848,
+      "rho_raw_act": 0.2001,
+      "rho_start": 0.329,
+      "rho_start_act": 0.1568
+     },
+     "2025-26->2024-25": {
+      "rho_band": 0.2617,
+      "rho_band_act": 0.1482,
+      "rho_raw": 0.3952,
+      "rho_raw_act": 0.2629,
+      "rho_start": 0.2684,
+      "rho_start_act": 0.1414
+     }
+    },
+    "mean": {
+     "rho_band": 0.2827,
+     "rho_band_act": 0.1466,
+     "rho_raw": 0.39,
+     "rho_raw_act": 0.2315,
+     "rho_start": 0.2987,
+     "rho_start_act": 0.1491
+    }
+   },
+   "v2 score": {
+    "by_direction": {
+     "2024-25->2025-26": {
+      "rho_band": 0.3273,
+      "rho_band_act": 0.1782,
+      "rho_raw": 0.4512,
+      "rho_raw_act": 0.2926,
+      "rho_start": 0.3637,
+      "rho_start_act": 0.2018
+     },
+     "2025-26->2024-25": {
+      "rho_band": 0.3069,
+      "rho_band_act": 0.1974,
+      "rho_raw": 0.4707,
+      "rho_raw_act": 0.3702,
+      "rho_start": 0.321,
+      "rho_start_act": 0.1933
+     }
+    },
+    "mean": {
+     "rho_band": 0.3171,
+     "rho_band_act": 0.1878,
+     "rho_raw": 0.461,
+     "rho_raw_act": 0.3314,
+     "rho_start": 0.3424,
+     "rho_start_act": 0.1976
+    }
+   }
+  },
+  "search_log": "outputs/v3_search_log.csv"
+ },
+ "displayed_probabilities_development": {
+  "by_label": {
+   "Buy": {
+    "lift_next_game_vs_position": 2.1473,
+    "next3_mean": 11.7951,
+    "p_6plus_next_game": 0.2748,
+    "p_at_least_one_6plus_next3": 0.5902,
+    "per_week": 10.25,
+    "player_weeks": 615
+   },
+   "Hold": {
+    "lift_next_game_vs_position": 2.4297,
+    "next3_mean": 12.2921,
+    "p_6plus_next_game": 0.3483,
+    "p_at_least_one_6plus_next3": 0.6742,
+    "per_week": 1.4833,
+    "player_weeks": 89
+   },
+   "Must have": {
+    "lift_next_game_vs_position": 1.6467,
+    "next3_mean": 11.04,
+    "p_6plus_next_game": 0.2367,
+    "p_at_least_one_6plus_next3": 0.5067,
+    "per_week": 5.0,
+    "player_weeks": 300
+   },
+   "N": {
+    "lift_next_game_vs_position": 1.2966,
+    "next3_mean": 8.0753,
+    "p_6plus_next_game": 0.1864,
+    "p_at_least_one_6plus_next3": 0.4136,
+    "per_week": 120.8,
+    "player_weeks": 7248
+   },
+   "Sell": {
+    "lift_next_game_vs_position": 1.5267,
+    "next3_mean": 8.6678,
+    "p_6plus_next_game": 0.2055,
+    "p_at_least_one_6plus_next3": 0.4486,
+    "per_week": 4.8667,
+    "player_weeks": 292
+   },
+   "Trending": {
+    "lift_next_game_vs_position": 2.2665,
+    "next3_mean": 12.2623,
+    "p_6plus_next_game": 0.3197,
+    "p_at_least_one_6plus_next3": 0.6148,
+    "per_week": 2.0333,
+    "player_weeks": 122
+   },
+   "Watch": {
+    "lift_next_game_vs_position": 1.7482,
+    "next3_mean": 10.1344,
+    "p_6plus_next_game": 0.2528,
+    "p_at_least_one_6plus_next3": 0.5338,
+    "per_week": 24.9167,
+    "player_weeks": 1495
+   },
+   "–": {
+    "lift_next_game_vs_position": 0.5621,
+    "next3_mean": 4.3957,
+    "p_6plus_next_game": 0.076,
+    "p_at_least_one_6plus_next3": 0.1998,
+    "per_week": 182.9167,
+    "player_weeks": 10975
+   }
+  },
+  "by_level_band": {
+   "band 1 of 5": {
+    "level_below": -3.5,
+    "level_from": null,
+    "next3_mean": 3.2867,
+    "p_at_least_one_6plus_next3": 0.1339,
+    "player_weeks": 4011
+   },
+   "band 2 of 5": {
+    "level_below": -2.0,
+    "level_from": -3.5,
+    "next3_mean": 4.4214,
+    "p_at_least_one_6plus_next3": 0.2097,
+    "player_weeks": 4177
+   },
+   "band 3 of 5": {
+    "level_below": -0.5,
+    "level_from": -2.0,
+    "next3_mean": 6.3553,
+    "p_at_least_one_6plus_next3": 0.302,
+    "player_weeks": 4464
+   },
+   "band 4 of 5": {
+    "level_below": 1.0,
+    "level_from": -0.5,
+    "next3_mean": 7.9959,
+    "p_at_least_one_6plus_next3": 0.4202,
+    "player_weeks": 3877
+   },
+   "band 5 of 5": {
+    "level_below": null,
+    "level_from": 1.0,
+    "next3_mean": 10.1129,
+    "p_at_least_one_6plus_next3": 0.5166,
+    "player_weeks": 4607
+   }
+  },
+  "level_band_cuts": [
+   -3.5,
+   -2.0,
+   -0.5,
+   1.0
+  ],
+  "note": "in-sample on 2024-25 + 2025-26; re-checked on the fresh holdouts"
+ },
+ "inputs": {
+  "derived": {
+   "log_tin": "log(1 + 100 x tin_pct), tin_pct = transfers_in in the gameweek / managers x 100",
+   "mins_3": "mean minutes per gameweek over the player's last 3 gameweeks (double gameweeks summed)",
+   "ppg_season": "season points / gameweeks played in the season so far (gameweeks with a row)",
+   "price": "now_cost / 10 at the decision (before the next deadline)",
+   "price_rise_3": "price now minus price two gameweeks earlier (Trending demand condition)",
+   "pts_6": "mean points per gameweek over the last 6 gameweeks",
+   "start_share_season": "season starts / team matches so far",
+   "team_xgc_3": "team xG conceded per match over the team's matches in the last 3 gameweeks; a match's team xGC = the largest expected_goals_conceded of the team's players in that fixture"
+  },
+  "fixture_features": "none: next-fixture candidates did not raise the objective by 0.005 in both directions (and the final schedule moves fixtures: outputs/tables/v3_schedule_drift.csv)",
+  "fpl_api_fields": {
+   "bootstrap-static": [
+    "total_players (managers, for the transfers-in share)"
+   ],
+   "bootstrap-static elements": [
+    "id",
+    "element_type (position)",
+    "team",
+    "now_cost (price, 0.1m)"
+   ],
+   "element-summary history (one row per player and fixture)": [
+    "round (gameweek)",
+    "fixture",
+    "minutes",
+    "total_points",
+    "starts",
+    "expected_goals_conceded",
+    "transfers_in",
+    "value (price at the time, 0.1m)"
+   ],
+   "fixtures": [
+    "id",
+    "event",
+    "team_h",
+    "team_a",
+    "finished"
+   ]
+  }
+ },
+ "labels": {
+  "double_gameweeks": "both matches count in every input and outcome (gameweek totals)",
+  "parameters": {
+   "BUY_N": 19,
+   "DASH_LEVEL": -1.5,
+   "ENTRY_WEEKS": 2,
+   "GAP": 0.0,
+   "HYSTERESIS": 15,
+   "MUST_BY": "slots",
+   "MUST_N": 5,
+   "REPL_PRICE": 0.5,
+   "SELL_WEEKS": 2,
+   "STAY_N": 34,
+   "TREND": {
+    "demand": "price",
+    "kind": "breakthrough"
+   },
+   "WATCH_N": 44,
+   "WINDOW": 3
+  },
+  "rank": "players of the gameweek by level (high first), ties by season points per gameweek (high first), then player id",
+  "rules_in_order": [
+   "in form: rank <= 19 in this and the previous decision; stays in form while rank <= 34",
+   "Must have: 5 in-form players a week (the best-ranked in-form DEF, MID and FWD, then the next best-ranked in-form players); other in-form: Buy",
+   "Hold / Sell: the 3 decisions after the last in-form one; expected gap = mean expected next-3 points of this week's in-form players of his position costing <= his price + 0.5m, minus his own; Sell when the gap >= 0.0 (shown 2 decision(s), then the window closes), else Hold",
+   "Trending: rank <= 19 but not yet in form (first week of the two-week entry) and price up over the last three gameweeks",
+   "Watch: rank <= 44",
+   "-: no minutes in the last three gameweeks, or level <= -1.5 (maps to v1's 0-1 boxes in spirit: the bottom of the pool; its share was matched to v1's on 2024-25 + 2025-26)",
+   "N: everyone else"
+  ]
+ },
+ "level": {
+  "band_rule": "band b covers edges[b-1] <= value < edges[b]; points[b] is added",
+  "card": {
+   "DEF": {
+    "base": -1.0,
+    "components": [
+     {
+      "edges": [
+       30.0,
+       60.0,
+       90.0
+      ],
+      "feature": "mins_3",
+      "name": "minutes a gameweek, last 3",
+      "points": [
+       -2.5,
+       -1.5,
+       0.0,
+       1.5
+      ]
+     },
+     {
+      "edges": [
+       4.3,
+       4.5,
+       4.9,
+       5.4
+      ],
+      "feature": "price",
+      "name": "price (value: what his price already buys)",
+      "points": [
+       1.5,
+       1.0,
+       0.0,
+       -1.0,
+       -1.0
+      ]
+     },
+     {
+      "edges": [
+       0.91,
+       1.7,
+       2.9,
+       3.8
+      ],
+      "feature": "ppg_season",
+      "name": "points a gameweek, season",
+      "points": [
+       -1.0,
+       -1.0,
+       0.0,
+       1.5,
+       1.5
+      ]
+     }
+    ]
+   },
+   "FWD": {
+    "base": -1.0,
+    "components": [
+     {
+      "edges": [
+       14.0,
+       45.0,
+       76.0,
+       88.0
+      ],
+      "feature": "mins_3",
+      "name": "minutes a gameweek, last 3",
+      "points": [
+       -2.0,
+       -1.0,
+       0.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "edges": [
+       0.88,
+       2.0,
+       3.6,
+       4.9
+      ],
+      "feature": "log_tin",
+      "name": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "points": [
+       -1.5,
+       -0.5,
+       0.0,
+       0.0,
+       1.5
+      ]
+     },
+     {
+      "edges": [
+       0.11,
+       0.45,
+       0.8,
+       0.96
+      ],
+      "feature": "start_share_season",
+      "name": "share of team matches started, season",
+      "points": [
+       -1.5,
+       -0.5,
+       0.0,
+       1.5,
+       1.5
+      ]
+     }
+    ]
+   },
+   "GKP": {
+    "base": 0.5,
+    "components": [
+     {
+      "edges": [
+       1.5,
+       2.5,
+       3.5,
+       4.3
+      ],
+      "feature": "log_tin",
+      "name": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "points": [
+       -2.0,
+       -0.5,
+       0.0,
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "edges": [
+       1.1,
+       1.4,
+       1.8,
+       2.1
+      ],
+      "feature": "team_xgc_3",
+      "name": "team xG conceded per match, last 3",
+      "points": [
+       1.0,
+       0.5,
+       0.0,
+       -0.5,
+       -1.0
+      ]
+     },
+     {
+      "edges": [
+       60.0,
+       90.0
+      ],
+      "feature": "mins_3",
+      "name": "minutes a gameweek, last 3",
+      "points": [
+       -3.5,
+       -2.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "MID": {
+    "base": -2.5,
+    "components": [
+     {
+      "edges": [
+       20.0,
+       51.0,
+       79.0,
+       90.0
+      ],
+      "feature": "mins_3",
+      "name": "minutes a gameweek, last 3",
+      "points": [
+       -1.5,
+       0.0,
+       1.0,
+       2.5,
+       3.0
+      ]
+     },
+     {
+      "edges": [
+       4.9,
+       5.2,
+       5.9,
+       6.8
+      ],
+      "feature": "price",
+      "name": "price (value: what his price already buys)",
+      "points": [
+       0.5,
+       0.5,
+       0.0,
+       -1.0,
+       -1.0
+      ]
+     },
+     {
+      "edges": [
+       1.0,
+       1.8,
+       3.2,
+       4.5
+      ],
+      "feature": "pts_6",
+      "name": "points a gameweek, last 6",
+      "points": [
+       -1.0,
+       0.0,
+       0.0,
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "edges": [
+       0.2,
+       0.72,
+       2.1,
+       3.7
+      ],
+      "feature": "log_tin",
+      "name": "transfers in last gameweek: log(1 + 100 x % of managers)",
+      "points": [
+       -0.5,
+       0.0,
+       0.5,
+       1.5,
+       2.0
+      ]
+     }
+    ]
+   }
+  },
+  "expected_next3_points": {
+   "by_position": {
+    "DEF": {
+     "a": -5.47,
+     "b": 2.76
+    },
+    "FWD": {
+     "a": 6.42,
+     "b": 0.47
+    },
+    "GKP": {
+     "a": 2.41,
+     "b": 1.25
+    },
+    "MID": {
+     "a": 1.04,
+     "b": 1.28
+    }
+   },
+   "formula": "level + a + b x price"
+  },
+  "fitted": "ridge on band indicators made monotone (mono), 4 bands at rounded training quantiles [0.25, 0.5, 0.75, 0.9], points rounded to 0.5, fitted on 2024-25 + 2025-26 to adj_start3",
+  "meaning": "expected points over the next three gameweeks compared with regular starters of the same position and price (starter-adjusted next-3 points); base + the points of the band each component falls in",
+  "missing_values": {
+   "log_tin": 1.155,
+   "mins_3": 58.3333,
+   "ppg_season": 1.9459,
+   "price": 5.0,
+   "pts_6": 2.0,
+   "start_share_season": 0.5714,
+   "team_xgc_3": 1.3967
+  }
+ },
+ "list_size_targets": {
+  "buylist_per_week": [
+   10.0,
+   20.0
+  ],
+  "must_per_week": [
+   3.0,
+   7.0
+  ],
+  "trending_per_week": [
+   0.3,
+   4.0
+  ]
+ },
+ "name": "FPL player ladder, rules v3",
+ "reference_implementation": "ladderlab/v3rules.py (standard library only; tests/test_v3.py: identical labels to the pandas version on every season)",
+ "status": "frozen candidate: to be judged once on 2022-23 + 2023-24 by outputs/preregistration_v3.json"
+}

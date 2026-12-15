@@ -1,0 +1,36 @@
+{
+ "engine_on_frozen_inputs": {
+  "reference_rows": 3768,
+  "mine_rows": 3768,
+  "matched_rows": 3768,
+  "only_reference": 0,
+  "only_mine": 0,
+  "label_equal": 3768,
+  "label_differs": 0,
+  "ruled_out_override_rows": 3,
+  "boxes_equal": 3768,
+  "differences": [],
+  "g_range": [
+   3,
+   12
+  ],
+  "last": 12
+ },
+ "research_pipeline_v1": {
+  "reference_rows": 3768,
+  "mine_rows": 3768,
+  "matched_rows": 3768,
+  "only_reference": 0,
+  "only_mine": 0,
+  "label_equal": 3768,
+  "label_differs": 0,
+  "ruled_out_override_rows": 3,
+  "boxes_equal": 3768,
+  "differences": [],
+  "g_range": [
+   3,
+   12
+  ],
+  "last": 12
+ }
+}

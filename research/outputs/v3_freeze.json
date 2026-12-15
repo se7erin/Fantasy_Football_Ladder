@@ -1,0 +1,10 @@
+{
+ "frozen_utc": "2026-11-30T00:38:46Z",
+ "sha256": {
+  "outputs/proposal_v3.json": "a7893cd2bcd84c6f02df3e3de549328cd48616c5f41e3bd8ea2ffba30b5055a7",
+  "ladderlab/v3rules.py": "06141be15fc245b7d65021e8983abc8c9c21a8bc8c14f352a0f59ef83316d722",
+  "outputs/preregistration_v3.json": "7b6eab38755959f0e44d8f56029ea3a1f73459f7b739deea72377e40b1422afc"
+ },
+ "fresh_seasons_untouched": "no label or outcome statistic of v1, v2 or v3 computed on 2022-23 or 2023-24 before this record",
+ "evaluation": "ladderlab/v3eval.main_fresh (run.py fresh), once, after the coordinator records these hashes"
+}

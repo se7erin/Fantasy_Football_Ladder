@@ -1,0 +1,10 @@
+{
+ "frozen_utc": "2026-11-30T01:25:00Z",
+ "sha256": {
+  "outputs/proposal_v5.json": "155f48165d3bdbc5a6984487390b3962b53f5500385b51b6802b3420beb1c3c0",
+  "ladderlab/v5rules.py": "a7b70e0aa789a553bbacdb422cbe8796dfa8be786389be2a561950e04e188e32",
+  "outputs/preregistration_v5.json": "76b97b6e7fa26ee9fd7588125eaff7f367c95ff293f33b6c558c1d52314d7ed3"
+ },
+ "fresh_seasons_untouched": "no label or outcome statistic of v1 or v5 computed on 2022-23 or 2023-24 before this record",
+ "evaluation": "ladderlab/v5eval.main_fresh (run.py fresh5), once, after the coordinator's reply"
+}
