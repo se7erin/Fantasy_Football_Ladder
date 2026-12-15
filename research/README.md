@@ -4,6 +4,13 @@
 N, –) on seasons they were not tuned on, and propose new rules only where the evidence holds out of sample. Research
 only: nothing here changes the app (`server/`, `app/`). Results: [report.html](report.html).
 
+## Manager benchmark · 15 December 2026
+
+[Run the private head-to-head study](DUEL.md). Nine forecasts competed against the manager's official
+Second Chance results. Standalone is locked as the primary GW16 challenger. Pre-deadline market and
+top-10k signals are separate forward comparisons. Personal picks and the local dashboard stay in ignored
+`data/duel/`. The next step is to score the locked picks after GW16 finishes.
+
 ## Player forecasts and the first forward check · 15 December 2026
 
 [Methods, results and commands](COMPONENTS.md) · [Interactive dashboard](dashboard.html) · [Frozen GW16–18 projections](outputs/tables/gw16_forecasts.csv)
