@@ -81,14 +81,14 @@
   // the columns not shown and why: [data gaps], plus the original ladder's chances while the expected-points rules are on
   function hiddenColumns() {
     const S = L.store, names = { p_buy: 'chance of Buy', p_sell: 'chance of Sell', own_all: 'owned by everyone', proven_now: 'proven-manager ownership', gap: 'proven minus everyone' };
-    const v1only = (f) => S.isV5() && S.V1_ONLY.includes(f) && !S.unavailable.has('players.' + f) && !(S.isPast() && f !== 'backed');
+    const v1only = (f) => S.isXp() && S.V1_ONLY.includes(f) && !S.unavailable.has('players.' + f) && !(S.isPast() && f !== 'backed');
     const out = Object.keys(names).filter((f) => !S.has('players', f) && !v1only(f)).map((f) => names[f]);
     if (S.isPast()) out.push('availability');
     return out;
   }
   function v1OnlyHidden() {
     const S = L.store;
-    if (!S.isV5() || S.isPast()) return [];
+    if (!S.isXp() || S.isPast()) return [];
     return ['p_buy', 'p_sell'].filter((f) => !S.unavailable.has('players.' + f)).map((f) => (f === 'p_buy' ? 'chance of Buy' : 'chance of Sell'));
   }
 
@@ -181,7 +181,7 @@
       [lv ? ['Expected points, next 3', L.isNum(p.level) ? fmt.num(p.level) + (L.isNum(p.level_rank_pos) ? ' (' + ui.ordinal(p.level_rank_pos) + ' ' + p.pos + ')' : '') : fmt.dash] : null,
         lv ? ['Value', L.isNum(p.value) ? fmt.signed(p.value) : fmt.dash] : null,
         lv ? ['Form', p.form && p.form.category ? p.form.category + (L.isNum(p.form.delta) ? ' (' + fmt.signed(p.form.delta) + ')' : '') : fmt.dash] : null,
-        S.isV5() ? null : ['Chance of Buy+ next week', hasPB ? fmt.pct(p.p_buy) : fmt.dash], S.isV5() ? null : ['Chance of Sell next week', hasPS && ['Buy', 'Must have', 'Hold'].includes(p.lab.key) ? fmt.pct(p.p_sell) : fmt.dash],
+        S.isXp() ? null : ['Chance of Buy+ next week', hasPB ? fmt.pct(p.p_buy) : fmt.dash], S.isXp() ? null : ['Chance of Sell next week', hasPS && ['Buy', 'Must have', 'Hold'].includes(p.lab.key) ? fmt.pct(p.p_sell) : fmt.dash],
         ['Points this season', fmt.int(p.total_points)], ['Points a game, last 3', fmt.num(p.pts_3)], ['Boxes, last 3 weeks', p.last3 || fmt.dash],
         ['Owned by everyone', fmt.pct(p.own_all, 1)], ['Owned by proven managers', hasPro ? fmt.pct(p.proven_now, 1) : fmt.dash], ['Next', p.fx ? (p.fx.ease ? p.fx.ease + ': ' : '') + p.fx.text : fmt.dash]]
         .filter(Boolean).map(([k, v]) => [h('dt', k), h('dd', v)]));

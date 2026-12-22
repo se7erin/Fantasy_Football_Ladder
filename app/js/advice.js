@@ -13,6 +13,12 @@
     // the claim of the squad card, no stronger than the study: better than the labels, slightly better than season
     // points per game alone (with the two rank correlations when the helper sends them)
     ruleLevel() {
+      const c = L.store.isCombined && L.store.isCombined() ? L.store.modelInfo('combined') : null;
+      if (c) {
+        const w = c.replay && c.replay.points_a_week;
+        return 'Ranked by the combined score over the next three gameweeks' + (w && w.combined && w.v5 ? ' — over four past seasons, teams picked by it scored ' + w.combined.mean.toFixed(1)
+          + ' points a week against ' + w.v5.mean.toFixed(1) + ' for expected points' : '') + '.';
+      }
       const m = L.store.modelInfo('v5'), P1 = m && m.study && m.study.P1 ? m.study.P1 : {};
       const O = m && m.study_old && m.study_old.P1 ? m.study_old.P1 : null;
       const nums = L.isNum(P1.level_rho) && L.isNum(P1.season_ppg_rho) ? ' (' + P1.level_rho.toFixed(2) + ' against ' + P1.season_ppg_rho.toFixed(2) + ')' : '';
@@ -252,5 +258,114 @@
       return { baseline, baselineXI: base.xi, plans };
     },
   };
+  // ---- the combined score's planner: six gameweeks, a fresh XI and captain each week, and the patience rule the past
+  // seasons were replayed with (research/combined/replay.py): a transfer has to gain 3+ over the six weeks, a -4 hit 6+,
+  // otherwise save it (up to five). Gains count each week 75% of the one before.
+  const POSN = ['GKP', 'DEF', 'MID', 'FWD'], SIZE = { GKP: 2, DEF: 5, MID: 5, FWD: 3 }, NEED = { GKP: 1, DEF: 3, MID: 2, FWD: 1 };
+  const BENCH = [1.3, 0.6, 0.25], BENCH_GK = 0.35;
+  const desc = (a, b) => b - a;
+  function planRules() {
+    const m = L.store.modelInfo && L.store.modelInfo('combined'), p = (m && m.planner) || {};
+    return { horizon: num(p.horizon, 6), weight: num(p.week_weight, 0.75), minGain: num(p.min_gain, 3), hitGain: num(p.hit_min_gain, 6), maxSaved: num(p.max_saved, 5), bench: num(p.bench_weight, 0.12) };
+  }
+  // the value of 15 players in one gameweek: best legal XI, captain doubled, a little for the bench
+  function weekValue(xs, w, bench) {
+    const q = { GKP: [], DEF: [], MID: [], FWD: [] };
+    for (const x of xs) q[x.pos].push(x.w[w] || 0);
+    for (const k of POSN) q[k].sort(desc);
+    const rest = [q.DEF[3], q.DEF[4], q.MID[2], q.MID[3], q.MID[4], q.FWD[1], q.FWD[2]].sort(desc);
+    return q.GKP[0] + q.DEF[0] + q.DEF[1] + q.DEF[2] + q.MID[0] + q.MID[1] + q.FWD[0] + rest[0] + rest[1] + rest[2] + rest[3]
+      + Math.max(q.DEF[0], q.MID[0], q.FWD[0]) + bench * (BENCH[0] * rest[4] + BENCH[1] * rest[5] + BENCH[2] * rest[6] + BENCH_GK * q.GKP[1]);
+  }
+  function squadValue(xs, r) {
+    let v = 0, g = 1;
+    for (let w = 0; w < r.horizon; w++) { v += g * weekValue(xs, w, r.bench); g *= r.weight; }
+    return v;
+  }
+  Object.assign(advice, {
+    planRules,
+    // the XI, captain, vice-captain and bench order of one gameweek (w weeks from the next one)
+    lineup(xs, w = 0) {
+      const s = xs.slice().sort((a, b) => (b.w[w] || 0) - (a.w[w] || 0) || a.p.id - b.p.id), on = [], cnt = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
+      for (const x of s) if (cnt[x.pos] < NEED[x.pos]) { on.push(x); cnt[x.pos]++; }
+      for (const x of s) if (on.length < 11 && !on.includes(x) && x.pos !== 'GKP') on.push(x);
+      const out = on.filter((x) => x.pos !== 'GKP').sort((a, b) => (b.w[w] || 0) - (a.w[w] || 0));
+      const bench = s.filter((x) => !on.includes(x));
+      return { xi: on.sort((a, b) => POSN.indexOf(a.pos) - POSN.indexOf(b.pos) || (b.w[w] || 0) - (a.w[w] || 0)), captain: out[0], vice: out[1],
+        bench: bench.filter((x) => x.pos === 'GKP').concat(bench.filter((x) => x.pos !== 'GKP')) };
+    },
+    // the 15 with their weekly expected points; a player without figures counts as 0. null when it is not a full squad
+    planSquad(squadRows, pool, sellPrices = {}) {
+      if (!Array.isArray(squadRows) || squadRows.length !== 15) return null;
+      const byId = new Map(pool.filter((p) => p && p.id != null).map((p) => [String(p.id), p])), n = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
+      const xs = squadRows.map((t) => {
+        const p = byId.get(String(t.id)) || t, price = L.isNum(sellPrices[t.id]) ? sellPrices[t.id] : p.price;
+        if (!SIZE[p.pos] || !L.isNum(price)) return null;
+        n[p.pos]++;
+        return { p, pos: p.pos, team: p.team, price, w: (Array.isArray(p.xp_weeks) ? p.xp_weeks : []).map((x) => num(x.points)) };
+      });
+      return xs.some((x) => !x) || POSN.some((k) => n[k] !== SIZE[k]) ? null : xs;
+    },
+    // {base, action: {moves, gain, hit, saved}, plans: [{moves, gain, hit, bar, clears}], after: the squad after the action}
+    planSix({ squadRows, pool, bank, freeTransfers = 1, maxTransfers = 3, sellPrices = {} } = {}) {
+      const r = planRules(), start = advice.planSquad(squadRows, pool, sellPrices);
+      if (!start || !L.isNum(bank) || bank < 0 || !Number.isInteger(freeTransfers) || freeTransfers < 0 || freeTransfers > 5
+          || !Number.isInteger(maxTransfers) || maxTransfers < 1 || maxTransfers > 3) return null;
+      const total = (w) => { let v = 0, g = 1; for (let k = 0; k < r.horizon; k++) { v += g * num(w[k]); g *= r.weight; } return v; };
+      const cands = {};
+      for (const k of POSN) {
+        const all = pool.filter((p) => p && p.pos === k && L.isNum(p.price) && Array.isArray(p.xp_weeks) && p.xp_weeks.length && !advice.unavailable(p))
+          .map((p) => ({ p, pos: k, team: p.team, price: p.price, w: p.xp_weeks.map((x) => num(x.points)) })).map((x) => Object.assign(x, { t: total(x.w) })).filter((x) => x.t > 0);
+        // worth looking at: fewer than four in his position are at least as cheap and better
+        cands[k] = all.filter((x) => { let d = 0; for (const y of all) if (y !== x && y.price <= x.price && y.t > x.t && ++d > 3) return false; return true; }).sort((a, b) => b.t - a.t);
+      }
+      const clubsOk = (xs) => { const c = {}; for (const x of xs) if ((c[x.team] = (c[x.team] || 0) + 1) > 3) return false; return true; };
+      const swap = (xs, i, x) => { const o = xs.slice(); o[i] = x; return o; };
+      const has = (xs, x) => xs.some((y) => y.p.id === x.p.id);
+      const singles = (xs, cash, v0) => {
+        const out = [];
+        xs.forEach((o, i) => { for (const x of cands[o.pos]) {
+          if (x.price > cash + o.price + 1e-9 || has(xs, x)) continue;
+          const n = swap(xs, i, x);
+          if (clubsOk(n)) out.push({ gain: squadValue(n, r) - v0, xs: n, cash: cash + o.price - x.price, moves: [{ out: o.p, incoming: x.p }] });
+        } });
+        return out.sort((a, b) => b.gain - a.gain);
+      };
+      const pair = (xs, cash, v0) => {
+        let best = null;
+        for (let i = 0; i < 15; i++) for (let j = i + 1; j < 15; j++) {
+          const a = xs[i], b = xs[j], money = cash + a.price + b.price;
+          for (const x of cands[a.pos]) {
+            if (x.price > money || has(xs, x)) continue;
+            for (const y of cands[b.pos]) {
+              if (y === x || x.price + y.price > money + 1e-9 || has(xs, y)) continue;
+              const n = xs.slice(); n[i] = x; n[j] = y;
+              const gain = squadValue(n, r) - v0;
+              if ((!best || gain > best.gain + 1e-9) && clubsOk(n)) best = { gain, xs: n, cash: money - x.price - y.price, moves: [{ out: a.p, incoming: x.p }, { out: b.p, incoming: y.p }] };
+            }
+          }
+        }
+        return best;
+      };
+      const base = squadValue(start, r), one = singles(start, bank, base), plans = [];
+      const hitOf = (n) => 4 * Math.max(0, n - freeTransfers);
+      // the bar a plan has to clear: 3 for each free transfer (nothing when five are saved: the next one would be lost), 6 for a hit
+      const bar = (n) => { let b = 0; for (let k = 0; k < n; k++) b += k < freeTransfers ? (k === 0 && freeTransfers >= r.maxSaved ? 0 : r.minGain) : r.hitGain; return b; };
+      const add = (best) => { if (best) { const n = best.moves.length; plans.push(Object.assign(best, { hit: hitOf(n), bar: bar(n), clears: n - freeTransfers <= 1 && best.gain > bar(n) + 1e-9 })); } };
+      add(one[0]);
+      const two = maxTransfers > 1 ? pair(start, bank, base) : null;
+      add(two);
+      if (maxTransfers > 2 && two) {                          // the third on top of the best pair or of the best singles
+        let best = null;
+        for (const p of [two].concat(one.slice(0, 5).map((s) => { const q = pair(s.xs, s.cash, squadValue(s.xs, r)); return q ? { xs: q.xs, cash: q.cash, gain: s.gain + q.gain, moves: s.moves.concat(q.moves), done: true } : null; }).filter(Boolean))) {
+          const c = p.done ? p : (() => { const s = singles(p.xs, p.cash, base + p.gain)[0]; return s ? { xs: s.xs, cash: s.cash, gain: p.gain + s.gain, moves: p.moves.concat(s.moves) } : null; })();
+          if (c && new Set(c.moves.flatMap((m) => [m.out.id, m.incoming.id])).size === 6 && (!best || c.gain > best.gain)) best = c;
+        }
+        add(best);
+      }
+      const pick = plans.filter((p) => p.clears).sort((a, b) => (b.gain - b.bar) - (a.gain - a.bar))[0] || null;
+      return { rules: r, base, plans, action: pick, freeTransfers, start, after: pick ? pick.xs : start };
+    },
+  });
   L.advice = advice;
 })();

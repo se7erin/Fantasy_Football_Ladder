@@ -69,7 +69,7 @@ describe('expected points by default; the original ladder one click away', () =>
     assert.equal(st.defaultModel, 'v5');
     assert.equal(st.model, 'v5');
     assert.equal(P.window.location.hash, '#/ladder');
-    assert.deepEqual(P.$$('#ladder-model .seg button').map((b) => [b.dataset.model, b.textContent, b.getAttribute('aria-pressed')]), [['v5', 'Expected points', 'true'], ['v1', 'Original ladder', 'false']]);
+    assert.deepEqual(P.$$('#ladder-model .seg button').map((b) => [b.dataset.model, b.textContent, b.getAttribute('aria-pressed')]), [['v5', 'Expected points', 'true'], ['combined', 'Combined score', 'false'], ['v1', 'Original ladder', 'false']]);
     assert.equal(P.text('#ladder-model .model-label'), 'Rules');
     noTag(P, 'ladder');
     for (const p of st.players) { const r = ROWS.get(p.id); assert.equal(p.lab.key, r.group_v5, p.player); assert.equal(p.reason, r.reason_v5, p.player + ' reason'); }

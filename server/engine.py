@@ -35,6 +35,7 @@ import config                      # noqa: E402
 import deep                        # noqa: E402
 import ladder as L                 # noqa: E402
 import squads                      # noqa: E402
+import combined as COMBINED        # noqa: E402
 import v5 as V5                    # noqa: E402
 import elite as ELITE              # noqa: E402
 from squads import (MYGW_STUDY_FIELDS, by_round, myteam_base, picks_max_age, price_as_of,   # noqa: E402,F401
@@ -46,7 +47,7 @@ OWN_DENOM = 11.3e6       # ORIGINAL (adopt.py): ownership and transfer shares di
 HIST_MAX_AGE = 12 * 3600
 IN_PLAY_HIST_MAX_AGE = 3600     # while a gameweek is being played or provisional, numbers (bonus) can still move
 PROVISIONAL_RECHECK_MINUTES = 30   # launch rule: re-check provisional / in-play results after this long
-RESULT_VERSION = 8                 # 8 = the elite panel (elite fields, elite_history, elite_meta, elite_squad_template)
+RESULT_VERSION = 9                 # 9 = the combined score (rows' `combined`, models[combined]) and v5.4 (matches ahead), 8 = the elite panel (elite fields, elite_history, elite_meta, elite_squad_template)
                                    # 2 = rules-v5 fields, 3 = v5 study stability/form/sell + tiers, 4 = fresh label
                                    # figures, Trending, P1/P3/Must-have extras, pooled_exploratory, 5 = v5 the default
                                    # (default_model, adopted, study_old, points_caveat), 6 = v5's Hold/Sell from v5.3
@@ -187,7 +188,7 @@ def fetch_inputs(client, cfg, progress=None, deep_mode='cache', vdir=None, elite
     paths = [f'element-summary/{i}/' for i in ids]
     summ = client.get_many(paths, max_age=IN_PLAY_HIST_MAX_AGE if gs['in_play'] else HIST_MAX_AGE, state=gs['state_key'],
                            progress=lambda d, t: step('player histories', d, t))
-    hist = {}
+    hist, past = {}, {}
     for i, p in zip(ids, paths):
         s = summ.get(p)
         if s is None:
@@ -195,6 +196,7 @@ def fetch_inputs(client, cfg, progress=None, deep_mode='cache', vdir=None, elite
         if not isinstance(s, dict) or not isinstance(s.get('history'), list):
             raise EngineError(f'element-summary for player {i} has no history list (the API format may have changed)')
         hist[i] = s['history']
+        past[i] = s['history_past'] if isinstance(s.get('history_past'), list) else []     # last season's points (combined.py)
     es = config.entry_season(cfg)
     if es is not None and es != gs['season']:
         entry = {'error': None, 'history': None, 'picks': None, 'base': None,
@@ -208,7 +210,7 @@ def fetch_inputs(client, cfg, progress=None, deep_mode='cache', vdir=None, elite
         deep_data = deep.with_history(client, gs, deep.collect(client, gs, fetch=(deep_mode == 'fetch'), progress=step, vdir=vdir))
     if elite_thread is not None:
         elite_thread.join(timeout=2 * ELITE.SYNC_TIMEOUT + 5)
-    return {'bootstrap': b, 'fixtures': fixtures, 'hist': hist, 'gs': gs, 'entry': entry, 'deep': deep_data,
+    return {'bootstrap': b, 'fixtures': fixtures, 'hist': hist, 'past': past, 'gs': gs, 'entry': entry, 'deep': deep_data,
             'elite': ELITE.load_local(vdir, season, cfg)}
 
 
@@ -410,8 +412,15 @@ def compute(inp, fetched_at=None):
         r.update(V5.fields(v5map.get((r['id'], LAST)), r['avail'], current=True, no_row_reason=_no_row_reason(r)))
     for r in hist_rows:
         r.update(V5.fields(v5map.get((r['id'], r['gw'])), no_row_reason=_no_row_reason(r)))
+    # --- the combined score (a choice beside the two above): six gameweeks ahead, blanks and doubles counted
+    cmap = COMBINED.compute(hist, fx, b, gs, inp.get('past'))
+    for r in rows:
+        r['combined'] = COMBINED.fields(cmap.get((r['id'], LAST)), r['avail'], current=True, no_row_reason=_no_row_reason(r))
+    for r in hist_rows:
+        r['combined'] = COMBINED.fields(cmap.get((r['id'], r['gw'])), no_row_reason=_no_row_reason(r))
     scores = label_scores(hist_rows, gs['confirmed_through'])
-    scores['v5'] = label_scores(hist_rows, gs['confirmed_through'], key='group_v5')                 # v5.3, the app's rules
+    scores['v5'] = label_scores(hist_rows, gs['confirmed_through'], key='group_v5')                 # v5.4, the app's rules
+    scores['combined'] = label_scores([dict(r, _c=r['combined']['group']) for r in hist_rows], gs['confirmed_through'], key='_c')
     scores['v5_frozen'] = label_scores(hist_rows, gs['confirmed_through'], key='group_v5_frozen')
     elite_out = ELITE.compute(inp.get('elite'), b, hist, gs, rows)       # the top 0.1% (needs the collector's aggregate)
     gw_rows = gw_dataset(b, fx, hist, gs)
@@ -452,7 +461,7 @@ def compute(inp, fetched_at=None):
         'label_scores_live': scores,
         'result_version': RESULT_VERSION,
         'default_model': V5.DEFAULT_MODEL,
-        'models': V5.models(),
+        'models': V5.models() + [COMBINED.model_block(hist_rows, gs)],
         'forward_test': V5.forward_test(hist_rows, gs),
         'bank': _money((last_entry_event(entry) or {}).get('bank')),
         'squad_value': _money((last_entry_event(entry) or {}).get('value')),

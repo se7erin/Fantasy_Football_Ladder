@@ -44,7 +44,7 @@
 
   function stats(p) {
     const S = L.store;
-    if (S.isV5()) return statsV5(p);
+    if (S.isXp()) return statsV5(p);
     const pb = S.has('players', 'p_buy'), ps = S.has('players', 'p_sell');
     const sellApplies = ['Buy', 'Must have', 'Hold'].includes(p.lab.key);
     const meter = (v) => (L.isNum(v) ? h('div.stat-meter', { 'aria-hidden': 'true' }, h('i', { style: { width: Math.max(0, Math.min(100, v)) + '%' } })) : null);
@@ -160,7 +160,7 @@
     const n = rows.filter((r) => r.ticked === 'Yes').length;
     return section('The six boxes', n + ' of 6 ticked over his last three games' + (L.isNum(rt) ? ', to ' + ui.resultsGw() : ''),
       ui.savedNote(['checklist']),
-      S.isV5() ? h('p.caption#drawer-boxes-v5', 'The six boxes are the original ladder’s rule; the expected-points rules use the level above instead.') : null,
+      S.isXp() ? h('p.caption#drawer-boxes-v5', 'The six boxes are the original ladder’s rule; ' + (S.isCombined() ? 'the combined score uses' : 'the expected-points rules use') + ' the level above instead.') : null,
       h('div.checks', { id: 'drawer-checklist' }, rows.map((r) => h('div.check' + (r.ticked === 'Yes' ? '.is-on' : ''), { dataset: { box: r.box } },
         h('span.check-mark', r.ticked === 'Yes' ? icon('check') : null, h('span.sr-only', r.ticked === 'Yes' ? 'Ticked' : 'Not ticked')),
         h('div', h('div.check-box', r.box), h('div.check-need', r.needs)),
@@ -174,7 +174,7 @@
     const isProv = (r) => r.provisional === true || S.provisionalGw(r.gw);       // after a gameweek FPL has not confirmed yet
     const gwName = (r) => 'GW' + r.gw + (isProv(r) ? ' (provisional)' : '');
     const asOf = S.isPast() ? S.resultsGw() : null;
-    const v5 = S.isV5();
+    const v5 = S.isXp();
     const el = C().chart('chart-climb', (node, w) => C().climb(node, w, {
       rows, gws, isProv, asOf, aria: p.player + ': label after each gameweek' + (v5 ? ' under the expected-points rules' : '') + ' from GW' + gws[0] + ' to GW' + gws[gws.length - 1] + ': ' + rows.filter((r) => asOf == null || r.gw <= asOf).map((r) => gwName(r) + ' ' + r.label).join(', ')
         + (asOf != null && rows.some((r) => r.gw > asOf) ? '; later weeks greyed out' : ''),
@@ -233,14 +233,14 @@
     const data = S.LABELS.filter((l) => figs[l.key]).map((l) => { const f = figs[l.key];
       return { key: l.key, label: l.letter, value: L.isNum(f.mean_next3) ? f.mean_next3 : null, color: l.key === S.DASH ? 'var(--l-n)' : `var(--l-${l.id})`, outline: l.key === S.DASH,
         tip: { title: l.name + ' (expected-points rules)', rows: [{ value: fmt.num(f.mean_next3), label: 'points, next 3' }, { value: L.isNum(f.p_high3) ? fmt.pct(f.p_high3 * 100) : fmt.dash, label: 'at least one 6+' }] } }; });
-    return section('What each label went on to score', 'expected-points rules, ' + (lf.from || 'the study'),
+    return section('What each label went on to score', (L.store.isCombined() ? 'combined score, ' : 'expected-points rules, ') + (lf.from || 'the study'),
       h('p.caption#drawer-v5-figure', (p.lab.key === 'Hold' && p.hold_by_default === true && figs['Hold (by default)'] ? ui.figureText('Hold (by default)', figs['Hold (by default)']) : ui.figureText(p.lab.key, figs[p.lab.key])) + '.'),
       C().chart('chart-labelhist', (node, w) => C().columns(node, w, { data, height: 170, emphasis: p.lab.key, aria: 'Points over the next three gameweeks by label under the expected-points rules; ' + p.lab.key + ' highlighted' }), 540),
       ui.twin([{ label: 'Label', value: (r) => r.key }, { label: 'Points, next 3', value: (r) => fmt.num(r.value) }], data));
   }
 
   function labelHistory(p) {
-    if (L.store.isV5()) return labelHistoryV5(p);
+    if (L.store.isXp()) return labelHistoryV5(p);
     const S = L.store, lt = S.ladderTest.get(p.lab.base);       // the study's N includes "–"
     if (!lt) return null;
     const study = S.snapshot.study_gws;

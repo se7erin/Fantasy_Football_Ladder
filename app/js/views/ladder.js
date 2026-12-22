@@ -54,7 +54,7 @@
     const hasPB = S.has('players', 'p_buy'), hasBacked = S.has('players', 'backed');
     // under the expected-points rules: by label, then the highest expected points; the original ladder keeps its own order
     const buys = S.players.filter((p) => (p.lab.key === 'Must have' || p.lab.key === 'Buy') && !p.inSquad)
-      .sort(S.isV5() ? (a, b) => a.lab.order - b.lab.order || (L.isNum(b.level) ? b.level : -1) - (L.isNum(a.level) ? a.level : -1)
+      .sort(S.isXp() ? (a, b) => a.lab.order - b.lab.order || (L.isNum(b.level) ? b.level : -1) - (L.isNum(a.level) ? a.level : -1)
         : (a, b) => (hasPB ? (b.p_buy ?? -1) - (a.p_buy ?? -1) : 0) || (hasBacked ? b.isBacked - a.isBacked : 0) || a.lab.order - b.lab.order || (b.boxes_3wk || 0) - (a.boxes_3wk || 0) || (b.pts_3 || 0) - (a.pts_3 || 0));
     const trending = S.byLabel.get('Trending');
     const nHold = squad.filter((p) => p.lab.key === 'Hold').length, nSell = squad.filter((p) => p.lab.key === 'Sell').length;
@@ -99,7 +99,7 @@
 
     const top = buys.slice(0, 6);
     const colBuys = h('div.brief-col',
-      h('h3', sq.buys, h('small', S.isV5() ? 'by label and expected points' : hasPB ? 'by chance of staying Buy or better' : 'by label and boxes')),
+      h('h3', sq.buys, h('small', S.isXp() ? 'by label and expected points' : hasPB ? 'by chance of staying Buy or better' : 'by label and boxes')),
       top.length ? h('div.brief-list.two', top.map((p) => ui.chip(p, {
         showLabel: true, list: listOf(buys),
         stat: hasPB && L.isNum(p.p_buy) ? { value: fmt.pct(p.p_buy), label: 'Buy+', title: 'Chance of Buy or Must have next week' } : L.isNum(p.level) ? null : { value: fmt.num(p.pts_3), label: 'pts/g', title: 'Points a game, last 3' },
@@ -111,7 +111,7 @@
     const colTrend = h('div.brief-col',
       h('h3', 'Trending', h('small', fmt.plural(trending.length, 'player'))),
       trending.length ? h('div.brief-list', trending.map((p) => ui.chip(p, { list: listOf(trending) }))) : ui.empty(past ? 'No one was Trending that week.' : 'No one is Trending this week.', null),
-      rule ? h('p.brief-note', 'Trending: ' + (S.isV5() ? rule.replace(/^Rising: /, '') : rule)) : null);
+      rule ? h('p.brief-note', 'Trending: ' + (S.isXp() ? rule.replace(/^Rising: /, '') : rule)) : null);
 
     // a suggested buy or an owned player who is on the list on price despite a cold run: one line, linking to why
     const coldOnes = Array.from(new Map(squad.concat(buys.slice(0, 6)).filter((p) => ui.isColdPremium(p)).map((p) => [p.id, p])).values());
@@ -159,7 +159,7 @@
   // the two quiet rungs at the bottom: N ("nothing to act on") and "–", the app's split of N
   function quietRung(l) {
     const S = L.store, n = S.counts[l.key];
-    const text = S.isV5() ? (ruleFor(l.key) ? l.key + ': ' + ruleFor(l.key) : '')
+    const text = S.isXp() ? (ruleFor(l.key) ? l.key + ': ' + ruleFor(l.key) : '')
       : l.key === 'N' ? (ruleFor('N') ? 'N: ' + ruleFor('N') : '') : '0 or 1 boxes this week, or no recent games. The app’s split of N, not a ladder state.';
     return h('a.rung-n', { href: '#/explore?labels=' + l.id, dataset: { l: l.id }, id: 'rung-' + l.id },
       ui.badge(l, { short: true }), h('b', l.key === 'N' ? 'Nothing to act on' : l.key), h('span.n-count', '· ' + n),
@@ -192,11 +192,11 @@
 
   function rules() {
     const t = L.store.text, S = L.store;
-    if (S.isV5()) {
-      const m = S.modelInfo('v5') || {}, lf = ui.labelFigures(), figs = lf ? lf.figs : {}, from = lf ? lf.from : '';
+    if (S.isXp()) {
+      const comb = S.isCombined(), m = S.xpInfo() || {}, lf = ui.labelFigures(), figs = lf ? lf.figs : {}, from = lf ? lf.from : '';
       const rules = ui.v5Rules() || {}, card = m.card && typeof m.card === 'object' ? m.card : null;
-      return h('details.rules#rules-v5', h('summary', 'How a player gets his label (expected points)'),
-        ui.adoptionLine() ? h('p.v5-adopted#v5-adopted', ui.adoptionLine()) : null,
+      return h('details.rules#rules-v5', h('summary', 'How a player gets his label (' + ui.modelName(S.model).toLowerCase() + ')'),
+        !comb && ui.adoptionLine() ? h('p.v5-adopted#v5-adopted', ui.adoptionLine()) : null,
         m.summary ? h('p', m.summary) : null,
         Object.keys(rules).length ? h('div.rule-list#v5-rule-list', S.LABELS.filter((l) => rules[l.key]).map((l) => h('div.rule-item', { dataset: { l: l.id } }, ui.badge(l), h('span', rules[l.key])))) : null,
         card ? h('div#v5-card', h('p.field-label', 'The level, position by position'), m.card_formula ? h('p.caption', m.card_formula.charAt(0).toUpperCase() + m.card_formula.slice(1) + '.') : null,
@@ -218,7 +218,7 @@
   // rule text, what players with that label went on to score in the study
   function ruleFor(key) {
     const S = L.store;
-    if (S.isV5()) {
+    if (S.isXp()) {
       const r = ui.v5Rules();
       if (r && r[key]) return r[key];
       const lf = ui.labelFigures(), t = lf ? ui.figureText(key, lf.figs[key]) : null;

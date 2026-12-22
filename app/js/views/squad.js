@@ -241,17 +241,47 @@
             h('td', percent(p.forecast.start_prob)), h('td', percent(p.forecast.play60_prob))))))));
   }
 
+  // ---- the combined score's planner (L.advice.planSix): the verdict first, then what it compared
+  const planCaveat = () => {
+    const r = L.advice.planRules();
+    return 'The best XI and captain of each of the next ' + r.horizon + ' gameweeks, each counting ' + Math.round(r.weight * 100) + '% of the one before. A transfer has to gain more than ' + r.minGain + ' points over that stretch, a −4 hit more than ' + r.hitGain
+      + '; otherwise it is saved, up to ' + r.maxSaved + '. Chips are not planned. Decide close to the deadline: the week’s transfers and injury news sharpen the figures.';
+  };
+  const movesText = (moves) => moves.map((m) => m.out.player + ' → ' + m.incoming.player).join(', ');
+  function lineupNote(xs, id = 'plan-lineup', title = null) {
+    const S = L.store, gw = S.decisionGw();
+    if (!xs || gw == null) return null;
+    const l = L.advice.lineup(xs), pts = (x) => fmt.num(x.w[0] || 0);
+    if (!l.captain) return null;
+    return h('div.plan-lineup', { id }, h('p', h('b', (title || 'Gameweek ' + gw) + ': '), 'captain ', h('b', l.captain.p.player), ' (' + pts(l.captain) + ' expected), vice ' + l.vice.p.player + '.'),
+      h('p', 'Bench, in order: ' + l.bench.map((x) => x.p.player + ' ' + pts(x)).join(', ') + '.'));
+  }
+  function sixResults(res) {
+    const a = res.action, gain = (x) => fmt.signed(Math.round(x * 10) / 10), top = res.plans[0];
+    const verdict = a ? (a.moves.length === 1 ? 'Make this transfer' : 'Make these ' + a.moves.length + ' transfers') + (a.hit ? ', for a −4 hit' : '')
+      : res.freeTransfers >= res.rules.maxSaved ? 'Nothing improves your squad this week' : res.freeTransfers > 0 ? 'Save your transfer' : 'No transfer is worth a hit';
+    return h('div.planner-results#six-results', { dataset: { action: a ? 'transfer' : 'save' } },
+      h('h3.planner-verdict', verdict),
+      h('p.planner-baseline', a ? movesText(a.moves) + ': ' + gain(a.gain) + ' points over the next ' + res.rules.horizon + ' gameweeks' + (a.hit ? ', before the hit' : '') + '.'
+        : top ? 'The best single transfer, ' + movesText(top.moves) + ', gains ' + gain(top.gain) + ' over the next ' + res.rules.horizon + ' gameweeks; it needs more than ' + top.bar + '.' : 'No affordable player is expected to score more.'),
+      a ? lineupNote(res.after, 'plan-after', 'With ' + (a.moves.length === 1 ? 'that transfer' : 'those transfers')) : null,
+      res.plans.map((p) => h('article.planner-plan', { dataset: { transfers: String(p.moves.length), clears: String(p.clears) } },
+        h('h3', fmt.plural(p.moves.length, 'transfer')),
+        h('ul', p.moves.map((m) => h('li', m.out.player + ' → ' + m.incoming.player + ' (' + fmt.price(m.incoming.price) + ')'))),
+        h('p', 'Gain ' + gain(p.gain) + ', needs more than ' + p.bar + (p.hit ? ' (includes a −' + p.hit + ' hit)' : '') + ' · ' + fmt.price(Math.max(0, p.cash)) + ' left in the bank'))));
+  }
+
   // An opt-in exact-count transfer comparison, kept separate from the individual raw swap hints above.
   function transferPlanner(team) {
     const S = L.store;
     if (!S.isLive() || S.isPast() || team.rows.length !== 15 || !L.advice.useLevel(rowsOf(team))) return null;
-    const key = [team.kind, team.id, S.meta.fetched_at, team.bank, ...team.rows.map(r => r.id)].join('|');
+    const six = S.isCombined(), key = [S.model, team.kind, team.id, S.meta.fetched_at, team.bank, ...team.rows.map(r => r.id)].join('|');
     if (state.plannerKey !== key) {
       Object.assign(state, { plannerKey: key, plannerOpen: false, plannerCalculated: false, plannerResults: null,
         plannerBank: team.bank, plannerFT: 1, plannerMax: 3, plannerSales: {} });
     }
     const results = state.plannerResults;
-    const best = results?.plans[0];
+    const best = six ? null : results?.plans[0];
     const options = () => ({ squadRows: team.rows, bank: state.plannerBank,
       freeTransfers: state.plannerFT, maxTransfers: state.plannerMax, sellPrices: state.plannerSales });
     async function compare(refresh = false) {
@@ -295,9 +325,9 @@
       for (const input of card.querySelectorAll('[data-sell-id]')) {
         state.plannerSales[input.dataset.sellId] = input.valueAsNumber;
       }
-      state.plannerResults = L.advice.optimize({ ...options(), pool: S.players });
+      state.plannerResults = six ? L.advice.planSix({ ...options(), pool: S.players }) : L.advice.optimize({ ...options(), pool: S.players });
       state.plannerCalculated = true;
-      if (state.plannerResults) compare();
+      if (state.plannerResults && !six) compare();
       else L.app.rerender();
     };
     const clearResults = () => {
@@ -309,7 +339,9 @@
     const card = h('form.card.card-pad#transfer-planner', {
       'aria-labelledby': 'planner-title', on: { submit: calculate, input: clearResults }
     },
-      h('div.card-head', h('div', h('h2.card-title#planner-title', 'Transfer planner'), h('p.card-sub', 'Compare rolling with exactly 1, 2 or 3 transfers using live expected points for the next three gameweeks.'))),
+      h('div.card-head', h('div', h('h2.card-title#planner-title', 'Transfer planner'), h('p.card-sub', six ? 'Six gameweeks ahead with the combined score, blanks and doubles counted. It also says when to save the transfer.'
+        : 'Compare rolling with exactly 1, 2 or 3 transfers using live expected points for the next three gameweeks.'))),
+      six ? lineupNote(L.advice.planSquad(team.rows, S.players)) : null,
       !state.plannerOpen
         ? h('button.btn.btn-primary#planner-open', { type: 'button', on: { click: () => { state.plannerOpen = true; L.app.rerender(); } } }, 'Plan transfers')
         : h('div', h('div.planner-controls',
@@ -317,9 +349,9 @@
             select('Free transfers', state.plannerFT, [0, 1, 2, 3, 4, 5], 'planner-ft'),
             select('Maximum transfers', state.plannerMax, [1, 2, 3], 'planner-max')),
           h('details.planner-prices', h('summary', 'Edit estimated sell prices'), h('p.card-sub', 'Replace market estimates with the selling prices in FPL.'), h('div.planner-sales', team.rows.map(priceInput))),
-          h('p.planner-caveat', 'One starting XI for three gameweeks. Players marked Out or at 25% or lower count as zero. Excludes captain bonuses, substitutions, chips and the future value of saved transfers.'),
+          six ? h('p.planner-caveat', planCaveat()) : h('p.planner-caveat', 'One starting XI for three gameweeks. Players marked Out or at 25% or lower count as zero. Excludes captain bonuses, substitutions, chips and the future value of saved transfers.'),
           h('button.btn.btn-primary#planner-calculate', { type: 'submit' }, 'Calculate plans'),
-          results ? h('div.planner-results',
+          results && six ? sixResults(results) : results ? h('div.planner-results',
             modelComparison(results, state.comparison, () => compare(true)),
             h('h3', 'Current model · v5'),
             h('p.planner-baseline', 'Roll: ', fmt.num(results.baseline), ' expected points over three gameweeks.'),

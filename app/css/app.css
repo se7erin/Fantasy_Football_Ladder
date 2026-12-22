@@ -1239,3 +1239,20 @@ html.is-past .briefing { box-shadow: var(--shadow), inset 0 3px 0 var(--ink); }
 .planner-risk :is(td, th) { padding: 6px; border-bottom: 1px solid var(--line); text-align: right; }
 .planner-risk :is(td, th):first-child { text-align: left; }
 .planner-verdict { margin: 12px 0 6px; }
+
+/* the combined score: the next six gameweeks of a player, and the planner's line-up */
+.weeks-ahead { margin-top: 14px; }
+.weeks { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 761px) { .weeks { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.weeks li { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); min-width: 0; }
+.weeks .wk-gw { font-size: 11px; font-weight: 600; color: var(--ink-3); }
+.weeks .wk-opp { font-size: 12px; color: var(--ink-2); overflow-wrap: anywhere; }
+.weeks .wk-pts { font: 700 19px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.weeks .is-blank { border-style: dashed; }
+.weeks .is-double { border-color: var(--l-buy); }
+.plan-lineup { margin: 0 0 12px; display: grid; gap: 3px; }
+.plan-lineup p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+.plan-lineup b { color: var(--ink); }
+#ev-combined, #ev-combined > * { min-width: 0; }
+#ev-combined .table td, #ev-combined .table th { font-variant-numeric: tabular-nums; }
+#ev-combined .study-unit { display: block; }

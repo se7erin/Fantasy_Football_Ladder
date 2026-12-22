@@ -12,3 +12,4 @@ __pycache__/
 /research/outputs/tables/*_gw*.csv
 /research/outputs/tables/forecast_matches.csv
 /research/outputs/tables/stochastic_plans.csv
+/research/combined/sim.so

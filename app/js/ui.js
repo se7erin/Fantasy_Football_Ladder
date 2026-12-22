@@ -126,7 +126,7 @@
     // ---- the rules being shown (v5, expected points, the default since result_version 5; v1, the original ladder)
     // the study the helper passes with the expected-points rules (models[v5].study), or null
     study() { const m = S().modelInfo('v5'); return m && m.study && typeof m.study === 'object' ? m.study : null; },
-    modelName(id) { return id === 'v5' ? 'Expected points' : 'Original ladder'; },
+    modelName(id) { return id === 'v5' ? 'Expected points' : id === 'combined' ? 'Combined score' : 'Original ladder'; },
     // "30 Nov 2026" from "2026-11-30"
     dateText(iso) {
       const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
@@ -152,39 +152,45 @@
     },
     // the helper's line on how far to trust the expected-points figure itself (models[v5].points_caveat.statement), or null
     pointsCaveat() {
-      const m = S().modelInfo('v5'), pc = m && m.points_caveat;
+      const m = S().xpInfo(), pc = m && m.points_caveat;
       const t = typeof pc === 'string' ? pc.trim() : pc && typeof pc.statement === 'string' ? pc.statement.trim() : '';
       return t ? t.charAt(0).toUpperCase() + t.slice(1).replace(/\.?$/, '.') : null;
     },
     // "For defenders the level ran about 1 point above what happened on 2022-23 and 2023-24, and about right on
     // 2019-20 to 2021-22." (points_caveat.periods: diff = realised minus level), or null
     positionCaveat(pos) {
-      const m = S().modelInfo('v5'), pc = m && m.points_caveat && typeof m.points_caveat === 'object' ? m.points_caveat : null;
+      const m = S().xpInfo(), pc = m && m.points_caveat && typeof m.points_caveat === 'object' ? m.points_caveat : null;
       const periods = pc && Array.isArray(pc.periods) ? pc.periods.filter((x) => x && x.by_position && x.by_position[pos] && L.isNum(x.by_position[pos].diff)) : [];
       if (!periods.length) return null;
       const words = (d) => (Math.abs(d) < 0.5 ? 'about right' : 'about ' + fmt.plural(Math.round(Math.abs(d) * 2) / 2, 'point') + ' ' + (d < 0 ? 'above' : 'below') + ' what happened');
       const yrs = (x) => { const y = Array.isArray(x.seasons) ? x.seasons : String(x.seasons || '').match(/\d{4}-\d{2}/g) || []; return y.length > 2 ? y[0] + ' to ' + y[y.length - 1] : fmt.list(y); };
       return 'For ' + (S().POS_NAME[pos] || pos).toLowerCase() + 's the level ran ' + periods.map((x, i) => (i ? 'and ' : '') + words(x.by_position[pos].diff) + (yrs(x) ? ' on ' + yrs(x) : '')).join(', ') + '.';
     },
-    // why the expected-points rules cannot be switched on here, or null
-    modelBlocked() {
+    // why these rules cannot be switched on here, or null
+    modelBlocked(id = 'v5') {
       if (!L.live.enabled) return 'Needs the live app';
-      if (!S().hasV5()) return S().isLive() ? 'Not in the live data yet' : 'Waiting for the live data';
+      if (!S().hasModel(id)) return S().isLive() ? 'Not in the live data yet' : 'Waiting for the live data';
       return null;
     },
-    // Rules: Expected points | Original ladder; expected points disabled, with the reason, without v5 data
+    // Rules: Expected points | Combined score | Original ladder; the first two disabled, with the reason, without their data
     modelSwitch(id) {
       const st = S(), why = ui.modelBlocked();
-      const btn = (m, label) => h('button', { type: 'button', 'aria-pressed': String(st.model === m), dataset: { model: m }, disabled: !!why && m === 'v5',
-        title: why && m === 'v5' ? 'Expected points: ' + why.toLowerCase() : st.defaultModel === m && st.isLive() ? label + ' (the default)' : null, on: { click: () => L.app.setModel(m) } }, label);
+      const block = (m) => (m === 'v1' ? null : ui.modelBlocked(m));
+      const btn = (m, label) => h('button', { type: 'button', 'aria-pressed': String(st.model === m), dataset: { model: m }, disabled: !!block(m),
+        title: block(m) ? label + ': ' + block(m).toLowerCase() : st.defaultModel === m && st.isLive() ? label + ' (the default)' : null, on: { click: () => L.app.setModel(m) } }, label);
       return h('div.model-switch', { id, role: 'group', 'aria-label': 'Rules' }, h('span.model-label', 'Rules'),
-        h('div.seg', btn('v5', 'Expected points'), btn('v1', 'Original ladder')), why ? h('span.model-why', why) : null);
+        h('div.seg', btn('v5', 'Expected points'), btn('combined', 'Combined score'), btn('v1', 'Original ladder')), why ? h('span.model-why', why) : null);
     },
     // The per-label figures to show for v5: those of the two untouched seasons (label_figures_fresh) when the helper
     // sends them, else the development seasons'. {figs, from} or null.
     labelFigures() {
-      const m = S().modelInfo('v5');
+      const m = S().xpInfo();
       if (!m) return null;
+      if (m.id === 'combined') {
+        const figs = m.label_figures && typeof m.label_figures === 'object' && Object.keys(m.label_figures).length ? m.label_figures : null;
+        const y = String(m.label_figures_note || '').match(/\d{4}-\d{2}/g) || [];
+        return figs ? { figs, fresh: true, from: 'from ' + (y.length ? y[0] + ' to ' + y[y.length - 1] : 'past seasons') + ', each season scored by a model that had not seen it' } : null;
+      }
       const v53 = m.label_figures_v53 && typeof m.label_figures_v53 === 'object' && Object.keys(m.label_figures_v53).length ? m.label_figures_v53 : null;
       if (v53) {
         const note = typeof m.label_figures_v53_note === 'string' ? m.label_figures_v53_note.trim() : '';
@@ -214,6 +220,7 @@
       return null;
     },
     calibrationNote(p) {
+      if (S().isCombined()) return null;
       const o = p ? ui.overPrediction(p.pos) : null;
       if (!L.isNum(o) || Math.abs(o) < 0.5) return null;
       const who = (S().POS_NAME[p.pos] || p.pos).toLowerCase() + 's';
@@ -228,7 +235,7 @@
     // The expected-points rules in words: the numbers come from models[v5].tiers as the helper sends them, the words are
     // fixed here (they follow server/README.md, "Rules v5"). null without tiers.
     v5Rules() {
-      const m = S().modelInfo('v5'), t = m && m.tiers && typeof m.tiers === 'object' ? m.tiers : null;
+      const m = S().xpInfo(), t = m && m.tiers && typeof m.tiers === 'object' ? m.tiers : null;
       if (!t) return null;
       const per = (o) => (o && typeof o === 'object' ? S().POS.filter((q) => L.isNum(o[q])).map((q) => o[q] + ' ' + q).join(', ') : '');
       const out = {};
@@ -305,11 +312,21 @@
           h('p.lv-value#lv-value', h('b', 'Value: '), L.isNum(p.value) ? [fmt.signed(p.value) + ' expected points against other secure starters of his position and price'] : p.secure_starter === false ? 'not a secure starter' + (ui.secureRule() ? ' (fewer than ' + ui.secureRule() + ')' : '') + ', so no price comparison' : 'not known'),
           h('p.lv-form#lv-form', h('b', 'Form: '), form.category ? [h('span.form-tag', { dataset: { form: form.category } }, form.category), L.isNum(form.delta) ? ' (' + fmt.signed(form.delta) + ' points over his last three gameweeks against his level three gameweeks earlier)' : ''] : 'not known yet'),
           ui.positionCaveat(p.pos) ? h('p.caption.lv-calib#lv-calib', ui.positionCaveat(p.pos)) : !ui.pointsCaveat() && ui.calibrationNote(p) ? h('p.caption.lv-calib#lv-calib', ui.calibrationNote(p)) : null,
-          h('p.caption.lv-note', 'In the study, three-game form added almost nothing detectable once the level is known.')));
+          st.isCombined() ? null : h('p.caption.lv-note', 'In the study, three-game form added almost nothing detectable once the level is known.')),
+        opts.compact ? null : ui.weeksAhead(p));
+    },
+    // the combined score week by week: opponents and expected points of the next six gameweeks (the latest view only)
+    weeksAhead(p) {
+      const ws = Array.isArray(p.xp_weeks) ? p.xp_weeks.filter((w) => w && L.isNum(w.points)) : [];
+      if (!ws.length) return null;
+      return h('div.weeks-ahead#weeks-ahead', h('p.field-label', 'The next ' + (ws.length === 1 ? 'gameweek' : ws.length + ' gameweeks')),
+        h('ol.weeks', ws.map((w) => { const ms = Array.isArray(w.matches) ? w.matches : [];
+          return h('li' + (ms.length === 0 ? '.is-blank' : ms.length > 1 ? '.is-double' : ''), { dataset: { gw: String(w.gw) } },
+            h('span.wk-gw', 'GW' + w.gw), h('span.wk-opp', ms.length ? ms.join(', ') : 'No match'), h('b.wk-pts', fmt.num(w.points))); })));
     },
     // "2 starts in the last 3 gameweeks" from the helper's tiers, or null
     secureRule() {
-      const m = S().modelInfo('v5'), sec = m && m.tiers && m.tiers.secure_starter;
+      const m = S().xpInfo(), sec = m && m.tiers && m.tiers.secure_starter;
       return sec && L.isNum(sec.min_starts_last3) ? sec.min_starts_last3 + ' starts in the last 3 gameweeks' : null;
     },
     // why the level, value and form columns are not shown, or null when they are
@@ -333,7 +350,7 @@
     // Hold/Sell under the expected-points rules (5.3 rows): {short, long, byDefault} or null
     holdSell(p) {
       // a ruled-out player shown as Sell has no window figures, so he gets no line
-      if (!p || !S().isV5() || (p.lab.key !== 'Hold' && p.lab.key !== 'Sell')) return null;
+      if (!p || !S().isXp() || (p.lab.key !== 'Hold' && p.lab.key !== 'Sell')) return null;
       // the facts beside the helper's reason sentence: the expected gap, the pool, how long since he left form
       const weeks = L.isNum(p.weeks_since_form) ? 'left form ' + fmt.plural(p.weeks_since_form, 'gameweek') + ' ago' : null;
       if (p.lab.key === 'Hold' && p.hold_by_default === true) {
@@ -500,9 +517,9 @@
     },
     // what "–" means, said the same way wherever it is defined
     dashDefinition() {
-      if (S().isV5()) {
+      if (S().isXp()) {
         const r = (ui.v5Rules() || {})[S().DASH];
-        return '“–” under the expected-points rules: ' + (r ? r.charAt(0).toLowerCase() + r.slice(1) : 'no minutes in the last three gameweeks, or too few expected points over the next three.') + ' It is a label of these rules, not a split of N.';
+        return '“–” under ' + (S().isCombined() ? 'the combined score' : 'the expected-points rules') + ': ' + (r ? r.charAt(0).toLowerCase() + r.slice(1) : 'no minutes in the last three gameweeks, or too few expected points over the next three.') + ' It is a label of these rules, not a split of N.';
       }
       return '“–” is this app’s display split of N, not a separate ladder state: N players who ticked 0 or 1 boxes in their latest week or have no recent games (injured, on the bench, not playing, or simply awful), so that N compares players who are actually playing. The saved study’s N figures include both.';
     },
