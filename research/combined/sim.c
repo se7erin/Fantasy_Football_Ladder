@@ -14,9 +14,10 @@ typedef struct {
   double bw, gam, thr, hitthr;
   int maxft, hits;
   double tc, bb, fh, wc;
-  int wc1, wc2;
+  int wc1, wc2; // first week of each set the wildcard is played in (-1: when it gains more than wc)
   int maxhit;
   double capw;
+  int sets, must; // sets of chips in play: 1 the first, 2 the second, 3 both. must: with more chips than weeks left, play the best
 } P;
 static inline void srt(double *a, int n) {
   for (int i = 1; i < n; i++) {
@@ -243,12 +244,36 @@ static double play(const S *s, int w, const int *sq, int chip, int *capout) { //
   if (PL(ck)) t += PT(ck) * (chip == 1 ? 2 : 1);
   return t;
 }
-// out: points per week (after hits). log: per week captain, transfers, chip. returns transfers made
+// what each chip is expected to add in week w: the captain once more, the bench, the best squad for that week alone
+static double captain(const S *s, int w, const int *sq) {
+  const float *x = s->X + ((size_t)w * s->H) * s->n;
+  double m = -9;
+  for (int k = 0; k < 15; k++)
+    if (s->pos[sq[k]] != 0 && x[sq[k]] > m) m = x[sq[k]];
+  return m;
+}
+static double bench(const S *s, int w, const int *sq) {
+  const float *x = s->X + ((size_t)w * s->H) * s->n;
+  double all = 0;
+  for (int k = 0; k < 15; k++) all += x[sq[k]];
+  return all - xi(x, sq, s->pos, 0, 0);
+}
+static double freehit(const S *s, int w, const int *sq, const int *buy, const int *sp, int bank, const P *p, int layers, int *q2) {
+  int b2[15], s2[15];
+  memcpy(q2, sq, 60);
+  memcpy(b2, buy, 60);
+  memcpy(s2, sp, 60);
+  mkc(s, w, 1, 1, layers);
+  optim(s, w, q2, b2, s2, &bank, p, 1);
+  return val1(s, w, q2, p, 0) - val1(s, w, sq, p, 0);
+}
+// out: points per week (after hits). log: per week captain, transfers, chip (1 triple captain, 2 bench boost, 3 free hit, 4 wildcard),
+// free transfers. promised: what each chip was expected to add when it was played. returns transfers made
 int run(int n, int H, const int *pos, const int *team, const int *price, const double *pts, const double *mins, const float *X,
-        const float *C, int start, int end, const double *pd, int layers, double *out, int *log, int *sqio, int useinit) {
+        const float *C, int start, int end, const double *pd, int layers, double *out, int *log, int *sqio, int useinit, double *promised) {
   S s = {n, H, pos, team, price, pts, mins, X, C};
   P p = {pd[0], pd[1], pd[2], pd[3],       (int)pd[4],  (int)pd[5],  pd[6],
-         pd[7], pd[8], pd[9], (int)pd[10], (int)pd[11], (int)pd[12], pd[13]};
+         pd[7], pd[8], pd[9], (int)pd[10], (int)pd[11], (int)pd[12], pd[13], (int)pd[14], (int)pd[15]};
   int sq[15], buy[15], sp[15], bank = 1000, tot = 0;
   double g = p.gam;
   mkc(&s, start, g, H, layers);
@@ -280,10 +305,17 @@ int run(int n, int H, const int *pos, const int *team, const int *price, const d
       }
     optim(&s, start, sq, buy, sp, &bank, &p, 0);
   }
-  int ft = 1;
-  int have[2][4] = {{1, 1, 1, 1}, {1, 1, 1, 1}}; // tc bb fh wc
+  int ft = useinit && sqio[31] > 0 ? sqio[31] : 1;
+  int have[2][4]; // tc bb fh wc still to play, in each set
+  for (int h = 0; h < 2; h++) {
+    int in = p.sets >> h & 1;
+    have[h][0] = in && p.tc < 1e8;
+    have[h][1] = in && p.bb < 1e8;
+    have[h][2] = in && p.fh < 1e8;
+    have[h][3] = in && (p.wc < 1e8 || (h ? p.wc2 : p.wc1) >= 0);
+  }
   for (int w = start; w <= end; w++) {
-    int half = w >= 19;
+    int half = w >= 19, *hv = have[half];
     int any = 0;
     for (int i = 0; i < n && !any; i++) any = mins[i * 38 + w] > 0;
     for (int k = 0; k < 15; k++) sp[k] = sell(buy[k], price[sq[k] * 38 + w]);
@@ -297,40 +329,38 @@ int run(int n, int H, const int *pos, const int *team, const int *price, const d
     }
     if (w > start || useinit) {
       int left = (half ? 37 : 18) - w;
-      double wt = p.wc;
-      int fw = half ? p.wc2 : p.wc1;
-      if (have[half][3] && (fw >= 0 ? w == fw : (wt < 1e8))) {
-        int q2[15], b2[15], s2[15], bk = bank;
+      double cut = left < 4 ? 0.5 + 0.125 * left : 1; // the bars come down over the last four weeks of a set
+      int must = p.must && hv[0] + hv[1] + hv[2] + hv[3] > left;
+      if (hv[3]) {
+        int q2[15], b2[15], s2[15], bk = bank, from = half ? p.wc2 : p.wc1;
         memcpy(q2, sq, 60);
         memcpy(b2, buy, 60);
         memcpy(s2, sp, 60);
         optim(&s, w, q2, b2, s2, &bk, &p, 0);
-        double gg = val(&s, w, q2, &p) - val(&s, w, sq, &p);
-        if (fw >= 0 || gg > wt || left == 0) {
+        double gain = val(&s, w, q2, &p) - val(&s, w, sq, &p);
+        if (from >= 0 ? w >= from : gain > p.wc || left == 0) {
           memcpy(sq, q2, 60);
           memcpy(buy, b2, 60);
           memcpy(sp, s2, 60);
           bank = bk;
           chip = 4;
-          have[half][3] = 0;
+          hv[3] = 0;
+          if (promised) promised[3] = gain;
         }
       }
-      if (!chip && have[half][2] && p.fh < 1e8) {
-        int q2[15], b2[15], s2[15], bk = bank;
-        memcpy(q2, sq, 60);
-        memcpy(b2, buy, 60);
-        memcpy(s2, sp, 60);
-        mkc(&s, w, 1, 1, layers);
-        optim(&s, w, q2, b2, s2, &bk, &p, 1);
-        double gg = val1(&s, w, q2, &p, 0) - val1(&s, w, sq, &p, 0);
+      if (!chip && hv[2]) {
+        int q2[15], cp;
+        double gain = freehit(&s, w, sq, buy, sp, bank, &p, layers, q2);
         mkc(&s, w, g, H, layers);
-        if (gg > p.fh || left == 0) {
-          int cp;
+        double other = fmax(hv[0] ? captain(&s, w, sq) : -1, hv[1] ? bench(&s, w, sq) : -1);
+        if (gain > p.fh * cut || (p.must ? must && gain >= other : left == 0)) {
           out[w] = play(&s, w, q2, 0, &cp);
-          have[half][2] = 0;
+          hv[2] = 0;
+          if (promised) promised[2] = gain;
           log[w * 4] = cp;
           log[w * 4 + 1] = 0;
           log[w * 4 + 2] = 3;
+          log[w * 4 + 3] = ft; // the saved transfers are kept, none is added
           continue;
         }
       }
@@ -359,26 +389,17 @@ int run(int n, int H, const int *pos, const int *team, const int *price, const d
         if (ft < 0) ft = 0;
       }
       tot += used;
-      if (ft < p.maxft) ft++;
+      if (ft < p.maxft && chip != 4) ft++; // a wildcard keeps the saved transfers and adds none
       if (!chip) {
-        const float *c = s.C + (size_t)w * n, *x = s.X + ((size_t)w * H) * n;
-        double mx = -9;
-        for (int k = 0; k < 15; k++)
-          if (c[sq[k]] > mx) mx = c[sq[k]];
-        double bs = val1(&s, w, sq, &p, 0);
-        double all = 0;
-        for (int k = 0; k < 15; k++) all += x[sq[k]];
-        double cc = -9;
-        for (int k = 0; k < 15; k++)
-          if (x[sq[k]] > cc && pos[sq[k]] != 0) cc = x[sq[k]];
-        double bench = all - (bs - p.capw * cc);
-        double decay = left < 4 ? 0.5 + 0.125 * left : 1;
-        if (have[half][0] && p.tc < 1e8 && (mx > p.tc * decay || left == 0)) {
+        double c = captain(&s, w, sq), b = bench(&s, w, sq);
+        if (hv[0] && (c > p.tc * cut || (p.must ? must && (!hv[1] || c >= b) : left == 0))) {
           chip = 1;
-          have[half][0] = 0;
-        } else if (have[half][1] && p.bb < 1e8 && (bench > p.bb * decay || left == 1)) {
+          hv[0] = 0;
+          if (promised) promised[0] = c;
+        } else if (hv[1] && (b > p.bb * cut || (p.must ? must : left == 1))) {
           chip = 2;
-          have[half][1] = 0;
+          hv[1] = 0;
+          if (promised) promised[1] = b;
         }
       }
     }
@@ -392,5 +413,6 @@ int run(int n, int H, const int *pos, const int *team, const int *price, const d
   memcpy(sqio, sq, 60);
   memcpy(sqio + 15, buy, 60);
   sqio[30] = bank;
+  sqio[31] = ft;
   return tot;
 }

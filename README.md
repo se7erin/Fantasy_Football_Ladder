@@ -331,7 +331,7 @@ tiers on the next three gameweeks. Injuries and suspensions with a return date c
 
 **Its planner** looks six gameweeks ahead, each counting 75% of the one before, with a fresh XI and captain every week. A
 transfer has to gain more than 3 points over that stretch and a −4 hit more than 6; otherwise it says to save it, up to
-five. It names the captain, vice-captain and bench order. Chips are not planned.
+five. It names the captain, vice-captain and bench order.
 
 Whole past seasons replayed under the FPL rules without chips, points a week over gameweeks 10-38, each season scored by
 a model that had not seen it (`research/combined`):
@@ -346,6 +346,21 @@ a model that had not seen it (`research/combined`):
 The gain over expected points is 5.4 a week (90% interval 4.5 to 6.9; better in 78 of 116 weeks). The archives hold no
 injury news, which the live app uses, so the live gap may be smaller. This season's labels are about level so far
 (Evidence, "The combined score"). The figures run about a point high over three gameweeks.
+
+**When to play the chips** (the Chips card on My squad). One a gameweek, inside the gameweeks FPL gives for each set:
+
+| Chip | Played |
+|---|---|
+| Wildcard | from Gameweek 10 with the first set, from Gameweek 27 with the second |
+| Free hit | when the best 15 for one gameweek are expected to beat the squad by more than 20 points |
+| Triple captain | when the captain is expected to score more than 12 |
+| Bench boost | when the bench is expected to score more than 12 |
+
+The last three bars come down to half over the last four gameweeks of a set, and with as many chips left as gameweeks the
+best one is played, so none is lost. The card counts this week's planned transfers, shows the best week in sight for each
+chip, and names the team when a Wildcard or a Free hit is due. In gameweeks 20-38 of the four past seasons the rule added
+**64 points** to the same squads without chips (47, 50, 90 and 68), against 27 for playing the chips as soon as they
+open (`research/combined/chips.py`). Any settings close to these did about as well.
 
 **Rules 5.4** of the expected points count matches: the level is multiplied by the matches in the next three gameweeks over
 the gameweeks there are, and a player whose team had a blank is rated on his last three gameweeks with a match. Without

@@ -264,6 +264,7 @@
   const POSN = ['GKP', 'DEF', 'MID', 'FWD'], SIZE = { GKP: 2, DEF: 5, MID: 5, FWD: 3 }, NEED = { GKP: 1, DEF: 3, MID: 2, FWD: 1 };
   const BENCH = [1.3, 0.6, 0.25], BENCH_GK = 0.35;
   const desc = (a, b) => b - a;
+  const NOBODY = Object.fromEntries(POSN.map((k) => [k, { p: { id: null }, pos: k, team: null, price: 0, w: [] }]));   // an empty place in the squad
   function planRules() {
     const m = L.store.modelInfo && L.store.modelInfo('combined'), p = (m && m.planner) || {};
     return { horizon: num(p.horizon, 6), weight: num(p.week_weight, 0.75), minGain: num(p.min_gain, 3), hitGain: num(p.hit_min_gain, 6), maxSaved: num(p.max_saved, 5), bench: num(p.bench_weight, 0.12) };
@@ -281,6 +282,64 @@
     let v = 0, g = 1;
     for (let w = 0; w < r.horizon; w++) { v += g * weekValue(xs, w, r.bench); g *= r.weight; }
     return v;
+  }
+  const sixTotal = (w, r) => { let v = 0, g = 1; for (let k = 0; k < r.horizon; k++) { v += g * num(w[k]); g *= r.weight; } return v; };
+  // The search both the transfer planner and the chips use. total(w): how a player ranks among his position; value(xs): what
+  // a squad is worth. Moves keep the budget, three a club and the squad's shape.
+  function searcher(pool, total, value) {
+    const cands = {};
+    for (const k of POSN) {
+      const all = pool.filter((p) => p && p.pos === k && L.isNum(p.price) && Array.isArray(p.xp_weeks) && p.xp_weeks.length && !advice.unavailable(p))
+        .map((p) => ({ p, pos: k, team: p.team, price: p.price, w: p.xp_weeks.map((x) => num(x.points)) })).map((x) => Object.assign(x, { t: total(x.w) })).filter((x) => x.t > 0);
+      // worth looking at: fewer than four in his position are at least as cheap and better
+      cands[k] = all.filter((x) => { let d = 0; for (const y of all) if (y !== x && y.price <= x.price && y.t > x.t && ++d > 3) return false; return true; }).sort((a, b) => b.t - a.t);
+    }
+    const clubsOk = (xs) => { const c = {}; for (const x of xs) if ((c[x.team] = (c[x.team] || 0) + 1) > 3) return false; return true; };
+    const swap = (xs, i, x) => { const o = xs.slice(); o[i] = x; return o; };
+    const has = (xs, x) => xs.some((y) => y.p.id === x.p.id);
+    const singles = (xs, cash, v0) => {
+      const out = [];
+      xs.forEach((o, i) => { for (const x of cands[o.pos]) {
+        if (x.price > cash + o.price + 1e-9 || has(xs, x)) continue;
+        const n = swap(xs, i, x);
+        if (clubsOk(n)) out.push({ gain: value(n) - v0, xs: n, cash: cash + o.price - x.price, moves: [{ out: o.p, incoming: x.p }] });
+      } });
+      return out.sort((a, b) => b.gain - a.gain);
+    };
+    // Two at once. With both men out, what x and y add together is never more than what each adds alone (a squad's value has
+    // diminishing returns), so a pair whose two sums cannot beat the best so far is skipped without being valued.
+    const pair = (xs, cash, v0) => {
+      let best = null;
+      for (let i = 0; i < 15; i++) for (let j = i + 1; j < 15; j++) {
+        const a = xs[i], b = xs[j], money = cash + a.price + b.price, n = xs.slice();
+        n[i] = NOBODY[a.pos]; n[j] = NOBODY[b.pos];
+        const v = value(n);
+        const alone = (k, o) => cands[o.pos].filter((x) => x.price <= money && !has(xs, x)).map((x) => { const m = n.slice(); m[k] = x; return { x, add: value(m) - v }; }).sort((p, q) => q.add - p.add);
+        const A = alone(i, a), B = alone(j, b), floor = () => (best ? best.gain : -Infinity) + v0 - v + 1e-9;
+        for (const p of A) {
+          if (!B.length || p.add + B[0].add <= floor()) break;
+          for (const q of B) {
+            if (p.add + q.add <= floor()) break;
+            if (p.x === q.x || p.x.price + q.x.price > money + 1e-9) continue;
+            const m = xs.slice(); m[i] = p.x; m[j] = q.x;
+            const gain = value(m) - v0;
+            if ((!best || gain > best.gain + 1e-9) && clubsOk(m)) best = { gain, xs: m, cash: money - p.x.price - q.x.price, moves: [{ out: a.p, incoming: p.x.p }, { out: b.p, incoming: q.x.p }] };
+          }
+        }
+      }
+      return best;
+    };
+    // a new squad for the same money: the best single swap until none helps, then the best pair, and so on
+    const rebuild = (xs, cash) => {
+      let v = value(xs);
+      for (let k = 0; k < 60; k++) {
+        const one = singles(xs, cash, v)[0], best = one && one.gain > 1e-9 ? one : pair(xs, cash, v);
+        if (!best || best.gain <= 1e-9) break;
+        xs = best.xs; cash = best.cash; v = value(xs);
+      }
+      return { xs, cash };
+    };
+    return { singles, pair, rebuild };
   }
   Object.assign(advice, {
     planRules,
@@ -311,42 +370,7 @@
       const r = planRules(), start = advice.planSquad(squadRows, pool, sellPrices);
       if (!start || !L.isNum(bank) || bank < 0 || !Number.isInteger(freeTransfers) || freeTransfers < 0 || freeTransfers > 5
           || !Number.isInteger(maxTransfers) || maxTransfers < 1 || maxTransfers > 3) return null;
-      const total = (w) => { let v = 0, g = 1; for (let k = 0; k < r.horizon; k++) { v += g * num(w[k]); g *= r.weight; } return v; };
-      const cands = {};
-      for (const k of POSN) {
-        const all = pool.filter((p) => p && p.pos === k && L.isNum(p.price) && Array.isArray(p.xp_weeks) && p.xp_weeks.length && !advice.unavailable(p))
-          .map((p) => ({ p, pos: k, team: p.team, price: p.price, w: p.xp_weeks.map((x) => num(x.points)) })).map((x) => Object.assign(x, { t: total(x.w) })).filter((x) => x.t > 0);
-        // worth looking at: fewer than four in his position are at least as cheap and better
-        cands[k] = all.filter((x) => { let d = 0; for (const y of all) if (y !== x && y.price <= x.price && y.t > x.t && ++d > 3) return false; return true; }).sort((a, b) => b.t - a.t);
-      }
-      const clubsOk = (xs) => { const c = {}; for (const x of xs) if ((c[x.team] = (c[x.team] || 0) + 1) > 3) return false; return true; };
-      const swap = (xs, i, x) => { const o = xs.slice(); o[i] = x; return o; };
-      const has = (xs, x) => xs.some((y) => y.p.id === x.p.id);
-      const singles = (xs, cash, v0) => {
-        const out = [];
-        xs.forEach((o, i) => { for (const x of cands[o.pos]) {
-          if (x.price > cash + o.price + 1e-9 || has(xs, x)) continue;
-          const n = swap(xs, i, x);
-          if (clubsOk(n)) out.push({ gain: squadValue(n, r) - v0, xs: n, cash: cash + o.price - x.price, moves: [{ out: o.p, incoming: x.p }] });
-        } });
-        return out.sort((a, b) => b.gain - a.gain);
-      };
-      const pair = (xs, cash, v0) => {
-        let best = null;
-        for (let i = 0; i < 15; i++) for (let j = i + 1; j < 15; j++) {
-          const a = xs[i], b = xs[j], money = cash + a.price + b.price;
-          for (const x of cands[a.pos]) {
-            if (x.price > money || has(xs, x)) continue;
-            for (const y of cands[b.pos]) {
-              if (y === x || x.price + y.price > money + 1e-9 || has(xs, y)) continue;
-              const n = xs.slice(); n[i] = x; n[j] = y;
-              const gain = squadValue(n, r) - v0;
-              if ((!best || gain > best.gain + 1e-9) && clubsOk(n)) best = { gain, xs: n, cash: money - x.price - y.price, moves: [{ out: a.p, incoming: x.p }, { out: b.p, incoming: y.p }] };
-            }
-          }
-        }
-        return best;
-      };
+      const { singles, pair } = searcher(pool, (w) => sixTotal(w, r), (xs) => squadValue(xs, r));
       const base = squadValue(start, r), one = singles(start, bank, base), plans = [];
       const hitOf = (n) => 4 * Math.max(0, n - freeTransfers);
       // the bar a plan has to clear: 3 for each free transfer (nothing when five are saved: the next one would be lost), 6 for a hit
@@ -365,6 +389,48 @@
       }
       const pick = plans.filter((p) => p.clears).sort((a, b) => (b.gain - b.bar) - (a.gain - a.bar))[0] || null;
       return { rules: r, base, plans, action: pick, freeTransfers, start, after: pick ? pick.xs : start };
+    },
+    // ---- chips, by the rule the past seasons were replayed with (research/combined/chips.py). One a gameweek, in this order:
+    // the Wildcard from a set gameweek on; the Free Hit when the best 15 for one gameweek beat the squad by more than its bar;
+    // the Triple Captain when the captain, then the Bench Boost when the bench, is expected to score more than theirs. The
+    // bars come down over the last four gameweeks of a set, and with as many chips left as gameweeks the best one goes.
+    // start: the 15 as they are; after: with this week's transfers. {chips, weeks, play, forced: played below its bar rather
+    // than lost}, or null without the chip list
+    chipPlan({ start, after = start, pool, bank = 0, used = [], gw } = {}) {
+      const m = L.store.modelInfo && L.store.modelInfo('combined'), c = m && m.chips, R = c && c.rules, r = planRules();
+      if (!R || !Array.isArray(c.windows) || !start || !Number.isInteger(gw)) return null;
+      const cash = L.isNum(bank) && bank > 0 ? bank : 0, bars = { freehit: R.free_hit, '3xc': R.triple_captain, bboost: R.bench_boost };
+      const chips = ['wildcard', 'freehit', '3xc', 'bboost'].map((name) => {
+        const mine = used.filter((u) => u && u.name === name && L.isNum(u.gw)), sets = c.windows.filter((w) => w && w.name === name).sort((a, b) => a.from - b.from);
+        const i = sets.findIndex((w) => w.to >= gw && !mine.some((u) => u.gw >= w.from && u.gw <= w.to)), w = sets[i] || null;
+        return { name, from: w && w.from, to: w && w.to, open: !!w && w.from <= gw, usedGw: mine.length ? Math.max(...mine.map((u) => u.gw)) : null,
+          since: name === 'wildcard' && w ? num((R.wildcard_from || [])[i], w.from) : null, bar: bars[name] || null, best: null };
+      });
+      const at = Object.fromEntries(chips.map((x) => [x.name, x])), barAt = (x, g) => x.bar * (x.to - g < 4 ? 0.5 + 0.125 * (x.to - g) : 1);
+      const afterFreeHit = (g) => used.some((u) => u && u.name === 'freehit' && u.gw === g - 1);      // never two gameweeks in a row
+      const weeks = [], end = Math.max(...c.windows.map((w) => w.to));
+      for (let k = 0; k < r.horizon && gw + k <= end; k++) {
+        const g = gw + k, l = advice.lineup(after, k), w = { gw: g, captain: l.captain, bench: l.bench, '3xc': l.captain.w[k] || 0, bboost: L.sum(l.bench, (x) => x.w[k] || 0), freehit: null };
+        if (at.freehit.to != null && g >= at.freehit.from && g <= at.freehit.to && !afterFreeHit(g)) {
+          const s = searcher(pool, (v) => num(v[k]), (xs) => weekValue(xs, k, r.bench)).rebuild(start, cash);
+          Object.assign(w, { freehit: weekValue(s.xs, k, 0) - weekValue(start, k, 0), team: s.xs });
+        }
+        weeks.push(w);
+        for (const x of chips) if (x.bar && x.to != null && g >= x.from && g <= x.to && L.isNum(w[x.name]) && (!x.best || w[x.name] > x.best.value)) x.best = { gw: g, value: w[x.name], bar: barAt(x, g), week: w };
+      }
+      const open = chips.filter((x) => x.open), must = open.length > 0 && open.length > open[0].to - gw, w0 = weeks[0];
+      const v = (n) => (at[n].open && L.isNum(w0[n]) ? w0[n] : -1), clears = (n) => v(n) > barAt(at[n], gw);
+      const play = at.wildcard.open && gw >= at.wildcard.since ? 'wildcard'
+        : v('freehit') >= 0 && (clears('freehit') || (must && v('freehit') >= Math.max(v('3xc'), v('bboost')))) ? 'freehit'
+          : at['3xc'].open && (clears('3xc') || (must && v('3xc') >= v('bboost'))) ? '3xc'
+            : at.bboost.open && (clears('bboost') || must) ? 'bboost' : null;
+      return { chips, weeks, play, forced: !!play && play !== 'wildcard' && !clears(play) };
+    },
+    // the 15 a Wildcard would buy: the best squad over the six gameweeks for the money in the squad and the bank
+    wildcardTeam({ start, pool, bank = 0 } = {}) {
+      if (!start) return null;
+      const r = planRules(), s = searcher(pool, (w) => sixTotal(w, r), (xs) => squadValue(xs, r)).rebuild(start, L.isNum(bank) && bank > 0 ? bank : 0);
+      return Object.assign(s, { gain: squadValue(s.xs, r) - squadValue(start, r) });
     },
   });
   L.advice = advice;

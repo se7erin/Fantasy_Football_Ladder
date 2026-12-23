@@ -29,9 +29,9 @@ from v5ref import v5rules as R                      # noqa: E402
 
 H, FROM = 6, 9
 STARTS, SEEDS = (3, 4, 5, 6, 7, 8), (0, 1)
-KEYS = ('bw', 'gam', 'thr', 'hitthr', 'maxft', 'hits', 'tc', 'bb', 'fh', 'wc', 'wc1', 'wc2', 'maxhit', 'capw')
+KEYS = ('bw', 'gam', 'thr', 'hitthr', 'maxft', 'hits', 'tc', 'bb', 'fh', 'wc', 'wc1', 'wc2', 'maxhit', 'capw', 'sets', 'must')
 OFF = 1e9
-BASE = dict(bw=0.12, gam=0.75, thr=3, hitthr=6, maxft=5, hits=1, tc=OFF, bb=OFF, fh=OFF, wc=OFF, wc1=-1, wc2=-1, maxhit=1, capw=1)
+BASE = dict(bw=0.12, gam=0.75, thr=3, hitthr=6, maxft=5, hits=1, tc=OFF, bb=OFF, fh=OFF, wc=OFF, wc1=-1, wc2=-1, maxhit=1, capw=1, sets=0, must=1)
 PLANNER = dict(BASE, gam=1, thr=0, hitthr=4)       # the app's three-week planner: any gain, a hit when it gains more than 4
 NONE = dict(BASE, gam=1, thr=0, hits=0, maxhit=0)
 
@@ -44,25 +44,43 @@ def simulator():
     return ctypes.CDLL(so)
 
 
-def play(lib, D, X, start, seed, rule):
-    n = len(D['els'])
-    if seed:
-        X = X * (1 + 0.03 * np.random.default_rng(seed * 100 + start).standard_normal(n)).astype(np.float32)
+def season_table(data, P, k, s):
+    """A season's players (positions, clubs, prices, points, minutes) and its held-out scores, [gameweek and weeks ahead][player]."""
+    z = np.load(os.path.join(data, f'{s}.npz'))
+    D = {'els': z['els'], 'pos': z['pos'].astype(np.int32), 'team': z['team'].astype(np.int32), 'price': np.nan_to_num(z['price']).round().astype(np.int32),
+         'pts': z['pts'].astype(float), 'mins': z['mins'].astype(float)}
+    D = {c: np.ascontiguousarray(v) for c, v in D.items()}
+    ix = {int(e): j for j, e in enumerate(D['els'])}
+    q = P[P.s == k]
+    X = np.zeros((38 * H, len(ix)), np.float32)
+    np.add.at(X, ((q.g * H + q.h).astype(int).to_numpy(), q.element.astype(int).map(ix).to_numpy()), q.score.to_numpy(np.float32))
+    return D, X
+
+
+def nudged(X, start, seed):
+    return X * (1 + 0.03 * np.random.default_rng(seed * 100 + start).standard_normal(X.shape[1])).astype(np.float32) if seed else X
+
+
+def play(lib, D, X, start, rule, end=37, state=None):
+    """One run from week index start to end: points a week, the log [week][captain, transfers, chip, free transfers], the squad
+    it ends with (give it back as state to play on from there) and what each chip promised when it was played."""
     X = np.ascontiguousarray(X, np.float32)
     cap = np.ascontiguousarray(X[::H], np.float32)
     p = np.array([rule[k] for k in KEYS], float)
-    out, log, sq = np.zeros(38), np.zeros(38 * 4, np.int32), np.zeros(31, np.int32)
+    out, log, sq, prom = np.zeros(38), np.zeros(38 * 4, np.int32), np.zeros(32, np.int32), np.zeros(4)
+    if state is not None:
+        sq[:] = state
     ptr = lambda a, t: a.ctypes.data_as(ctypes.POINTER(t))                                # noqa: E731
     I, F, D_ = ctypes.c_int, ctypes.c_float, ctypes.c_double
-    lib.run(n, H, ptr(D['pos'], I), ptr(D['team'], I), ptr(D['price'], I), ptr(D['pts'], D_), ptr(D['mins'], D_), ptr(X, F), ptr(cap, F),
-            start, 37, ptr(p, D_), 3, ptr(out, D_), ptr(log, I), ptr(sq, I), 0)
-    return out[FROM:]
+    lib.run(len(D['els']), H, ptr(D['pos'], I), ptr(D['team'], I), ptr(D['price'], I), ptr(D['pts'], D_), ptr(D['mins'], D_), ptr(X, F), ptr(cap, F),
+            start, end, ptr(p, D_), 3, ptr(out, D_), ptr(log, I), ptr(sq, I), int(state is not None), ptr(prom, D_))
+    return out, log.reshape(38, 4), sq, prom
 
 
 def weekly(lib, D, X, rule):
     jobs = [(a, b) for a in STARTS for b in SEEDS]
     with ThreadPoolExecutor(2) as ex:
-        w = np.mean(list(ex.map(lambda j: play(lib, D, X, *j, rule), jobs)), axis=0)
+        w = np.mean(list(ex.map(lambda j: play(lib, D, nudged(X, *j), j[0], rule)[0][FROM:], jobs)), axis=0)
     return w[D['mins'][:, FROM:].sum(0) > 0]
 
 
@@ -127,17 +145,10 @@ def main():
     P = pd.read_pickle(os.path.join(args.data, 'pred.pkl'))
     weeks, labels = {m: [] for m in ('combined', 'v5', 'v5_before_5_4', 'season_points')}, []
     for k, s in enumerate(SEASONS):
-        z = np.load(os.path.join(args.data, f'{s}.npz'))
-        D = {'els': z['els'], 'pos': z['pos'].astype(np.int32), 'team': z['team'].astype(np.int32), 'price': np.nan_to_num(z['price']).round().astype(np.int32),
-             'pts': z['pts'].astype(float), 'mins': z['mins'].astype(float)}
-        D = {c: np.ascontiguousarray(v) for c, v in D.items()}
-        ix = {int(e): j for j, e in enumerate(D['els'])}
-        q = P[P.s == k]
-        X = np.zeros((38 * H, len(ix)), np.float32)
-        np.add.at(X, ((q.g * H + q.h).astype(int).to_numpy(), q.element.astype(int).map(ix).to_numpy()), q.score.to_numpy(np.float32))
+        D, X = season_table(args.data, P, k, s)
         inputs = season_inputs(args.raw, s)
         lv = app_levels(*inputs[:4], D)
-        tot = np.stack([np.zeros(len(ix))] + [D['pts'][:, :g].sum(1) / g * 3 for g in range(1, 38)])
+        tot = np.stack([np.zeros(len(D['els']))] + [D['pts'][:, :g].sum(1) / g * 3 for g in range(1, 38)])
         for m, X_, rule in (('combined', X, BASE), ('v5', flat(lv['v54']), PLANNER), ('v5_before_5_4', flat(lv['v53']), PLANNER),
                             ('season_points', flat(tot), NONE)):
             weeks[m].append(weekly(lib, D, X_, rule))

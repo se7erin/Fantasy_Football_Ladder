@@ -7,6 +7,7 @@
   const { h, icon, fmt, ui } = L;
   const C = () => L.charts;
   const state = { allTemplate: false, plannerOpen: false, plannerCalculated: false, plannerBank: null, plannerFT: 1, plannerMax: 3, plannerSales: {}, plannerKey: null };
+  const POSITIONS = ['GKP', 'DEF', 'MID', 'FWD'];
   const SHIRT = 'M15 2 4.5 7.5 0 18l8 4 2.4-4.6V40h25.2V17.4L38 22l8-4-4.5-10.5L31 2c-1.6 3.6-4.6 5.6-8 5.6S16.6 5.6 15 2Z';
 
   const rowsOf = (team) => team.rows.map((t) => ({ t, p: L.store.byId.get(t.id) || null }));
@@ -245,7 +246,7 @@
   const planCaveat = () => {
     const r = L.advice.planRules();
     return 'The best XI and captain of each of the next ' + r.horizon + ' gameweeks, each counting ' + Math.round(r.weight * 100) + '% of the one before. A transfer has to gain more than ' + r.minGain + ' points over that stretch, a −4 hit more than ' + r.hitGain
-      + '; otherwise it is saved, up to ' + r.maxSaved + '. Chips are not planned. Decide close to the deadline: the week’s transfers and injury news sharpen the figures.';
+      + '; otherwise it is saved, up to ' + r.maxSaved + '. Chips have their own card. Decide close to the deadline: the week’s transfers and injury news sharpen the figures.';
   };
   const movesText = (moves) => moves.map((m) => m.out.player + ' → ' + m.incoming.player).join(', ');
   function lineupNote(xs, id = 'plan-lineup', title = null) {
@@ -269,6 +270,50 @@
         h('h3', fmt.plural(p.moves.length, 'transfer')),
         h('ul', p.moves.map((m) => h('li', m.out.player + ' → ' + m.incoming.player + ' (' + fmt.price(m.incoming.price) + ')'))),
         h('p', 'Gain ' + gain(p.gain) + ', needs more than ' + p.bar + (p.hit ? ' (includes a −' + p.hit + ' hit)' : '') + ' · ' + fmt.price(Math.max(0, p.cash)) + ' left in the bank'))));
+  }
+
+  // ---- chips: when to play each one (L.advice.chipPlan), counted with this week's transfers once they are calculated
+  function chipCard(team) {
+    const S = L.store, gw = S.decisionGw();
+    if (!S.isCombined() || gw == null) return null;
+    const res = state.plannerCalculated && state.plannerResults && state.plannerResults.after ? state.plannerResults : null, bank = L.isNum(state.plannerBank) ? state.plannerBank : 0;
+    const key = [state.plannerKey, gw, bank, JSON.stringify(state.plannerSales), res && res.action ? movesText(res.action.moves) : ''].join('|');
+    if (state.chipKey !== key) {
+      const q = { start: res ? res.start : L.advice.planSquad(team.rows, S.players), pool: S.players, bank };
+      const plan = L.advice.chipPlan({ ...q, after: res ? res.after : q.start, used: team.chips, gw });
+      const buys = plan && (plan.play === 'wildcard' ? L.advice.wildcardTeam(q).xs : plan.play === 'freehit' ? plan.weeks[0].team : null);
+      Object.assign(state, { chipKey: key, chipPlan: plan, chipBuys: buys && { xs: buys, had: new Set(q.start.map((x) => x.p.id)) } });
+    }
+    const plan = state.chipPlan, name = (n) => L.squads.CHIP_NAME[n] || n;
+    if (!plan) return null;
+    const w0 = plan.weeks[0], open = plan.chips.filter((x) => x.open), next = Math.min(...plan.chips.filter((x) => x.from > gw).map((x) => x.from)), rule = S.modelInfo('combined').chips, rp = rule.replay;
+    const why = {
+      wildcard: () => 'Its gameweeks have come. Make no other transfer: saved ones are kept.',
+      freehit: () => 'The best 15 for this gameweek alone are expected to beat this squad by ' + fmt.num(w0.freehit) + ' points. Make no other transfer: the squad comes back next week and saved transfers are kept.',
+      '3xc': () => w0.captain.p.player + ' is expected to score ' + fmt.num(w0['3xc']) + ', and the chip counts that once more.',
+      bboost: () => 'The four on the bench are expected to score ' + fmt.num(w0.bboost) + '.',
+    };
+    const verdict = plan.play ? 'Play the ' + name(plan.play) + (plan.play === '3xc' ? ' on ' + w0.captain.p.player : '') + ' in Gameweek ' + gw : 'No chip in Gameweek ' + gw;
+    const reason = plan.play ? why[plan.play]() + (plan.forced ? ' There are as many chips left as gameweeks to play them in, so the best one goes now.' : '')
+      : open.length ? (open.length === 1 ? 'The ' + name(open[0].name) + ' is not worth it yet.' : 'None of the ' + open.length + ' open chips is worth it yet.')
+        : Number.isFinite(next) ? 'None is open now. The next set opens in Gameweek ' + next + '.' : 'All of them have been played.';
+    const RULE = { freehit: 'When the best 15 for one gameweek are expected to beat this squad by more than ', '3xc': 'When the captain is expected to score more than ', bboost: 'When the bench is expected to score more than ' };
+    const bar = (v) => fmt.num(v, Number.isInteger(v) ? 0 : 1);
+    const row = (x) => {
+      const b = x.best, over = b && b.value > b.bar;
+      const when = x.to == null ? 'played' + (x.usedGw ? ' in GW' + x.usedGw : '') : x.open ? 'open until GW' + x.to : 'opens in GW' + x.from;
+      return h('li', { dataset: { chip: x.name, state: x.to == null ? 'used' : x.open ? 'open' : 'later', over: String(!!over) } }, h('p.chip-head', h('b', name(x.name)), h('span', when)),
+        x.to == null ? null : h('p', x.name === 'wildcard' ? 'From Gameweek ' + x.since + ' on: played earlier it brought less in past seasons.' : RULE[x.name] + bar(b ? b.bar : x.bar) + '.',
+          x.bar ? h('span.chip-sight', b ? ' Best in sight: ' + fmt.num(b.value) + ' in Gameweek ' + b.gw + (x.name === '3xc' ? ' (' + b.week.captain.p.player + ')' : '') + (over ? ', over the bar.' : '.') : ' Its gameweeks are not in sight yet.') : null));
+    };
+    const buys = plan.play && state.chipBuys;
+    return h('section.card.card-pad#chip-plan', { 'aria-labelledby': 'chips-title', dataset: { play: plan.play || 'none' } },
+      h('div.card-head', h('div', h('h2.card-title#chips-title', 'Chips'), h('p.card-sub', 'When to play each one, from the same six gameweeks. One a gameweek.'))),
+      h('h3.planner-verdict', verdict), h('p.planner-baseline', reason),
+      buys ? h('p.chip-buys', plan.play === 'wildcard' ? 'It would buy: ' : 'For this gameweek: ', POSITIONS.map((k) => buys.xs.filter((x) => x.pos === k)).flat().map((x, i) => [i ? ', ' : '', buys.had.has(x.p.id) ? x.p.player : h('b', x.p.player)]), '. New players in bold.') : null,
+      h('ul.chip-list', plan.chips.map(row)),
+      h('p.caption', 'A double gameweek is what usually lifts a chip over its bar. The bars come down over the last four gameweeks of a set, so none is left unused.'
+        + (rp && rp.added ? ' In Gameweeks ' + rp.gameweeks[0] + '–' + rp.gameweeks[1] + ' of ' + rp.seasons.length + ' past seasons this plan added ' + fmt.num(rp.added.mean, 0) + ' points (' + fmt.num(Math.min(...rp.added.by_season), 0) + ' to ' + fmt.num(Math.max(...rp.added.by_season), 0) + ').' : '')));
   }
 
   // An opt-in exact-count transfer comparison, kept separate from the individual raw swap hints above.
@@ -529,7 +574,9 @@
       hasSquad ? mixBar(team, 'mix-active') : h('div', { id: 'no-squad', dataset: { state: pastSt ? pastSt.status : 'none' } }, empty), hasSquad ? ui.eliteHeadline('squad-elite') : null));
     if (hasSquad) {
       const planner = transferPlanner(team);
+      const chips = planner && chipCard(team);
       if (planner) v.append(planner);
+      if (chips) v.append(chips);
       v.append(h('div.squad-top', pitch(team, sq), whatToDo(team, sq)));
     }
     if (team.kind === 'imported' && hasSquad && !past) v.append(h('div', { style: { 'margin-top': '18px' } }, compare(team)));

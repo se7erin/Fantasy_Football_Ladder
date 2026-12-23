@@ -146,5 +146,50 @@
    "player_weeks": 35534
   }
  },
- "label_figures_note": "gameweeks 7 to 36 of 2022-23 to 2025-26, each season scored by a model that had not seen it"
+ "label_figures_note": "gameweeks 7 to 36 of 2022-23 to 2025-26, each season scored by a model that had not seen it",
+ "chips": {
+  "seasons": [
+   "2022-23",
+   "2023-24",
+   "2024-25",
+   "2025-26"
+  ],
+  "gameweeks": [
+   20,
+   38
+  ],
+  "added": {
+   "by_season": [
+    47.0,
+    50.2,
+    89.8,
+    68.4
+   ],
+   "mean": 63.8
+  },
+  "at_once": 26.5,
+  "alone": {
+   "wildcard": 20.6,
+   "freehit": 19.5,
+   "3xc": 14.5,
+   "bboost": 11.3
+  },
+  "wildcard_by_gameweek": [
+   {
+    "from": 20,
+    "to": 26,
+    "mean": 11.8
+   },
+   {
+    "from": 27,
+    "to": 31,
+    "mean": 22.4
+   },
+   {
+    "from": 32,
+    "to": 37,
+    "mean": 8.4
+   }
+  ]
+ }
 }

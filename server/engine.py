@@ -47,7 +47,7 @@ OWN_DENOM = 11.3e6       # ORIGINAL (adopt.py): ownership and transfer shares di
 HIST_MAX_AGE = 12 * 3600
 IN_PLAY_HIST_MAX_AGE = 3600     # while a gameweek is being played or provisional, numbers (bonus) can still move
 PROVISIONAL_RECHECK_MINUTES = 30   # launch rule: re-check provisional / in-play results after this long
-RESULT_VERSION = 9                 # 9 = the combined score (rows' `combined`, models[combined]) and v5.4 (matches ahead), 8 = the elite panel (elite fields, elite_history, elite_meta, elite_squad_template)
+RESULT_VERSION = 10                # 10 = when to play the chips (models[combined].chips), 9 = the combined score (rows' `combined`, models[combined]) and v5.4 (matches ahead), 8 = the elite panel (elite fields, elite_history, elite_meta, elite_squad_template)
                                    # 2 = rules-v5 fields, 3 = v5 study stability/form/sell + tiers, 4 = fresh label
                                    # figures, Trending, P1/P3/Must-have extras, pooled_exploratory, 5 = v5 the default
                                    # (default_model, adopted, study_old, points_caveat), 6 = v5's Hold/Sell from v5.3
@@ -461,7 +461,7 @@ def compute(inp, fetched_at=None):
         'label_scores_live': scores,
         'result_version': RESULT_VERSION,
         'default_model': V5.DEFAULT_MODEL,
-        'models': V5.models() + [COMBINED.model_block(hist_rows, gs)],
+        'models': V5.models() + [COMBINED.model_block(hist_rows, gs, b)],
         'forward_test': V5.forward_test(hist_rows, gs),
         'bank': _money((last_entry_event(entry) or {}).get('bank')),
         'squad_value': _money((last_entry_event(entry) or {}).get('value')),

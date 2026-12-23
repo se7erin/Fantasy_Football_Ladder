@@ -211,6 +211,21 @@ class Payload(unittest.TestCase):
         self.assertEqual(set(m['this_season']['models']), {'v1', 'v5', 'combined'})
         self.assertIn('combined', out['label_scores_live'])
 
+    def test_chips_come_from_the_list_fpl_sends(self):
+        b, fx, hist = world()
+        block = lambda b_: engine.compute(T.inputs(b_, fx, hist))['models'][-1]['chips']                   # noqa: E731
+        self.assertIsNone(block(b))                                    # no list, nothing said about chips
+        chip = lambda name, a, z, **kw: dict({'name': name, 'start_event': a, 'stop_event': z}, **kw)       # noqa: E731
+        b['chips'] = [chip('wildcard', 20, 38), chip('3xc', 1, 19), chip('wildcard', 2, 19, number=1), chip('manager', 24, 33), chip('bboost', None, 19)]
+        c = block(b)
+        self.assertEqual(c['windows'], [{'name': '3xc', 'from': 1, 'to': 19}, {'name': 'wildcard', 'from': 2, 'to': 19}, {'name': 'wildcard', 'from': 20, 'to': 38}])
+        self.assertEqual(c['rules'], C.CHIP_RULES)
+        r = c['replay']
+        self.assertEqual((len(r['seasons']), r['gameweeks'], set(r['alone'])), (4, [20, 38], set(C.CHIPS)))
+        self.assertAlmostEqual(sum(r['added']['by_season']) / 4, r['added']['mean'], delta=0.11)
+        # the gameweeks the wildcard is played in are the ones it brought most in
+        self.assertEqual(max(r['wildcard_by_gameweek'], key=lambda x: x['mean'])['from'], C.CHIP_RULES['wildcard_from'][1])
+
 
 if __name__ == '__main__':
     unittest.main()
