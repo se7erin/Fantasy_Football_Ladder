@@ -41,3 +41,7 @@ elite_phase1_definitions.json  research/outputs, written 30 Nov 2026 11:40 UTC: 
                           definitions (fixed before the outcomes were computed); the app's elite_watch follows them
 elite_phase1.json         research/outputs/tables, 13:19 UTC: the phase-1 results (precursor hit and false-alarm rates,
                           core persistence, punt-to-core rates) read into elite_meta; hashes in server/elite.py
+combined_model.json       research/combined/fit.py, 22 Dec 2026: the linear forecast in the combined score (35 factors, 95
+                          terms, medians for missing values), fitted on 2022-23 to 2025-26
+combined_figures.json     research/combined/replay.py, 22 Dec 2026: the season replays and what each label went on to
+                          score, every season scored by a model that had not seen it; exposed as models[combined]

@@ -554,7 +554,7 @@ class V53(unittest.TestCase):
             prop53 = json.load(fh)
         with open(os.path.join(ROOT, 'server', 'reference', 'v5_3_result.json'), encoding='utf-8') as fh:
             result = json.load(fh)
-        self.assertEqual((m['id'], m['version'], m['default']), ('v5', '5.3', True))
+        self.assertEqual((m['id'], m['version'], m['default']), ('v5', '5.4', True))
         hs = m['tiers']['hold_sell']
         self.assertEqual({k: hs[k] for k in ('window_decisions', 'sell_gap_points', 'price_slack', 'sell_shown_decisions',
                                              'precedence', 'frozen_v5_sell_gap_points')},

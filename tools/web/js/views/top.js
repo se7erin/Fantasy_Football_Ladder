@@ -106,8 +106,8 @@
   function context(p) {
     const S = L.store, d = S.byId.get(p.id);
     if (!d) return null;
-    return h('span.top-context', { title: 'For context: his ' + (S.isV5() ? 'expected-points' : 'ladder') + ' label' + (S.isV5() && L.isNum(d.level) ? ' and expected points over the next three' : '') },
-      ui.badge(d.lab, { short: true }), S.isV5() && L.isNum(d.level) ? h('small', 'xP ≈' + fmt.num(d.level)) : null);
+    return h('span.top-context', { title: 'For context: his ' + (S.isCombined() ? 'combined-score' : S.isXp() ? 'expected-points' : 'ladder') + ' label' + (S.isXp() && L.isNum(d.level) ? ' and expected points over the next three' : '') },
+      ui.badge(d.lab, { short: true }), S.isXp() && L.isNum(d.level) ? h('small', 'xP ≈' + fmt.num(d.level)) : null);
   }
   function ownedMark(p) { const d = L.store.byId.get(p.id); return d && d.inSquad ? h('span.top-owned', { title: ui.sq().flag }, icon('shirt'), h('span.sr-only', ui.sq().flag)) : null; }
   function bar(v) { return h('span.ebar', { 'aria-hidden': 'true' }, h('i', { style: { width: Math.max(0, Math.min(100, (L.isNum(v) ? v : 0) * 100)) + '%' } })); }

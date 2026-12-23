@@ -1,0 +1,150 @@
+{
+ "summary": "65% a forecast of 35 factors, 35% season points a gameweek, match by match over the next six gameweeks, so blanks count nothing and doubles count twice. The labels use the next three gameweeks, the transfer planner all six.",
+ "replay": {
+  "seasons": [
+   "2022-23",
+   "2023-24",
+   "2024-25",
+   "2025-26"
+  ],
+  "gameweeks": [
+   10,
+   38
+  ],
+  "weeks": 116,
+  "points_a_week": {
+   "combined": {
+    "by_season": [
+     66.6,
+     60.7,
+     62.2,
+     58.2
+    ],
+    "mean": 61.9
+   },
+   "v5": {
+    "by_season": [
+     61.2,
+     55.3,
+     58.8,
+     51.0
+    ],
+    "mean": 56.6
+   },
+   "v5_before_5_4": {
+    "by_season": [
+     52.8,
+     52.1,
+     57.8,
+     51.0
+    ],
+    "mean": 53.4
+   },
+   "season_points": {
+    "by_season": [
+     61.5,
+     55.1,
+     55.0,
+     54.2
+    ],
+    "mean": 56.5
+   }
+  },
+  "combined_minus_v5": {
+   "est": 5.4,
+   "lo": 4.5,
+   "hi": 6.9,
+   "interval": "90%",
+   "weeks_better": 78
+  },
+  "calibration": {
+   "buy_list_expected": 14.7,
+   "buy_list_scored": 13.7,
+   "rank_correlation_starters": 0.43
+  }
+ },
+ "label_figures": {
+  "Must have": {
+   "mean_next1": 5.64,
+   "mean_next3": 16.39,
+   "p_high1": 0.413,
+   "p_high3": 0.78,
+   "lift_vs_position": 3.75,
+   "per_week": 5.0,
+   "player_weeks": 600
+  },
+  "Buy": {
+   "mean_next1": 4.32,
+   "mean_next3": 12.21,
+   "p_high1": 0.35,
+   "p_high3": 0.67,
+   "lift_vs_position": 2.45,
+   "per_week": 9.4,
+   "player_weeks": 1127
+  },
+  "Trending": {
+   "mean_next1": 4.28,
+   "mean_next3": 12.08,
+   "p_high1": 0.33,
+   "p_high3": 0.653,
+   "lift_vs_position": 2.38,
+   "per_week": 6.1,
+   "player_weeks": 734
+  },
+  "Watch": {
+   "mean_next1": 3.69,
+   "mean_next3": 10.97,
+   "p_high1": 0.274,
+   "p_high3": 0.603,
+   "lift_vs_position": 1.83,
+   "per_week": 18.2,
+   "player_weeks": 2182
+  },
+  "Hold": {
+   "mean_next1": 3.42,
+   "mean_next3": 10.08,
+   "p_high1": 0.276,
+   "p_high3": 0.616,
+   "lift_vs_position": 1.63,
+   "per_week": 1.7,
+   "player_weeks": 203
+  },
+  "Hold (by default)": {
+   "mean_next1": 3.03,
+   "mean_next3": 9.63,
+   "p_high1": 0.222,
+   "p_high3": 0.53,
+   "lift_vs_position": 1.13,
+   "per_week": 1.0,
+   "player_weeks": 117
+  },
+  "Sell": {
+   "mean_next1": 3.52,
+   "mean_next3": 9.33,
+   "p_high1": 0.292,
+   "p_high3": 0.57,
+   "lift_vs_position": 1.69,
+   "per_week": 2.3,
+   "player_weeks": 277
+  },
+  "N": {
+   "mean_next1": 3.01,
+   "mean_next3": 8.76,
+   "p_high1": 0.196,
+   "p_high3": 0.447,
+   "lift_vs_position": 1.12,
+   "per_week": 112.7,
+   "player_weeks": 13519
+  },
+  "–": {
+   "mean_next1": 1.07,
+   "mean_next3": 3.38,
+   "p_high1": 0.058,
+   "p_high3": 0.159,
+   "lift_vs_position": -0.76,
+   "per_week": 296.1,
+   "player_weeks": 35534
+  }
+ },
+ "label_figures_note": "gameweeks 7 to 36 of 2022-23 to 2025-26, each season scored by a model that had not seen it"
+}

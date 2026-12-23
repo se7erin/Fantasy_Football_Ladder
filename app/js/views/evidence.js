@@ -274,6 +274,28 @@
       h('p', reportLink()));
   }
 
+  // The combined score: whole past seasons replayed under the real rules, and this season so far (models[combined])
+  function combinedStudy(S) {
+    const m = S.modelInfo('combined'), rp = m && m.replay, pw = rp && rp.points_a_week;
+    if (!pw || !pw.combined || !pw.v5) return null;
+    const ROWS = [['combined', 'Combined score', 'six gameweeks ahead, saves small gains'], ['v5', 'Expected points', 'three gameweeks ahead, any gain'],
+      ['v5_before_5_4', 'Expected points before 5.4', 'did not count blanks and doubles'], ['season_points', 'Most season points', 'any gain, no hits']].filter(([k]) => pw[k]);
+    const seasons = Array.isArray(rp.seasons) ? rp.seasons : [], d = rp.combined_minus_v5 || {}, cal = rp.calibration || {}, ts = m.this_season && m.this_season.models;
+    const gw = Array.isArray(rp.gameweeks) ? rp.gameweeks[0] + '–' + rp.gameweeks[1] : '';
+    return h('section.card.card-pad.study#ev-combined', { 'aria-labelledby': 'combined-title' }, h('p.eyebrow', 'Season replay'), h('h2#combined-title', 'The combined score'),
+      h('p', m.summary),
+      h('p.takeaway#combined-take', 'Over ' + seasons.length + ' past seasons it scored ', h('b', fmt.num(pw.combined.mean)), ' points a week against ', h('b', fmt.num(pw.v5.mean)), ' for expected points',
+        L.isNum(d.lo) ? ' (' + fmt.signed(d.est) + ', ' + (d.interval || '') + ' interval ' + fmt.signed(d.lo) + ' to ' + fmt.signed(d.hi) + '; better in ' + d.weeks_better + ' of ' + rp.weeks + ' weeks)' : '', '.'),
+      h('div.table-wrap', h('table.table#combined-table', h('thead', h('tr', h('th.l', { scope: 'col' }, 'Points a week, GW' + gw), seasons.map((s) => h('th', { scope: 'col' }, s)), h('th', { scope: 'col' }, 'Mean'))),
+        h('tbody', ROWS.map(([k, name, how]) => h('tr', { dataset: { key: k } }, h('td.l.wrap', h('b', name), h('span.study-unit', how)), pw[k].by_season.map((x) => h('td', fmt.num(x))), h('td', h('b', fmt.num(pw[k].mean)))))))),
+      h('p.caption', 'Squads, prices, transfers, substitutions and hits follow the FPL rules; no chips. Each season is scored by a model that had not seen it. The archives carry no injury news, which the live app does use.'
+        + (L.isNum(cal.buy_list_expected) ? ' Its Buy and Must have players were expected to score ' + fmt.num(cal.buy_list_expected) + ' points over three gameweeks and scored ' + fmt.num(cal.buy_list_scored) + '.' : '')),
+      ts && ts.combined && L.isNum(ts.combined.list) ? h('div', h('p.field-label', 'This season so far, GW' + m.this_season.gw_from + '–' + m.this_season.gw_to + ': points in the next game'),
+        h('div.table-wrap', h('table.table#combined-season', h('thead', h('tr', h('th.l', { scope: 'col' }, 'Rules'), h('th', { scope: 'col' }, 'Must have'), h('th', { scope: 'col' }, 'Buy and Must have'))),
+          h('tbody', ['combined', 'v5', 'v1'].filter((k) => ts[k]).map((k) => h('tr', { dataset: { key: k } }, h('td.l', ui.modelName(k)), h('td', fmt.num(ts[k].must_have, 2), h('small.faint', ' (' + ts[k].must_have_rows + ')')), h('td', fmt.num(ts[k].list, 2), h('small.faint', ' (' + ts[k].list_rows + ')'))))))),
+        h('p.caption', 'Buy and Must have lists cut to the same length each week. The combined score was fitted without this season; the other two saw part of it when they were built.')) : null);
+  }
+
   // "within 3 decisions after leaving form, Sell when …; otherwise Hold (Hold by default when there are none)"
   function hsChanged(m) {
     const t = m && m.tiers && m.tiers.hold_sell;
@@ -397,24 +419,24 @@
       { key: 'n-study', label: 'N with –', sub: 'saved study, ' + studyTxt, value: st && L.isNum(st.this_season) ? st.this_season : null, color: 'color-mix(in srgb, var(--l-n) 50%, transparent)' },
     ];
     // with the expected-points rules on: their own N and "–" (a label of those rules), scored the same way
-    const l5 = S.isV5() ? S.labelScoresLiveV5 : null;
+    const l5 = S.isCombined() ? S.labelScoresLiveCombined : S.isV5() ? S.labelScoresLiveV5 : null, xpId = S.isCombined() ? 'combined' : 'v5', xpName = S.isCombined() ? 'combined score' : 'expected points';
     const n5 = l5 ? l5.rows.find((r) => r.label === 'N') || null : null, d5 = l5 ? l5.rows.find((r) => r.label === S.DASH) || null : null;
-    if (l5) data.push({ key: 'n-v5', label: 'N', sub: 'v5, ' + span, value: v(n5), color: 'var(--series-2)' }, { key: 'dash-v5', label: S.DASH, sub: 'v5, ' + span, value: v(d5), color: 'var(--series-2)', outline: true });
+    if (l5) data.push({ key: 'n-v5', label: 'N', sub: xpId + ', ' + span, value: v(n5), color: 'var(--series-2)' }, { key: 'dash-v5', label: S.DASH, sub: xpId + ', ' + span, value: v(d5), color: 'var(--series-2)', outline: true });
     const diff = v(n) != null && v(d) != null ? v(n) - v(d) : null;
     const take = v(n) != null && v(d) != null
       ? ['In ' + span + ', N players went on to score ', h('b', fmt.num(v(n))), ' points in their next game and “–” players ', h('b', fmt.num(v(d))),
         diff === 0 ? ': the same.' : [' — ', h('b', fmt.num(Math.abs(diff))), ' ' + (diff > 0 ? 'more' : 'fewer') + ' for N.'],
         data[2].value != null ? [' The saved study’s N, with both together, scored ', h('b', fmt.num(data[2].value)), ' in ' + studyTxt + '.'] : null]
       : 'The live scores do not have both N and “–” yet.';
-    return card('n-dash', title, 'Average points in the next game; “–” is the app’s split of N' + (l5 ? ', and under the expected-points rules a label of its own.' : '.'),
-      h('p.takeaway#n-dash-take', take, l5 && v(n5) != null && v(d5) != null ? [' Under the expected-points rules: N ', h('b', fmt.num(v(n5))), ' and “–” ', h('b', fmt.num(v(d5))), '.'] : null),
+    return card('n-dash', title, 'Average points in the next game; “–” is the app’s split of N' + (l5 ? ', and under ' + (S.isCombined() ? 'the combined score' : 'the expected-points rules') + ' a label of its own.' : '.'),
+      h('p.takeaway#n-dash-take', take, l5 && v(n5) != null && v(d5) != null ? [' Under ' + (S.isCombined() ? 'the combined score' : 'the expected-points rules') + ': N ', h('b', fmt.num(v(n5))), ' and “–” ', h('b', fmt.num(v(d5))), '.'] : null),
       C().legend([{ c: 'var(--l-n)', label: 'N, live' }, { c: 'var(--l-n)', kind: 'hollow', label: '–, live' }, { c: 'color-mix(in srgb, var(--l-n) 50%, transparent)', label: 'N with –, saved study' }]
-        .concat(l5 ? [{ c: 'var(--series-2)', label: 'N, expected points' }, { c: 'var(--series-2)', kind: 'hollow', label: '–, expected points' }] : [])),
+        .concat(l5 ? [{ c: 'var(--series-2)', label: 'N, ' + xpName }, { c: 'var(--series-2)', kind: 'hollow', label: '–, ' + xpName }] : [])),
       C().chart('chart-n-dash', (el, w) => C().columns(el, w, { data, height: 200, sub: true, barMax: 46, aria: 'Points in the next game: N and “–” this season (live) and the saved study’s N with both' }), 420),
       h('p.caption#n-dash-caveat', 'These weeks include the ones the rules were tuned on (' + studyTxt + ' of this season), so this is a description of this season, not a clean test. “–” is a display split of N, not a ladder state; the saved study’s N figures include both.'),
       ui.twin([{ label: 'Rules', value: (r) => r.rules }, { label: 'Label', value: (r) => r.label }, { label: 'Players', value: (r) => fmt.int(r.players) }, { label: 'Player-weeks', value: (r) => fmt.int(r.player_weeks) }, { label: 'Points, next game', value: (r) => fmt.num(r.points_next_game) }, { label: 'Points, next 3', value: (r) => fmt.num(r.points_next_3) }],
         ls.rows.filter((r) => r.label === 'N' || r.label === S.DASH).map((r) => Object.assign({ rules: 'Original ladder' }, r))
-          .concat(l5 ? l5.rows.filter((r) => r.label === 'N' || r.label === S.DASH).map((r) => Object.assign({ rules: 'Expected points (v5)' }, r)) : [])));
+          .concat(l5 ? l5.rows.filter((r) => r.label === 'N' || r.label === S.DASH).map((r) => Object.assign({ rules: S.isCombined() ? 'Combined score' : 'Expected points (v5)' }, r)) : [])));
   }
 
   // What the label-score chart shows, from its own rows: which seasons were out of sample, which weeks the rules
@@ -550,8 +572,8 @@
           t.boxes_intro ? h('p', t.boxes_intro) : null,
           h('div.boxdefs', (t.boxes || []).map((b) => h('div.boxdef', h('b', b.box), h('span.muted', b.needs)))),
           prov.p2_boxes ? prov.p2_boxes.map((n) => h('p.caption', n.label + ': ' + n.value)) : null),
-        S.isV5() && L.ui.v5Rules() ? h('div.card.card-pad#ev-v5-labels', h('h3.card-title', { style: { 'margin-bottom': '10px' } }, 'The labels (expected points)'),
-          h('p', (S.modelInfo('v5') || {}).summary || ''),
+        S.isXp() && L.ui.v5Rules() ? h('div.card.card-pad#ev-v5-labels', h('h3.card-title', { style: { 'margin-bottom': '10px' } }, 'The labels (' + L.ui.modelName(S.model).toLowerCase() + ')'),
+          h('p', (S.xpInfo() || {}).summary || ''),
           h('div.rule-list', { style: { 'margin-top': '12px' } }, S.LABELS.map((l) => (L.ui.v5Rules()[l.key] ? h('div.rule-item', ui.badge(l), h('span', L.ui.v5Rules()[l.key])) : null))),
           h('p.caption', 'The original ladder’s labels are in the original study’s words below.')) : null,
         h('div.card.card-pad', h('h3.card-title', { style: { 'margin-bottom': '10px' } }, 'The labels'),
@@ -572,16 +594,18 @@
     const S = L.store, snap = S.snapshot, study = snap.study_gws;
     const v = h('div.view');
     root.append(v);
-    const toc = [['elite', 'Top managers'], ['study', 'The rules study'], ['holdsell', 'Hold and Sell'], ['cold', 'Expensive, cold'], ['forward', 'Forward test'], ['ladder-test', 'Scores by label'], ['record', 'By gameweek'], ['next-steps', 'What happens next'], ['chances', 'The chances'], ['splits', 'What moved scores'], ['signals', 'Good managers'], ['method', 'How it works']];
+    const toc = [['elite', 'Top managers'], ['study', 'The rules study'], ['combined', 'Combined score'], ['holdsell', 'Hold and Sell'], ['cold', 'Expensive, cold'], ['forward', 'Forward test'], ['ladder-test', 'Scores by label'], ['record', 'By gameweek'], ['next-steps', 'What happens next'], ['chances', 'The chances'], ['splits', 'What moved scores'], ['signals', 'Good managers'], ['method', 'How it works']];
     v.append(h('section.card.ev-intro',
       h('p.eyebrow', 'Saved study'),
       h('h2', 'Does the ladder work?'),
       h('p', 'Based on the saved study: the two past seasons plus ' + (study ? 'GW' + study[0] + '–' + study[1] : 'this season') + ' of this one, pulled on ' + snap.pulled + '. ',
         S.isLive() ? 'Live data does not change the saved study; it is not recomputed live. The rules study and the forward test come with the live data.' : 'This page does not change when data is refreshed.',
-        S.isV5() ? ' The cards below the rules study test the original ladder.' : ''),
+        S.isXp() ? ' The cards below the rules study test the original ladder.' : ''),
       h('div.ev-toc', toc.map(([id, t]) => h('button.btn.btn-sm', { type: 'button', on: { click: () => { const el = document.getElementById('ev-' + id); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } }, t)))));
     v.append(eliteStudy(S));
     v.append(rulesStudy(S));
+    const combCard = combinedStudy(S);
+    if (combCard) v.append(combCard);
     const hsCard = holdSellStudy(S);
     if (hsCard) { hsCard.classList.add('study-sub'); v.append(hsCard); }
     const coldCard = coldStudy(S);

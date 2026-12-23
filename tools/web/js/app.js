@@ -26,14 +26,14 @@
 
   // An app hash with the gameweek parameter set (gw) or dropped (null): every view takes ?gw=<n>, absent = latest.
   // An app hash with the app-wide state in it: the gameweek being viewed (gw) and an explicit choice of rules
-  // (model=v1 or model=v5). Absent means the latest gameweek and the default rules (or the ones remembered).
+  // (model=v1, model=v5 or model=combined). Absent means the latest gameweek and the default rules (or the ones remembered).
   const curGw = () => (L.store.gw != null ? L.store.gw : L.store.pendingGw);
-  const curModel = () => { const m = parse(window.location.hash).query.model; return m === 'v1' || m === 'v5' ? m : null; };
+  const curModel = () => { const m = parse(window.location.hash).query.model; return L.store.MODELS.includes(m) ? m : null; };
   function withState(hash, { gw = curGw(), model = curModel() } = {}) {
     const [path, qs = ''] = String(hash || '#/ladder').replace(/^#/, '').split('?');
     const params = qs.split('&').filter((kv) => kv && !/^(gw|model)=/.test(kv));
     if (gw != null) params.push('gw=' + gw);
-    if (model === 'v1' || model === 'v5') params.push('model=' + model);
+    if (L.store.MODELS.includes(model)) params.push('model=' + model);
     return '#' + path + (params.length ? '?' + params.join('&') : '');
   }
   function withGw(hash, gw = curGw()) { return withState(hash, { gw }); }
@@ -41,10 +41,12 @@
   // The remembered choice. The key is versioned: a choice stored before expected points became the default (under
   // 'ladder-model') is not read, so the new default applies once; a choice made since is kept.
   const MODEL_KEY = 'ladder-model-2', OLD_MODEL_KEY = 'ladder-model';
-  const rememberedModel = () => { try { const v = window.localStorage.getItem(MODEL_KEY); return v === 'v1' || v === 'v5' ? v : null; } catch (e) { return null; } };
+  const rememberedModel = () => { try { const v = window.localStorage.getItem(MODEL_KEY); return L.store.MODELS.includes(v) ? v : null; } catch (e) { return null; } };
+  const RULES_TEXT = { v5: 'expected-points rules', combined: 'combined score' };
+  const noRulesText = () => 'The live data has no ' + RULES_TEXT[L.store.pendingModel] + '. Showing ' + (L.store.isXp() ? 'expected points.' : 'the original ladder.');
   // the switch: remembered for the next launch, and put in the URL so links and Back keep it
   function setModel(m) {
-    const id = m === 'v1' ? 'v1' : 'v5';
+    const id = L.store.MODELS.includes(m) ? m : 'v5';
     try { window.localStorage.setItem(MODEL_KEY, id); } catch (e) { /* not remembered: fine */ }
     window.location.hash = withState(window.location.hash || '#/ladder', { model: id });
   }
@@ -60,15 +62,15 @@
       return;
     }
     // the rules shown are app-wide: the URL's choice, else the remembered one, else the helper's default
-    const urlModel = r.query.model === 'v1' || r.query.model === 'v5' ? r.query.model : null;
-    if (urlModel === 'v5' && !L.live.enabled) {
-      toast('The expected-points rules need the live app: launch it from the menu or run.sh.');
+    const urlModel = L.store.MODELS.includes(r.query.model) ? r.query.model : null;
+    if (urlModel && urlModel !== 'v1' && !L.live.enabled) {
+      toast('The ' + RULES_TEXT[urlModel] + ' need' + (urlModel === 'v5' ? '' : 's') + ' the live app: launch it from the menu or run.sh.');
       window.location.replace(withState(window.location.hash, { model: null }));
       return;
     }
     const modelChanged = L.store.setChoice(urlModel || rememberedModel(), { silent: true, explicit: !!urlModel });
     if (L.store.pendingModel && L.store.isLive()) {               // the live data is here and has no v5 labels
-      toast('The live data has no expected-points rules. Showing the original ladder.');
+      toast(noRulesText());
       L.store.pendingModel = null;
       window.location.replace(withState(window.location.hash, { model: null }));
       return;
@@ -273,16 +275,17 @@
     const want = withState(a.getAttribute('href'), a.dataset.gw === 'latest' ? { gw: null } : {});
     if (want !== a.getAttribute('href')) a.setAttribute('href', want);
   }
-  // A small tag on every view while the original ladder is shown and expected points could be (so it is always clear
-  // which rules are on screen), with a switch back. Expected points, the default, need no tag.
+  // A small tag on every view while other rules than the default are shown (so it is always clear which rules are on
+  // screen), with a switch back. Expected points, the default, need no tag.
   function paintModelTag() {
     const el = $('model-tag'), S = L.store;
     if (!el) return;
-    const show = !S.isV5() && S.hasV5();
-    document.documentElement.classList.toggle('is-original', show);
+    const show = !S.isV5() && S.hasV5(), comb = S.isCombined();
+    document.documentElement.classList.toggle('is-original', show && !comb);
     if (!show) { el.hidden = true; L.clear(el); return; }
     el.hidden = false;
-    L.append(L.clear(el), [icon('ladder'), h('span', h('b', 'Original ladder'), S.defaultModel === 'v5' ? ' — the labels of the six boxes, not the default expected points.' : ''),
+    L.append(L.clear(el), [icon('ladder'), comb ? h('span', h('b', 'Combined score'), ' — forecast and season average, match by match.')
+      : h('span', h('b', 'Original ladder'), S.defaultModel === 'v5' ? ' — the labels of the six boxes, not the default expected points.' : ''),
       h('button.btn.btn-sm#model-back', { type: 'button', on: { click: () => setModel('v5') } }, 'Switch to expected points')]);
   }
 
@@ -481,8 +484,8 @@
         L.store.pendingGw = null;
         window.location.replace(withGw(window.location.hash, null));
       }
-      if (reason === 'live' && L.store.pendingModel && !L.store.isV5()) {              // v5 asked for, but the live data has none
-        toast('The live data has no expected-points rules. Showing the original ladder.');
+      if (reason === 'live' && L.store.pendingModel) {              // rules asked for that the live data does not have
+        toast(noRulesText());
         L.store.pendingModel = null;
         window.location.replace(withState(window.location.hash, { model: null }));
       }

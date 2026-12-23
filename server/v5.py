@@ -19,6 +19,13 @@ did (research/ladderlab/panel.py and features.py, spec research/outputs/proposal
     the two agree for 2026-27 GW3-12 (no player changed club), and the as-of team keeps a January move out of the
     history rows before it;
   * price and price rise: the engine's (the price going into g+1; the latest row between gameweeks: now_cost).
+
+Rules 5.4 = 5.3 + the fixture list.  The frozen card says nothing about how many matches a player has: his level was the
+same with a blank or a double ahead, and a blank in the last three gameweeks (or the next one) left him unrated.  Now
+the level is multiplied by his team's matches in the next three gameweeks over the gameweeks there are (three
+matches in three gameweeks change nothing), and a player whose team had a blank is rated on his last three gameweeks
+with a match.  On 2022-23 to 2025-26 the frozen level said about 11 points for its top players either way; they scored
+about 7 with a blank and 15 with a double (research/combined).  group_v5_frozen stays the frozen v5 label.
 """
 import json
 import math
@@ -27,6 +34,7 @@ import re
 
 import config
 import ladder as L
+import tier_rules
 from v5ref import v5_3rules as R53
 from v5ref import v5rules as R
 
@@ -34,7 +42,7 @@ V5RULES_SHA256 = 'a7b70e0aa789a553bbacdb422cbe8796dfa8be786389be2a561950e04e188e
 V5REF_SHA256 = {'v5rules.py': V5RULES_SHA256,       # server/v5ref/: byte-identical copies of research/ladderlab/
                 'v5_1rules.py': '9482ae8f39fd9a008837c700137cc9bfaae895caf5d66e6f7ab0d6b93a610c44',
                 'v5_3rules.py': '867739ff7facbff63453e701dc43e499d61df6bcf42e6c311ddbf3e0ec985b13'}
-VERSION = '5.3'                     # the app's v5 = rules v5.3: frozen v5 except Hold/Sell (v5ref/v5_3rules.py)
+VERSION = '5.4'                     # the app's v5 = rules v5.3 (frozen v5 except Hold/Sell, v5ref/v5_3rules.py) + the fixture list
 PROPOSAL_SHA256 = '155f48165d3bdbc5a6984487390b3962b53f5500385b51b6802b3420beb1c3c0'
 REFERENCE_SHA256 = {                # verbatim copies of research outputs read by models() (see reference/README)
     'proposal_v5.json': PROPOSAL_SHA256,
@@ -167,9 +175,62 @@ def _per90(rows):
     return 90.0 * sum(x['xgi'] for x in ok) / max(sum(x['minutes'] for x in ok), 90.0) if ok else NAN
 
 
-def input_rows(A, hist, fx, b, gs):
-    """One v5rules input row per engine indicator row (A rows: id, g, pos, price, price_rise_3)."""
+def matches_ahead(fx, gs):
+    """{(team, g): (matches in the next three gameweeks, how many of those gameweeks there are)}; after the latest
+    results the next three count from the decision gameweek."""
+    n, events = {}, set()
+    for f in fx:
+        if f.get('event'):
+            events.add(f['event'])
+            for t in (f['team_h'], f['team_a']):
+                n[(t, f['event'])] = n.get((t, f['event']), 0) + 1
+    LAST, out = gs['results_through'], {}
+    for g in range(1, LAST + 1):
+        first = gs.get('decision_gw') if g == LAST and gs.get('decision_gw') else g + 1
+        window = [e for e in range(first, first + 3) if e in events]
+        for t in {t for t, _ in n}:
+            out[(t, g)] = (sum(n.get((t, e), 0) for e in window), len(window))
+    return out
+
+
+POS_ID = {1: 'GKP', 2: 'DEF', 3: 'MID', 4: 'FWD'}
+
+
+def blank_rows(A, hist, fx, b, gs):
+    """Indicator rows (id, g, pos, price, price_rise_3, rounds) for players the engine leaves out only because their team
+    had no match in one of the gameweeks g-2..g or g+1: rated on their last three gameweeks with a match."""
     LAST = gs['results_through']
+    have = {(a['id'], a['g']) for a in A}
+    plays = {(t, f['event']) for f in fx if f.get('event') for t in (f['team_h'], f['team_a'])}
+    out = []
+    for e in b['elements']:
+        h = {}
+        for m in hist.get(e['id']) or []:
+            h[m['round']] = m
+        for g in range(3, LAST + 1):
+            if (e['id'], g) in have or (g == LAST and gs.get('season_over')):
+                continue
+            known = sorted(r for r in h if r <= g)
+            missing = [r for r in (g - 2, g - 1, g) if r not in h] + ([g + 1] if (g + 1 not in h and g < LAST) else [])
+            if g == LAST and (e['team'], g + 1) not in plays:
+                missing.append(g + 1)
+            if len(known) < 3 or not missing or any((e['team'], r) in plays for r in missing):
+                continue
+            rounds = known[-3:]
+            if g - rounds[0] > 5 or not sum(h[r]['minutes'] for r in rounds):
+                continue
+            nx = h.get(g + 1)
+            price = nx['value'] if nx else e['now_cost'] if g == LAST else h[known[-1]]['value']
+            out.append({'id': e['id'], 'g': g, 'pos': POS_ID.get(e['element_type']), 'price': price / 10,
+                        'price_rise_3': (price - h[rounds[0]]['value']) / 10, 'rounds': rounds})
+    return [r for r in out if r['pos']]
+
+
+def input_rows(A, hist, fx, b, gs):
+    """One v5rules input row per engine indicator row (A rows: id, g, pos, price, price_rise_3; rounds: the three
+    gameweeks to rate him on when not g-2..g), with his team's matches ahead (fixtures, gameweeks)."""
+    LAST = gs['results_through']
+    ahead = matches_ahead(fx, gs)
     pgw = player_gameweeks(hist, {f['id']: f for f in fx if f.get('event')})
     tables = team_tables(hist, fx, LAST)
     team_now = {e['id']: e['team'] for e in b['elements']}
@@ -178,12 +239,13 @@ def input_rows(A, hist, fx, b, gs):
     for a in A:
         i, g = a['id'], a['g']
         h = {r: v for r, v in pgw.get(i, {}).items() if r <= LAST}
-        if not all(x in h for x in (g - 2, g - 1, g)):
+        rounds = a.get('rounds') or (g - 2, g - 1, g)
+        if not all(x in h for x in rounds):
             continue
-        l3 = [h[x] for x in (g - 2, g - 1, g)]
+        l3 = [h[x] for x in rounds]
         upto = [h[x] for x in sorted(h) if x <= g]
         l6 = [h[x] for x in range(g - 5, g + 1) if x in h]
-        m = h[g]
+        m = h[rounds[-1]]
         team_next = h[g + 1]['team'] if g + 1 in h else team_now.get(i)
         ft, fn = tables.get((m['team'], g), {}), tables.get((team_next, g), {})
         rows.append({'season': gs.get('season'), 'element': i, 'g': g, 'pos': a['pos'], 'price': a['price'],
@@ -196,8 +258,28 @@ def input_rows(A, hist, fx, b, gs):
                      'pts_6': sum(x['pts'] for x in l6) / max(len(l6), 1),
                      'tin_pct': 100 * m['t_in'] / denom,
                      'team_xg_pg': ft.get('team_xg_pg', NAN), 'team_xgc_3': ft.get('team_xgc_3', NAN),
-                     'opp_conc_next': fn.get('opp_conc_next', NAN)})
+                     'opp_conc_next': fn.get('opp_conc_next', NAN),
+                     'fixtures': ahead.get((team_next, g), (3, 3))})
     return rows
+
+
+def fixture_level(row):
+    """The frozen level times matches over gameweeks in the next three: (tenths, parts), as v5rules.level."""
+    tenths, parts = R.level(row)
+    n, weeks = row.get('fixtures') or (3, 3)
+    if not weeks or n == weeks:
+        return tenths, parts
+    return int(math.floor(tenths * n / weeks + 0.5)), parts
+
+
+_TIERS = None
+
+
+def fixture_tiers():
+    global _TIERS
+    if _TIERS is None:
+        _TIERS = tier_rules.load('fixtures', fixture_level)
+    return _TIERS
 
 
 # ------------------------------------------------------------------ outputs
@@ -206,7 +288,7 @@ UNIT = {'mins_3': '{:.0f} min', 'mins_pg_season': '{:.0f} min', 'ppg_shr': '{:.1
         'price': '£{:.1f}m', 'xgi90_6_shr': '{:.2f} xGI per 90'}
 SHORT = {'ppg_shr': 'season points', 'mins_3': 'recent minutes', 'mins_pg_season': 'season minutes', 'team_xg_pg': 'team attack',
          'team_xgc_3': 'team defence', 'log_tin': 'transfers in', 'opp_conc_next': 'next opponent', 'starts_3': 'recent starts',
-         'price': 'price', 'xgi90_6_shr': 'chances (xGI)'}
+         'price': 'price', 'xgi90_6_shr': 'chances (xGI)', 'fixtures': 'matches ahead'}
 MISSING = 'not known yet (typical used)'
 FORM_KEY = {'cold': 'cold', 'as expected': 'as_expected', 'hot': 'hot'}
 
@@ -231,6 +313,11 @@ def level_parts(row):
             shown = UNIT.get(feature, '{:.3g}').format(x)
         out.append({'key': feature, 'label': R.PARAMS['names'][feature], 'input': shown, 'typical': _typical(feature, centre),
                     'points': round(pts, 1)})
+    n, weeks = row.get('fixtures') or (3, 3)
+    if weeks and n != weeks:
+        out.append({'key': 'fixtures', 'label': f'matches in the next {weeks} gameweeks' if weeks > 1 else 'matches in the last gameweek',
+                    'input': f"{n or 'no'} match{'' if n == 1 else 'es'}", 'typical': str(weeks),
+                    'points': round((fixture_level(row)[0] - R.level(row)[0]) / 10, 1)})
     return out
 
 
@@ -317,9 +404,16 @@ def compute(A, hist, fx, b, gs):
     but a row's level, rank and label only use rows of its own and earlier gameweeks (ranks are within the gameweek and
     position, the state machines run forward)."""
     rows = input_rows(A, hist, fx, b, gs)
+    frozen = R.ladder(rows)                         # frozen v5: the rows and the level the study judged
+    extra = input_rows(blank_rows(A, hist, fx, b, gs), hist, fx, b, gs)
+    if extra or any(r['fixtures'][0] != r['fixtures'][1] for r in rows):
+        rows, frozen = rows + extra, frozen + [None] * len(extra)
+        pairs = fixture_tiers().ladder(rows)
+    else:                                           # every team plays once a week: exactly the frozen rules
+        pairs = list(zip(frozen, R53.ladder(rows)))
     cold = cold_rules()
     out = {}
-    for row, o, n in zip(rows, R.ladder(rows), R53.ladder(rows)):
+    for row, fz, (o, n) in zip(rows, frozen, pairs):
         parts = level_parts(row)
         lab = n['label']
         gap = n['sell_gap_expected']
@@ -332,7 +426,7 @@ def compute(A, hist, fx, b, gs):
             'value': None if _isnan(o['value']) else o['value'],
             'form': {'delta': None if _isnan(o['form']) else o['form'], 'category': o['form_cat'] or None},
             'secure_starter': not _isnan(row['starts_3']) and row['starts_3'] >= SECURE_MIN_STARTS,
-            'group_v5': lab, 'group_v5_original': lab, 'group_v5_frozen': o['label'], 'v5_ruled_out': False,
+            'group_v5': lab, 'group_v5_original': lab, 'group_v5_frozen': fz['label'] if fz else L.DASH, 'v5_ruled_out': False,
             'hold_by_default': bool(n['hold_by_default']), 'sell_gap_expected': None if gap is None else round(gap, 2),
             'replacement_pool_size': n['replacement_pool_size'], 'weeks_since_form': n['weeks_since_form'],
             'cold_premium': kind is not None, 'cold_premium_kind': kind, 'last6_ppg': round(row['pts_6'], 2),
@@ -713,9 +807,10 @@ def models():
                          f'confirmatory tests ({fresh_txt}; {old_txt}) it ranked regular starters better than v1 both '
                          'times; its Buy list beat v1\'s on the older seasons but not clearly on the newer ones, and its '
                          'error beat a price baseline only on the newer ones, so the pre-registered pass rule was met in '
-                         f'neither. Version {VERSION} changes only Hold/Sell: Sell when affordable in-form players of his '
+                         f'neither. Version 5.3 changed only Hold/Sell: Sell when affordable in-form players of his '
                          f"position are expected to score {R53.HOLD_SELL['G']:g}+ more over the next three, chosen on "
-                         'seasons already studied (no untouched test).'),
+                         'seasons already studied (no untouched test). Version 5.4 counts matches: a blank in the next three '
+                         'gameweeks lowers a player, a double raises him.'),
              'label_figures_v53': label_figures_v53(prop53), 'label_figures_v53_note': prop53['caveat'],
              'study_tiers': _load('v5_3_result.json'),
              'cold_premium': cold_premium(_load('mid_definitions.json'), _load('mid_check.json')),

@@ -183,6 +183,8 @@ the rules were tuned on.
 
 ## Transfer planner
 
+This is the planner of the default rules. The combined score has its own (see "Combined score" below).
+
 The [six-week simulation and replay](research/README.md) is complete. The shorter benchmark won on
 all three historical squads. The six-week experiment runs offline. Workspace Board task #115 is ready
 to mark done when the collector host is reachable again.
@@ -315,6 +317,40 @@ Shown all of this, **the user chose v5 as the default**; the original ladder sta
   and forward test saying they need the live app. An older live result without the fields degrades the same way ("Not in
   the live data yet").
 
+## Combined score: the third set of rules (since 22 Dec 2026)
+
+**Rules: Expected points / Combined score / Original ladder** is in the Ladder header and the status pill's panel, in the
+address (`?model=combined`) and remembered. Expected points stay the default. While the combined score is on, every label,
+expected-points figure, "Why this level", squad ranking, swap and the planner use it, and a small tag says so on each view.
+
+For every match of the next six gameweeks: **65% forecast + 35% season points a gameweek**. The forecast is a linear model
+of 35 factors (minutes, season points, form, chances, price, ownership, this week's transfers, both teams' strength,
+venue, rest), fitted on 2022-23 to 2025-26 and shipped as numbers in `server/reference/combined_model.json`, so the helper
+still needs only the Python standard library. A blank counts nothing and a double counts twice. The labels are the v5.3
+tiers on the next three gameweeks. Injuries and suspensions with a return date count match by match.
+
+**Its planner** looks six gameweeks ahead, each counting 75% of the one before, with a fresh XI and captain every week. A
+transfer has to gain more than 3 points over that stretch and a −4 hit more than 6; otherwise it says to save it, up to
+five. It names the captain, vice-captain and bench order. Chips are not planned.
+
+Whole past seasons replayed under the FPL rules without chips, points a week over gameweeks 10-38, each season scored by
+a model that had not seen it (`research/combined`):
+
+| | 2022-23 | 2023-24 | 2024-25 | 2025-26 | Mean |
+|---|---:|---:|---:|---:|---:|
+| Combined score | 66.6 | 60.7 | 62.2 | 58.2 | **61.9** |
+| Expected points (5.4) | 61.2 | 55.3 | 58.8 | 51.0 | 56.6 |
+| Expected points before 5.4 | 52.8 | 52.1 | 57.8 | 51.0 | 53.4 |
+| Most season points | 61.5 | 55.1 | 55.0 | 54.2 | 56.5 |
+
+The gain over expected points is 5.4 a week (90% interval 4.5 to 6.9; better in 78 of 116 weeks). The archives hold no
+injury news, which the live app uses, so the live gap may be smaller. This season's labels are about level so far
+(Evidence, "The combined score"). The figures run about a point high over three gameweeks.
+
+**Rules 5.4** of the expected points count matches: the level is multiplied by the matches in the next three gameweeks over
+the gameweeks there are, and a player whose team had a blank is rated on his last three gameweeks with a match. Without
+blanks or doubles nothing changes (none in 2026-27 GW1-16).
+
 ## Gameweek time travel (live)
 
 A stepper next to the status pill (◂ After GW12 · latest ▸, a menu of every gameweek, keys `[` and `]`) shows the
@@ -337,9 +373,9 @@ live app").
 
 ## Known limitations
 
-- **Double gameweeks:** the research code keys a player's matches by round, so only the later match counts for the
+- **Double gameweeks (original ladder):** the research code keys a player's matches by round, so only the later match counts for the
   three-game boxes (points by gameweek keeps both). None occurred in gameweeks 1 to 12.
-- **Blank gameweeks:** a blank can remove up to four of a player's weekly rows and freeze his ladder state across the
+- **Blank gameweeks (original ladder):** a blank can remove up to four of a player's weekly rows and freeze his ladder state across the
   gap. His reason then says his team had no fixture.
 - **A new season:** set `entry_id` and `entry_season` in `var/config.json`. Until then the squad is empty and the app
   says why. Each season's data is kept separately under `var/seasons/<season>/`, so nothing needs deleting
@@ -392,7 +428,7 @@ the `entry/` and `rnd/` folders and the other JSON outputs the app does not use.
 
 ```
 python3 tools/build.py            # regenerate app/ (deterministic); --check compares app/ with a fresh build
-tests/run.sh                      # 245 jsdom tests: file mode, live mode, provisional results, imports, "–", What to do, time travel, the level and v5, Top managers (stub helper), launcher, originals, static checks
+tests/run.sh                      # 267 jsdom tests: file mode, live mode, provisional results, imports, "–", What to do, time travel, the level and v5, the combined score and its planner, Top managers (stub helper), launcher, originals, static checks
 tests/run.sh --browser            # also headless Brave: every view, desktop 1400x1000 and phone 390x844, both themes
 node tests/browser/check.mjs --url http://127.0.0.1:PORT/ [--import 1234567] [--past 9] [--elite-player 400] [--refresh-first]   # against a running helper: imports, a past gameweek and Top managers too
 node tests/fixtures/stub-server.mjs --port 8841 --scenario elite      # the stub helper with top-manager data (also elite-partial, elite-stale, elite-filling)

@@ -9,6 +9,8 @@ research project's rules, and serves the app on 127.0.0.1.
 | `engine.py` | Fetch + recompute (`players`, `boxes`, `checklist`, `gw`, `myteam`); CLI |
 | `ladder.py` | The six boxes, the ladder state machine, Must have / Trending, texts (pure functions) |
 | `v5.py` | Rules v5 (the default model): its inputs from the engine's data, the level/label fields, `models`, `forward_test` |
+| `combined.py` | The combined score: factors, the exported linear forecast, six gameweeks ahead, labels, `models[combined]` |
+| `tier_rules.py` | Runs the frozen v5.3 tiers in `v5ref/` on another level (rules 5.4 and the combined score) without touching them |
 | `elite.py` | The top 0.1% of managers: copies the collector's aggregate over ssh, the elite fields, labels and watch signal, `elite_history`, `elite_meta`, `elite_squad_template` |
 | `v5ref/` | The research's reference implementations, byte-identical copies (hashes tested): `v5rules.py` (frozen v5, a7b70e0a...188e32), `v5_1rules.py` (9482ae8f...10c44) and `v5_3rules.py` (rules v5.3, 867739ff...985b13); a package because v5.3 imports its siblings relatively |
 | `deep.py` | Optional deep refresh: manager squads for proven-manager fields and the zero-minutes rule |
@@ -310,6 +312,28 @@ rows and none of the current rows differ on 30 Nov.
 - `forward_test` adds `hold_sell` per gameweek and cumulative: `{next1, next3}`, each `{final, v1, v5_frozen, v5}` with
   `{hold: {mean, n}, sell: {mean, n}}` (own points of each rule set's Holds and Sells); its Buy-list and Must-have figures
   hold for both v5 versions, which have the same lists.
+
+## Rules v5.4: the fixture list (since 22 Dec 2026)
+
+`level` = the frozen level x matches / gameweeks in the next three (after the latest results: from the decision gameweek);
+equal counts change nothing. `level_parts` then has a last part `fixtures`. `blank_rows()` rates players the engine leaves
+out only because their team had no match in g-2..g or g+1, on their last three gameweeks with a match. The tiers run on
+the new level through `tier_rules.load()`. `group_v5_frozen` stays frozen v5 ("–" for the rows it cannot rate).
+
+## The combined score (since 22 Dec 2026)
+
+Every `players` and `history` row has `combined`: `{level, level_rank_pos, value, form, secure_starter, group, next, reason}`
+(level = expected points over the next three gameweeks, next = the next one), and Hold/Sell figures when they apply.
+`players` rows also have `level_parts`, `weeks: [{gw, points, matches}]` for six gameweeks, `group_original` and `ruled_out`.
+`models[combined]` has the planner's settings, the season replay, label figures and `this_season` (the three rule sets on
+the finished gameweeks). `label_scores_live.combined` scores its labels like the others.
+
+- The factors come from `player_weeks()`, which the research uses too, so model and app cannot drift apart. The model was
+  fitted without 2026-27. Refit after a season: `research/combined/README.md`.
+- History rows use results up to g and the price, ownership and transfers going into g+1; fixtures are today's list.
+- `availability()`: FPL's chance for the next gameweek; a dated return ("Expected back 27 Dec", "Suspended until 30 Dec")
+  counts from that date; otherwise a doubt fades over three gameweeks. That fading is an assumption, not a fitted figure.
+- This week's transfers are a factor, so the figures are sharpest close to the deadline.
 
 ## Cold premium players (since 30 Nov 2026)
 

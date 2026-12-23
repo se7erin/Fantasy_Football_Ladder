@@ -2,7 +2,9 @@
    and can be replaced at runtime with live datasets from the local backend (store.applyLive). Views never
    read LADDER_DATA directly; they subscribe with store.on(fn) and re-render.
    Time travel: with live data the helper also sends `history` (each player as known after each past gameweek);
-   store.setGw(g) swaps the players the views read for those rows ("as of" gameweek g), and back with null. */
+   store.setGw(g) swaps the players the views read for those rows ("as of" gameweek g), and back with null.
+   Rules: 'v1' (original ladder), 'v5' (expected points) or 'combined' (the combined score). The last two are both
+   built on expected points, so the views treat them alike (isXp()); a row's own figures come through figuresOf(). */
 (function () {
   'use strict';
   const L = window.Ladder;
@@ -177,17 +179,29 @@
   // under the expected-points rules: highest expected points first (in Sell, the lowest first), then as above
   const byLevel = (a, b) => (L.isNum(b.level) ? b.level : -1) - (L.isNum(a.level) ? a.level : -1) || near(a, b);
   function rungOrder(key, model) {
-    if (model === 'v5') return key === 'Sell' ? (a, b) => byLevel(b, a) : byLevel;
+    if (model !== 'v1') return key === 'Sell' ? (a, b) => byLevel(b, a) : byLevel;
     return key === 'Sell' ? (a, b) => near(b, a) : near;
   }
+
+  // the combined score of a row in the fields the expected-points views read (expected points, rank, parts, Hold/Sell)
+  const COMBINED_FIELDS = { level: null, level_rank_pos: null, level_parts: [], value: null, form: null, secure_starter: null, hold_by_default: false,
+    sell_gap_expected: null, replacement_pool_size: null, weeks_since_form: null, weeks: null, next: null };
+  function asCombined(r) {
+    const c = r.combined && typeof r.combined === 'object' ? r.combined : {}, out = Object.assign({}, r);
+    for (const [k, empty] of Object.entries(COMBINED_FIELDS)) out[k === 'next' ? 'xp_next_gw' : k === 'weeks' ? 'xp_weeks' : k] = c[k] ?? empty;
+    out.v5_ruled_out = c.ruled_out === true;
+    out.cold_premium = false;                  // a study of the expected-points card, not of this score
+    return out;
+  }
+  const MODELS = ['v1', 'v5', 'combined'];
 
   const listeners = [];
   const store = {
     // the label descriptors of the rules being shown (views read these, never the module constants)
-    get LABELS() { return this.model === 'v5' ? LABELS_V5 : LABELS; },
-    get BY_KEY() { return this.model === 'v5' ? BY_KEY_V5 : BY_KEY; },
-    get BY_ID() { return this.model === 'v5' ? BY_ID_V5 : BY_ID; },
-    BOARD, DASH, BOXES, POS, POS_NAME, EASE_RANK, PATH_LETTER, splitN,
+    get LABELS() { return this.isXp() ? LABELS_V5 : LABELS; },
+    get BY_KEY() { return this.isXp() ? BY_KEY_V5 : BY_KEY; },
+    get BY_ID() { return this.isXp() ? BY_ID_V5 : BY_ID; },
+    MODELS, BOARD, DASH, BOXES, POS, POS_NAME, EASE_RANK, PATH_LETTER, splitN,
     snapshot: RAW.snapshot || {},
     text: RAW.text || {},
     saved: RAW.datasets || {},
@@ -198,10 +212,11 @@
     histById: new Map(),
     labelScoresLive: null,
     labelScoresLiveV5: null,
+    labelScoresLiveCombined: null,
     eliteMeta: null,             // top managers: the helper's elite_meta, normalised (null without elite data)
     eliteTemplateObj: null,      // elite_squad_template {gw, squads, players} (shares)
     eliteHistoryById: new Map(), // id -> [{gw, all, top1000, ..., crowd, price}] from elite_history
-    // The rules whose labels are shown: 'v5' (expected points) or 'v1' (the original ladder). `choice` is the explicit
+    // The rules whose labels are shown: 'v5' (expected points), 'combined' or 'v1' (the original ladder). `choice` is the explicit
     // choice (the URL's ?model=, else the one remembered), null for the default; `defaultModel` is the helper's
     // default_model (v5 since result_version 5), v1 for an older result and in saved mode.
     model: 'v1',
@@ -224,7 +239,7 @@
       const s = this.snapshot;
       this.meta = { source: 'saved', decision_gw: s.decision_gw, results_through: s.results_through, squads_gw: s.squads_gw, pulled: s.pulled, fetched_at: null, season_over: false, schedule: null,
         results_provisional: false, results_note: null, in_play: null, gameweeks: [], bank: null, squad_value: null };
-      this.labelScoresLive = null; this.labelScoresLiveV5 = null; this.models = []; this.forwardTest = null; this.eliteMeta = null;
+      this.labelScoresLive = null; this.labelScoresLiveV5 = null; this.labelScoresLiveCombined = null; this.models = []; this.forwardTest = null; this.eliteMeta = null;
       this.defaultModel = 'v1';
       this.resolveModel({ silent: true, rebuild: false });
       this.rebuild();
@@ -273,6 +288,7 @@
       const ls = payload.label_scores_live || (live && live.label_scores_live);
       this.labelScoresLive = labelScores(ls);
       this.labelScoresLiveV5 = ls && typeof ls === 'object' && ls.v5 ? labelScores(ls.v5) : null;
+      this.labelScoresLiveCombined = ls && typeof ls === 'object' && ls.combined ? labelScores(ls.combined) : null;
       this.models = modelList(payload.models);
       this.eliteMeta = eliteMeta(payload.elite_meta || (live && live.elite_meta && (live.elite_meta.rows ? live.elite_meta.rows[0] : live.elite_meta)));
       // the helper's percentages as shares, once per result (the rows are this result's own objects)
@@ -287,7 +303,7 @@
       this.forwardTest = payload.forward_test && typeof payload.forward_test === 'object' ? payload.forward_test : null;
       this.rebuildBase();
       // the helper's default (an older result has none: the original ladder), then the choice on top
-      this.defaultModel = payload.default_model === 'v5' ? 'v5' : 'v1';
+      this.defaultModel = MODELS.includes(payload.default_model) ? payload.default_model : 'v1';
       this.resolveModel({ silent: true, rebuild: false });
       // a past gameweek asked for before this data arrived; one that is no longer there falls back to the latest
       const want = this.pendingGw != null ? this.pendingGw : this.gw;
@@ -321,7 +337,7 @@
     inPlay() { const p = this.meta.in_play; return this.gw == null && p && p.matches_played < p.matches_total ? p : null; },
     has(dataset, field) {
       if (this.gw != null && dataset === 'players' && (PAST_HIDDEN.includes(field) || this.pastNull.has(field))) return false;
-      if (this.model === 'v5' && dataset === 'players' && V1_ONLY.includes(field)) return false;      // about the original ladder's labels
+      if (this.isXp() && dataset === 'players' && V1_ONLY.includes(field)) return false;      // about the original ladder's labels
       return !this.unavailable.has(dataset + '.' + field);
     },
     pastNull: new Set(),
@@ -332,21 +348,27 @@
 
     // ------------------------------------------------------------------ the rules (model) being shown
     hasV5() { return (this.ds.players || []).some((r) => r && typeof r.group_v5 === 'string' && r.group_v5); },
+    hasCombined() { return (this.ds.players || []).some((r) => r && r.combined && typeof r.combined.group === 'string'); },
+    hasModel(id) { return id === 'v5' ? this.hasV5() : id === 'combined' ? this.hasCombined() : true; },
+    isXp() { return this.model !== 'v1'; },               // either of the two rule sets built on expected points
     isV5() { return this.model === 'v5'; },
+    isCombined() { return this.model === 'combined'; },
+    // the helper's description of the expected-points rules on screen (v5's while the original ladder is shown)
+    xpInfo() { return this.modelInfo(this.isCombined() ? 'combined' : 'v5'); },
     modelInfo(id = this.model) { return this.models.find((m) => m.id === id) || null; },
-    // The explicit choice ('v1', 'v5' or null for the default). explicit: it came from the URL (a v5 the live data
+    // The explicit choice ('v1', 'v5', 'combined' or null for the default). explicit: it came from the URL (rules the live data
     // cannot show is then reported; a remembered one just falls back). Returns whether the rules shown changed.
     setChoice(id, { silent = false, explicit = false } = {}) {
-      this.choice = id === 'v1' || id === 'v5' ? id : null;
+      this.choice = MODELS.includes(id) ? id : null;
       this.explicitChoice = !!this.choice && explicit;
       return this.resolveModel({ silent });
     },
-    // the rules shown: the choice, else the default; v5 only with v5 labels in the data (asked for in the URL before
-    // that data came, it waits as pendingModel)
+    // the rules shown: the choice, else the default; v5 and combined only with their labels in the data (asked for in the
+    // URL before that data came, they wait as pendingModel). Without the combined score: the default rules.
     resolveModel({ silent = true, rebuild = true } = {}) {
       const want = this.choice || this.defaultModel;
-      const next = want === 'v5' && this.hasV5() ? 'v5' : 'v1';
-      this.pendingModel = want === 'v5' && next !== 'v5' && this.explicitChoice ? 'v5' : null;
+      const next = this.hasModel(want) ? want : want === 'combined' && this.defaultModel === 'v5' && this.hasV5() ? 'v5' : 'v1';
+      this.pendingModel = next !== want && this.explicitChoice ? want : null;
       if (next === this.model) return false;
       this.model = next;
       if (rebuild) { this.rebuildPlayers(); this.applyActive(); }
@@ -356,21 +378,23 @@
     // THE label of a row under the rules being shown, and its reason. Views never read group / group_v5 themselves.
     labelKeyOf(r, latestBoxRow) {
       if (!r) return 'N';
-      if (this.model === 'v5') return typeof r.group_v5 === 'string' && BY_KEY[r.group_v5] ? r.group_v5 : 'N';
+      if (this.isXp()) { const k = this.isCombined() ? r.combined && r.combined.group : r.group_v5; return typeof k === 'string' && BY_KEY[k] ? k : 'N'; }
       const g = this.clientSplit ? splitN(r.group, latestBoxRow ? latestBoxRow.boxes : null) : r.group;
       return BY_KEY[g] ? g : 'N';
     },
     reasonOf(r, latestBoxRow) {
       if (!r) return '';
-      if (this.model === 'v5') return typeof r.reason_v5 === 'string' ? r.reason_v5 : '';
+      if (this.isXp()) { const t = this.isCombined() ? r.combined && r.combined.reason : r.reason_v5; return typeof t === 'string' ? t : ''; }
       return this.clientSplit && r.group === 'N' && this.labelKeyOf(r, latestBoxRow) === DASH ? dashReason(latestBoxRow ? latestBoxRow.boxes : null) : (r.reason || '');
     },
+    // a row with the expected-points figures of the rules being shown (the combined score's own, else v5's as sent)
+    figuresOf(r) { return this.isCombined() && r ? asCombined(r) : r; },
     // a player's label after each gameweek under the rules being shown: [{gw, label, boxes, ticked, level}]
     labelRows(id) {
-      if (this.model !== 'v5') return this.boxesById.get(id) || [];
-      const out = (this.histById.get(id) || []).map((r) => ({ gw: r.gw, label: this.labelKeyOf(r), boxes: r.boxes, ticked: '', level: r.level }));
+      if (!this.isXp()) return this.boxesById.get(id) || [];
+      const out = (this.histById.get(id) || []).map((r) => ({ gw: r.gw, label: this.labelKeyOf(r), boxes: r.boxes, ticked: '', level: this.figuresOf(r).level }));
       const cur = (this.ds.players || []).find((r) => r.id === id);
-      if (cur && L.isNum(this.meta.results_through) && !out.some((r) => r.gw === this.meta.results_through)) out.push({ gw: this.meta.results_through, label: this.labelKeyOf(cur), boxes: cur.boxes, ticked: '', level: cur.level });
+      if (cur && L.isNum(this.meta.results_through) && !out.some((r) => r.gw === this.meta.results_through)) out.push({ gw: this.meta.results_through, label: this.labelKeyOf(cur), boxes: cur.boxes, ticked: '', level: this.figuresOf(cur).level });
       return out.sort((a, b) => a.gw - b.gw);
     },
     // ---- top managers (elite). Observed figures are one deadline old; elite_watch is a prediction.
@@ -505,7 +529,7 @@
         const key = this.labelKeyOf(r, latest);
         const lab = this.label(key);
         let trail, hasPath;
-        if (this.model === 'v5') {          // the v5 label after each of the last five gameweeks, from the history rows
+        if (this.isXp()) {          // these rules' label after each of the last five gameweeks, from the history rows
           const byGw = new Map((this.histById.get(r.id) || []).map((h) => [h.gw, h]));
           trail = [4, 3, 2, 1].map((k) => (byGw.has(rt - k) ? this.labelKeyOf(byGw.get(rt - k)) : null)).concat([key]);
           while (trail.length && trail[0] == null) trail.shift();
@@ -522,7 +546,7 @@
           const t = new Set(latest.ticked === 'None' ? [] : latest.ticked.split(',').map((s) => s.trim()));
           pips = BOXES.map((n) => t.has(n));
         }
-        return Object.assign({}, r, {
+        return Object.assign({}, this.figuresOf(r), {
           labelKey: key, reason: this.reasonOf(r, latest), lab, trail, prevKey, move: movement(prevKey, lab.key, hasPath), pips,
           fx: parseFixture(r.fixtures, r.next), inSquad: false, isBacked: r.backed === 'Yes',
           avail: past ? '' : (r.avail || ''), key: L.norm(r.player), teamKey: L.norm(r.team),
