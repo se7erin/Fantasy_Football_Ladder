@@ -76,6 +76,103 @@ def myteam_base(hist, decision_gw):
     return max(evs) if evs else None
 
 
+MAX_FREE_TRANSFERS = 5
+
+
+def free_transfers(hist):
+    """Free transfers in hand for the next gameweek, counted from the team's own weeks: none before its first gameweek,
+    then one a week, saved up to five.  A Wildcard or Free Hit week uses none and adds none.  None without weeks."""
+    chips = {c.get('event'): c.get('name') for c in (hist or {}).get('chips') or [] if isinstance(c, dict)}
+    n = None
+    for h in (hist or {}).get('current') or []:
+        if not isinstance(h, dict) or 'event' not in h:
+            continue
+        if n is None:                                   # the squad picked before the first deadline costs no transfers
+            n = 1
+        elif chips.get(h['event']) not in ('wildcard', 'freehit'):
+            n = min(MAX_FREE_TRANSFERS, max(0, n - (h.get('event_transfers') or 0)) + 1)
+    return n
+
+
+def selling_prices(b, hist, picks, transfers, matches=None):
+    """What FPL pays for each player of the squad, in tenths: the price he was bought at plus half of any rise since
+    (rounded down), or today's price when it has not risen.  Bought at: his last transfer in (a Free Hit week's do not
+    last), else the price in the team's first gameweek (matches: {player: his matches}), else the price he started the
+    season with.  {} without the transfer list."""
+    if not isinstance(transfers, list) or not isinstance((picks or {}).get('picks'), list):
+        return {}
+    first = next((h['event'] for h in (hist or {}).get('current') or [] if isinstance(h, dict) and 'event' in h), None)
+    free_hits, bought = _free_hits(hist or {}), {}
+    for t in sorted((t for t in transfers if isinstance(t, dict)), key=lambda t: str(t.get('time') or '')):
+        if t.get('event') not in free_hits and isinstance(t.get('element_in_cost'), int):
+            bought[t.get('element_in')] = t['element_in_cost']
+    out, el = {}, {e['id']: e for e in b['elements']}
+    for x in picks['picks']:
+        e = el.get(x.get('element'))
+        if e is None:
+            continue
+        now = e['now_cost']
+        start = next((m['value'] for m in (matches or {}).get(e['id']) or [] if m.get('round') == first and isinstance(m.get('value'), int)), None)
+        paid = bought.get(e['id'], start if start is not None else now - (e.get('cost_change_start') or 0))
+        out[e['id']] = paid + (now - paid) // 2 if now > paid else now
+    return out
+
+
+def season_points(b, hist, picks_by_gw, matches, gws, score=None):
+    """Where a team's points came from over the gameweeks gws, or None without its squads:
+    players: per player the points he gave the team (captain's extra included) and how often he counted;
+    captains: per gameweek the captain, the best score among those who counted, and the player the app would have picked
+    (score(player, gameweek) = his expected points before that gameweek, None when not known).
+    FPL's multipliers are the ones after automatic substitutions (0 on the bench, 2 or 3 for the captain), so a
+    gameweek's points are the sum of points times multiplier; exact says whether that matched FPL's total every week."""
+    el = {e['id']: e for e in b['elements']}
+    team = {t['id']: t['short_name'] for t in b['teams']}
+    pos = {t['id']: t['singular_name_short'] for t in b['element_types']}
+    total = {c['event']: c.get('points') for c in (hist or {}).get('current') or [] if isinstance(c, dict) and 'event' in c}
+    pts = {}
+    for i in {x.get('element') for p in (picks_by_gw or {}).values() for x in (p or {}).get('picks') or []}:
+        for m in (matches or {}).get(i) or []:             # both matches of a double gameweek count
+            pts[(i, m['round'])] = pts.get((i, m['round']), 0) + (m.get('total_points') or 0)
+    players, captains, exact, used = {}, [], True, []
+    for g in gws:
+        picks = [x for x in ((picks_by_gw or {}).get(g) or {}).get('picks') or [] if x.get('element') in el]
+        if not picks:
+            continue
+        used.append(g)
+        got = 0
+        for x in picks:
+            i, k, v = x['element'], x.get('multiplier') or 0, pts.get((x['element'], g), 0)
+            r = players.setdefault(i, {'id': i, 'player': el[i]['web_name'], 'team': team[el[i]['team']], 'pos': pos[el[i]['element_type']],
+                                       'points': 0, 'captain_points': 0, 'captain': 0, 'counted': 0, 'weeks': 0, 'bench_points': 0})
+            r['weeks'] += 1
+            r['points'] += k * v
+            got += k * v
+            if k:
+                r['counted'] += 1
+            else:
+                r['bench_points'] += v
+            if k > 1:
+                r['captain'] += 1
+                r['captain_points'] += (k - 1) * v
+        exact = exact and got == total.get(g)
+        cap = next((x for x in picks if (x.get('multiplier') or 0) > 1), None) or next((x for x in picks if x.get('is_captain')), None)
+        counted = [x['element'] for x in picks if x.get('multiplier')]
+        if cap is None or not counted:
+            continue
+
+        def who(i):
+            return {'id': i, 'player': el[i]['web_name'], 'points': pts.get((i, g), 0)}
+        rated = [(score(i, g), i) for i in counted] if score else []
+        rated = [(v, i) for v, i in rated if v is not None]
+        captains.append({'gw': g, 'extra': max((cap.get('multiplier') or 0) - 1, 0), 'captain': who(cap['element']),
+                         'best': who(max(counted, key=lambda i: (pts.get((i, g), 0), i == cap['element'], -i))),
+                         'app': who(max(rated, key=lambda t: (t[0], t[1] == cap['element'], -t[1]))[1]) if rated else None})
+    if not used:
+        return None
+    return {'gws': used, 'exact': exact, 'captains': captains,
+            'players': sorted(players.values(), key=lambda r: (-r['points'], -r['counted'], r['player']))}
+
+
 def picks_max_age(gs, gw):
     """Squads are fixed once their deadline has passed (gameweek <= squads_gw): cache them for the season.
     A later gameweek's picks (deadline still ahead) may change, so they only get a short cache life."""
@@ -226,6 +323,7 @@ def build(entry_id, raw, b, fx, gs, fetched_at):
             'fetched_at': fetched_at, 'myteam': {'rows': rows},
             'mygw': {'rows': season_track(b, h, gs['results_through'] if gs.get('results_provisional') else None)},
             'unavailable_fields': list(SQUAD_UNAVAILABLE),
+            'free_transfers': free_transfers(h),
             'chips': [{'gw': c.get('event'), 'name': c.get('name')} for c in h.get('chips') or [] if isinstance(c, dict)]}
 
 

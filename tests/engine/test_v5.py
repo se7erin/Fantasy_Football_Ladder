@@ -370,7 +370,7 @@ class Models(unittest.TestCase):
     def test_models_block(self):
         m = V5.models()
         self.assertEqual([x['id'] for x in m], ['v1', 'v5'])
-        self.assertEqual([(x['default'], 'experimental' in x) for x in m], [(False, False), (True, False)])     # v5 the default
+        self.assertEqual([(x['default'], 'experimental' in x) for x in m], [(False, False), (False, False)])    # the combined score is
         self.assertEqual(m[1]['adopted'], {'by': 'user decision', 'date': '2026-11-30',
                                            'note': 'Chosen by the user after two confirmatory tests; the full pre-registered '
                                                    'pass rule was met in neither.'})
@@ -534,6 +534,15 @@ class Models(unittest.TestCase):
 
 
 class V53(unittest.TestCase):
+    def test_a_buy_just_below_the_top_is_said_to_be_close_to_it(self):
+        b = V5.R.PARAMS['labels']['B']['DEF']
+        part = [{'key': 'base', 'points': 9.0}]
+        row = {'pos': 'DEF', 'mins_3': 270}
+        self.assertEqual(V5.reason('Buy', row, {'rank_pos': b, 'level': 13.0}, part),
+                         f'In form: top {b} DEF by expected points (rank {b} of DEF): 13.0 expected points over the next three.')
+        self.assertEqual(V5.reason('Buy', row, {'rank_pos': b + 1, 'level': 13.0}, part),
+                         f'In form: still close to the top {b} DEF by expected points (rank {b + 1} of DEF): 13.0 expected points over the next three.')
+
     def test_hold_sell_reasons(self):
         def n(gap, pool, w, hbd=False):
             return {'sell_gap_expected': gap, 'replacement_pool_size': pool, 'weeks_since_form': w, 'hold_by_default': hbd}
@@ -554,7 +563,7 @@ class V53(unittest.TestCase):
             prop53 = json.load(fh)
         with open(os.path.join(ROOT, 'server', 'reference', 'v5_3_result.json'), encoding='utf-8') as fh:
             result = json.load(fh)
-        self.assertEqual((m['id'], m['version'], m['default']), ('v5', '5.4', True))
+        self.assertEqual((m['id'], m['version'], m['default']), ('v5', '5.4', False))
         hs = m['tiers']['hold_sell']
         self.assertEqual({k: hs[k] for k in ('window_decisions', 'sell_gap_points', 'price_slack', 'sell_shown_decisions',
                                              'precedence', 'frozen_v5_sell_gap_points')},
@@ -659,8 +668,8 @@ class BothModels(unittest.TestCase):
         b, fx, hist = TH.season_world()
         b['elements'][0].update(status='i', chance_of_playing_next_round=0)
         out = engine.compute(T.inputs(b, fx, hist))
-        self.assertEqual((out['default_model'], out['result_version']), ('v5', engine.RESULT_VERSION))
-        self.assertEqual([m['id'] for m in out['models'] if m['default']], ['v5'])
+        self.assertEqual((out['default_model'], out['result_version']), ('combined', engine.RESULT_VERSION))
+        self.assertEqual([m['id'] for m in out['models'] if m['default']], ['combined'])
         for ds in ('players', 'history'):
             for r in out['datasets'][ds]['rows']:
                 self.assertTrue(all(k in r for k in ('group', 'group_original', 'reason') + V5_FIELDS), (ds, r['id']))

@@ -433,7 +433,7 @@ def parts(r, typ, team):
 def _sentence(label, row, o, n, pts):
     if label in ('Hold', 'Sell'):
         return V5.reason_hold_sell(label, row, n)
-    s = (f"{V5._rule_sentence(label, row['pos'], row['mins_3'] == 0)} (rank {o['rank_pos']} of {row['pos']}): "
+    s = (f"{V5._rule_sentence(label, row['pos'], row['mins_3'] == 0, o['rank_pos'])} (rank {o['rank_pos']} of {row['pos']}): "
          f"{row['tenths'] / 10:.1f} expected points over the next three")
     big = [c for c in sorted(pts[1:], key=lambda c: -abs(c['points'])) if abs(c['points']) >= 0.05][:2]
     return s + ('; ' + ', '.join(f"{SHORT[c['key']]} {c['points']:+.1f}" for c in big) if big else '') + '.'
@@ -521,7 +521,7 @@ def chip_block(b, fig):
 def model_block(hist_rows, gs, b):
     fig = _load(FIGURES_FILE)
     cal = fig['replay']['calibration']
-    return {'id': 'combined', 'name': 'Combined score', 'default': False, 'version': VERSION, 'summary': fig['summary'],
+    return {'id': 'combined', 'name': 'Combined score', 'default': V5.DEFAULT_MODEL == 'combined', 'version': VERSION, 'summary': fig['summary'],
             'planner': {'horizon': HORIZON, 'week_weight': WEEK_WEIGHT, 'min_gain': 3, 'hit_min_gain': 6, 'max_saved': 5, 'bench_weight': 0.12},
             'chips': chip_block(b, fig),
             'replay': fig['replay'], 'label_figures': fig['label_figures'], 'label_figures_note': fig['label_figures_note'],

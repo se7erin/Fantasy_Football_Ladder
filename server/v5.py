@@ -1,6 +1,7 @@
 """Rules v5 (the research study's model): an expected-points LEVEL card and position-tiered labels.
 
-v5 is the app's default model by the user's decision of 30 Nov 2026 (DEFAULT_MODEL); v1 stays available.  The
+v5 was the app's default model by the user's decision of 30 Nov 2026; since result version 11 the combined score is
+(DEFAULT_MODEL).  v5 and v1 stay available.  The
 rules are the frozen reference implementation v5rules.py, a verbatim copy of research/ladderlab/v5rules.py
 (sha256 a7b70e0a...188e32), called unchanged.  This module derives its inputs from the engine's data as the research
 did (research/ladderlab/panel.py and features.py, spec research/outputs/proposal_v5.json 'inputs'):
@@ -57,7 +58,7 @@ REFERENCE_SHA256 = {                # verbatim copies of research outputs read b
     'mid_check.json': '293b2b71171d07eb086f4cab457afe2309b46eab8bcbf9e8f7f5b6aff9daa502'}
 POS_NOUN = {'GKP': ('keeper', 'keepers'), 'DEF': ('defender', 'defenders'), 'MID': ('midfielder', 'midfielders'),
             'FWD': ('forward', 'forwards')}
-DEFAULT_MODEL = 'v5'                # the user's decision of 30 Nov 2026; v1 stays available
+DEFAULT_MODEL = 'combined'          # since result version 11; v5 was the user's choice of 30 Nov 2026. Both others stay available
 ADOPTED = {'by': 'user decision', 'date': '2026-11-30',
            'note': 'Chosen by the user after two confirmatory tests; the full pre-registered pass rule was met in neither.'}
 # the old-seasons file's adoption checks (text prefix) and the pooled rows they judge
@@ -321,9 +322,11 @@ def level_parts(row):
     return out
 
 
-def _rule_sentence(label, pos, mins0):
+def _rule_sentence(label, pos, mins0, rank=None):
     p = R.PARAMS['labels']
     b = p['B'][pos]
+    if label == 'Buy' and rank is not None and rank > b:      # on the list since an earlier week, and not far enough below to leave it
+        return f'In form: still close to the top {b} {pos} by expected points'
     g = R53.HOLD_SELL['G']
     return {'Must have': f"In form and one of this week's {p['MUST_N']} picks",
             'Buy': f'In form: top {b} {pos} by expected points',
@@ -338,7 +341,7 @@ def _rule_sentence(label, pos, mins0):
 def reason(label, row, out, parts):
     """One plain sentence: the tier rule, his rank and the two biggest level parts."""
     mins0 = not _isnan(row.get('mins_3')) and row['mins_3'] == 0
-    s = (f"{_rule_sentence(label, row['pos'], mins0)} (rank {out['rank_pos']} of {row['pos']}): "
+    s = (f"{_rule_sentence(label, row['pos'], mins0, out['rank_pos'])} (rank {out['rank_pos']} of {row['pos']}): "
          f"{out['level']:.1f} expected points over the next three")
     big = [c for c in sorted(parts[1:], key=lambda c: -abs(c['points'])) if abs(c['points']) >= 0.05][:2]
     if big:
@@ -803,7 +806,8 @@ def models():
             {'id': 'v5', 'name': 'Rules v5 (expected points)', 'default': DEFAULT_MODEL == 'v5', 'adopted': ADOPTED,
              'version': VERSION,
              'summary': ('Expected points over the next three gameweeks from a small card per position (the level); labels '
-                         'from position tiers of that level. The default by the user\'s decision of 30 Nov 2026. In two '
+                         'from position tiers of that level. The default by the user\'s decision of 30 Nov 2026, until the '
+                         'combined score took over. In two '
                          f'confirmatory tests ({fresh_txt}; {old_txt}) it ranked regular starters better than v1 both '
                          'times; its Buy list beat v1\'s on the older seasons but not clearly on the newer ones, and its '
                          'error beat a price baseline only on the newer ones, so the pre-registered pass rule was met in '

@@ -22,7 +22,7 @@ import test_engine_offline as T    # noqa: E402
 from fpl_api import ApiError       # noqa: E402
 
 SQUAD_KEYS = {'entry_id', 'team_name', 'manager_name', 'overall_rank', 'total_points', 'bank', 'squad_value', 'season',
-              'squad_gw', 'squad_note', 'fetched_at', 'myteam', 'mygw', 'unavailable_fields', 'chips'}
+              'squad_gw', 'squad_note', 'fetched_at', 'myteam', 'mygw', 'unavailable_fields', 'chips', 'free_transfers'}
 ROW_KEYS = {'id', 'player', 'team', 'pos', 'price', 'next', 'avail', 'role', 'xp_next', 'xp_3', 'xp_5', 'xp_rank', 'xp_pos_rank',
             'order', 'is_captain', 'is_vice', 'multiplier', 'on_bench'}
 MYGW_KEYS = {'gw', 'points', 'average', 'diff', 'cum_points', 'cum_average', 'cum_diff', 'overall_rank', 'bench',
@@ -206,6 +206,47 @@ class SeasonTrack(unittest.TestCase):
         self.assertTrue(all(r[k] is None for r in mine for k in squads.MYGW_STUDY_FIELDS))
 
 
+class Transfers(unittest.TestCase):
+    """Free transfers and selling prices, worked out from what FPL publishes about a team."""
+
+    @staticmethod
+    def weeks(*made, chips=(), first=1):
+        return {'current': [{'event': first + i, 'event_transfers': n} for i, n in enumerate(made)],
+                'chips': [{'event': g, 'name': n} for g, n in chips]}
+
+    def test_free_transfers(self):
+        f = squads.free_transfers
+        self.assertIsNone(f(None))
+        self.assertIsNone(f(self.weeks()))
+        self.assertEqual(f(self.weeks(0)), 1)                           # one for the second gameweek
+        self.assertEqual(f(self.weeks(9)), 1)                           # changes before the first deadline are free
+        self.assertEqual(f(self.weeks(0, 0, 0)), 3)                     # saved
+        self.assertEqual(f(self.weeks(0, 0, 0, 0, 0, 0, 0)), 5)         # up to five
+        self.assertEqual(f(self.weeks(0, 1, 0, 2)), 1)
+        self.assertEqual(f(self.weeks(0, 3)), 1)                        # two of them for a hit
+        # a Wildcard or a Free Hit uses none and adds none
+        self.assertEqual(f(self.weeks(0, 0, 9, chips=[(3, 'wildcard')])), 2)
+        self.assertEqual(f(self.weeks(0, 0, 9, 0, chips=[(3, 'freehit')])), 3)
+        self.assertEqual(f(self.weeks(0, 1, chips=[(2, 'bboost')])), 1)
+        self.assertEqual(f(self.weeks(0, 0, first=7)), 2)               # a team that joined later
+
+    def test_selling_prices(self):
+        b = {'elements': [{'id': i, 'now_cost': n, 'cost_change_start': c} for i, n, c in
+                          ((1, 63, 3), (2, 55, -2), (3, 70, 5), (4, 52, 7), (5, 80, 0), (6, 99, 1))]}
+        picks = {'picks': [{'element': i} for i in (1, 2, 3, 4, 5, 77)]}
+        moves = [{'element_in': 3, 'element_in_cost': 66, 'event': 4, 'time': '2026-09-01T10:00:00Z'},
+                 {'element_in': 5, 'element_in_cost': 85, 'event': 6, 'time': '2026-09-20T10:00:00Z'},
+                 {'element_in': 3, 'element_in_cost': 61, 'event': 9, 'time': '2026-10-01T10:00:00Z'}]
+        hist = self.weeks(0, 0, first=3)
+        hist['chips'] = [{'event': 9, 'name': 'freehit'}]
+        got = squads.selling_prices(b, hist, picks, moves, {4: [{'round': 2, 'value': 45}, {'round': 3, 'value': 47}]})
+        # 1: 60 at the start, half of +3 rounded down; 2: fell, so today's price; 3: bought at 66 (the Free Hit's 61 did
+        # not last); 4: 47 in the team's first gameweek; 5: bought at 85, now 80
+        self.assertEqual(got, {1: 61, 2: 55, 3: 68, 4: 49, 5: 80})
+        self.assertEqual(squads.selling_prices(b, hist, picks, None), {})          # no transfer list: nothing claimed
+        self.assertEqual(squads.selling_prices(b, hist, None, moves), {})
+
+
 class OwnTeam(unittest.TestCase):
     def test_live_myteam_has_pick_fields_and_mygw_is_live(self):
         b, fx, hist = world()
@@ -218,6 +259,48 @@ class OwnTeam(unittest.TestCase):
         self.assertEqual([r['gw'] for r in out['datasets']['mygw']['rows']], [1, 2, 3, 4])
         self.assertNotIn('mygw', out['saved'])
         self.assertIn('mygw.active_median', out['unavailable_fields'])
+        self.assertEqual(out['free_transfers'], 5)
+        # with the transfer list, each row also has what FPL pays for the player
+        entry['transfers'] = [{'element_in': 1, 'element_in_cost': 40, 'event': 3, 'time': 't'}]
+        rows = engine.compute(T.inputs(b, fx, hist, entry=entry))['datasets']['myteam']['rows']
+        now = {e['id']: e['now_cost'] for e in b['elements']}
+        self.assertEqual(rows[0]['sell_price'], (40 + (now[1] - 40) // 2) / 10)
+        self.assertTrue(all('sell_price' in r for r in rows))
+
+    def test_where_the_points_came_from(self):
+        b, fx, _ = world()
+        pts = {1: {3: 2, 4: 9}, 2: {3: 12, 4: 1}, 3: {3: 5, 4: 0}, 4: {3: 6, 4: 7}}
+        matches = {i: [{'round': g, 'total_points': v} for g, v in w.items()] for i, w in pts.items()}
+        matches[2].append({'round': 4, 'total_points': 3})                    # a double gameweek: both matches count
+
+        def week(*mult, cap=1):
+            return {'picks': [{'element': i + 1, 'multiplier': m, 'is_captain': i + 1 == cap} for i, m in enumerate(mult)] + [{'element': 999, 'multiplier': 1}]}
+        hist = {'current': [{'event': 3, 'points': 2 * 2 + 12 + 5}, {'event': 4, 'points': 9 + 3 * 4 + 7}]}
+        by_gw = {3: week(2, 1, 1, 0), 4: week(1, 3, 0, 1, cap=2), 5: None}
+        said = {(1, 4): 6.0, (2, 4): 4.0, (4, 4): None}
+        out = squads.season_points(b, hist, by_gw, matches, [3, 4, 5], lambda i, g: said.get((i, g)))
+        self.assertEqual((out['gws'], out['exact']), ([3, 4], True))
+        self.assertEqual([(r['id'], r['points'], r['captain_points'], r['captain'], r['counted'], r['weeks'], r['bench_points']) for r in out['players']],
+                         [(2, 12 + 12, 8, 1, 2, 2, 0), (1, 4 + 9, 2, 1, 2, 2, 0), (4, 7, 0, 0, 1, 2, 6), (3, 5, 0, 0, 1, 2, 0)])
+        self.assertEqual(sum(r['points'] for r in out['players']), sum(c['points'] for c in hist['current']))
+        a, z = out['captains']
+        self.assertEqual((a['gw'], a['extra'], a['captain']['id'], a['captain']['points'], a['best']['id'], a['best']['points'], a['app']), (3, 1, 1, 2, 2, 12, None))
+        self.assertEqual((z['gw'], z['extra'], z['captain']['id'], z['captain']['points'], z['best']['id'], z['app']['id'], z['app']['points']), (4, 2, 2, 4, 1, 1, 9))
+        hist['current'][1]['points'] += 1                                      # FPL's total says otherwise: not claimed as exact
+        self.assertFalse(squads.season_points(b, hist, by_gw, matches, [3, 4])['exact'])
+        self.assertIsNone(squads.season_points(b, hist, {}, matches, [3, 4]))
+        self.assertIsNone(squads.season_points(b, hist, None, matches, []))
+
+    def test_the_live_result_says_where_the_points_came_from(self):
+        b, fx, hist = world()
+        ans = entry_answers(1, elements=range(1, 16))
+        picks = ans['entry/1/event/5/picks/']
+        entry = {'error': None, 'history': ans['entry/1/history/'], 'picks': picks, 'base': 5, 'picks_by_gw': {g: picks for g in range(1, 6)}}
+        got = engine.compute(T.inputs(b, fx, hist, entry=entry))['season_points']
+        self.assertEqual(got['gws'], [1, 2, 3, 4])                              # finished gameweeks only
+        self.assertEqual({r['weeks'] for r in got['players']}, {4})
+        self.assertTrue(all(c['captain']['id'] == 1 for c in got['captains']))
+        self.assertIsNone(engine.compute(T.inputs(b, fx, hist))['season_points'])
 
 
 # ------------------------------------------------------------------ the routes
