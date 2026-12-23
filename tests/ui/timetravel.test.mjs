@@ -31,8 +31,8 @@ describe('time travel: stepping through past gameweeks', () => {
   before(async () => { S = await startStub({ scenario: 'partly-played' }); P = await open({ url: S.url, hash: '#/ladder', options: OPTS }); await live(P); });
   after(async () => { if (P) P.close(); if (S) await S.close(); });
 
-  test('the stepper says "After GW11 · latest"; the arrows, [ and ] and the menu step; the URL carries ?gw=; Back and "Back to latest" work', async () => {
-    await waitFor(() => P.text('#gw-long') === 'After GW11 · latest', { what: 'stepper' });
+  test('the stepper names the gameweek decided; the arrows, [ and ] and the menu step; the URL carries ?gw=; Back and "Back to now" work', async () => {
+    await waitFor(() => P.text('#gw-long') === 'Gameweek 13', { what: 'stepper' });               // GW12 is being played: the next deadline is GW13's
     assert.equal(P.$('#gw-menu-btn').disabled, false);
     assert.equal(P.$('#gw-next').disabled, true);
     assert.equal(P.$('#past-banner').hidden, true);
@@ -40,8 +40,9 @@ describe('time travel: stepping through past gameweeks', () => {
     P.click('#gw-prev');
     await hashIs(P, '#/ladder?gw=10');
     await waitFor(() => !P.$('#past-banner').hidden, { what: 'banner' });
-    assert.equal(P.text('#past-banner .past-text'), 'Viewing the ladder as it stood after GW10 (decisions for GW11)');
-    assert.equal(P.text('#gw-long'), 'After GW10');
+    assert.equal(P.text('#past-banner .past-text'), 'Gameweek 11 as it looked before its deadline, with results to gameweek 10.');
+    assert.equal(P.text('#gw-long'), 'Gameweek 11');
+    assert.equal(P.text('#gw-short'), 'GW11');
     P.key('[');
     await hashIs(P, '#/ladder?gw=9');
     P.key(']');
@@ -49,20 +50,21 @@ describe('time travel: stepping through past gameweeks', () => {
     P.click('#gw-menu-btn');
     assert.deepEqual(P.$$('#gw-menu .gw-opt').map((b) => b.dataset.gw), ['latest', '10', '9', '8', '7', '6', '5']);
     assert.equal(P.$('#gw-menu [aria-selected="true"]').dataset.gw, '10');
+    assert.deepEqual(P.$$('#gw-menu .gw-opt').slice(0, 2).map((b) => P.text(b)), ['Gameweek 13now, results to GW11', 'Gameweek 11results to GW10']);
     P.click(P.$('#gw-menu .gw-opt[data-gw="7"]'));
     await hashIs(P, '#/ladder?gw=7');
     assert.equal(P.$('#gw-menu').hidden, true);
     P.window.history.back();
     await hashIs(P, '#/ladder?gw=10');
-    await waitFor(() => P.text('#gw-long') === 'After GW10', { what: 'stepper follows Back' });
+    await waitFor(() => P.text('#gw-long') === 'Gameweek 11', { what: 'stepper follows Back' });
     assert.equal(P.$('#past-back').getAttribute('href'), '#/ladder');
     await P.go(P.$('#past-back').getAttribute('href'));
-    await waitFor(() => P.$('#past-banner').hidden && P.text('#gw-long') === 'After GW11 · latest', { what: 'latest again' });
+    await waitFor(() => P.$('#past-banner').hidden && P.text('#gw-long') === 'Gameweek 13', { what: 'latest again' });
   });
 
   test('links and player cards keep the gameweek being viewed', async () => {
     await P.go('#/ladder?gw=9');
-    await waitFor(() => P.text('#brief-eyebrow') === 'As it stood after GW9', { what: 'GW9' });
+    await waitFor(() => P.text('#gw-long') === 'Gameweek 10', { what: 'GW9' });
     const chip = P.$('.rung .chip');
     P.click(chip);              // the click handler adds ?gw=9 before the link is followed
     assert.match(chip.getAttribute('href'), /^#\/player\/\d+\?gw=9$/);
@@ -71,16 +73,16 @@ describe('time travel: stepping through past gameweeks', () => {
     await P.go('#/ladder?gw=9');
   });
 
-  test('as of GW9, the board and briefing read only the GW9 rows: counts, prices, reasons; nothing from later, no "updated" time', async () => {
+  test('as of GW9, the board reads only the GW9 rows: counts, prices, reasons; nothing from later, no "updated" time', async () => {
     await P.go('#/ladder?gw=9');
     const rows9 = at(9);
     for (const l of Object.keys(LID)) {
       const n = rows9.filter((r) => r.group === l).length;
-      assert.equal(P.text(`.tally a[data-l="${LID[l]}"] b`), String(n), l + ' tally at GW9');
+      assert.equal(P.text(l === 'N' || l === DASH ? `#rung-${LID[l]} .n-count` : `.tally a[data-l="${LID[l]}"] b`), String(n), l + ' at GW9');
     }
     assert.equal(P.$$('.rung .chip').length, rows9.filter((r) => r.group !== 'N' && r.group !== DASH).length);
-    assert.match(P.text('.brief-lede'), /^After gameweek 9, with decisions for gameweek 10: \d+ players were Must have/);
-    assert.doesNotMatch(P.text('.briefing'), /updated \d|pulled on/);
+    assert.match(P.text('.page-lede'), new RegExp(`^${rows9.length} players, sorted by what to do with them before gameweek 10, as they stood then\\.`));
+    assert.doesNotMatch(P.text('#board-head'), /updated \d|pulled on/);
     assert.ok(!P.document.body.textContent.includes(BLANK_REASON), 'a reason only in the latest rows never shows');
     const changed = rows9.find((r) => r.group !== 'N' && r.group !== DASH && LATEST.get(r.id) && LATEST.get(r.id).price !== r.price && P.$(`.rung .chip[data-id="${r.id}"]`));
     assert.ok(changed, 'a player whose price moved since GW9');
@@ -168,14 +170,16 @@ describe('time travel: stepping through past gameweeks', () => {
   test('an imported squad in a past week: worded as theirs, the comparison hidden; a team that did not play gives the helper\'s sentence', async () => {
     await post(S, 'preload?ids=1234567,3333333');
     await P.go('#/squad/1234567?gw=9');
-    await waitFor(() => P.text('#squad-heading') === 'Kloppage Time — squad on the ladder' && P.$('#pitch'), { what: 'imported GW9' });
-    assert.match(P.text('.squad-head .eyebrow'), /^As held in gameweek 9 · decisions for gameweek 10$/);
+    await waitFor(() => P.text('#squad-heading') === 'Kloppage Time on the ladder' && P.$('#pitch'), { what: 'imported GW9' });
+    assert.equal(P.text('.squad-head .week-when'), 'Gameweek 10As held after gameweek 9');
+    assert.equal(P.text('#view-title'), 'Gameweek 10');
+    assert.equal(P.text('#view-sub'), 'Kloppage Time, as held after gameweek 9');
     assert.ok(P.$('#compare-hidden'));
     assert.match(P.text('#todo-hindsight'), /They scored \d+ points in GW10\./);
-    assert.equal(P.text('#past-banner .past-text'), 'Viewing the ladder as it stood after GW9 (decisions for GW10)');
+    assert.equal(P.text('#past-banner .past-text'), 'Gameweek 10 as it looked before its deadline, with results to gameweek 9.');
     noOwnWords(P, 'squad view, GW9');
     await P.go('#/ladder?gw=9');
-    assert.equal(P.text('.brief-squad-name'), 'Kloppage Time');
+    assert.deepEqual(P.$$('[id^="board-own-"]').map((b) => P.text(b)), ['Everyone', 'Theirs', 'Not theirs']);
     noOwnWords(P, 'ladder, GW9');
     await P.go('#/squad/3333333?gw=9');
     await waitFor(() => P.$('#no-squad') && P.$('#no-squad').dataset.state === 'missing', { what: '404' });
@@ -183,9 +187,9 @@ describe('time travel: stepping through past gameweeks', () => {
     await P.go('#/squad?gw=9');
   });
 
-  test('Evidence is not time-travelled, and the banner says so', async () => {
+  test('How it works is not time-travelled, and the banner says so', async () => {
     await P.go('#/evidence?gw=9');
-    assert.match(P.text('#past-banner'), /Evidence is not time-travelled: it always shows the saved study\./);
+    assert.match(P.text('#past-banner'), /This page does not go back in time\./);
     assert.ok(P.$('#n-dash-take'));
   });
 
@@ -215,7 +219,7 @@ describe('time travel when GW12 is provisional', () => {
   after(async () => { if (P) P.close(); if (S) await S.close(); });
 
   test('a deep link to a past week waits for the live data, then shows it; GW12 points are marked provisional', async () => {
-    await waitFor(() => P.text('#brief-eyebrow') === 'As it stood after GW11', { what: 'GW11 after load' });
+    await waitFor(() => P.text('#gw-long') === 'Gameweek 12', { what: 'GW11 after load' });
     assert.match(P.text('#hindsight'), /\(provisional: FPL has not confirmed GW12 yet\)\./);
     assert.ok(P.$('.chip .hind.is-prov'));
     const r = livePayload({ phase: 'provisional' }).datasets.history.rows.find((x) => x.gw === 11 && x.pts_next != null && x.provisional);
@@ -247,7 +251,7 @@ describe('time travel in file mode', () => {
   test('the stepper is there but disabled, saying past gameweeks need the live app; a ?gw= link falls back to the latest', async () => {
     assert.equal(P.$('#gw-menu-btn').disabled, true);
     assert.equal(P.$('#gw-menu-btn').title, 'Past gameweeks need the live app');
-    assert.equal(P.text('#gw-long'), 'Latest');
+    assert.equal(P.text('#gw-long'), 'Gameweek 13');
     await P.go('#/ladder?gw=9');
     await hashIs(P, '#/ladder');
     assert.ok(P.text('#toasts').includes('Past gameweeks need the live app'));

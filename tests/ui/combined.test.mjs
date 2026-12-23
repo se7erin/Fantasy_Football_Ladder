@@ -1,6 +1,6 @@
-// The combined score as a third choice of rules: the switch, one source for every label and figure while it is on, the
-// fallback without its data, its planner (six gameweeks, the 3-point bar, hits, five saved transfers, the line-up) and
-// when to play the chips.
+// The combined score among the three choices of rules, here with a helper whose default is still expected points: the switch,
+// one source for every label and figure while it is on, the fallback without its data, its planner (six gameweeks, the
+// 3-point bar, hits, five saved transfers, the line-up) and when to play the chips. The page it draws: week.test.mjs.
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { open, sleep, waitFor } from './helpers.mjs';
@@ -39,13 +39,14 @@ describe('the combined score on screen', () => {
   });
   after(() => P && P.close());
 
-  test('three choices; the default stays expected points', () => {
-    assert.deepEqual(P.$$('#ladder-model .seg button').map((b) => [b.dataset.model, b.disabled]), [['v5', false], ['combined', false], ['v1', false]]);
+  test('three choices; the helper\'s default applies', async () => {
+    await P.go('#/evidence');
+    assert.deepEqual(P.$$('#how-model .seg button').map((b) => [b.dataset.model, b.disabled]), [['combined', false], ['v5', false], ['v1', false]]);
     assert.equal(P.window.Ladder.store.model, 'v5');
   });
 
   test('switched on: in the URL, tagged; every label, reason and figure is its own', async () => {
-    P.click('#ladder-model button[data-model="combined"]');
+    P.click('#how-model button[data-model="combined"]');
     await waitFor(() => P.window.Ladder.store.model === 'combined', { what: 'combined' });
     await sleep(30);
     assert.match(P.window.location.hash, /model=combined/);
@@ -56,18 +57,21 @@ describe('the combined score on screen', () => {
       assert.deepEqual([p.lab.key, p.reason, p.level, p.level_rank_pos], [c.group, c.reason, c.level, c.level_rank_pos], p.player);
       assert.equal(p.cold_premium, false);
     }
+    await P.go('#/ladder?model=combined');
     assert.equal(P.text('#rung-must .rung-count'), String(pay.datasets.players.rows.filter((r) => r.combined.group === 'Must have').length));
   });
 
   test('the player card shows the weeks, with the blank and the double', async () => {
     const id = pay.datasets.players.rows[0].id;
     await P.go('#/player/' + id + '?model=combined');
-    await waitFor(() => P.$('#weeks-ahead'), { what: 'weeks' });
-    assert.deepEqual(P.$$('#weeks-ahead li').map((li) => [li.dataset.gw, li.className, P.text(li.querySelector('.wk-opp'))]), [['13', '', 'AAA (H)'], ['14', 'is-blank', 'No match'], ['15', 'is-double', 'BBB (A), CCC (H)']]);
+    await waitFor(() => P.$('#drawer-timeline'), { what: 'weeks' });
+    const next = P.$$('#drawer-timeline details.twin tbody tr').map((tr) => Array.from(tr.cells).map((c) => c.textContent)).filter((r) => /expected$/.test(r[2]));
+    assert.deepEqual(next, [['13', 'AAA (H)', '2.0 expected'], ['14', 'No match', '0.0 expected'], ['15', 'BBB (A), CCC (H)', '4.0 expected']]);
+    assert.deepEqual(P.$$('#drawer-timeline .bar.is-next').map((b) => b.getAttribute('data-gw')), ['13', '15'], 'no bar for a week without a match');
     assert.match(P.text('#lv-caveat'), /about a point high/);
   });
 
-  test('Evidence has the replay and this season', async () => {
+  test('How it works has the replay and this season', async () => {
     await P.go('#/evidence?model=combined');
     await waitFor(() => P.$('#ev-combined'), { what: 'card' });
     assert.match(P.text('#combined-take'), /63\.0 points a week against 58\.0/);
@@ -76,9 +80,9 @@ describe('the combined score on screen', () => {
     assert.match(P.text('#combined-chips'), /added 50 points .*2022-23 40, 2023-24 60.*against 20 for playing them as soon as they open.*best on the other three it added 38 \(30, 45\).*wildcard 21, free hit 20, triple captain 15, bench boost 11.*12 points in GW20–26 and 22 points in GW27–31/);
   });
 
-  test('My squad says when to play each chip, and only under these rules', async () => {
+  test('This week says when to play each chip, and only under these rules', async () => {
     await P.go('#/squad?model=combined');
-    await waitFor(() => P.$('#chip-plan'), { what: 'chips' });
+    await waitFor(() => P.$('#chip-plan'), { what: 'chips', timeout: 20000 });
     const S = P.window.Ladder.store, gw = S.decisionGw();
     assert.ok(gw < 20);
     // the stub's own chips: the Wildcard in GW6 and the Bench Boost in GW9
@@ -89,10 +93,10 @@ describe('the combined score on screen', () => {
       assert.equal(x.dataset.state, used.has(k) ? 'later' : 'open', k);
       assert.match(P.text(x), used.has(k) ? /opens in GW20/ : /open until GW19/);
     }
-    assert.match(P.text('#chip-plan .planner-verdict'), new RegExp('^(No chip in Gameweek ' + gw + '|Suggestion for Gameweek ' + gw + ': the .+)$'));
-    assert.match(P.text('#chip-plan .caption'), /added 38 points \(30 to 45\)/);
-    assert.match(P.text(li.wildcard), /About Gameweeks (9 to 19|27 to 31)/);
-    assert.match(P.text(li.bboost), used.has('bboost') ? /From Gameweek 25 .*not in sight yet/ : /When the bench .*Best in sight: [\d.]+ in Gameweek \d+ \((\D+ [\d.]+(, )?){4}\)/);
+    assert.match(P.text('#dec-chip .dec-a'), /^(None this week|Play the .+)$/);
+    assert.match(P.text('#chip-plan .dec-note'), /added 38 points from Gameweek 20 on \(30 to 45\)/);
+    assert.match(P.text(li.wildcard), /Best around Gameweeks (9 to 19|27 to 31)/);
+    assert.match(P.text(li.bboost), used.has('bboost') ? /Worth it from Gameweek 25, .*not in sight yet/ : /Best in sight: [\d.]+ in Gameweek \d+ \((\D+ [\d.]+(, )?){4}\)\.Worth it when the bench/);
     assert.deepEqual(P.errors, []);
     P.click('#model-back');
     await waitFor(() => S.model === 'v5', { what: 'v5' });
@@ -112,11 +116,11 @@ describe('the combined score on screen', () => {
   test('data without the combined score: the choice falls back to expected points and the button is off', async () => {
     const old = livePayload({ fetchedAt: new Date().toISOString() });
     P.window.Ladder.store.applyLive(old);
-    await P.go('#/ladder?model=combined');
+    await P.go('#/evidence?model=combined');
     await waitFor(() => P.window.Ladder.store.model === 'v5', { what: 'fallback' });
     await sleep(40);
     assert.match(P.text('#toasts'), /no combined score/);
-    assert.equal(P.$('#ladder-model button[data-model="combined"]').disabled, true);
+    assert.equal(P.$('#how-model button[data-model="combined"]').disabled, true);
   });
 });
 

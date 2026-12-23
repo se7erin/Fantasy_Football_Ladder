@@ -1,5 +1,5 @@
-// The built app opened as a file (saved snapshot): routing, the ladder, the player drawer, squad, explore,
-// evidence and search, checked against facts computed independently from source/data.
+// The built app opened as a file (saved snapshot): routing, This week, Players (board and table), the player drawer, Season,
+// How it works and search, checked against facts computed independently from source/data.
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,23 +12,27 @@ const BOARD = ['Must have', 'Buy', 'Trending', 'Watch', 'Hold', 'Sell'];
 const LID = { 'Must have': 'must', Buy: 'buy', Trending: 'trend', Watch: 'watch', Hold: 'hold', Sell: 'sell', N: 'n' };
 const num = (a) => a.slice().sort((x, y) => x - y);
 
-describe('ladder (home), opened as a file', () => {
+describe('opened as a file: the home page and the board', () => {
   let P;
   before(async () => { P = await open(); });
   after(() => P && P.close());
 
-  test('opens on the ladder with the saved-snapshot status read from the data', () => {
-    assert.equal(P.document.documentElement.dataset.view, 'ladder');
-    assert.equal(P.$('.nav [data-nav="ladder"]').getAttribute('aria-current'), 'page');
-    assert.equal(P.text('#status-pill .pill-long'), `Saved snapshot · GW${P0.decision_gw} · ${P0.pulled}`);
+  test('opens on This week with the saved-snapshot status read from the data', () => {
+    assert.equal(P.document.documentElement.dataset.view, 'squad');
+    assert.equal(P.$('.nav [data-nav="squad"]').getAttribute('aria-current'), 'page');
     const year = Number(/\d{4}$/.exec(P0.pulled)[0]);
     const shortDate = year === new Date().getFullYear() ? P0.pulled.replace(/\s+\d{4}$/, '') : P0.pulled;
-    assert.equal(P.text('#status-pill .pill-short'), `Saved · GW${P0.decision_gw} · ${shortDate}`, 'the short pill keeps the date');
-    assert.equal(P.text('#brief-eyebrow'), 'Saved snapshot');
+    assert.equal(P.text('#status-pill .pill-long'), `Saved snapshot, ${shortDate}`);
+    assert.equal(P.text('#status-pill .pill-short'), `Saved ${shortDate}`, 'the short pill keeps the date');
+    assert.equal(P.text('#gw-long'), 'Gameweek ' + P0.decision_gw);
+    assert.equal(P.text('#gw-short'), 'GW' + P0.decision_gw);
+    assert.equal(P.text('.week-when'), 'Gameweek ' + P0.decision_gw);
+    assert.match(P.text('#week-how'), new RegExp(`saved snapshot of ${P0.pulled}.*run\\.sh for live data and a plan for the week`));
     assert.equal(P.$('#live-banner').hidden, true, 'no live banner when opened as a file');
   });
 
-  test('every rung count equals the count computed from players.json', () => {
+  test('every rung count equals the count computed from players.json', async () => {
+    await P.go('#/ladder');
     for (const l of BOARD) {
       const rung = P.$(`.rung[data-label="${l}"]`);
       assert.ok(rung, 'rung for ' + l);
@@ -36,36 +40,22 @@ describe('ladder (home), opened as a file', () => {
       const chips = Array.from(rung.querySelectorAll('.chip'));
       assert.equal(chips.length, F.counts[l], l + ' chips');
       for (const c of chips) assert.equal(F.byId.get(Number(c.dataset.id)).group, l, 'chip on the ' + l + ' rung');
+      assert.equal(P.text(`.tally a[data-l="${LID[l]}"] b`), String(F.counts[l]), l + ' in the head');
     }
     assert.equal(P.$$('.rung .chip').length, F.players.length - F.counts.N - F.counts[DASH]);
-    assert.equal(P.text('#rung-n .n-count'), '· ' + F.counts.N);
+    assert.equal(P.text('#rung-n .n-count'), String(F.counts.N));
     assert.equal(P.$('#rung-n').getAttribute('href'), '#/explore?labels=n');
     // "–", the app's split of N, computed here from the saved rows the same way the helper does
     assert.equal(F.counts.N + F.counts[DASH], F.nBeforeSplit);
     assert.ok(F.counts[DASH] > 0 && F.counts.N > 0);
-    assert.equal(P.text('#rung-dash .n-count'), '· ' + F.counts[DASH]);
+    assert.equal(P.text('#rung-dash .n-count'), String(F.counts[DASH]));
     assert.equal(P.$('#rung-dash').getAttribute('href'), '#/explore?labels=dash');
-    assert.match(P.text('#rung-dash'), /0 or 1 boxes this week, or no recent games/);
+    assert.match(P.text('#rung-dash'), /No or one box this week, or no recent games/);
   });
 
-  test('the summary sentence uses numbers counted independently', () => {
-    const hold = F.yours.filter((p) => p.group === 'Hold').length, sell = F.yours.filter((p) => p.group === 'Sell').length;
-    assert.equal(P.text('.brief-lede'), `Before gameweek ${P0.decision_gw}, ${F.counts['Must have']} players are Must have, ${F.counts.Buy} are Buy, ${F.counts.Trending} are Trending and ${F.counts.Watch} are on Watch, out of ${F.players.length} who have played this season. Your squad has ${hold} on Hold and ${sell} marked Sell. Results through gameweek ${P0.results_through}, pulled on ${P0.pulled}.`);
-  });
-
-  test("the briefing lists the squad's weakest three, unowned Buys by chance, and Trending", () => {
-    const [sq, buys, trend] = P.$$('.brief-col');
-    const team = rows('data/myteam.json').slice().sort((a, b) => a.order - b.order).map((r) => F.byId.get(r.id));
-    assert.deepEqual(Array.from(sq.querySelectorAll('.chip')).map((c) => Number(c.dataset.id)), weakestFirst(team).slice(0, 3).map((p) => p.id));
-    assert.match(P.text(sq.querySelector('h3')), /weakest three/);
-    const unowned = F.players.filter((p) => (p.group === 'Buy' || p.group === 'Must have') && p.yours !== 'Yes');
-    const shown = Array.from(buys.querySelectorAll('.chip')).map((c) => F.byId.get(Number(c.dataset.id)));
-    assert.equal(shown.length, Math.min(6, unowned.length));
-    for (const p of shown) assert.ok((p.group === 'Buy' || p.group === 'Must have') && p.yours !== 'Yes');
-    assert.equal(shown[0].p_buy, Math.max(...unowned.map((p) => p.p_buy)), 'highest chance first');
-    for (let i = 1; i < shown.length; i++) assert.ok(shown[i - 1].p_buy >= shown[i].p_buy, 'sorted by chance');
-    assert.match(buys.textContent, new RegExp('\\+ ' + (unowned.length - shown.length) + ' more in Explore'));
-    assert.deepEqual(num(Array.from(trend.querySelectorAll('.chip')).map((c) => Number(c.dataset.id))), num(F.players.filter((p) => p.group === 'Trending').map((p) => p.id)));
+  test('the head says what the board is; the table is one click away', () => {
+    assert.match(P.text('.page-lede'), new RegExp(`^${F.players.length} players, sorted by what to do with them before gameweek ${P0.decision_gw}\\. The labels do not depend on who you own\\.`));
+    assert.deepEqual(P.$$('.seg-links a').map((a) => [P.text(a), a.getAttribute('href'), a.getAttribute('aria-current')]), [['Board', '#/ladder', 'page'], ['Table', '#/explore', null]]);
   });
 
   test('position, club, name and my-squad filters act on the board', async () => {
@@ -74,7 +64,7 @@ describe('ladder (home), opened as a file', () => {
     let chips = P.$$('.rung .chip');
     assert.equal(chips.length, labelled.filter((p) => p.pos === 'DEF').length);
     for (const c of chips) assert.equal(F.byId.get(Number(c.dataset.id)).pos, 'DEF');
-    assert.equal(P.text('#board-count'), `${chips.length} of ${labelled.length} players match`);
+    assert.equal(P.text('#board-count'), `${chips.length} of ${labelled.length} match`);
     P.click('.board-bar .seg button[data-pos="all"]');
     P.change('#board-team', 'BHA');
     chips = P.$$('.rung .chip');
@@ -86,9 +76,11 @@ describe('ladder (home), opened as a file', () => {
     assert.deepEqual(P.$$('.rung .chip').map((c) => F.byId.get(Number(c.dataset.id)).player), ['Haaland']);
     P.input('#board-q', '');
     await sleep(220);
-    P.click('#board-mine');
+    P.click('#board-own-yes');
     assert.deepEqual(num(P.$$('.rung .chip').map((c) => Number(c.dataset.id))), num(F.yours.filter((p) => p.group !== 'N').map((p) => p.id)));
-    P.click('#board-mine');
+    P.click('#board-own-no');
+    assert.deepEqual(num(P.$$('.rung .chip').map((c) => Number(c.dataset.id))), num(labelled.filter((p) => p.yours !== 'Yes').map((p) => p.id)));
+    P.click('#board-own-all');
     assert.equal(P.$$('.rung .chip').length, labelled.length);
   });
 
@@ -101,18 +93,26 @@ describe('routing and the player drawer', () => {
   after(() => P && P.close());
 
   test('each route renders its view and marks the navigation', async () => {
-    for (const [v, title] of [['squad', 'My squad'], ['explore', 'Explore'], ['evidence', 'Evidence'], ['ladder', 'Ladder']]) {
+    // the table is the other half of Players
+    for (const [v, title, nav = v] of [['squad', 'This week'], ['explore', 'Players', 'ladder'], ['season', 'Season'], ['evidence', 'How it works'], ['ladder', 'Players']]) {
       await P.go('#/' + v);
       assert.equal(P.document.documentElement.dataset.view, v);
       assert.equal(P.text('#view-title'), title);
-      assert.equal(P.$(`.nav [data-nav="${v}"]`).getAttribute('aria-current'), 'page');
+      assert.equal(P.$(`.nav [data-nav="${nav}"]`).getAttribute('aria-current'), 'page');
       assert.equal(P.$$('.nav [aria-current="page"]').length, 1);
     }
   });
 
-  test('an unknown route falls back to the ladder with a notice', async () => {
+  test('the number keys open the pages in the navigation: four, as Top managers has no data here', async () => {
+    assert.deepEqual(P.$$('.rail .nav a').filter((x) => !x.hidden).map((x) => x.dataset.nav), ['squad', 'ladder', 'season', 'evidence']);
+    for (const [k, v] of [['2', 'ladder'], ['3', 'season'], ['4', 'evidence'], ['1', 'squad']]) { P.key(k); await waitFor(() => P.document.documentElement.dataset.view === v, { what: k + ' opens ' + v }); }
+    P.key('5'); await sleep(50);
+    assert.equal(P.document.documentElement.dataset.view, 'squad', 'no fifth page, nothing happens');
+  });
+
+  test('an unknown route falls back to This week with a notice', async () => {
     await P.go('#/no-such-page');
-    assert.equal(P.document.documentElement.dataset.view, 'ladder');
+    assert.equal(P.document.documentElement.dataset.view, 'squad');
     assert.match(P.text('#toasts'), /There is no page at #\/no-such-page/);
   });
 
@@ -157,14 +157,14 @@ describe('routing and the player drawer', () => {
     assert.match(P.text('#drawer-panel'), /No box history/);
   });
 
-  test('a deep link opens the player over the ladder and closing returns to the ladder', async () => {
+  test('a deep link opens the player over This week and closing returns there', async () => {
     const Q = await open({ hash: '#/player/1' });
     try {
       assert.equal(Q.$('#drawer').hidden, false);
       assert.equal(Q.text('#drawer-title'), F.byId.get(1).player);
       Q.click('#drawer-close');
       await waitFor(() => Q.$('#drawer').hidden, { what: 'closed' });
-      assert.equal(Q.window.location.hash, '#/ladder');
+      assert.equal(Q.window.location.hash, '#/squad');
       assert.deepEqual(Q.errors, []);
     } finally { Q.close(); }
   });
@@ -202,7 +202,7 @@ describe('routing and the player drawer', () => {
   test('no console errors', () => assert.deepEqual(P.errors, []));
 });
 
-describe('my squad', () => {
+describe('This week and Season, from the saved snapshot', () => {
   let P;
   const team = rows('data/myteam.json');
   before(async () => { P = await open({ hash: '#/squad' }); });
@@ -214,7 +214,9 @@ describe('my squad', () => {
     assert.deepEqual(P.$$('.bench .shirt').map((s) => Number(s.dataset.id)), team.filter((r) => r.role === 'Bench').sort((a, b) => a.order - b.order).map((r) => r.id));
     const cap = P.$$('.shirt').filter((s) => s.querySelector('.shirt-cap'));
     assert.deepEqual(cap.map((s) => Number(s.dataset.id)), team.filter((r) => r.role === 'Captain').map((r) => r.id));
-    for (const s of P.$$('.shirt')) assert.equal(s.dataset.l, LID[F.byId.get(Number(s.dataset.id)).group], 'shirt coloured by label');
+    for (const s of P.$$('.shirt')) assert.equal(s.dataset.l, LID[F.byId.get(Number(s.dataset.id)).group], 'the label on each shirt');
+    // the shirts themselves are in the club's colours
+    for (const s of P.$$('.shirt')) assert.equal(s.querySelector('svg.kit').dataset.team, F.byId.get(Number(s.dataset.id)).team);
   });
 
   test('What to do: all 15 weakest first; swaps for the weakest three and any Sell, same position, not in the squad, at most 3 a club', () => {
@@ -241,10 +243,19 @@ describe('my squad', () => {
     }
   });
 
-  test('season, rank and copy-team charts are drawn from the data', () => {
+  test('Season: the headline, and the season, rank and copy-team charts are drawn from the data', async () => {
+    await P.go('#/season');
+    const all = rows('data/mygw.json').sort((a, b) => a.gw - b.gw), last = all[all.length - 1], gap = last.cum_points - last.cum_average;
+    assert.equal(P.text('#season-headline'), `${last.cum_points} points, ${Math.abs(gap)} ${gap > 0 ? 'more' : 'fewer'} than the average manager.`);
+    const facts = P.text('.season-facts'), best = Math.max(...all.map((r) => r.points));
+    assert.match(facts, new RegExp(`Best gameweek${best}gameweek ${all.filter((r) => r.points === best)[0].gw}`));
+    assert.match(facts, new RegExp(`Weeks above the average${all.filter((r) => r.points > r.average).length} of ${all.length}`));
     const mygw = rows('data/mygw.json'), follow = rows('data/follow.json').sort((a, b) => a.gw - b.gw);
     assert.equal(P.$$('.chart-mygw path.bar').length, mygw.length);
+    assert.equal(P.$$('.chart-cum path.series').length, 1, 'one line: the lead');
     assert.equal(P.$$('.chart-rank path.series').length, 1);
+    assert.equal(P.$('#season-study').open, false, 'the study is folded');
+    assert.equal(P.$('#season-from'), null, 'where the points came from needs the live data');
     assert.equal(P.$$('.chart-follow path.series').length, 3);
     const z = follow[follow.length - 1];
     assert.match(P.text('#follow-title').toLowerCase(), /copying/);
@@ -255,8 +266,9 @@ describe('my squad', () => {
   test('the season caption states the totals from mygw, not the inherited "average is lower" claim', () => {
     const z = rows('data/mygw.json').sort((a, b) => a.gw - b.gw).slice(-1)[0];
     const t = P.text('#mygw-caption');
-    assert.ok(t.includes(z.cum_average.toLocaleString('en-GB')) && t.includes(z.cum_active_median.toLocaleString('en-GB')), t);
-    assert.doesNotMatch(t, /lower because/);
+    assert.equal(t, `The average is the one FPL publishes for all managers: ${z.cum_average.toLocaleString('en-GB')} points from gameweek 3 to ${z.gw}.`);
+    assert.equal(P.$$('.chart-mygw .ref-average').length, rows('data/mygw.json').length, 'one mark a week: the average');
+    assert.equal(P.$$('.chart-mygw .ref').length, rows('data/mygw.json').length);
   });
 
   test('template: the players you lack, highest proven-manager share first', () => {

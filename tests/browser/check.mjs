@@ -33,7 +33,7 @@ const PAST = /^\d+$/.test(arg('past', '') || '') ? Number(arg('past')) : 9;     
 const PLAYER2 = PLAYER === '411' ? '379' : '411';                                      // the second player of the compare page
 const ELITE_PLAYER = /^\d+$/.test(arg('elite-player', '') || '') ? arg('elite-player') : '400';
 const PAGES = {
-  ladder: '#/ladder', squad: '#/squad', 'squad-season': '#/squad', explore: '#/explore', evidence: '#/evidence', player: '#/player/' + PLAYER,
+  ladder: '#/ladder', squad: '#/squad', season: '#/season', explore: '#/explore', evidence: '#/evidence', player: '#/player/' + PLAYER,
   'player-lower': '#/player/' + PLAYER, 'player-n': '#/player/400', 'classic-ladder': 'classic/ladder.html', 'classic-squad': 'classic/squad.html',
   dashboard: '../dashboard.html', 'status-panel': '#/ladder', whattodo: '#/squad', 'evidence-ndash': '#/evidence', 'stepper-menu': '#/ladder',
 };
@@ -77,21 +77,22 @@ const showSquad = async (s, id) => {
   } else {
     await s.eval(`(location.hash = '#/squad/${id}', true)`);
   }
-  await waitFor(s, `location.hash === '#/squad/${id}' && !document.getElementById('import-dialog') && !document.getElementById('squad-banner').hidden && !!document.getElementById('squad-heading')`, { timeout: 45000 });
+  await waitFor(s, `location.hash === '#/squad/${id}' && !document.getElementById('import-dialog') && !document.getElementById('squad-banner').hidden && !!document.querySelector('#squad-heading, #week-headline')`, { timeout: 45000 });
   await s.eval('window.scrollTo(0, 0), true');
 };
+// a study on How it works: open its fold and scroll to it
+const unfold = (id, or) => `(() => { const el = document.getElementById('${id}')${or ? ` || document.getElementById('${or}')` : ''}; if (el) { const d = el.closest('details'); if (d) d.open = true; el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -84); } return true; })()`;
 // extra steps after load, for views that need scrolling or opening to be seen
 const ACTIONS = {
   'player-lower': "(() => { for (const s of ['.drawer-body', '.drawer']) { const b = document.querySelector(s); if (b) b.scrollTop = 700; } return true; })()",
-  'squad-season': "(() => { const s = document.getElementById('season'); if (s) s.scrollIntoView({ block: 'start' }); return true; })()",
   'status-panel': "(document.getElementById('status-pill').click(), true)",
   whattodo: "(() => { const s = document.getElementById('todo'); if (s) s.scrollIntoView({ block: 'start' }); return true; })()",
-  'evidence-ndash': "(() => { const s = document.getElementById('ev-n-dash'); if (s) s.scrollIntoView({ block: 'start' }); return true; })()",
+  'evidence-ndash': unfold('ev-n-dash'),
   'stepper-menu': async (s) => {          // the stepper is enabled once the live data with its history is in
     if (HTTP) await waitFor(s, "!document.getElementById('gw-menu-btn').disabled", { timeout: 30000 });
     await s.eval("(() => { const b = document.getElementById('gw-menu-btn'); if (b && !b.disabled) b.click(); return true; })()");
   },
-  'ladder-past': async (s) => { await waitFor(s, "!document.getElementById('past-banner').hidden && (document.getElementById('brief-eyebrow') || {}).textContent === 'As it stood after GW" + PAST + "'", { timeout: 30000 }); },
+  'ladder-past': async (s) => { await waitFor(s, "!document.getElementById('past-banner').hidden && document.getElementById('gw-short').textContent === 'GW" + (PAST + 1) + "'", { timeout: 30000 }); },
   'player-past': async (s) => {
     await waitFor(s, "!document.getElementById('past-banner').hidden && !!document.querySelector('#drawer .chart-points')", { timeout: 30000 });
     await s.eval("(() => { for (const q of ['.drawer-body', '.drawer']) { const b = document.querySelector(q); if (b) b.scrollTop = 520; } return true; })()");
@@ -102,6 +103,7 @@ const ACTIONS = {
     await waitFor(s, "!document.getElementById('past-banner').hidden && (!!document.getElementById('pitch') || (document.getElementById('no-squad') || {}).dataset && document.getElementById('no-squad').dataset.state !== 'loading')", { timeout: 45000 });
     await s.eval('window.scrollTo(0, 0), true');
   },
+  squad: async (s) => { if (HTTP) await waitFor(s, "window.Ladder.store.isLive() && !!document.querySelector('#squad-heading, #no-squad, #week-headline[data-ready=\"true\"]')", { timeout: 30000 }); },
   'import-explain': "(document.getElementById('import-open').click(), true)",
   'ladder-v5': async (s) => { await waitFor(s, "window.Ladder.store.isV5()", { timeout: 30000 }); },
   'ladder-original': async (s) => { await waitFor(s, "window.Ladder.store.isLive() && !window.Ladder.store.isV5() && !document.getElementById('model-tag').hidden", { timeout: 30000 }); },
@@ -114,8 +116,8 @@ const ACTIONS = {
     await s.eval("(() => { const el = document.getElementById('drawer-level'); if (el) el.scrollIntoView({ block: 'start' }); return true; })()");
   },
   'explore-level': async (s) => {
-    await waitFor(s, "!!document.querySelector('#xtable [data-sort=\"level\"]')", { timeout: 30000 });
-    await s.eval("(document.querySelector('#xtable [data-sort=\"level\"]').click(), true)");
+    await waitFor(s, "!!document.querySelector('#xtable [data-sort=\"level\"], #xtable [data-sort=\"xp3\"]')", { timeout: 30000 });
+    await s.eval("(document.querySelector('#xtable [data-sort=\"level\"], #xtable [data-sort=\"xp3\"]').click(), true)");
   },
   'compare-level': async (s) => {
     await waitFor(s, "window.Ladder.store.hasLevel()", { timeout: 30000 });
@@ -130,19 +132,19 @@ const ACTIONS = {
   },
   'evidence-study': async (s) => {
     await waitFor(s, "!!document.getElementById('ev-study')", { timeout: 30000 });
-    await s.eval("(document.getElementById('ev-study').scrollIntoView({ block: 'start' }), window.scrollBy(0, -84), true)");
+    await s.eval(unfold('ev-study'));
   },
   'evidence-holdsell': async (s) => {
     await waitFor(s, "!!document.getElementById('ev-study')", { timeout: 30000 });
-    await s.eval("(() => { const el = document.getElementById('ev-holdsell') || document.getElementById('ev-study'); el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -84); return true; })()");
+    await s.eval(unfold('ev-holdsell', 'ev-study'));
   },
   'evidence-cold': async (s) => {
     await waitFor(s, "!!document.getElementById('ev-study')", { timeout: 30000 });
-    await s.eval("(() => { const el = document.getElementById('ev-cold') || document.getElementById('ev-study'); el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -84); return true; })()");
+    await s.eval(unfold('ev-cold', 'ev-study'));
   },
   'evidence-forward': async (s) => {
     await waitFor(s, "!!document.getElementById('ev-forward')", { timeout: 30000 });
-    await s.eval("(document.getElementById('ev-forward').scrollIntoView({ block: 'start' }), window.scrollBy(0, -84), true)");
+    await s.eval(unfold('ev-forward'));
   },
   top: async (s) => { await waitFor(s, "!!(document.getElementById('top-head') || document.getElementById('top-empty'))", { timeout: 30000 }); },
   'top-squad': async (s) => {
@@ -172,9 +174,9 @@ const ACTIONS = {
   },
   'evidence-elite': async (s) => {
     await waitFor(s, "!!document.getElementById('ev-elite')", { timeout: 30000 });
-    await s.eval("(document.getElementById('ev-elite').scrollIntoView({ block: 'start' }), window.scrollBy(0, -84), true)");
+    await s.eval(unfold('ev-elite'));
   },
-  'squad-elite': async (s) => { await waitFor(s, "window.Ladder.store.isLive() && !!document.getElementById('squad-heading')", { timeout: 30000 }); },
+  'squad-elite': async (s) => { await waitFor(s, "window.Ladder.store.isLive() && !!document.querySelector('#squad-heading, #week-headline[data-ready=\"true\"]')", { timeout: 30000 }); },
   'import-dialog': async (s) => { await openImport(s); await s.send('Input.insertText', { text: 'fantasy.premierleague.com/entry/' + (IMPORTS[0] || 1234567) + '/event/12' }); },
   'import-error': async (s) => {
     await openImport(s);
@@ -185,7 +187,7 @@ const ACTIONS = {
   'ladder-imported': async (s) => {
     await showSquad(s, IMPORTS[0]);
     await s.eval("(location.hash = '#/ladder', true)");
-    await waitFor(s, "document.documentElement.dataset.view === 'ladder' && !!document.querySelector('.brief-squad-name')");
+    await waitFor(s, "document.documentElement.dataset.view === 'ladder' && document.getElementById('board-own-yes').textContent === 'Theirs'");
   },
 };
 for (const id of IMPORTS) ACTIONS['squad-' + id] = (s) => showSquad(s, id);

@@ -9,7 +9,7 @@
    The page renders from the snapshot at once and swaps in live data when the status says there is a live result.
    Status is read every second while a refresh runs and every few minutes otherwise (so refreshes started elsewhere
    are picked up); failures back off, and after several in a row the helper is reported as stopped. What is on screen
-   is never thrown away. describe() turns all of this into the words the pill, briefing and banner show. */
+   is never thrown away. describe() turns all of this into the words the pill and the banner show. */
 (function () {
   'use strict';
   const L = window.Ladder;
@@ -129,48 +129,34 @@
       return false;
     },
 
-    // The words for the status pill, the briefing eyebrow and the banner. kind: file | saved | live | busy | stale | failed | offline
+    // The words for the status pill and the banner under the top bar. kind: file | saved | live | busy | stale | failed | offline.
+    // The pill says how fresh the data is; which gameweek is on screen is the gameweek stepper's job.
     describe() {
       const S = L.store, m = S.meta, f = L.fmt, isLive = S.isLive();
-      const dGw = m.season_over || !L.isNum(m.decision_gw) ? null : m.decision_gw;     // the data's own gameweek, never the past one being viewed
-      const at = f.when(m.fetched_at), atShort = f.when(m.fetched_at, true);
-      const pulledShort = f.dateShort(m.pulled);
-      const rt = 'results through GW' + m.results_through + (m.results_provisional ? ' (provisional)' : '');
-      const gwLong = dGw != null ? 'GW' + dGw + ' decisions · ' + rt : 'season finished · ' + rt;
-      const gwShort = dGw != null ? 'GW' + dGw : 'season over';
-      const savedLong = 'Saved snapshot · ' + (dGw != null ? 'GW' + dGw + ' · ' : 'season finished · ') + m.pulled;
-      const savedShort = 'Saved · ' + (dGw != null ? 'GW' + dGw + ' · ' : '') + pulledShort;
-      const showing = isLive ? 'data last updated ' + (at || 'earlier') : 'the saved snapshot (' + m.pulled + ')';
+      const at = f.when(m.fetched_at), atShort = f.when(m.fetched_at, true), pulled = f.dateShort(m.pulled);
+      const showing = isLive ? 'data from ' + (at || 'earlier') : 'the saved snapshot of ' + m.pulled;
       let kind;
       if (!enabled) kind = 'file';
+      else if (this.state === 'connecting' && !this.failures && !isLive) return { kind: 'connecting', tone: 'busy', long: 'Connecting…', short: 'Connecting…', banner: null };
       else if (this.state === 'refreshing') kind = 'busy';
       else if (this.state === 'offline') kind = 'offline';
       else if (this.state === 'error' || this.dataError) kind = 'failed';
       else if (this.staleReason()) kind = 'stale';
       else kind = isLive ? 'live' : 'saved';
-      const lastLong = isLive ? 'Last updated ' + (at || 'earlier') : savedLong;
-      const lastShort = isLive ? 'Updated ' + (atShort || 'earlier') : savedShort;
+      const long = isLive ? 'Updated ' + (at || 'earlier') : 'Saved snapshot, ' + pulled, short = isLive ? 'Updated' + (atShort ? ' ' + atShort : '') : 'Saved ' + pulled;
       switch (kind) {
         case 'busy': {
-          const p = this.progress || {};
-          const prog = L.isNum(p.total) && p.total > 0 ? ' ' + (p.done || 0) + '/' + p.total : '';
-          return { kind, tone: 'busy', long: 'Updating…' + prog, short: 'Updating…' + prog, eyebrow: (isLive ? 'Live data' : 'Saved snapshot') + ' · updating', banner: null };
+          const p = this.progress || {}, prog = L.isNum(p.total) && p.total > 0 ? ' ' + (p.done || 0) + '/' + p.total : '';
+          return { kind, tone: 'busy', long: 'Updating…' + prog, short: 'Updating…' + prog, banner: null };
         }
-        case 'live':
-          return { kind, tone: 'ok', long: 'Live · ' + gwLong + (at ? ' · updated ' + at : ''), short: 'Live · ' + gwShort + (atShort ? ' · ' + atShort : ''), eyebrow: 'Live data' + (at ? ' · updated ' + at : ''), banner: null };
-        case 'stale': {
-          const why = this.staleReason();
-          return { kind, tone: 'warn', long: lastLong + ' · out of date', short: lastShort + ' · out of date', eyebrow: lastLong + ' · out of date',
-            banner: { text: 'This data was last updated ' + at + ' and may be out of date: ' + why + '.', action: 'update' } };
-        }
+        case 'live': return { kind, tone: 'ok', long, short, banner: null };
+        case 'stale':
+          return { kind, tone: 'warn', long: long + ', out of date', short: 'Out of date', banner: { text: 'This data is from ' + at + ' and may be out of date: ' + this.staleReason() + '.', action: 'update' } };
         case 'failed':
-          return { kind, tone: 'warn', long: lastLong + ' · could not update', short: lastShort + ' · failed', eyebrow: lastLong + ' · could not update',
-            banner: { text: 'Could not update: ' + (this.error || this.dataError || 'unknown error') + '. Showing ' + showing + '.', action: 'retry' } };
+          return { kind, tone: 'warn', long: long + ', could not update', short: 'Not updated', banner: { text: 'Could not update: ' + (this.error || this.dataError || 'unknown error') + '. Showing ' + showing + '.', action: 'retry' } };
         case 'offline':
-          return { kind, tone: 'warn', long: lastLong + ' · offline', short: lastShort + ' · offline', eyebrow: lastLong + ' · offline',
-            banner: { text: 'The local helper has stopped — relaunch the app to update. Showing ' + showing + '.', action: null } };
-        default:
-          return { kind, tone: 'neutral', long: savedLong, short: savedShort, eyebrow: 'Saved snapshot', banner: null };
+          return { kind, tone: 'warn', long: long + ', offline', short: 'Offline', banner: { text: 'The local helper has stopped. Start the app again to update. Showing ' + showing + '.', action: null } };
+        default: return { kind, tone: 'neutral', long, short, banner: null };
       }
     },
   };

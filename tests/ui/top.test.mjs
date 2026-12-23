@@ -1,8 +1,8 @@
-// Top managers: the view (the home page once the top managers' data exists, first in the navigation), its header and
+// Top managers: the view, its header and
 // its states (full, partial backfill, stale, still filling, absent, a past gameweek, file mode), the observed sections
 // (Core by position, Rising, Dropping) apart from the prediction (Watch, possible drops), the squad against theirs, the
-// tier switch, the player card block, Explore's columns and filter, the chips' figure, the one-line headline on the
-// ladder and squad pages, the Evidence summary, and the wording (nothing pushy or imperative).
+// tier switch, the player card block, Explore's columns and filter, the chips' figure, the one-line headline on
+// This week, the summary on How it works, and the wording (nothing pushy or imperative).
 // The stub sends what server/elite.py sends (percentages, elite null for players not held, nested history rows).
 // Expected values are computed here from the stub's rows (tests/fixtures/elite-stub.mjs), never from the app's code.
 import { test, describe, before, after } from 'node:test';
@@ -117,21 +117,19 @@ describe('Top managers with the full data (stub scenario elite)', () => {
     assert.notDeepEqual(coreIn(F, 'top100').map((r) => r.id).sort(), coreIn(F, 'all').map((r) => r.id).sort(), 'the groups disagree on core');
   });
 
-  test('it is the home page and the first item in the navigation; the ladder stays second', async () => {
-    await viewIs(P, 'top');
+  test('it is the fourth page; the home page stays This week whatever data is in', async () => {
+    await viewIs(P, 'squad');
     assert.equal(P.window.location.hash, '');
+    P.key('4'); await viewIs(P, 'top');
+    assert.equal(P.window.location.hash, '#/top');
     assert.equal(P.text('#view-title'), 'Top managers');
     assert.equal(P.text('#view-sub'), 'What the top 0.1% hold, as of the GW' + F.G + ' deadline');
-    assert.deepEqual(P.$$('.rail .nav a').map((a) => a.dataset.nav), ['top', 'ladder', 'squad', 'explore', 'evidence']);
+    assert.deepEqual(P.$$('.rail .nav a').map((a) => a.dataset.nav), ['squad', 'ladder', 'season', 'top', 'evidence']);
     assert.deepEqual(P.$$('.rail .nav kbd').map((k) => k.textContent), ['1', '2', '3', '4', '5']);
-    assert.deepEqual(P.$$('.tabbar a').map((a) => a.dataset.nav), ['top', 'ladder', 'squad', 'explore', 'evidence']);
+    assert.deepEqual(P.$$('.tabbar a').map((a) => a.dataset.nav), ['squad', 'ladder', 'season', 'top', 'evidence']);
     assert.equal(P.$('.rail .nav [data-nav="top"]').getAttribute('aria-current'), 'page');
     assert.equal(P.$('.brand').getAttribute('href'), '#/');
-    P.key('2'); await viewIs(P, 'ladder');
-    P.key('5'); await viewIs(P, 'evidence');
-    P.key('1'); await viewIs(P, 'top');
-    assert.equal(P.window.location.hash, '#/top');
-    await P.go('#/'); await viewIs(P, 'top');
+    await P.go('#/'); await viewIs(P, 'squad');
   });
 
   test('the header: who, as of which deadline, how fresh, which group, how they were picked, what the labels mean', async () => {
@@ -355,26 +353,23 @@ describe('Top managers with the full data (stub scenario elite)', () => {
     P.change('#x-elite', 'all');
   });
 
-  test('chips carry the share; the briefing and the squad page carry one line linking here', async () => {
+  test('chips carry the share; This week carries one line linking here', async () => {
     const line = 'Top managers, GW' + F.G + ' deadline: ' + headline(versus(F));
     await P.go('#/ladder'); await viewIs(P, 'ladder');
-    assert.equal(P.text('#brief-elite'), line);
-    assert.equal(P.$('#brief-elite a').getAttribute('href'), '#/top');
-    const chip = P.$('.chip[href="#/player/400"]');
-    assert.ok(chip, 'a chip for Doku in the briefing');
-    assert.equal(P.text(chip.querySelector('.elite-mini')), 'Top managers: ' + pct(own(F.by.get(400))));
-    assert.ok(chip.querySelector('.elite-mini').getAttribute('title').startsWith('Owned by 15% of the top 0.1% of managers at the GW' + F.G + ' deadline'));
-    assert.ok(chip.getAttribute('aria-label').includes('owned by 15% of top managers'));
+    const chip = P.$$('.rung .chip').find((c) => { const r = F.by.get(Number(c.dataset.id)); return r.elite && own(r) > 0.05; }), share = pct(own(F.by.get(Number(chip.dataset.id))));
+    assert.equal(P.text(chip.querySelector('.elite-mini')), 'Top managers: ' + share);
+    assert.ok(chip.querySelector('.elite-mini').getAttribute('title').startsWith('Owned by ' + share + ' of the top 0.1% of managers at the GW' + F.G + ' deadline'));
+    assert.ok(chip.getAttribute('aria-label').includes('owned by ' + share + ' of top managers'));
     assert.equal(P.$('.chip[href="#/player/' + ELITE_NULL_GONE_ID + '"] .elite-mini'), null, 'no figure for a player the helper sends without one');
-    calm(P.$('#brief-elite'), 'briefing line');
     await P.go('#/squad'); await viewIs(P, 'squad');
     assert.equal(P.text('#squad-elite'), line);
     assert.equal(P.$('#squad-elite a').getAttribute('href'), '#/top');
+    calm(P.$('#squad-elite'), 'the line');
   });
 
-  test('Evidence: following the top managers, what held, what did not, how far to trust it, where the write-up is', async () => {
+  test('How it works: following the top managers, what held, what did not, how far to trust it, where the write-up is', async () => {
     await P.go('#/evidence'); await viewIs(P, 'evidence');
-    assert.equal(P.text('.ev-toc button'), 'Top managers');
+    assert.equal(P.text('#fold-elite > summary'), 'Following the top managers');
     assert.equal(P.text('#ev-elite-title'), 'Following the top managers');
     const held = P.$$('#elite-held li').map((l) => l.textContent), not = P.$$('#elite-not li').map((l) => l.textContent);
     assert.equal(held.length, 3); assert.equal(not.length, 3);
@@ -400,7 +395,7 @@ describe('Top managers with the full data (stub scenario elite)', () => {
     await P.go('#/ladder?gw=9');
     await waitFor(() => P.window.Ladder.store.isPast() && !!P.$('.chip'), { what: 'past ladder' });
     assert.equal(P.$$('.elite-mini').length, 0);
-    assert.equal(P.$('#brief-elite'), null);
+    assert.equal(P.$('.elite-line'), null);
     await P.go('#/explore?gw=9');
     await waitFor(() => !!P.$('#xtable'), { what: 'past table' });
     assert.equal(P.$('#xtable [data-sort="elite_own"]'), null);
@@ -475,9 +470,9 @@ describe('Top managers before the first complete gameweek (stub scenario elite-f
   before(async () => { S = await startStub({ scenario: 'elite-filling' }); P = await open({ url: S.url, options: OPTS, model: null }); await live(P); });
   after(async () => { if (P) P.close(); if (S) await S.close(); });
 
-  test('the ladder stays home; Top managers shows the collector at work, nothing invented', async () => {
+  test('Top managers shows the collector at work, nothing invented', async () => {
     await sleep(200);
-    assert.equal(P.document.documentElement.dataset.view, 'ladder');
+    assert.equal(P.document.documentElement.dataset.view, 'squad');
     await P.go('#/top'); await viewIs(P, 'top');
     assert.equal(P.text('#top-empty h2'), 'Not in the data yet');
     assert.equal(P.text('#top-empty-why'), 'No gameweek has 95% of their squads yet, which the labels need.');
@@ -491,7 +486,7 @@ describe('Top managers before the first complete gameweek (stub scenario elite-f
   test('no chip figures, no lines, an honest card line', async () => {
     await P.go('#/ladder'); await viewIs(P, 'ladder');
     assert.equal(P.$$('.elite-mini').length, 0);
-    assert.equal(P.$('#brief-elite'), null);
+    assert.equal(P.$('.elite-line'), null);
     await P.go('#/player/411');
     await waitFor(() => !!P.$('#drawer-elite'), { what: 'card' });
     assert.equal(P.text('#drawer-elite-none'), 'The top managers’ squads are not in the live data yet.');
@@ -504,11 +499,18 @@ describe('Top managers without their data (stub scenario live)', () => {
   before(async () => { S = await startStub({ scenario: 'live' }); P = await open({ url: S.url, options: OPTS, model: null }); await live(P); });
   after(async () => { if (P) P.close(); if (S) await S.close(); });
 
-  test('the ladder stays the home page; Top managers is still first in the navigation and says the data is not in yet', async () => {
+  test('without a collector Top managers is not in the navigation; its page still says what it is and what it needs', async () => {
     await sleep(200);
-    assert.equal(P.document.documentElement.dataset.view, 'ladder');
-    assert.equal(P.$$('.rail .nav a')[0].dataset.nav, 'top');
+    assert.equal(P.document.documentElement.dataset.view, 'squad');
+    const shown = () => P.$$('.rail .nav a').filter((a) => !a.hidden);
+    assert.deepEqual(shown().map((a) => a.dataset.nav), ['squad', 'ladder', 'season', 'evidence']);
+    assert.deepEqual(shown().map((a) => a.querySelector('kbd').textContent), ['1', '2', '3', '4'], 'the keys follow what is shown');
+    assert.deepEqual(P.$$('.tabbar a').filter((a) => !a.hidden).map((a) => a.dataset.nav), ['squad', 'ladder', 'season', 'evidence']);
+    P.document.body.dispatchEvent(new P.window.KeyboardEvent('keydown', { key: '4', bubbles: true }));
+    await viewIs(P, 'evidence');
     await P.go('#/top'); await viewIs(P, 'top');
+    assert.equal(shown().length, 5, 'shown while it is open');
+    assert.match(P.text('#top-empty'), /gathered by a separate collector, which is not set up on this computer/);
     assert.equal(P.text('#top-empty h2'), 'Not in the data yet');
     assert.equal(P.text('#top-empty-why'), 'The top managers’ squads are not in the live data yet.');
     assert.equal(P.$('#top-head'), null);
@@ -518,7 +520,7 @@ describe('Top managers without their data (stub scenario live)', () => {
   test('nothing elsewhere pretends: no chip figures, no lines, an honest card line, no Explore columns; Evidence keeps the research summary', async () => {
     await P.go('#/ladder'); await viewIs(P, 'ladder');
     assert.equal(P.$$('.elite-mini').length, 0);
-    assert.equal(P.$('#brief-elite'), null);
+    assert.equal(P.$('.elite-line'), null);
     await P.go('#/player/400');
     await waitFor(() => !!P.$('#drawer-elite'), { what: 'card' });
     assert.equal(P.text('#drawer-elite-none'), 'The top managers’ squads are not in the live data yet.');
@@ -531,11 +533,14 @@ describe('Top managers without their data (stub scenario live)', () => {
     assert.ok(!P.text('#elite-held').includes('In phase 1,'), 'no figures without the helper');
     assert.ok(!P.text('#elite-caveat').includes('Watch, the prediction'));
   });
-  test('the home page becomes Top managers when their data arrives', async () => {
-    await P.go('#/'); await viewIs(P, 'ladder');
+  test('when their data arrives, the page fills and This week gets its line', async () => {
+    await P.go('#/'); await viewIs(P, 'squad');
+    assert.equal(P.$('.elite-line'), null);
     await post(S, 'elite?mode=full');
-    await viewIs(P, 'top');
-    assert.equal(P.window.location.hash, '#/');
+    await waitFor(() => P.$('#squad-elite'), { what: 'the line on This week' });
+    assert.equal(P.$('.rail .nav [data-nav="top"]').hidden, false, 'and it is in the navigation');
+    assert.equal(P.document.documentElement.dataset.view, 'squad');
+    await P.go('#/top'); await viewIs(P, 'top');
     assert.ok(P.$('#top-head'));
   });
   test('no errors', () => { assert.deepEqual(P.errors, []); });
@@ -566,10 +571,10 @@ describe('Top managers opened as a file', () => {
   let P;
   before(async () => { P = await open({ hash: '#/top' }); });
   after(() => P && P.close());
-  test('it needs the live app; the home page stays the ladder; Evidence links the write-up next to the app', async () => {
+  test('it needs the live app; How it works links the write-up next to the app', async () => {
     await viewIs(P, 'top');
     assert.equal(P.text('#top-empty h2'), 'Needs the live app');
-    await P.go('#/'); await viewIs(P, 'ladder');
+    await P.go('#/'); await viewIs(P, 'squad');
     await P.go('#/evidence'); await viewIs(P, 'evidence');
     assert.equal(P.$('#elite-report').tagName, 'A');
     assert.equal(P.$('#elite-report').getAttribute('href'), '../research/elite_phase1.html');

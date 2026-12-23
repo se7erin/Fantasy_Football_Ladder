@@ -239,9 +239,10 @@
       const m = S.eliteMeta, need = Math.round(100 * S.eliteThresholds().minCoverage);
       const partial = m && L.isNum(m.newestGw) && L.isNum(m.newestCoverage);
       v.append(emptyCard('Not in the data yet',
-        h('p#top-empty-why', partial ? 'No gameweek has ' + need + '% of their squads yet, which the labels need' + (m.backfill && m.backfill.current ? '.' : ': GW' + m.newestGw + ' is at ' + pct(m.newestCoverage) + '.')
-          : m ? 'The helper has no complete gameweek of the top managers’ squads yet.' : 'The top managers’ squads are not in the live data yet.'),
-        m ? [syncLine(S, m), fill(m)] : h('p.caption', 'They appear here once the collector has synced a summary to the helper.')));
+        S.hasTopManagers() ? null : h('p', 'This page shows what the best managers in the game hold, buy and sell. Their squads are gathered by a separate collector, which is not set up on this computer; collector/README.md in the project folder says how.'),
+        S.hasTopManagers() || !m ? h('p#top-empty-why', partial ? 'No gameweek has ' + need + '% of their squads yet, which the labels need' + (m.backfill && m.backfill.current ? '.' : ': GW' + m.newestGw + ' is at ' + pct(m.newestCoverage) + '.')
+          : m ? 'The helper has no complete gameweek of the top managers’ squads yet.' : 'The top managers’ squads are not in the live data yet.') : null,
+        m ? S.hasTopManagers() ? [syncLine(S, m), fill(m)] : null : h('p.caption', 'They appear here once the collector has synced a summary to the helper.')));
       return;
     }
     if (S.isPast()) {

@@ -1,4 +1,5 @@
-/* Evidence: does the ladder work? Always drawn from the bundled saved study (never live data).
+/* How it works: what the app does, how well that did in past seasons, which score it goes by, and what each label means;
+   then, folded, the studies behind it. Those are always drawn from the bundled saved study (never live data).
    Every takeaway sentence is computed from the rows. A caption from the original pages is kept only where it is true of
    the chart beside it; the others are computed from the rows (the originals stay unchanged in app/classic). */
 (function () {
@@ -184,7 +185,6 @@
     const of = (k) => list.filter((f) => f.kind === k).map((f) => h('li', f.text));
     const ev = ui.watchEvidence(), cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
     return h('section.card.card-pad#ev-elite', { 'aria-labelledby': 'ev-elite-title' },
-      h('p.eyebrow', 'Research, phase 1 · exploratory'),
       h('h2.card-title#ev-elite-title', 'Following the top managers'),
       h('p.card-sub', 'What the season’s manager data could say before the top-0.1% collector ran' + (given ? ' (as the helper summarises it)' : '') + '. It is guidance about what top managers hold, not a points prediction.'),
       h('div.elite-ev-grid',
@@ -219,7 +219,7 @@
   function rulesStudy(S) {
     const m = S.modelInfo('v5'), st = m && m.study && typeof m.study === 'object' ? m.study : null;
     const old = m && m.study_old && typeof m.study_old === 'object' ? m.study_old : null;
-    const head = [h('p.eyebrow', 'Rules study'), h('h2#study-title', 'The rules study')];
+    const head = [h('h2#study-title', 'The rules study')];
     if (!st) {
       return h('section.card.card-pad.study#ev-study', { 'aria-labelledby': 'study-title' }, head,
         h('p', 'A research study tested new ladder rules — expected points over the next three gameweeks, with labels by position — on past seasons the rules were not built on.'),
@@ -269,7 +269,7 @@
               + (L.isNum(shares[k]) ? ' (' + fmt.pct(shares[k] * 100) + ' of the rows)' : '')).join(', ') + (L.isNum(shares.cold) ? '; the rest had no form yet' : '') + '.' : '',
             ' A secondary check, reported, not judged. The app shows form as information only.']
           : 'three-game form added almost nothing detectable once the level is known. The app shows form as information only.'),
-        h('p#study-shown', h('b', 'What the app does with it: '), (S.defaultModel === 'v5' ? 'expected points are the default rules, by your choice; the original ladder is one click away'
+        h('p#study-shown', h('b', 'What the app does with it: '), (S.defaultModel === 'combined' ? 'the combined score has taken over as the default; expected points and the original ladder are one click away' : S.defaultModel === 'v5' ? 'expected points are the default rules, by your choice; the original ladder is one click away'
           : 'the original ladder is the default in this data; expected points are one click away') + '; the level ranks the squad advice; a forward test runs from gameweek ' + fromGw + '.')),
       h('p', reportLink()));
   }
@@ -282,7 +282,7 @@
       ['v5_before_5_4', 'Expected points before 5.4', 'did not count blanks and doubles'], ['season_points', 'Most season points', 'any gain, no hits']].filter(([k]) => pw[k]);
     const seasons = Array.isArray(rp.seasons) ? rp.seasons : [], d = rp.combined_minus_v5 || {}, cal = rp.calibration || {}, ts = m.this_season && m.this_season.models;
     const gw = Array.isArray(rp.gameweeks) ? rp.gameweeks[0] + '–' + rp.gameweeks[1] : '';
-    return h('section.card.card-pad.study#ev-combined', { 'aria-labelledby': 'combined-title' }, h('p.eyebrow', 'Season replay'), h('h2#combined-title', 'The combined score'),
+    return h('section.card.card-pad.study#ev-combined', { 'aria-labelledby': 'combined-title' }, h('h2#combined-title', 'The combined score'),
       h('p', m.summary),
       h('p.takeaway#combined-take', 'Over ' + seasons.length + ' past seasons it scored ', h('b', fmt.num(pw.combined.mean)), ' points a week against ', h('b', fmt.num(pw.v5.mean)), ' for expected points',
         L.isNum(d.lo) ? ' (' + fmt.signed(d.est) + ', ' + (d.interval || '') + ' interval ' + fmt.signed(d.lo) + ' to ' + fmt.signed(d.hi) + '; better in ' + d.weeks_better + ' of ' + rp.weeks + ' weeks)' : '', '.'),
@@ -297,13 +297,13 @@
         h('p.caption', 'Buy and Must have lists cut to the same length each week. The combined score was fitted without this season; the other two saw part of it when they were built.')) : null);
   }
 
-  // what playing the chips by My squad's rule added in past seasons (models[combined].chips.replay)
+  // what playing the chips by the rule on This week added in past seasons (models[combined].chips.replay)
   function chipStudy(m) {
     const c = m.chips && m.chips.replay, a = c && c.added;
     if (!a || !Array.isArray(a.by_season)) return null;
     const NAMES = L.squads.CHIP_NAME, wc = Array.isArray(c.wildcard_by_gameweek) ? c.wildcard_by_gameweek : [];
     return h('div#combined-chips', h('p.field-label', 'Chips, GW' + c.gameweeks[0] + '–' + c.gameweeks[1]),
-      h('p', 'The second set, played by the rule on My squad, added ', h('b', fmt.num(a.mean, 0) + ' points'), ' to the same squads without chips (' + c.seasons.map((s, i) => s + ' ' + fmt.num(a.by_season[i], 0)).join(', ') + ')', L.isNum(c.at_once) ? ', against ' + fmt.num(c.at_once, 0) + ' for playing them as soon as they open.' : '.',
+      h('p', 'The second set, played by the rule on This week, added ', h('b', fmt.num(a.mean, 0) + ' points'), ' to the same squads without chips (' + c.seasons.map((s, i) => s + ' ' + fmt.num(a.by_season[i], 0)).join(', ') + ')', L.isNum(c.at_once) ? ', against ' + fmt.num(c.at_once, 0) + ' for playing them as soon as they open.' : '.',
         c.held_out ? [' The rule was found on these seasons, so that is too kind: with the settings that were best on the other three it added ', h('b', fmt.num(c.held_out.mean, 0)), ' (' + c.held_out.by_season.map((v) => fmt.num(v, 0)).join(', ') + ').'] : '',
         c.alone ? ' One at a time: ' + Object.entries(c.alone).map(([k, v]) => (NAMES[k] || k).toLowerCase() + ' ' + fmt.num(v.mean, 0)).join(', ') + '.' : ''),
       wc.length ? h('p.caption', 'A Wildcard brought ' + fmt.list(wc.map((x) => fmt.num(x.mean, 0) + ' points in GW' + x.from + '–' + x.to)) + '. The gain it promised beforehand told nothing about that, so it goes by the gameweek. Four seasons only: read all of this as rough.') : null);
@@ -579,7 +579,7 @@
     const sources = [['Player match data', prov.gw], ['Labels and ownership', prov.players], ['The box thresholds', prov.p2_boxes], ['Your scores', prov.mygw], ['Managers’ habits and the copy team', prov.follow], ['Template', prov.template]]
       .filter(([, v]) => v && v.length);
     return h('section', { id: 'ev-method' },
-      h('div.section-title', h('h2', 'How it works'), h('p', 'In the original study’s own words.')),
+      h('p.caption', 'In the original study’s own words.'),
       h('div.method',
         h('div.card.card-pad', h('h3.card-title', { style: { 'margin-bottom': '10px' } }, 'The six boxes'),
           t.boxes_intro ? h('p', t.boxes_intro) : null,
@@ -603,41 +603,72 @@
           h('details.twin', h('summary', 'The rules as written in the pipeline (scripts/all_players.py)'), h('pre.source-block', t.pipeline_rules || '')))));
   }
 
+  // ------------------------------------------------------------------ the plain part
+  function steps(S) {
+    const r = L.advice.planRules();
+    const step = (title, ...text) => h('li', h('h3', title), h('p', text));
+    return h('ol.how-steps', step('Score every player, match by match', 'About two thirds of the score is a forecast from 35 things known before the deadline: points this season, minutes, recent form, chances created, price, ownership, transfers and the opponents. The rest is simply his points a gameweek so far. A week without a match counts nothing, a week with two counts both.'),
+      step('Find the best eleven for each week', 'From the fifteen in the squad: the best line-up the rules allow, the captain, who is next, and the order of the bench. This is done again for each of the next ' + (r.horizon === 6 ? 'six' : r.horizon) + ' gameweeks.'),
+      step('Suggest only changes that pay', 'A swap has to add more than ' + r.minGain + ' points over those weeks, and a −4 hit more than ' + r.hitGain + '. Otherwise the transfer is saved, up to ' + r.maxSaved + '. Each chip waits for a gameweek that clears a bar of its own.'));
+  }
+  // points a week in the replayed seasons: the plan, the older rules, and simply buying the most points so far
+  function record4(S) {
+    const m = S.modelInfo('combined'), rp = m && m.replay, pw = rp && rp.points_a_week;
+    if (!pw || !pw.combined || !Array.isArray(rp.seasons)) return null;
+    const LINES = [['combined', 'This plan', 'plan', 'var(--good)', 2.6], ['season_points', 'Most points so far', 'most points', 'var(--ink-2)', 1.8], ['v5', 'Expected points, the older rules', 'older rules', 'var(--series-2)', 1.8]].filter(([k]) => pw[k]);
+    const series = LINES.map(([key, name, short, color, width]) => ({ key, name, short, color, width, points: pw[key].by_season.map((y, x) => ({ x, y })) })), all = series.flatMap((q) => q.points.map((p) => p.y));
+    const ahead = pw.season_points ? pw.combined.by_season.filter((v, i) => v > Math.max(...LINES.slice(1).map(([k]) => pw[k].by_season[i]))).length : 0, n = rp.seasons.length;
+    return h('section.how-record', h('div.sec-head', h('h2', 'How well it has done'), h('p', 'The app replayed gameweeks ' + rp.gameweeks[0] + ' to ' + rp.gameweeks[1] + ' of ' + n + ' past seasons, knowing only what was known before each deadline. Following the plan scored ', h('b', fmt.num(pw.combined.mean) + ' points a gameweek'),
+      pw.season_points ? [', against ', h('b', fmt.num(pw.season_points.mean)), ' for buying the players with the most points so far'] : '', '. ' + (ahead === n ? 'It was ahead in every season.' : 'It was ahead in ' + ahead + ' of them.'))),
+    C().legend(series.map((q) => ({ c: q.color, kind: 'line', label: q.name }))),
+    C().chart('chart-replay', (el, w) => C().lines(el, w, { straight: true, xs: rp.seasons.map((_, i) => i), series, height: 230, left: 34, yDomain: [Math.floor(Math.min(...all) / 5) * 5, Math.ceil(Math.max(...all) / 5) * 5], yFormat: (v) => fmt.num(v, 0), tipFormat: (v) => fmt.num(v), xFormat: (i) => rp.seasons[i],
+      aria: 'Points a gameweek in each replayed season: ' + series.map((q) => q.name + ' ' + q.points.map((p) => fmt.num(p.y)).join(', ')).join('; ') }), 700),
+    ui.twin([{ label: 'Points a gameweek', value: (r) => r.name }].concat(rp.seasons.map((y, i) => ({ label: y, value: (r) => fmt.num(r.points[i].y) })), [{ label: 'Mean', value: (r) => fmt.num(L.sum(r.points, (p) => p.y) / r.points.length) }]), series));
+  }
+  function limits(S) {
+    const cal = ((S.modelInfo('combined') || {}).replay || {}).calibration;
+    return h('section', h('div.sec-head', h('h2', 'What it cannot tell you')), h('ul.how-list',
+      h('li', h('b', 'One week is mostly luck. '), 'A player expected to score 5 will often score 2 and now and then 15. The plan is about being right a little more often, over many weeks.'),
+      cal && L.isNum(cal.buy_list_expected) ? h('li', h('b', 'The points run a little high. '), 'The players it liked best were expected to score ' + fmt.num(cal.buy_list_expected) + ' over three gameweeks and scored ' + fmt.num(cal.buy_list_scored) + '. Use the figures to compare players rather than as a promise.') : null,
+      h('li', h('b', 'Team news comes late. '), 'It knows what FPL has published about injuries when the data was fetched, not what a manager says an hour later, and it does not see rest and rotation coming. Look again close to the deadline.'),
+      h('li', h('b', 'It sees your last squad. '), 'Transfers made since the last deadline are not public until the next one has passed.')));
+  }
+  function whichScore(S) {
+    return h('section#how-score', h('div.sec-head', h('h2', 'Which score the app goes by'), h('p', 'The labels, the figures and the plan all follow this choice.')), ui.modelSwitch('how-model'),
+      h('ul.how-list', h('li', h('b', 'Combined score. '), 'What this page describes, and the best in the replays. The plan for the week needs it.'), h('li', h('b', 'Expected points. '), 'The older rules: a simpler forecast of the next three gameweeks, with a transfer planner of its own.'),
+        h('li', h('b', 'Original ladder. '), 'The first version: six boxes to tick on recent form, and no points forecast.')));
+  }
+  // what each label says, and what its players went on to score
+  function labels(S) {
+    if (!S.isXp()) return null;
+    const lf = ui.labelFigures(), figs = lf ? lf.figs : {}, rows = S.LABELS.filter((l) => figs[l.key] && L.isNum(figs[l.key].mean_next3));
+    const data = rows.map((l) => ({ key: l.key, label: l.letter, value: figs[l.key].mean_next3, color: l.key === S.DASH ? 'var(--l-n)' : `var(--l-${l.id})`, outline: l.key === S.DASH,
+      tip: { title: l.name, rows: [{ value: fmt.num(figs[l.key].mean_next3), label: 'points over three gameweeks' }, { value: L.isNum(figs[l.key].p_high3) ? fmt.pct(figs[l.key].p_high3 * 100) : fmt.dash, label: 'had a gameweek of 6 or more' }] } }));
+    return h('section#how-labels', h('div.sec-head', h('h2', 'What the labels say'), h('p', 'A label is about the player, not about who owns him. It goes by the next three gameweeks.' + (data.length ? ' The chart shows what players with each label went on to score over them, ' + lf.from + '.' : ''))),
+      h('div.how-labels', h('div.rule-list', S.LABELS.map((l) => h('div.rule-item', { title: (ui.v5Rules() || {})[l.key] || null }, ui.badge(l), h('span', ui.plainRule(l.key))))),
+        data.length ? h('div', C().chart('chart-how-labels', (el, w) => C().columns(el, w, { data, height: 250, aria: 'Points over three gameweeks by label: ' + data.map((d) => d.key + ' ' + fmt.num(d.value)).join(', ') }), 460), ui.twin([{ label: 'Label', value: (r) => r.key }, { label: 'Points, next 3', value: (r) => fmt.num(r.value) }], data)) : null),
+      h('p.caption', 'The exact rules are at the bottom of ', h('a', { href: '#/ladder' }, 'Players'), '.'));
+  }
+
+  // ------------------------------------------------------------------ the page
+  const open = {};
+  function study(id, title, ...nodes) {
+    const kids = nodes.filter(Boolean);
+    return kids.length ? h('details.fold.study-fold', { id: 'fold-' + id, open: !!open[id], on: { toggle: (ev) => { open[id] = ev.currentTarget.open; if (open[id]) C().resize(); } } }, h('summary', title, icon('chev')), h('div.fold-body', kids)) : null;
+  }
   function render(root) {
-    const S = L.store, snap = S.snapshot, study = snap.study_gws;
-    const v = h('div.view');
+    const S = L.store, snap = S.snapshot, gws = snap.study_gws;
+    const v = h('div.view.how');
     root.append(v);
-    const toc = [['elite', 'Top managers'], ['study', 'The rules study'], ['combined', 'Combined score'], ['holdsell', 'Hold and Sell'], ['cold', 'Expensive, cold'], ['forward', 'Forward test'], ['ladder-test', 'Scores by label'], ['record', 'By gameweek'], ['next-steps', 'What happens next'], ['chances', 'The chances'], ['splits', 'What moved scores'], ['signals', 'Good managers'], ['method', 'How it works']];
-    v.append(h('section.card.ev-intro',
-      h('p.eyebrow', 'Saved study'),
-      h('h2', 'Does the ladder work?'),
-      h('p', 'Based on the saved study: the two past seasons plus ' + (study ? 'GW' + study[0] + '–' + study[1] : 'this season') + ' of this one, pulled on ' + snap.pulled + '. ',
-        S.isLive() ? 'Live data does not change the saved study; it is not recomputed live. The rules study and the forward test come with the live data.' : 'This page does not change when data is refreshed.',
-        S.isXp() ? ' The cards below the rules study test the original ladder.' : ''),
-      h('div.ev-toc', toc.map(([id, t]) => h('button.btn.btn-sm', { type: 'button', on: { click: () => { const el = document.getElementById('ev-' + id); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } }, t)))));
-    v.append(eliteStudy(S));
-    v.append(rulesStudy(S));
-    const combCard = combinedStudy(S);
-    if (combCard) v.append(combCard);
-    const hsCard = holdSellStudy(S);
-    if (hsCard) { hsCard.classList.add('study-sub'); v.append(hsCard); }
-    const coldCard = coldStudy(S);
-    if (coldCard) { coldCard.classList.add('study-sub'); v.append(coldCard); }
-    const grid = h('div.ev-grid', { style: { 'margin-top': '18px' } });
-    v.append(grid);
-    const add = (node, wide) => { if (node) { if (wide) node.classList.add('wide'); grid.append(node); } };
-    add(forwardTest(S), true);
-    add(ladderTest(S, study), false);
-    add(nVersusDash(S, study), false);
-    add(nextSteps(S), false);
-    add(record(S), true);
-    add(chances(S), false);
-    add(splits(S), false);
-    add(signals(S), true);
-    add(habits(S), true);
-    v.append(method(S));
+    L.append(v, [h('header.week-head', h('h2.week-line', 'The app scores every player for the next six gameweeks, then looks for the changes worth making.')),
+      steps(S), record4(S), limits(S), whichScore(S), labels(S),
+      h('section.ev-intro', h('div.sec-head', h('h2', 'The studies behind it'), h('p', 'For anyone who wants to check. Most of it is the saved study: the two past seasons plus ' + (gws ? 'GW' + gws[0] + '–' + gws[1] : 'this season') + ' of this one, pulled on ' + snap.pulled + '. '
+        + (S.isLive() ? 'Live data does not change the saved study; it is not recomputed live. The rules study and the forward test come with the live data.' : 'This page does not change when data is refreshed.') + (S.isXp() ? ' From “Points by label” on, they test the original ladder.' : ''))),
+      h('div.folds', study('combined', 'The combined score, season by season', combinedStudy(S)), study('study', 'The rules study: expected points against the original ladder', rulesStudy(S)), study('holdsell', 'Hold and Sell', holdSellStudy(S)), study('cold', 'Expensive players on a cold run', coldStudy(S)),
+        study('forward', 'Forward test on this season', forwardTest(S)), study('elite', 'Following the top managers', eliteStudy(S)), study('ladder-test', 'Points by label', ladderTest(S, gws), nVersusDash(S, gws)), study('record', 'Gameweek by gameweek', record(S)),
+        study('next-steps', 'Where a player goes next', nextSteps(S)), study('chances', 'How often the stated chances came true', chances(S)), study('splits', 'What moved scores', splits(S)), study('signals', 'What good managers own', signals(S), habits(S)), study('method', 'Definitions and data', method(S))))]);
   }
 
   L.views = L.views || {};
-  L.views.evidence = { title: 'Evidence', sub: () => 'Does the ladder work? The saved study', render };
+  L.views.evidence = { title: 'How it works', sub: () => 'What the app does, and how well that has done', render };
 })();

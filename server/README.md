@@ -45,7 +45,7 @@ tests/engine/run.sh [--validate]                 # unit + server tests (no netwo
 - `GET /api/data` -> the last successful live result: `{"source": "live", "datasets": {"players": {"rows", "meta"}, "boxes",
   "checklist", "gw", "myteam"}, "saved": [ids not refreshed], "unavailable_fields": [...], "unavailable_reasons": {...},
   "fetched_at", "season", "season_over", "results_provisional", "results_note", "in_play", "chips": [{gw, name}],
-  "bank", "squad_value", "gameweeks", "label_scores_live", "models", "forward_test", "decision_gw", "results_through",
+  "bank", "squad_value", "free_transfers", "season_points", "gameweeks", "label_scores_live", "models", "forward_test", "decision_gw", "results_through",
   "squads_gw", "pulled", ...}` (datasets also hold `history`; `models`, `forward_test` and the v5 fields: "Rules v5" below);
   gzip-compressed when the client accepts it (9.9 MB -> 0.58 MB on 30 Nov; without the v5 fields 6.6 MB -> 0.32 MB); 404
   `{"source": "saved"}` before the first one. `saved` = the dataset ids in `app/build-manifest.json` minus the live five.
@@ -72,7 +72,7 @@ tests/engine/run.sh [--validate]                 # unit + server tests (no netwo
     team that did not play gameweek g, or a team that is not imported. 1-3 requests per view (picks of passed deadlines
     are cached for the season), nothing fetched up front.
   - Squad = `{entry_id, team_name, manager_name, overall_rank, total_points, bank, squad_value, season, squad_gw, squad_note,
-    fetched_at, myteam: {rows}, mygw: {rows}, unavailable_fields, chips: [{gw, name}]}`. `squad_gw` is null when the team
+    fetched_at, myteam: {rows}, mygw: {rows}, unavailable_fields, chips: [{gw, name}], free_transfers}`. `squad_gw` is null when the team
     has no squad yet. `myteam.rows` have exactly the live `myteam` shape (same squad-gameweek rule: the last gameweek before
     the decision gameweek that was not a Free Hit; pick order; role/xp_* null) plus `is_captain`, `is_vice`,
     `multiplier`, `on_bench` (position > 11) from that gameweek's picks; your own live `myteam` rows carry the same four.
@@ -91,6 +91,21 @@ tests/engine/run.sh [--validate]                 # unit + server tests (no netwo
   `active_median, active_top10, cum_active_median, cum_active_top10, active_sample` = null (the research's saved sample;
   the app overlays the saved values). Same conventions as the saved `data/mygw.json` (research myteam.py): it matches
   9/9 gameweeks (GW3-11) on all eight fields for team 999999999.
+- `free_transfers` in `/api/data` and in a Squad: free transfers in hand for the next gameweek, counted from the team's own
+  weeks (`squads.free_transfers`): one from its second gameweek on, then one more a week, saved up to five; a Wildcard or Free
+  Hit week uses none and adds none. Checked on 160 random teams (2,476 weeks, 188 of them with a hit): the count matched what FPL
+  charged every time. null for a team without weeks.
+- `sell_price` on your own `myteam` rows: what FPL pays for the player, in millions: the price he was bought at plus half of any
+  rise since, rounded down to a tenth (`squads.selling_prices`, from `entry/<id>/transfers/`; a player held from the start
+  counts from the price in the team's first gameweek). Left out when FPL's transfer list could not be fetched; imported squads
+  do not have it.
+- `season_points` in `/api/data` (your own team; null without its squads): where the points came from. `players`: per player who
+  was ever in the squad `points` (what he gave the team, the captain's extra included), `captain_points`, `captain` (times),
+  `counted` and `weeks` (gameweeks he counted / was in the squad), `bench_points`. `captains`: per gameweek `extra` (1, or 2
+  with the triple captain; 0 when nobody wore the armband on the pitch), `captain`, `best` (the most points among those who
+  counted) and `app` (the highest combined score among them before that deadline; null when not known), each `{id, player,
+  points}`. FPL's multipliers are the ones after automatic substitutions, so the players' points add up to the season's points
+  before hits; `exact` is false when a gameweek does not add up (results not final), and the app then leaves the section out.
 - `POST /api/heartbeat` -> 200. The page sends one every ~20 s. Once the page has connected the server exits 180 s after
   its last API request; if no page ever connects it exits after 10 minutes. Only `/api/*` requests made by the app page
   count (same-origin `Origin`, which browsers send on POST, or `Sec-Fetch-Site: same-origin`); static files and other
@@ -167,8 +182,8 @@ duplicated 2019-20 fixture whose correction leaves every verdict unchanged (Buy 
 on those seasons a plain list of the regular starters with the best season points a game did as well as v5's Buy list
 (+0.02 [-0.81, +0.80]); combining the two tests gives a Buy-list gain of +1.2 [0.3, 2.1]. The level ranks players well,
 but as a number it can be about a point off by position (`points_caveat`).
-`/api/data` says so in `default_model: "v5"`, `models[v5].default: true` with `adopted: {by: "user decision", date:
-"2026-11-30", note}`, `models[v1].default: false`; both tests are in `models[v5].study` and `models[v5].study_old`.
+v5 was the default from 30 Nov 2026 (`models[v5].adopted: {by: "user decision", date: "2026-11-30", note}`) until the combined
+score took over on 23 Dec 2026: `default_model: "combined"`, `models[combined].default: true`, the others false. Both tests are in `models[v5].study` and `models[v5].study_old`.
 Every row keeps both models (`group`/`reason` = v1, `group_v5`/`reason_v5` = v5; nothing renamed) and the ruled-out
 override applies to both. Still in v1 terms, as documented elsewhere: the order of the `players` rows (v1 label, then
 three-week box sum), `backed` and `managers_label` (v1 fields), the top-level `label_scores_live` block (v5's is
@@ -320,7 +335,7 @@ equal counts change nothing. `level_parts` then has a last part `fixtures`. `bla
 out only because their team had no match in g-2..g or g+1, on their last three gameweeks with a match. The tiers run on
 the new level through `tier_rules.load()`. `group_v5_frozen` stays frozen v5 ("–" for the rows it cannot rate).
 
-## The combined score (since 22 Dec 2026)
+## The combined score (since 22 Dec 2026; the default since 23 Dec 2026)
 
 Every `players` and `history` row has `combined`: `{level, level_rank_pos, value, form, secure_starter, group, next, reason}`
 (level = expected points over the next three gameweeks, next = the next one), and Hold/Sell figures when they apply.
@@ -536,7 +551,7 @@ A refresh starts when the server starts if there is no live result, if it was ma
 and the Trending/secure-starter tiers, 4 the fresh-season label figures, the Trending study, the P1/P3/Must-have extras
 and pooled_exploratory, 5 v5 as the default with `default_model`, `adopted`, `study_old` and `points_caveat`, 6 v5's
 Hold/Sell from v5.3 with `group_v5_frozen`, the Hold/Sell flags, `version` and `study_tiers`, 7 the cold-premium flags and
-`models[v5].cold_premium`, 8 the elite panel, 9 the combined score and rules 5.4, 10 `models[combined].chips`), if it is
+`models[v5].cold_premium`, 8 the elite panel, 9 the combined score and rules 5.4, 10 `models[combined].chips`, 11 the combined score as the default, `free_transfers`, `sell_price` and `season_points`), if it is
 older than `stale_after_minutes`
 (default 120), or if a deadline or the estimated end of the gameweek being played (last kickoff + 3 h) has passed since
 it was fetched. A quick refresh with a warm cache costs 2-3 requests (bootstrap-static, fixtures, your entry history);

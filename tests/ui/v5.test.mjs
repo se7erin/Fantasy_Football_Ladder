@@ -1,5 +1,5 @@
-// The level (expected points over the next three gameweeks) and the expected-points rules (v5), the default since
-// result_version 5 by the user's choice: one selector for the label under the rules shown; the default from
+// The level (expected points over the next three gameweeks) and the expected-points rules (v5), the default of helpers with
+// result_version 5 to 10 (the stub is one): one selector for the label under the rules shown; the default from
 // default_model (v1 for an older result and in saved mode); the switch (URL, remembered under a versioned key, the
 // "Original ladder" tag on every route while it is on); wording with no "experimental"/"not adopted"; the level card;
 // squad advice by the level; the rules study with both tests side by side; the forward test; nulls; a past gameweek
@@ -23,7 +23,7 @@ const histAt = (g) => new Map(HIST.filter((r) => r.gw === g).map((r) => [r.id, r
 const MINE = PAY.datasets.myteam.rows.map((r) => r.id);
 const LID = { 'Must have': 'must', Buy: 'buy', Trending: 'trend', Watch: 'watch', Hold: 'hold', Sell: 'sell', N: 'n', [DASH]: 'dash' };
 const ADOPT_LINE = 'Expected points rules 5.3. Default since 30 Nov 2026 by your choice. On three older seasons its Buy list beat the original ladder’s by 1.3 points a player over three games; it did not meet the full pass rule fixed in advance (its points figure was no more accurate than a simple average).';
-const ORIGINAL_TAG = 'Original ladder — the labels of the six boxes, not the default expected points.';
+const ORIGINAL_TAG = 'Original ladder is on: the labels of the six boxes.';
 const STRONG = /experimental|not adopted/i;
 const live = (P) => waitFor(() => P.$('#status-pill').classList.contains('is-live'), { what: 'live data' });
 const hashIs = (P, h) => waitFor(() => P.window.location.hash === h, { what: 'hash ' + h }).catch((e) => { throw new Error(e.message + ' (hash is ' + P.window.location.hash + '; toasts: ' + P.text('#toasts') + ')'); });
@@ -64,13 +64,14 @@ describe('expected points by default; the original ladder one click away', () =>
   before(async () => { S = await startStub({ scenario: 'live' }); P = await open({ url: S.url, hash: '#/ladder', options: OPTS, model: null }); await live(P); await waitFor(() => P.window.Ladder.store.model === 'v5', { what: 'default v5' }); });
   after(async () => { if (P) P.close(); if (S) await S.close(); });
 
-  test('the helper\'s default_model applies: expected points, no ?model in the URL, no tag, every label is the helper\'s v5 label', () => {
+  test('the helper\'s default_model applies: expected points, no ?model in the URL, no tag, every label is the helper\'s v5 label', async () => {
     const st = P.window.Ladder.store;
     assert.equal(st.defaultModel, 'v5');
     assert.equal(st.model, 'v5');
     assert.equal(P.window.location.hash, '#/ladder');
-    assert.deepEqual(P.$$('#ladder-model .seg button').map((b) => [b.dataset.model, b.textContent, b.getAttribute('aria-pressed')]), [['v5', 'Expected points', 'true'], ['combined', 'Combined score', 'false'], ['v1', 'Original ladder', 'false']]);
-    assert.equal(P.text('#ladder-model .model-label'), 'Rules');
+    await P.go('#/evidence');
+    assert.deepEqual(P.$$('#how-model .seg button').map((b) => [b.dataset.model, b.textContent, b.getAttribute('aria-pressed')]), [['combined', 'Combined score', 'false'], ['v5', 'Expected points', 'true'], ['v1', 'Original ladder', 'false']]);
+    await P.go('#/ladder');
     noTag(P, 'ladder');
     for (const p of st.players) { const r = ROWS.get(p.id); assert.equal(p.lab.key, r.group_v5, p.player); assert.equal(p.reason, r.reason_v5, p.player + ' reason'); }
     for (const c of P.$$('.rung .chip[data-id]')) assert.equal(c.dataset.l, LID[ROWS.get(Number(c.dataset.id)).group_v5]);
@@ -79,7 +80,7 @@ describe('expected points by default; the original ladder one click away', () =>
       const key = Object.keys(LID).find((k) => LID[k] === a.dataset.l);
       assert.equal(a.querySelector('b').textContent, String(want[key] || 0), key + ' tally');
     }
-    assert.match(P.text('.tally a[data-l="dash"]'), /– Low xP/);
+    assert.equal(P.text('#rung-dash .n-count'), String(want[DASH]));
     assert.equal(P.text('#rung-buy .rung-count'), String(want.Buy));
   });
 
@@ -108,12 +109,16 @@ describe('expected points by default; the original ladder one click away', () =>
     assert.ok(P.$('#rules-v5 .label-figures li[data-key="Hold (by default)"]'), 'Hold by default has its own figures');
     assert.doesNotMatch(P.text(d), /15\.3 points|two seasons the rules had never seen/, 'the untouched seasons\' figures stay in Evidence');
     assert.equal(P.text('#dash-definition'), '“–” under the expected-points rules: no minutes in the last three gameweeks, or 6.5 expected points or fewer over the next three. It is a label of these rules, not a split of N.');
-    assert.equal(P.text('#rung-buy .rung-rule'), 'In form: enters the top 2 GKP, 4 DEF, 4 MID, 2 FWD by expected points with 2+ starts in the last 3 gameweeks, and stays in form while in the top 4 GKP, 6 DEF, 6 MID, 4 FWD.');
-    assert.equal(P.text('#rung-trend .rung-rule'), 'Rising: within 4 places below the in-form entry rank (GKP 3–6, DEF 5–8, MID 5–8, FWD 3–6), expected points up 0.5 or more, and demand up: price up over the last 3 gameweeks, or more transfers in than at his previous decision.');
-    assert.equal(P.text('#rung-must .rung-rule'), 'In form and picked: the best in-form DEF, MID and FWD, then the in-form players highest above their position’s typical starter, 5 a week.');
-    assert.equal(P.text('#rung-sell .rung-rule'), 'Within 3 decisions after leaving form: affordable in-form players of his position (price up to his + £0.5m) are expected to score 2.0+ more over the next three (shown for 1 decision).');
-    assert.equal(P.text('#rung-hold .rung-rule'), 'Within 3 decisions after leaving form, when the affordable in-form players of his position (price up to his + £0.5m) are not expected to score 2.0+ more over the next three, or there are none (Hold by default).');
-    assert.match(P.text('#rung-dash'), /–: No minutes in the last three gameweeks, or 6\.5 expected points or fewer over the next three\./);
+    const exact = (id) => P.$(`#rung-${id} .rung-rule`).title.replace(/^[^:]+: /, '');
+    assert.equal(exact('buy'), 'In form: enters the top 2 GKP, 4 DEF, 4 MID, 2 FWD by expected points with 2+ starts in the last 3 gameweeks, and stays in form while in the top 4 GKP, 6 DEF, 6 MID, 4 FWD.');
+    assert.equal(exact('trend'), 'Rising: within 4 places below the in-form entry rank (GKP 3–6, DEF 5–8, MID 5–8, FWD 3–6), expected points up 0.5 or more, and demand up: price up over the last 3 gameweeks, or more transfers in than at his previous decision.');
+    assert.equal(exact('must'), 'In form and picked: the best in-form DEF, MID and FWD, then the in-form players highest above their position’s typical starter, 5 a week.');
+    assert.equal(exact('sell'), 'Within 3 decisions after leaving form: affordable in-form players of his position (price up to his + £0.5m) are expected to score 2.0+ more over the next three (shown for 1 decision).');
+    assert.equal(exact('hold'), 'Within 3 decisions after leaving form, when the affordable in-form players of his position (price up to his + £0.5m) are not expected to score 2.0+ more over the next three, or there are none (Hold by default).');
+    assert.equal(P.$('#rung-dash').title, 'No minutes in the last three gameweeks, or 6.5 expected points or fewer over the next three.');
+    // on screen each label has one plain line
+    assert.deepEqual(['must', 'buy', 'trend', 'watch', 'hold', 'sell', 'n', 'dash'].map((id) => P.text(`#rung-${id} .rung-rule`)), ['In form, and the five furthest above the rest of their position.', 'In form: among the best in their position, and playing.',
+      'Rising fast and close to Buy.', 'Good, but not among the best yet.', 'Just out of form, with nobody clearly better at the price.', 'Just out of form, with clearly better players at the price.', 'They play, but nothing stands out.', 'They hardly play, or few points are expected.']);
     assert.equal(P.$$('#v5-rule-list .rule-item').length, 8);
     assert.match(P.text('#v5-card'), /Defenders: start 7\.9; minutes a gameweek, last 3 \(typical 89 min\)/);
     assert.doesNotMatch(P.text('#view'), /0 or 1 boxes this week|display split of N|0–1 boxes/, 'no v1 "–" words on the ladder under v5');
@@ -121,7 +126,7 @@ describe('expected points by default; the original ladder one click away', () =>
 
   test('every route under expected points: no tag, no "experimental" or "not adopted", every label read is v5\'s', async () => {
     noStrongWords(P, 'ladder');
-    P.click('.rail a[data-nav="explore"]');
+    P.click('.seg-links a[href^="#/explore"]');
     await settle(P, '#/explore', 'v5');
     noTag(P, 'explore'); noStrongWords(P, 'explore');
     for (const tr of P.$$('#xtable tbody tr[data-id]')) assert.equal(tr.dataset.l, LID[ROWS.get(Number(tr.dataset.id)).group_v5]);
@@ -132,7 +137,7 @@ describe('expected points by default; the original ladder one click away', () =>
     for (const a of P.$$('.shirt[data-id]')) {
       const r = ROWS.get(Number(a.dataset.id));
       assert.equal(a.dataset.l, LID[r.group_v5]);
-      if (r.level != null) assert.equal(P.text(a.querySelector('.shirt-xp')), 'xP ≈' + r.level.toFixed(1));
+      if (r.level != null) assert.equal(P.text(a.querySelector('.shirt-xp')), r.level.toFixed(1));
     }
     const mix = countBy(MINE.map((id) => ROWS.get(id)), (r) => r.group_v5);
     for (const sp of P.$$('.mix span[data-l]').slice(0, Object.keys(mix).length)) {
@@ -153,13 +158,14 @@ describe('expected points by default; the original ladder one click away', () =>
   });
 
   test('switching to the original ladder: ?model=v1, remembered under the versioned key, the tag on every route, v1 labels', async () => {
-    await P.go('#/ladder');
-    P.click('#ladder-model [data-model="v1"]');
-    await settle(P, '#/ladder?model=v1', 'v1');
-    assert.equal(P.window.localStorage.getItem('ladder-model-2'), 'v1');
+    await P.go('#/evidence');
+    P.click('#how-model [data-model="v1"]');
+    await settle(P, '#/evidence?model=v1', 'v1');
+    await P.go('#/ladder?model=v1');
+    assert.equal(P.window.localStorage.getItem('ladder-model-3'), 'v1');
     tagOk(P, 'ladder'); noStrongWords(P, 'ladder, original');
     for (const p of P.window.Ladder.store.players) assert.equal(p.lab.key, ROWS.get(p.id).group, p.player);
-    for (const [nav, hash] of [['explore', '#/explore?model=v1'], ['squad', '#/squad?model=v1'], ['evidence', '#/evidence?model=v1']]) {
+    for (const [nav, hash] of [['season', '#/season?model=v1'], ['squad', '#/squad?model=v1'], ['evidence', '#/evidence?model=v1']]) {
       P.click('.rail a[data-nav="' + nav + '"]');
       await settle(P, hash, 'v1');
       tagOk(P, nav); noStrongWords(P, nav + ', original');
@@ -177,7 +183,7 @@ describe('expected points by default; the original ladder one click away', () =>
     await sleep(60);
     P.click('#model-back');
     await settle(P, '#/ladder?model=v5', 'v5');
-    assert.equal(P.window.localStorage.getItem('ladder-model-2'), 'v5');
+    assert.equal(P.window.localStorage.getItem('ladder-model-3'), 'v5');
     noTag(P, 'after the switch back');
     P.click('#status-pill');
     await waitFor(() => !P.$('#status-pop').hidden, { what: 'popover' });
@@ -185,7 +191,7 @@ describe('expected points by default; the original ladder one click away', () =>
     P.click('#pop-model [data-model="v1"]');
     await settle(P, '#/ladder?model=v1', 'v1');
     tagOk(P, 'from the panel');
-    assert.equal(P.window.localStorage.getItem('ladder-model-2'), 'v1');
+    assert.equal(P.window.localStorage.getItem('ladder-model-3'), 'v1');
     P.click('#pop-model [data-model="v5"]');
     await settle(P, '#/ladder?model=v5', 'v5');
     P.click('#status-pill');
@@ -213,7 +219,7 @@ describe('expected points by default; the original ladder one click away', () =>
     }
     await P.go('#/ladder?gw=9&model=v5');
     await waitFor(() => P.window.Ladder.store.gw === 9, { what: 'gw 9' });
-    P.click('.rail a[data-nav="explore"]');
+    P.click('.seg-links a[href^="#/explore"]');
     await waitFor(() => /^#\/explore\?/.test(P.window.location.hash), { what: 'explore' });
     assert.match(P.window.location.hash, /gw=9/);
     assert.match(P.window.location.hash, /model=v5/);
@@ -342,7 +348,9 @@ describe('expensive players on a bad run (cold premium)', () => {
       const chip = P.$('.rung .chip[data-id="' + r.id + '"]') || P.$('.chip[data-id="' + r.id + '"]');
       if (chip) assert.equal(P.text(chip.querySelector('.cold-tag')), 'cold · on price', r.player);
     }
-    assert.equal(P.text('#brief-cold'), 'cold On the list on price despite a cold run: ' + COLD.filter((r) => MINE.includes(r.id)).map((r) => r.player).join(', ') + ' — see why on his card.');
+    const onList = COLD.filter((r) => MINE.includes(r.id) || ['Must have', 'Buy'].includes(r.group_v5)).map((r) => r.player);
+    assert.deepEqual(P.$$('#board-cold a').map((a) => a.textContent).sort(), onList.sort());
+    assert.match(P.text('#board-cold'), /^cold On the list on price despite a cold run: .+\. The reason is on (his card|their cards)\.$/);
     await P.go('#/explore');
     await waitFor(() => P.$('#xtable'), { what: 'table' });
     const row = P.$('#xtable tr[data-id="' + MIDC.id + '"]');
@@ -423,7 +431,7 @@ describe('a result_version 6 helper: no cold premium keys', () => {
 
   test('no marker, no box, no briefing line, no toggle, no column, no section', async () => {
     assert.equal(P.$$('.cold-tag').length, 0);
-    assert.equal(P.$('#brief-cold'), null);
+    assert.equal(P.$('#board-cold'), null);
     await P.go('#/player/154');
     await waitFor(() => P.text('#drawer-title'), { what: 'card' });
     assert.equal(P.$('#cold-box'), null);
@@ -447,7 +455,7 @@ describe('a result_version 5 helper: no rules 5.3 keys', () => {
 
   test('frozen v5 Hold/Sell text, the untouched seasons\' figures said so, no gap lines, no version, no 5.3 section', async () => {
     P.$('#rules-v5').open = true;
-    assert.equal(P.text('#rung-sell .rung-rule'), 'Left the in-form list in the last 3 decisions; affordable in-form players of his position are expected to score 1.0+ more.');
+    assert.equal(P.$('#rung-sell .rung-rule').title, 'Sell: Left the in-form list in the last 3 decisions; affordable in-form players of his position are expected to score 1.0+ more.');
     assert.match(P.text('#rules-v5'), /What each label went on to score, from 2022-23 and 2023-24, two seasons the rules had never seen/);
     assert.ok(P.text('#v5-adopted').startsWith('Default since 30 Nov 2026 by your choice.'), 'no version prefix');
     assert.equal(P.$$('.chip-gap').length, 0);
@@ -691,14 +699,6 @@ describe('squad advice by the level (the live squad)', () => {
     assert.match(P.text(li.querySelector('.todo-swaps .field-label')), /^Highest expected points among (goalkeepers|defenders|midfielders|forwards) not in this squad$/);
   });
 
-  test('the briefing\'s weakest three are the first three of the same ranking', async () => {
-    await P.go('#/ladder');
-    await waitFor(() => P.$$('#brief-weakest .chip').length === 3, { what: 'briefing weakest' });
-    const expected = weakestByLevel(MINE.map((id) => ROWS.get(id))).slice(0, 3).map((r) => r.id);
-    assert.deepEqual(P.$$('#brief-weakest .chip').map((c) => Number(c.dataset.id)), expected);
-    assert.match(P.text('.briefing'), /Weakest first: ruled out, then the fewest expected points over the next three gameweeks\./);
-  });
-
   test('no console errors', () => assert.deepEqual(P.errors, []));
 });
 
@@ -823,13 +823,14 @@ describe('a result_version 4 helper: no default_model, so the original ladder by
   before(async () => { S = await startStub({ scenario: 'study-v4' }); P = await open({ url: S.url, hash: '#/ladder', options: OPTS, model: null }); await live(P); });
   after(async () => { if (P) P.close(); if (S) await S.close(); });
 
-  test('the original ladder by default, with the tag and expected points one click away; no adoption line', async () => {
+  test('the original ladder by default, without a tag, and expected points one click away; no adoption line', async () => {
     const st = P.window.Ladder.store;
     assert.equal(st.defaultModel, 'v1');
     assert.equal(st.model, 'v1');
-    assert.equal(P.$('#model-tag').hidden, false);
-    assert.equal(P.text('#model-tag > span'), 'Original ladder', 'not called the default\'s alternative when it is the default');
-    assert.equal(P.$('#ladder-model [data-model="v5"]').disabled, false);
+    assert.equal(P.$('#model-tag').hidden, true, 'the default needs no tag');
+    P.click('#status-pill');
+    assert.equal(P.$('#pop-model [data-model="v5"]').disabled, false);
+    P.click('#status-pill');
     for (const p of st.players.slice(0, 80)) assert.equal(p.lab.key, ROWS.get(p.id).group);
     await P.go('#/ladder?model=v5');
     await waitFor(() => st.model === 'v5', { what: 'v5' });
@@ -892,9 +893,10 @@ describe('an older helper without the level or v5 (no-v5)', () => {
     await hashIs(P, '#/explore');
     assert.match(P.text('#toasts'), /The live data has no expected-points rules\. Showing the original ladder\./);
     assert.equal(P.window.Ladder.store.model, 'v1');
+    await P.go('#/evidence');
+    assert.equal(P.$('#how-model [data-model="v5"]').disabled, true);
+    assert.equal(P.text('#how-model .model-why'), 'Not in the live data yet');
     await P.go('#/ladder');
-    assert.equal(P.$('#ladder-model [data-model="v5"]').disabled, true);
-    assert.equal(P.text('#ladder-model .model-why'), 'Not in the live data yet');
   });
 
   test('no level columns (one reason), no xP on chips, What to do falls back to boxes and says so, the study waits', async () => {
@@ -919,9 +921,10 @@ describe('saved (file) mode: no level or v5 data', () => {
   after(() => P && P.close());
 
   test('the switch is disabled: "Needs the live app"; a ?model=v5 link is dropped with a toast', async () => {
-    assert.equal(P.$('#ladder-model [data-model="v5"]').disabled, true);
-    assert.equal(P.text('#ladder-model .model-why'), 'Needs the live app');
-    assert.match(P.$('#ladder-model [data-model="v5"]').title, /needs the live app/);
+    await P.go('#/evidence');
+    assert.equal(P.$('#how-model [data-model="v5"]').disabled, true);
+    assert.equal(P.text('#how-model .model-why'), 'Needs the live app');
+    assert.match(P.$('#how-model [data-model="v5"]').title, /needs the live app/);
     await P.go('#/explore?model=v5');
     await hashIs(P, '#/explore');
     assert.match(P.text('#toasts'), /The expected-points rules need the live app/);

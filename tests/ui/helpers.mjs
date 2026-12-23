@@ -26,7 +26,7 @@ export async function waitFor(fn, { timeout = 8000, interval = 20, what = 'condi
 export async function open({ url, hash = '', file = 'index.html', width = 1400, options = {}, init = null, model } = {}) {
   const seed = model === undefined ? (url ? 'v1' : null) : model;
   const userInit = init;
-  init = (w) => { if (seed) w.localStorage.setItem('ladder-model-2', seed); if (userInit) userInit(w); };
+  init = (w) => { if (seed) w.localStorage.setItem('ladder-model-3', seed); if (userInit) userInit(w); };
   const errors = [];
   const vc = new VirtualConsole();
   vc.on('error', (...a) => errors.push('console.error: ' + a.map((x) => (x && x.stack) || String(x)).join(' ')));

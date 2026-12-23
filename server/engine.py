@@ -38,8 +38,8 @@ import squads                      # noqa: E402
 import combined as COMBINED        # noqa: E402
 import v5 as V5                    # noqa: E402
 import elite as ELITE              # noqa: E402
-from squads import (MYGW_STUDY_FIELDS, by_round, myteam_base, picks_max_age, price_as_of,   # noqa: E402,F401
-                    season_track, squad_rows)
+from squads import (MYGW_STUDY_FIELDS, by_round, free_transfers, myteam_base, picks_max_age,   # noqa: E402,F401
+                    price_as_of, season_points, season_track, selling_prices, squad_rows)
 from fpl_api import ApiError, Cancelled, FplClient, NotCached   # noqa: E402
 
 POS = {1: 'GKP', 2: 'DEF', 3: 'MID', 4: 'FWD'}
@@ -47,7 +47,7 @@ OWN_DENOM = 11.3e6       # ORIGINAL (adopt.py): ownership and transfer shares di
 HIST_MAX_AGE = 12 * 3600
 IN_PLAY_HIST_MAX_AGE = 3600     # while a gameweek is being played or provisional, numbers (bonus) can still move
 PROVISIONAL_RECHECK_MINUTES = 30   # launch rule: re-check provisional / in-play results after this long
-RESULT_VERSION = 10                # 10 = when to play the chips (models[combined].chips), 9 = the combined score (rows' `combined`, models[combined]) and v5.4 (matches ahead), 8 = the elite panel (elite fields, elite_history, elite_meta, elite_squad_template)
+RESULT_VERSION = 11                # 11 = the combined score as the default, free transfers and selling prices worked out, 10 = when to play the chips (models[combined].chips), 9 = the combined score (rows' `combined`, models[combined]) and v5.4 (matches ahead), 8 = the elite panel (elite fields, elite_history, elite_meta, elite_squad_template)
                                    # 2 = rules-v5 fields, 3 = v5 study stability/form/sell + tiers, 4 = fresh label
                                    # figures, Trending, P1/P3/Must-have extras, pooled_exploratory, 5 = v5 the default
                                    # (default_model, adopted, study_old, points_caveat), 6 = v5's Hold/Sell from v5.3
@@ -251,7 +251,11 @@ def _fetch_entry(client, entry_id, gs, step):
             if ent is not None:
                 got[p] = ent['body'] if ent['status'] == 200 else None
     by_gw = {g: got.get(f'entry/{entry_id}/event/{g}/picks/') for g in evs}
-    return {'error': None, 'history': hist, 'picks': picks, 'base': base, 'picks_by_gw': by_gw}
+    try:                                                 # what each player was bought for: only the selling prices need it
+        transfers = client.get(f'entry/{entry_id}/transfers/', max_age=ENTRY_MAX_AGE, state=gs['state_key'])
+    except (ApiError, NotCached):
+        transfers = None
+    return {'error': None, 'history': hist, 'picks': picks, 'base': base, 'picks_by_gw': by_gw, 'transfers': transfers}
 
 
 # ------------------------------------------------------------------ compute
@@ -406,7 +410,7 @@ def compute(inp, fetched_at=None):
     gameweeks = [{'gw': g, 'decision_gw': g + 1 if g < LAST else gs['decision_gw'], 'provisional': g == prov_gw}
                  for g in gws_with_rows]
 
-    # --- rules v5 (the default model): expected-points level and position-tier labels on the same rows
+    # --- rules v5 (expected points): the level and position-tier labels on the same rows
     v5map = V5.compute(A, hist, fx, b, gs)
     for r in rows:
         r.update(V5.fields(v5map.get((r['id'], LAST)), r['avail'], current=True, no_row_reason=_no_row_reason(r)))
@@ -424,9 +428,12 @@ def compute(inp, fetched_at=None):
     scores['v5_frozen'] = label_scores(hist_rows, gs['confirmed_through'], key='group_v5_frozen')
     elite_out = ELITE.compute(inp.get('elite'), b, hist, gs, rows)       # the top 0.1% (needs the collector's aggregate)
     gw_rows = gw_dataset(b, fx, hist, gs)
-    myteam_rows, myteam_note = myteam_dataset(b, fx, gs, entry, P)
+    myteam_rows, myteam_note = myteam_dataset(b, fx, gs, entry, P, hist)
     mygw_rows = season_track(b, entry.get('history'), prov_gw) if entry.get('history') else []
     chips = [{'gw': c.get('event'), 'name': c.get('name')} for c in (entry.get('history') or {}).get('chips') or [] if isinstance(c, dict)]
+    before = {(r['id'], r['gw'] + 1): r['combined'].get('next') for r in hist_rows}       # what the combined score said before each gameweek
+    points_from = season_points(b, entry.get('history'), entry.get('picks_by_gw'), hist, [r['gw'] for r in mygw_rows],
+                                lambda i, g: before.get((i, g)))
 
     reasons = {k: v for k, v in UNAVAILABLE.items()
                if not (proven and k.split('.')[1] in ('proven_now', 'proven_change', 'gap', 'backed', 'managers_label'))}
@@ -465,6 +472,8 @@ def compute(inp, fetched_at=None):
         'forward_test': V5.forward_test(hist_rows, gs),
         'bank': _money((last_entry_event(entry) or {}).get('bank')),
         'squad_value': _money((last_entry_event(entry) or {}).get('value')),
+        'free_transfers': free_transfers(entry.get('history')),
+        'season_points': points_from,
         'saved': config.saved_datasets(),
         'unavailable_fields': unavailable,
         'unavailable_reasons': {k: reasons[k] for k in sorted(reasons)},
@@ -860,13 +869,17 @@ def provisional_bonus(fx, hist, gs):
     return out, report
 
 
-def myteam_dataset(b, fx, gs, entry, P):
-    """The user's own squad (see squad_rows)."""
+def myteam_dataset(b, fx, gs, entry, P, matches=None):
+    """The user's own squad (see squad_rows), with what FPL pays for each player when the transfer list is known."""
     if not entry or entry.get('notice'):
         return [], (entry or {}).get('notice') or 'your squad could not be read'
     if entry.get('error') or not entry.get('picks'):
         return [], entry.get('error') or 'your squad could not be read'
     rows, _ = squad_rows(b, fx, gs, entry['picks'])
+    sell = selling_prices(b, entry.get('history'), entry['picks'], entry.get('transfers'), matches)
+    for r in rows:
+        if r['id'] in sell:
+            r['sell_price'] = sell[r['id']] / 10
     before = f" before gameweek {gs['decision_gw']}" if gs['decision_gw'] is not None else ''
     note = (f"Squad = your picks for gameweek {entry['base']} (the last one without a Free Hit{before}). "
             "Order = your pick order. Role and expected points need the forecast model and are empty in live mode.")

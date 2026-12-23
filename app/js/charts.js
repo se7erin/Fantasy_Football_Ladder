@@ -191,11 +191,11 @@
     const svg = svgIn(el, W, H, cfg.aria);
     yGrid(svg, y, y.ticks(cfg.ticks || 4), m.l, W - m.r, cfg.yFormat);
     // every k-th x label (counted back from the last) when the labels would otherwise run into each other
-    const xl = (d) => String(cfg.xFormat ? cfg.xFormat(d) : d);
+    const xl = (d) => String((cfg.xLabel || cfg.xFormat || ((v) => v))(d));       // xLabel: shorter on the axis than in the tooltip
     const stepX = xs.length > 1 ? Math.abs(x(xs[1]) - x(xs[0])) : Infinity;
     const every = Math.max(1, Math.ceil((Math.max(...xs.map((d) => xl(d).length)) * 6.6 + 8) / stepX));
     svg.append('g').selectAll('text').data(xs.filter((_, i) => (xs.length - 1 - i) % every === 0)).join('text').attr('x', (d) => x(d)).attr('y', H - 8).attr('text-anchor', 'middle').text(xl);
-    const line = d3.line().defined((p) => L.isNum(p.y)).x((p) => x(p.x)).y((p) => y(p.y)).curve(d3.curveMonotoneX);
+    const line = d3.line().defined((p) => L.isNum(p.y)).x((p) => x(p.x)).y((p) => y(p.y)).curve(cfg.straight ? d3.curveLinear : d3.curveMonotoneX);
     const prov = cfg.provisional || (() => false);
     for (const s of cfg.series) {
       svg.append('path').attr('class', 'series').attr('data-key', s.key).attr('d', line(s.points)).style('fill', 'none').style('stroke', s.color).style('stroke-width', s.width || 2)
@@ -296,6 +296,33 @@
       (ev, d) => C.tip.show(ev, 'Gameweek ' + d.round + (prov(d) ? ' (provisional)' : '') + (after(d) ? ' · after this point' : '') + ' · ' + (d.venue === 'H' ? 'home to ' : 'away at ') + d.opp,
         (played(d) ? [{ c: 'var(--series-2)', value: String(d.pts), label: 'points' }, { value: String(d.mins), label: 'minutes' }, { c: 'var(--ink)', value: fmt.num(d.ma4), label: '4-game average' }] : [{ value: 'Did not play', label: '' }])
           .concat(prov(d) ? [{ value: 'Provisional', label: 'FPL has not confirmed this gameweek yet' }] : [])));
+  };
+
+  // ---- a player's points: the last gameweeks as scored (filled) and the next ones as expected (outlined), one bar a
+  // gameweek. past: [{gw, pts, mins, opps}], next: [{gw, pts, opps}]
+  C.timeline = function (el, W, cfg) {
+    const rows = cfg.past.map((d) => ({ ...d, k: 'p' + d.gw, next: false })).concat(cfg.next.map((d) => ({ ...d, k: 'n' + d.gw, next: true }))), H = 208, m = { t: 36, r: 4, b: 44, l: 4 };
+    const x = d3.scaleBand().domain(rows.map((d) => d.k)).range([m.l, W - m.r]).paddingInner(0.22).paddingOuter(0.05);
+    const y = d3.scaleLinear().domain([Math.min(0, d3.min(rows, (d) => d.pts)), Math.max(10, d3.max(rows, (d) => d.pts))]).range([H - m.b, m.t]);
+    const svg = svgIn(el, W, H, cfg.aria), bw = Math.min(26, x.bandwidth()), off = (x.bandwidth() - bw) / 2, mid = (d) => x(d.k) + x.bandwidth() / 2, narrow = x.step() < 34;
+    const none = (d) => (d.next ? !d.opps.length : d.mins === 0 || !d.opps.length);
+    svg.append('g').selectAll('path').data(rows.filter((d) => !none(d))).join('path').attr('class', (d) => 'bar' + (d.next ? ' is-next' : '')).attr('data-gw', (d) => d.gw).attr('d', (d) => vbar(x(d.k) + off, y(0), y(d.pts), bw, 3));
+    svg.append('line').attr('class', 'axis-line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', Math.round(y(0)) + 0.5).attr('y2', Math.round(y(0)) + 0.5);
+    const first = rows.find((d) => d.next);
+    if (first && cfg.past.length) {
+      const xa = x(first.k) - (x.step() - x.bandwidth()) / 2;
+      svg.append('line').attr('class', 'now-line').attr('x1', xa).attr('x2', xa).attr('y1', 0).attr('y2', H - 2);
+      svg.append('text').attr('class', 't-ink2').attr('x', xa - 6).attr('y', 9).attr('text-anchor', 'end').style('font-size', '11.5px').text('scored');
+      svg.append('text').attr('class', 't-ink2').attr('x', xa + 6).attr('y', 9).style('font-size', '11.5px').text('expected');
+    }
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class', (d) => (none(d) ? null : 't-ink')).attr('x', mid).attr('y', (d) => (none(d) ? y(0) : y(Math.max(0, d.pts))) - 5).attr('text-anchor', 'middle').style('font-size', '12px').style('font-weight', 600)
+      .text((d) => (none(d) ? '–' : d.next ? d.pts.toFixed(1) : d.pts));
+    const lab = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (d) => `translate(${mid(d)},${H - m.b + 16})`);
+    lab.append('text').attr('text-anchor', 'middle').attr('class', 't-ink2').style('font-size', '12px').text((d) => d.gw);
+    lab.append('text').attr('y', 15).attr('text-anchor', 'middle').style('font-size', narrow ? '9.5px' : x.step() < 43 ? '10.3px' : '11px').text((d) => (d.opps.length ? d.opps.map((o) => (narrow ? o.replace(/ \(\w\)$/, '') : o.replace(/ \((\w)\)$/, ' $1'))).join('+') : 'none'));
+    hover(svg.append('g').selectAll('rect').data(rows).join('rect').attr('class', 'hit').attr('x', (d) => x(d.k)).attr('width', x.step()).attr('y', 0).attr('height', H),
+      (ev, d) => C.tip.show(ev, 'Gameweek ' + d.gw + ': ' + (d.opps.join(', ') || 'no match'), none(d) ? [{ value: d.next || !d.opps.length ? 'No match' : 'Did not play', label: '' }]
+        : [{ value: d.next ? d.pts.toFixed(1) : String(d.pts), label: d.next ? 'points expected' : 'points' }].concat(d.next ? [] : [{ value: String(d.mins), label: 'minutes' }])));
   };
 
   // ---- calibration: stated chance band vs how often it happened. panels: [{title, rows:[{band, lo, hi, happened, cases}]}]

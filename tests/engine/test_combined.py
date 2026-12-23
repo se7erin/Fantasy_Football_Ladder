@@ -202,7 +202,7 @@ class Payload(unittest.TestCase):
             self.assertIn(r['combined']['group'], L.ORDER)
             self.assertNotIn('weeks', r['combined'])
         m = out['models'][-1]
-        self.assertEqual((m['id'], m['default'], out['default_model']), ('combined', False, 'v5'))
+        self.assertEqual((m['id'], m['default'], out['default_model']), ('combined', True, 'combined'))
         self.assertEqual({k: m['planner'][k] for k in ('horizon', 'week_weight', 'min_gain', 'hit_min_gain', 'max_saved')},
                          {'horizon': 6, 'week_weight': 0.75, 'min_gain': 3, 'hit_min_gain': 6, 'max_saved': 5})
         w = m['replay']['points_a_week']
