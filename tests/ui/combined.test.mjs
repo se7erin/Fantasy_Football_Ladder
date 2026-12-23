@@ -9,8 +9,9 @@ import { livePayload } from '../fixtures/stub-server.mjs';
 const LABELS = ['Must have', 'Buy', 'Trending', 'Watch', 'Hold', 'Sell', 'N', '–'];
 const PLANNER = { horizon: 6, week_weight: 0.75, min_gain: 3, hit_min_gain: 6, max_saved: 5, bench_weight: 0.12 };
 const CHIPS = { windows: [['wildcard', 2], ['freehit', 2], ['3xc', 1], ['bboost', 1]].flatMap(([name, from]) => [{ name, from, to: 19 }, { name, from: 20, to: 38 }]),
-  rules: { triple_captain: 12, bench_boost: 12, free_hit: 20, wildcard_from: [9, 27] },
-  replay: { seasons: ['2022-23', '2023-24'], gameweeks: [20, 38], added: { by_season: [40, 60], mean: 50 }, alone: { wildcard: 20.6, freehit: 19.5, '3xc': 14.5, bboost: 11.3 }, wildcard_by_gameweek: [{ from: 20, to: 26, mean: 11.8 }, { from: 27, to: 31, mean: 22.4 }] } };
+  rules: { triple_captain: 12, bench_boost: 12, free_hit: 20, wildcard_from: [9, 27], wildcard_to: [19, 31], bench_boost_from: [1, 25] },
+  replay: { seasons: ['2022-23', '2023-24'], gameweeks: [20, 38], added: { by_season: [40, 60], mean: 50 }, held_out: { by_season: [30, 45], mean: 37.5 }, at_once: 20.2,
+    alone: Object.fromEntries([['wildcard', 20.6], ['freehit', 19.5], ['3xc', 14.5], ['bboost', 11.3]].map(([k, mean]) => [k, { mean, by_season: [mean, mean] }])), wildcard_by_gameweek: [{ from: 20, to: 26, mean: 11.8 }, { from: 27, to: 31, mean: 22.4 }] } };
 const WEEK = (gw, points, matches = ['AAA (H)']) => ({ gw, points, matches });
 
 function withCombined() {
@@ -72,7 +73,7 @@ describe('the combined score on screen', () => {
     assert.match(P.text('#combined-take'), /63\.0 points a week against 58\.0/);
     assert.equal(P.$$('#combined-table tbody tr').length, 2);
     assert.equal(P.$$('#combined-season tbody tr').length, 3);
-    assert.match(P.text('#combined-chips'), /added 50 points .*2022-23 40, 2023-24 60.*wildcard 21, free hit 20, triple captain 15, bench boost 11.*12 points in GW20–26 and 22 points in GW27–31/);
+    assert.match(P.text('#combined-chips'), /added 50 points .*2022-23 40, 2023-24 60.*against 20 for playing them as soon as they open.*best on the other three it added 38 \(30, 45\).*wildcard 21, free hit 20, triple captain 15, bench boost 11.*12 points in GW20–26 and 22 points in GW27–31/);
   });
 
   test('My squad says when to play each chip, and only under these rules', async () => {
@@ -88,8 +89,10 @@ describe('the combined score on screen', () => {
       assert.equal(x.dataset.state, used.has(k) ? 'later' : 'open', k);
       assert.match(P.text(x), used.has(k) ? /opens in GW20/ : /open until GW19/);
     }
-    assert.match(P.text('#chip-plan .planner-verdict'), new RegExp('^(No chip|Play the .+) in Gameweek ' + gw + '$'));
-    assert.match(P.text('#chip-plan .caption'), /added 50 points \(40 to 60\)/);
+    assert.match(P.text('#chip-plan .planner-verdict'), new RegExp('^(No chip in Gameweek ' + gw + '|Suggestion for Gameweek ' + gw + ': the .+)$'));
+    assert.match(P.text('#chip-plan .caption'), /added 38 points \(30 to 45\)/);
+    assert.match(P.text(li.wildcard), /About Gameweeks (9 to 19|27 to 31)/);
+    assert.match(P.text(li.bboost), used.has('bboost') ? /From Gameweek 25 .*not in sight yet/ : /When the bench .*Best in sight: [\d.]+ in Gameweek \d+ \((\D+ [\d.]+(, )?){4}\)/);
     assert.deepEqual(P.errors, []);
     P.click('#model-back');
     await waitFor(() => S.model === 'v5', { what: 'v5' });
@@ -229,7 +232,9 @@ describe('when to play the chips', () => {
     const a = plan(plain, { gw: 17, used: FIRST });
     assert.equal(a.play, null);
     assert.deepEqual([...a.chips].map((x) => [x.open, x.from, x.to]), Array(4).fill([false, 20, 38]));
-    assert.equal(by(a, 'wildcard').since, 27);
+    assert.deepEqual([...a.chips].map((x) => x.since), [27, 20, 20, 25]);
+    assert.equal(by(a, 'wildcard').until, 31);
+    assert.deepEqual([...a.chips].map((x) => !!x.best), [false, true, true, false]);          // the bench boost's gameweeks are not in sight
     assert.deepEqual([...a.weeks].map((w) => w.freehit === null), [true, true, true, false, false, false]);        // valued only where it can be played
     const b = plan(plain, { gw: 7 });
     assert.ok([...b.chips].every((x) => x.open && x.to === 19));
@@ -246,9 +251,12 @@ describe('when to play the chips', () => {
     assert.equal(plan(cap).weeks[0].captain.p.id, 15);
     assert.equal(plan(cap, { used: [{ name: '3xc', gw: 21 }] }).play, null);
     assert.equal(plan(cap, { used: [{ name: '3xc', gw: 14 }] }).play, '3xc');                 // the first set's does not count
-    assert.equal(plan(Array(15).fill(3.1)).play, 'bboost');
-    const both = Array(15).fill(3.1); both[14] = 12.5;
-    assert.equal(plan(both).play, '3xc');                                                     // one a gameweek
+    const bench = Array(15).fill(3.1);
+    assert.equal(plan(bench).play, null);                                                     // the second one waits for gameweek 25
+    assert.equal(plan(bench, { gw: 25 }).play, 'bboost');
+    assert.equal(plan(bench, { gw: 5 }).play, 'bboost');
+    const both = bench.slice(); both[14] = 12.5;
+    assert.equal(plan(both, { gw: 25 }).play, '3xc');                                         // one a gameweek
     const gk = plain.slice(); gk[0] = 15;
     assert.equal(plan(gk).play, null);                                                        // no armband for a keeper
   });

@@ -27,8 +27,9 @@ FIGURES_FILE = 'combined_figures.json'
 VERSION = '1.0'
 HORIZON, NEXT = 6, 3
 WEEK_WEIGHT = 0.75                     # planner: each gameweek ahead counts 75% of the one before
-# chips (advice.js, chipPlan): the points a chip has to be expected to add, and the first gameweek of the wildcard in each set
-CHIP_RULES = {'triple_captain': 12, 'bench_boost': 12, 'free_hit': 20, 'wildcard_from': [10, 27]}
+# chips (advice.js, chipPlan): the points a chip has to be expected to add, and for the wildcard and the bench boost the
+# gameweeks of each set.  The second bench boost waits until the League Cup semi-finals have settled who blanks and doubles.
+CHIP_RULES = {'triple_captain': 12, 'bench_boost': 12, 'free_hit': 20, 'wildcard_from': [10, 27], 'wildcard_to': [19, 31], 'bench_boost_from': [1, 25]}
 CHIPS = ('wildcard', 'freehit', '3xc', 'bboost')
 RECENT = 8                             # rated: played in the last eight gameweeks, or owned by more than 1%
 FROM_GW = 3

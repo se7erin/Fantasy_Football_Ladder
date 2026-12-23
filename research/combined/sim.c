@@ -18,6 +18,7 @@ typedef struct {
   int maxhit;
   double capw;
   int sets, must; // sets of chips in play: 1 the first, 2 the second, 3 both. must: with more chips than weeks left, play the best
+  int bb2; // first week the second set's bench boost is played in
 } P;
 static inline void srt(double *a, int n) {
   for (int i = 1; i < n; i++) {
@@ -273,7 +274,7 @@ int run(int n, int H, const int *pos, const int *team, const int *price, const d
         const float *C, int start, int end, const double *pd, int layers, double *out, int *log, int *sqio, int useinit, double *promised) {
   S s = {n, H, pos, team, price, pts, mins, X, C};
   P p = {pd[0], pd[1], pd[2], pd[3],       (int)pd[4],  (int)pd[5],  pd[6],
-         pd[7], pd[8], pd[9], (int)pd[10], (int)pd[11], (int)pd[12], pd[13], (int)pd[14], (int)pd[15]};
+         pd[7], pd[8], pd[9], (int)pd[10], (int)pd[11], (int)pd[12], pd[13], (int)pd[14], (int)pd[15], (int)pd[16]};
   int sq[15], buy[15], sp[15], bank = 1000, tot = 0;
   double g = p.gam;
   mkc(&s, start, g, H, layers);
@@ -396,7 +397,7 @@ int run(int n, int H, const int *pos, const int *team, const int *price, const d
           chip = 1;
           hv[0] = 0;
           if (promised) promised[0] = c;
-        } else if (hv[1] && (b > p.bb * cut || (p.must ? must : left == 1))) {
+        } else if (hv[1] && (!half || w >= p.bb2) && (b > p.bb * cut || (p.must ? must : left == 1))) {
           chip = 2;
           hv[1] = 0;
           if (promised) promised[1] = b;

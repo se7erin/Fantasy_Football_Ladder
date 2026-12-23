@@ -288,32 +288,34 @@
     if (!plan) return null;
     const w0 = plan.weeks[0], open = plan.chips.filter((x) => x.open), next = Math.min(...plan.chips.filter((x) => x.from > gw).map((x) => x.from)), rule = S.modelInfo('combined').chips, rp = rule.replay;
     const why = {
-      wildcard: () => 'Its gameweeks have come. Make no other transfer: saved ones are kept.',
+      wildcard: () => (gw > plan.chips[0].until ? 'Gameweeks ' + plan.chips[0].since + ' to ' + plan.chips[0].until + ' were its best time, so the sooner the better.' : 'Any gameweek up to ' + plan.chips[0].until + ' will do: past seasons do not say which is best.') + ' Make no other transfer: saved ones are kept.',
       freehit: () => 'The best 15 for this gameweek alone are expected to beat this squad by ' + fmt.num(w0.freehit) + ' points. Make no other transfer: the squad comes back next week and saved transfers are kept.',
       '3xc': () => w0.captain.p.player + ' is expected to score ' + fmt.num(w0['3xc']) + ', and the chip counts that once more.',
       bboost: () => 'The four on the bench are expected to score ' + fmt.num(w0.bboost) + '.',
     };
-    const verdict = plan.play ? 'Play the ' + name(plan.play) + (plan.play === '3xc' ? ' on ' + w0.captain.p.player : '') + ' in Gameweek ' + gw : 'No chip in Gameweek ' + gw;
+    const verdict = plan.play ? 'Suggestion for Gameweek ' + gw + ': the ' + name(plan.play) + (plan.play === '3xc' ? ' on ' + w0.captain.p.player : '') : 'No chip in Gameweek ' + gw;
     const reason = plan.play ? why[plan.play]() + (plan.forced ? ' There are as many chips left as gameweeks to play them in, so the best one goes now.' : '')
       : open.length ? (open.length === 1 ? 'The ' + name(open[0].name) + ' is not worth it yet.' : 'None of the ' + open.length + ' open chips is worth it yet.')
         : Number.isFinite(next) ? 'None is open now. The next set opens in Gameweek ' + next + '.' : 'All of them have been played.';
-    const RULE = { freehit: 'When the best 15 for one gameweek are expected to beat this squad by more than ', '3xc': 'When the captain is expected to score more than ', bboost: 'When the bench is expected to score more than ' };
+    const RULE = { freehit: () => 'When the best 15 for one gameweek are expected to beat this squad by more than ', '3xc': () => 'When the captain is expected to score more than ',
+      bboost: (x) => (x.since > x.from ? 'From Gameweek ' + x.since + ' (the double gameweeks are clearer by then), when' : 'When') + ' the bench is expected to score more than ' };
+    const four = (w) => w.bench.map((x) => x.p.player + ' ' + fmt.num(x.w[w.gw - gw])).join(', ');
     const bar = (v) => fmt.num(v, Number.isInteger(v) ? 0 : 1);
     const row = (x) => {
       const b = x.best, over = b && b.value > b.bar;
       const when = x.to == null ? 'played' + (x.usedGw ? ' in GW' + x.usedGw : '') : x.open ? 'open until GW' + x.to : 'opens in GW' + x.from;
       return h('li', { dataset: { chip: x.name, state: x.to == null ? 'used' : x.open ? 'open' : 'later', over: String(!!over) } }, h('p.chip-head', h('b', name(x.name)), h('span', when)),
-        x.to == null ? null : h('p', x.name === 'wildcard' ? 'From Gameweek ' + x.since + ' on: played earlier it brought less in past seasons.' : RULE[x.name] + bar(b ? b.bar : x.bar) + '.',
-          x.bar ? h('span.chip-sight', b ? ' Best in sight: ' + fmt.num(b.value) + ' in Gameweek ' + b.gw + (x.name === '3xc' ? ' (' + b.week.captain.p.player + ')' : '') + (over ? ', over the bar.' : '.') : ' Its gameweeks are not in sight yet.') : null));
+        x.to == null ? null : h('p', x.name === 'wildcard' ? 'About Gameweeks ' + x.since + ' to ' + x.until + '. A rough guide: look at the announced double gameweeks too.' : RULE[x.name](x) + bar(b ? b.bar : x.bar) + '.',
+          x.bar ? h('span.chip-sight', b ? ' Best in sight: ' + fmt.num(b.value) + ' in Gameweek ' + b.gw + (x.name === '3xc' ? ' (' + b.week.captain.p.player + ')' : x.name === 'bboost' ? ' (' + four(b.week) + ')' : '') + (over ? ', over the bar.' : '.') : ' Its gameweeks are not in sight yet.') : null));
     };
     const buys = plan.play && state.chipBuys;
     return h('section.card.card-pad#chip-plan', { 'aria-labelledby': 'chips-title', dataset: { play: plan.play || 'none' } },
-      h('div.card-head', h('div', h('h2.card-title#chips-title', 'Chips'), h('p.card-sub', 'When to play each one, from the same six gameweeks. One a gameweek.'))),
+      h('div.card-head', h('div', h('h2.card-title#chips-title', 'Chips'), h('p.card-sub', 'Suggestions, not rules, from the same six gameweeks. One a gameweek.'))),
       h('h3.planner-verdict', verdict), h('p.planner-baseline', reason),
       buys ? h('p.chip-buys', plan.play === 'wildcard' ? 'It would buy: ' : 'For this gameweek: ', POSITIONS.map((k) => buys.xs.filter((x) => x.pos === k)).flat().map((x, i) => [i ? ', ' : '', buys.had.has(x.p.id) ? x.p.player : h('b', x.p.player)]), '. New players in bold.') : null,
       h('ul.chip-list', plan.chips.map(row)),
-      h('p.caption', 'A double gameweek is what usually lifts a chip over its bar. The bars come down over the last four gameweeks of a set, so none is left unused.'
-        + (rp && rp.added ? ' In Gameweeks ' + rp.gameweeks[0] + '–' + rp.gameweeks[1] + ' of ' + rp.seasons.length + ' past seasons this plan added ' + fmt.num(rp.added.mean, 0) + ' points (' + fmt.num(Math.min(...rp.added.by_season), 0) + ' to ' + fmt.num(Math.max(...rp.added.by_season), 0) + ').' : '')));
+      h('p.caption', 'Blank and double gameweeks count once FPL has announced them. The bars come down over the last four gameweeks of a set, so none is left unused.'
+        + (rp && rp.held_out ? ' In Gameweeks ' + rp.gameweeks[0] + '–' + rp.gameweeks[1] + ' of ' + rp.seasons.length + ' past seasons, each played with settings found on the others, a plan like this added ' + fmt.num(rp.held_out.mean, 0) + ' points (' + fmt.num(Math.min(...rp.held_out.by_season), 0) + ' to ' + fmt.num(Math.max(...rp.held_out.by_season), 0) + ').' : '')));
   }
 
   // An opt-in exact-count transfer comparison, kept separate from the individual raw swap hints above.

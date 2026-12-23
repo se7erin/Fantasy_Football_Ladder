@@ -222,7 +222,8 @@ class Payload(unittest.TestCase):
         self.assertEqual(c['rules'], C.CHIP_RULES)
         r = c['replay']
         self.assertEqual((len(r['seasons']), r['gameweeks'], set(r['alone'])), (4, [20, 38], set(C.CHIPS)))
-        self.assertAlmostEqual(sum(r['added']['by_season']) / 4, r['added']['mean'], delta=0.11)
+        for x in (r['added'], r['held_out'], *r['alone'].values()):
+            self.assertAlmostEqual(sum(x['by_season']) / 4, x['mean'], delta=0.11)
         # the gameweeks the wildcard is played in are the ones it brought most in
         self.assertEqual(max(r['wildcard_by_gameweek'], key=lambda x: x['mean'])['from'], C.CHIP_RULES['wildcard_from'][1])
 

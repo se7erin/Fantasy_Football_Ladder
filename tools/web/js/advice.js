@@ -392,19 +392,21 @@
     },
     // ---- chips, by the rule the past seasons were replayed with (research/combined/chips.py). One a gameweek, in this order:
     // the Wildcard from a set gameweek on; the Free Hit when the best 15 for one gameweek beat the squad by more than its bar;
-    // the Triple Captain when the captain, then the Bench Boost when the bench, is expected to score more than theirs. The
-    // bars come down over the last four gameweeks of a set, and with as many chips left as gameweeks the best one goes.
+    // the Triple Captain when the captain, then the Bench Boost when the bench, is expected to score more than theirs (the
+    // Bench Boost from a set gameweek on). The bars come down over the last four gameweeks of a set, and with as many chips
+    // left as gameweeks the best one goes.
     // start: the 15 as they are; after: with this week's transfers. {chips, weeks, play, forced: played below its bar rather
     // than lost}, or null without the chip list
     chipPlan({ start, after = start, pool, bank = 0, used = [], gw } = {}) {
       const m = L.store.modelInfo && L.store.modelInfo('combined'), c = m && m.chips, R = c && c.rules, r = planRules();
       if (!R || !Array.isArray(c.windows) || !start || !Number.isInteger(gw)) return null;
       const cash = L.isNum(bank) && bank > 0 ? bank : 0, bars = { freehit: R.free_hit, '3xc': R.triple_captain, bboost: R.bench_boost };
+      const since = { wildcard: R.wildcard_from, bboost: R.bench_boost_from };
       const chips = ['wildcard', 'freehit', '3xc', 'bboost'].map((name) => {
         const mine = used.filter((u) => u && u.name === name && L.isNum(u.gw)), sets = c.windows.filter((w) => w && w.name === name).sort((a, b) => a.from - b.from);
         const i = sets.findIndex((w) => w.to >= gw && !mine.some((u) => u.gw >= w.from && u.gw <= w.to)), w = sets[i] || null;
         return { name, from: w && w.from, to: w && w.to, open: !!w && w.from <= gw, usedGw: mine.length ? Math.max(...mine.map((u) => u.gw)) : null,
-          since: name === 'wildcard' && w ? num((R.wildcard_from || [])[i], w.from) : null, bar: bars[name] || null, best: null };
+          since: w && Math.max(num((since[name] || [])[i]), w.from), until: name === 'wildcard' && w ? num((R.wildcard_to || [])[i], w.to) : null, bar: bars[name] || null, best: null };
       });
       const at = Object.fromEntries(chips.map((x) => [x.name, x])), barAt = (x, g) => x.bar * (x.to - g < 4 ? 0.5 + 0.125 * (x.to - g) : 1);
       const afterFreeHit = (g) => used.some((u) => u && u.name === 'freehit' && u.gw === g - 1);      // never two gameweeks in a row
@@ -416,14 +418,14 @@
           Object.assign(w, { freehit: weekValue(s.xs, k, 0) - weekValue(start, k, 0), team: s.xs });
         }
         weeks.push(w);
-        for (const x of chips) if (x.bar && x.to != null && g >= x.from && g <= x.to && L.isNum(w[x.name]) && (!x.best || w[x.name] > x.best.value)) x.best = { gw: g, value: w[x.name], bar: barAt(x, g), week: w };
+        for (const x of chips) if (x.bar && x.to != null && g >= x.since && g <= x.to && L.isNum(w[x.name]) && (!x.best || w[x.name] > x.best.value)) x.best = { gw: g, value: w[x.name], bar: barAt(x, g), week: w };
       }
       const open = chips.filter((x) => x.open), must = open.length > 0 && open.length > open[0].to - gw, w0 = weeks[0];
       const v = (n) => (at[n].open && L.isNum(w0[n]) ? w0[n] : -1), clears = (n) => v(n) > barAt(at[n], gw);
       const play = at.wildcard.open && gw >= at.wildcard.since ? 'wildcard'
         : v('freehit') >= 0 && (clears('freehit') || (must && v('freehit') >= Math.max(v('3xc'), v('bboost')))) ? 'freehit'
           : at['3xc'].open && (clears('3xc') || (must && v('3xc') >= v('bboost'))) ? '3xc'
-            : at.bboost.open && (clears('bboost') || must) ? 'bboost' : null;
+            : at.bboost.open && gw >= at.bboost.since && (clears('bboost') || must) ? 'bboost' : null;
       return { chips, weeks, play, forced: !!play && play !== 'wildcard' && !clears(play) };
     },
     // the 15 a Wildcard would buy: the best squad over the six gameweeks for the money in the squad and the bank

@@ -304,8 +304,9 @@
     const NAMES = L.squads.CHIP_NAME, wc = Array.isArray(c.wildcard_by_gameweek) ? c.wildcard_by_gameweek : [];
     return h('div#combined-chips', h('p.field-label', 'Chips, GW' + c.gameweeks[0] + '–' + c.gameweeks[1]),
       h('p', 'The second set, played by the rule on My squad, added ', h('b', fmt.num(a.mean, 0) + ' points'), ' to the same squads without chips (' + c.seasons.map((s, i) => s + ' ' + fmt.num(a.by_season[i], 0)).join(', ') + ')', L.isNum(c.at_once) ? ', against ' + fmt.num(c.at_once, 0) + ' for playing them as soon as they open.' : '.',
-        c.alone ? ' One at a time: ' + Object.entries(c.alone).map(([k, v]) => (NAMES[k] || k).toLowerCase() + ' ' + fmt.num(v, 0)).join(', ') + '.' : ''),
-      wc.length ? h('p.caption', 'A Wildcard brought ' + fmt.list(wc.map((x) => fmt.num(x.mean, 0) + ' points in GW' + x.from + '–' + x.to)) + '. The gain it promised beforehand told nothing about that, so it goes by the gameweek. Four seasons only: read these as rough.') : null);
+        c.held_out ? [' The rule was found on these seasons, so that is too kind: with the settings that were best on the other three it added ', h('b', fmt.num(c.held_out.mean, 0)), ' (' + c.held_out.by_season.map((v) => fmt.num(v, 0)).join(', ') + ').'] : '',
+        c.alone ? ' One at a time: ' + Object.entries(c.alone).map(([k, v]) => (NAMES[k] || k).toLowerCase() + ' ' + fmt.num(v.mean, 0)).join(', ') + '.' : ''),
+      wc.length ? h('p.caption', 'A Wildcard brought ' + fmt.list(wc.map((x) => fmt.num(x.mean, 0) + ' points in GW' + x.from + '–' + x.to)) + '. The gain it promised beforehand told nothing about that, so it goes by the gameweek. Four seasons only: read all of this as rough.') : null);
   }
 
   // "within 3 decisions after leaving form, Sell when …; otherwise Hold (Hold by default when there are none)"

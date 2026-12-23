@@ -327,9 +327,10 @@ Every `players` and `history` row has `combined`: `{level, level_rank_pos, value
 `players` rows also have `level_parts`, `weeks: [{gw, points, matches}]` for six gameweeks, `group_original` and `ruled_out`.
 `models[combined]` has the planner's settings, the season replay, label figures and `this_season` (the three rule sets on
 the finished gameweeks). `label_scores_live.combined` scores its labels like the others. Its `chips` is `{windows: [{name,
-from, to}], rules: {triple_captain, bench_boost, free_hit, wildcard_from: [first set, second set]}, replay}`: FPL's own list
-of chips (`chips` in bootstrap-static), the rule the app plays them by (`CHIP_RULES`) and what it added in past seasons;
-null when FPL sends no list.
+from, to}], rules: {triple_captain, bench_boost, free_hit, wildcard_from, wildcard_to, bench_boost_from: [first set, second
+set]}, replay}`: FPL's own list of chips (`chips` in bootstrap-static), the rule behind the app's suggestions (`CHIP_RULES`)
+and what it added in past seasons (`held_out`: with the settings that were best on the other seasons); null when FPL sends
+no list.
 
 - The factors come from `player_weeks()`, which the research uses too, so model and app cannot drift apart. The model was
   fitted without 2026-27. Refit after a season: `research/combined/README.md`.

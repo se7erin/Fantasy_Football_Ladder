@@ -6,8 +6,11 @@ with small random nudges to the scores.  From each of those squads the rest of t
 chips by the rule, and without.  What the chips added is the difference.  The scores of a season come from a model that
 never saw it, but blanks and doubles are known six gameweeks ahead, which FPL does not always give (--late: three).
 
-  python chips.py --data DATA --out ../../server/reference/combined_figures.json      # after replay.py; about five minutes
-  python chips.py --data DATA --settings                                              # other bars and gameweeks; ten minutes
+The rule was found by looking at these seasons, so its own figure is too kind.  held_out gives each season the wildcard
+gameweek and the free hit bar that were best on the other three.
+
+  python chips.py --data DATA --out ../../server/reference/combined_figures.json      # after replay.py; about 25 minutes
+  python chips.py --data DATA --every                                                 # each chip in every gameweek; five minutes
   python chips.py --data DATA --first                                                 # the wildcard of the first set; five minutes
 """
 import argparse
@@ -29,7 +32,8 @@ from replay import BASE, H, OFF, STARTS, nudged, play, season_table, simulator  
 
 FIRST, LAST = 19, 37                                                    # week indexes of gameweeks 20 and 38
 R = C.CHIP_RULES
-RULE = dict(BASE, sets=2, tc=R['triple_captain'], bb=R['bench_boost'], fh=R['free_hit'], wc2=R['wildcard_from'][1] - 1)
+RULE = dict(BASE, sets=2, tc=R['triple_captain'], bb=R['bench_boost'], fh=R['free_hit'], wc2=R['wildcard_from'][1] - 1,
+            bb2=R['bench_boost_from'][1] - 1)
 AT_ONCE = dict(BASE, sets=2, tc=-OFF, bb=-OFF, fh=-OFF, wc2=FIRST)       # one a gameweek from gameweek 20 on
 OF = {'wildcard': {'wc2': -1, 'wc': OFF}, 'freehit': {'fh': OFF}, '3xc': {'tc': OFF}, 'bboost': {'bb': OFF}}         # each chip switched off
 
@@ -90,27 +94,41 @@ def first_set(data, f):
             print(f'all four, wildcard from GW{g}: ', f([d[[j[0] == k for j in jobs]].mean() for k in range(len(SEASONS))]), flush=True)
 
 
+def every(st):
+    """Each chip in every gameweek, one at a time: what it was expected to add and what it added (the wildcard and the free
+    hit to the end of the season), averaged over the runs."""
+    def one(run):
+        k, D, X, squad, _ = run
+        state, base, out = [squad], np.zeros(38), []
+        for w in range(FIRST, LAST + 1):
+            o, _, sq, _ = play(st.lib, D, X, w, BASE, w, state[-1])
+            base[w] = o[w]
+            state.append(sq)
+        for w in range(FIRST, LAST + 1):
+            for i, (name, rule, end) in enumerate((('3xc', {'tc': -OFF}, w), ('bboost', {'bb': -OFF}, w), ('freehit', {'fh': -OFF}, LAST), ('wildcard', {'wc2': w}, LAST))):
+                if (D['mins'][:, w] > 0).any():
+                    o, _, _, prom = play(st.lib, D, X, w, dict(BASE, sets=2, **rule), end, state[w - FIRST])
+                    out.append((SEASONS[k], w + 1, name, prom[i], o[w:].sum() - base[w:end + 1].sum()))
+        return out
+    t = pd.DataFrame([x for rows in st.ex.map(one, st.runs) for x in rows], columns=['season', 'gw', 'chip', 'expected', 'added'])
+    return t.groupby(['chip', 'season', 'gw'])[['expected', 'added']].mean().round(1)
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--data', required=True)
     a.add_argument('--out')
     a.add_argument('--late', action='store_true', help='blanks and doubles known three gameweeks ahead, not six')
-    a.add_argument('--settings', action='store_true', help='other bars and gameweeks, and each season with the settings chosen on the other three')
+    a.add_argument('--every', action='store_true', help='each chip in every gameweek')
     a.add_argument('--first', action='store_true', help='the first set: its wildcard by gameweek')
     args = a.parse_args()
     f = lambda v: ' '.join(f'{x:6.1f}' for x in v) + f'   mean {np.mean(v):5.1f}'                  # noqa: E731
+    r1 = lambda v: [round(float(x), 1) for x in v]                                                  # noqa: E731
     if args.first:
         return first_set(args.data, f)
-    if args.settings:
-        st, res = Study(args.data, 2, args.late), {}
-        for tc, bb, fh, wc in itertools.product((10, 12, 14), (12,), (16, 20, 24), (25, 27, 29)):
-            res[(tc, bb, fh, wc)] = st.added(dict(RULE, tc=tc, bb=bb, fh=fh, wc2=wc - 1))[0]
-            print(f'triple captain {tc}, bench boost {bb}, free hit {fh}, wildcard from GW{wc}: ', f(res[(tc, bb, fh, wc)]), flush=True)
-        keys, M = list(res), np.array(list(res.values()))
-        pick = [int(np.argmax(np.delete(M, k, axis=1).mean(1))) for k in range(len(SEASONS))]
-        print('each season with the settings best on the other three:', f([M[i, k] for k, i in enumerate(pick)]), [keys[i] for i in pick])
-        for bb in (10, 11, 13, 14, 16):
-            print(f'bench boost {bb}: ', f(st.added(dict(RULE, bb=bb))[0]), flush=True)
+    if args.every:
+        with pd.option_context('display.max_rows', None):
+            print(every(Study(args.data, 2, args.late)).unstack('season').to_string())
         return
     st = Study(args.data, 4, args.late)
     total, res = st.added(RULE)
@@ -124,18 +142,22 @@ def main():
         off = {k: v for n, o in OF.items() if n != name for k, v in o.items()}
         alone[name] = st.added(dict(RULE, **off))[0]
         print(f'{name} alone:', f(alone[name]), flush=True)
+    grid = {}
+    for g, fh in itertools.product(range(21, 34, 2), (16, 20, 24)):
+        grid[(g, fh)] = st.added(dict(RULE, wc2=g - 1, fh=fh))[0]
+        print(f'wildcard from GW{g}, free hit over {fh}: ', f(grid[(g, fh)]), flush=True)
+    keys, M = list(grid), np.array(list(grid.values()))
+    best = [int(np.argmax(np.delete(M, k, axis=1).mean(1))) for k in range(len(SEASONS))]
+    held = [M[i, k] for k, i in enumerate(best)]
+    print('each season with the settings best on the other three:', f(held), [keys[i] for i in best])
     st1 = Study(args.data, 1, args.late)
-    weeks, pairs = {}, []
-    for g in range(20, 38):
-        by_season, res = st1.added(dict(RULE, tc=OFF, bb=OFF, fh=OFF, wc2=g - 1))
-        weeks[g] = by_season.mean()
-        pairs += [(r[3][3], r[1]) for r in res if 4 in r[2]]
-    print('wildcard by gameweek:', {g: round(float(v), 1) for g, v in weeks.items()})
-    x, y = np.array(pairs).T
-    print(f'wildcard, promised {x.mean():.1f} over six gameweeks and brought {y.mean():.1f} to the end; per point promised {np.polyfit(x, y, 1)[0]:.2f}, correlation {np.corrcoef(x, y)[0, 1]:.2f}')
-    block = {'seasons': SEASONS, 'gameweeks': [20, 38], 'added': {'by_season': [round(float(v), 1) for v in total], 'mean': round(float(total.mean()), 1)},
-             'at_once': round(float(at_once.mean()), 1), 'alone': {n: round(float(v.mean()), 1) for n, v in alone.items()},
-             'wildcard_by_gameweek': [{'from': x, 'to': y, 'mean': round(float(np.mean([weeks[g] for g in range(x, y + 1)])), 1)} for x, y in ((20, 26), (27, 31), (32, 37))]}
+    weeks = {g: st1.added(dict(RULE, tc=OFF, bb=OFF, fh=OFF, wc2=g - 1))[0] for g in range(20, 38)}
+    print('wildcard by gameweek:', {g: r1(v) for g, v in weeks.items()})
+    windows = [{'from': x, 'to': y, 'by_season': r1(np.mean([weeks[g] for g in range(x, y + 1)], axis=0)), 'mean': r1([np.mean([weeks[g] for g in range(x, y + 1)])])[0]}
+               for x, y in ((20, 26), (27, 31), (32, 37))]
+    block = {'seasons': SEASONS, 'gameweeks': [20, 38], 'added': {'by_season': r1(total), 'mean': r1([total.mean()])[0]},
+             'held_out': {'by_season': r1(held), 'mean': r1([np.mean(held)])[0], 'settings': [{'wildcard_from': keys[i][0], 'free_hit': keys[i][1]} for i in best]},
+             'at_once': r1([at_once.mean()])[0], 'alone': {n: {'by_season': r1(v), 'mean': r1([v.mean()])[0]} for n, v in alone.items()}, 'wildcard_by_gameweek': windows}
     print(json.dumps(block, indent=1))
     if args.out:
         with open(args.out, encoding='utf-8') as fh:

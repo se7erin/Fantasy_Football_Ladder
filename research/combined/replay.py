@@ -29,9 +29,9 @@ from v5ref import v5rules as R                      # noqa: E402
 
 H, FROM = 6, 9
 STARTS, SEEDS = (3, 4, 5, 6, 7, 8), (0, 1)
-KEYS = ('bw', 'gam', 'thr', 'hitthr', 'maxft', 'hits', 'tc', 'bb', 'fh', 'wc', 'wc1', 'wc2', 'maxhit', 'capw', 'sets', 'must')
+KEYS = ('bw', 'gam', 'thr', 'hitthr', 'maxft', 'hits', 'tc', 'bb', 'fh', 'wc', 'wc1', 'wc2', 'maxhit', 'capw', 'sets', 'must', 'bb2')
 OFF = 1e9
-BASE = dict(bw=0.12, gam=0.75, thr=3, hitthr=6, maxft=5, hits=1, tc=OFF, bb=OFF, fh=OFF, wc=OFF, wc1=-1, wc2=-1, maxhit=1, capw=1, sets=0, must=1)
+BASE = dict(bw=0.12, gam=0.75, thr=3, hitthr=6, maxft=5, hits=1, tc=OFF, bb=OFF, fh=OFF, wc=OFF, wc1=-1, wc2=-1, maxhit=1, capw=1, sets=0, must=1, bb2=0)
 PLANNER = dict(BASE, gam=1, thr=0, hitthr=4)       # the app's three-week planner: any gain, a hit when it gains more than 4
 NONE = dict(BASE, gam=1, thr=0, hits=0, maxhit=0)
 

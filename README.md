@@ -347,20 +347,23 @@ The gain over expected points is 5.4 a week (90% interval 4.5 to 6.9; better in 
 injury news, which the live app uses, so the live gap may be smaller. This season's labels are about level so far
 (Evidence, "The combined score"). The figures run about a point high over three gameweeks.
 
-**When to play the chips** (the Chips card on My squad). One a gameweek, inside the gameweeks FPL gives for each set:
+**When to play the chips** (the Chips card on My squad). Suggestions, not rules: one chip a gameweek, inside the gameweeks
+FPL gives for each set.
 
-| Chip | Played |
+| Chip | Suggested |
 |---|---|
-| Wildcard | from Gameweek 10 with the first set, from Gameweek 27 with the second |
+| Wildcard | about gameweeks 10 to 19 with the first set and 27 to 31 with the second; a rough guide |
 | Free hit | when the best 15 for one gameweek are expected to beat the squad by more than 20 points |
 | Triple captain | when the captain is expected to score more than 12 |
-| Bench boost | when the bench is expected to score more than 12 |
+| Bench boost | when the bench is expected to score more than 12; the second one not before gameweek 25, when the League Cup semi-finals have made the double gameweeks clearer |
 
 The last three bars come down to half over the last four gameweeks of a set, and with as many chips left as gameweeks the
-best one is played, so none is lost. The card counts this week's planned transfers, shows the best week in sight for each
-chip, and names the team when a Wildcard or a Free hit is due. In gameweeks 20-38 of the four past seasons the rule added
-**64 points** to the same squads without chips (47, 50, 90 and 68), against 27 for playing the chips as soon as they
-open (`research/combined/chips.py`). Any settings close to these did about as well.
+best one is suggested, so none is lost. The card counts this week's planned transfers, shows the best week in sight for each
+chip, and names the team when a Wildcard or a Free hit is due.
+
+In gameweeks 20-38 of the four past seasons the rule added 64 points to the same squads without chips, against 27 for
+playing the chips as soon as they open (`research/combined/chips.py`). It was found by looking at those seasons, so expect
+less: with the settings that were best on the other three seasons it added **about 50** (54, 20, 71 and 53).
 
 **Rules 5.4** of the expected points count matches: the level is multiplied by the matches in the next three gameweeks over
 the gameweeks there are, and a player whose team had a blank is rated on his last three gameweeks with a match. Without
