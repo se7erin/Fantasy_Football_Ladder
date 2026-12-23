@@ -146,5 +146,127 @@
    "player_weeks": 35534
   }
  },
- "label_figures_note": "gameweeks 7 to 36 of 2022-23 to 2025-26, each season scored by a model that had not seen it"
+ "label_figures_note": "gameweeks 7 to 36 of 2022-23 to 2025-26, each season scored by a model that had not seen it",
+ "chips": {
+  "seasons": [
+   "2022-23",
+   "2023-24",
+   "2024-25",
+   "2025-26"
+  ],
+  "gameweeks": [
+   20,
+   38
+  ],
+  "added": {
+   "by_season": [
+    47.8,
+    52.6,
+    89.6,
+    67.1
+   ],
+   "mean": 64.3
+  },
+  "held_out": {
+   "by_season": [
+    54.4,
+    19.8,
+    70.5,
+    53.2
+   ],
+   "mean": 49.5,
+   "settings": [
+    {
+     "wildcard_from": 21,
+     "free_hit": 20
+    },
+    {
+     "wildcard_from": 29,
+     "free_hit": 16
+    },
+    {
+     "wildcard_from": 21,
+     "free_hit": 24
+    },
+    {
+     "wildcard_from": 21,
+     "free_hit": 24
+    }
+   ]
+  },
+  "at_once": 26.5,
+  "alone": {
+   "wildcard": {
+    "by_season": [
+     23.2,
+     11.8,
+     21.5,
+     26.2
+    ],
+    "mean": 20.6
+   },
+   "freehit": {
+    "by_season": [
+     -2.3,
+     29.3,
+     26.1,
+     24.8
+    ],
+    "mean": 19.5
+   },
+   "3xc": {
+    "by_season": [
+     10.0,
+     7.4,
+     29.0,
+     11.5
+    ],
+    "mean": 14.5
+   },
+   "bboost": {
+    "by_season": [
+     15.3,
+     11.8,
+     8.7,
+     10.8
+    ],
+    "mean": 11.6
+   }
+  },
+  "wildcard_by_gameweek": [
+   {
+    "from": 20,
+    "to": 26,
+    "by_season": [
+     10.3,
+     17.1,
+     7.8,
+     12.1
+    ],
+    "mean": 11.8
+   },
+   {
+    "from": 27,
+    "to": 31,
+    "by_season": [
+     24.0,
+     17.4,
+     15.8,
+     32.4
+    ],
+    "mean": 22.4
+   },
+   {
+    "from": 32,
+    "to": 37,
+    "by_season": [
+     8.4,
+     12.6,
+     3.7,
+     8.8
+    ],
+    "mean": 8.4
+   }
+  ]
+ }
 }

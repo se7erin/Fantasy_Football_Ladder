@@ -288,12 +288,25 @@
         L.isNum(d.lo) ? ' (' + fmt.signed(d.est) + ', ' + (d.interval || '') + ' interval ' + fmt.signed(d.lo) + ' to ' + fmt.signed(d.hi) + '; better in ' + d.weeks_better + ' of ' + rp.weeks + ' weeks)' : '', '.'),
       h('div.table-wrap', h('table.table#combined-table', h('thead', h('tr', h('th.l', { scope: 'col' }, 'Points a week, GW' + gw), seasons.map((s) => h('th', { scope: 'col' }, s)), h('th', { scope: 'col' }, 'Mean'))),
         h('tbody', ROWS.map(([k, name, how]) => h('tr', { dataset: { key: k } }, h('td.l.wrap', h('b', name), h('span.study-unit', how)), pw[k].by_season.map((x) => h('td', fmt.num(x))), h('td', h('b', fmt.num(pw[k].mean)))))))),
-      h('p.caption', 'Squads, prices, transfers, substitutions and hits follow the FPL rules; no chips. Each season is scored by a model that had not seen it. The archives carry no injury news, which the live app does use.'
+      h('p.caption', 'Squads, prices, transfers, substitutions and hits follow the FPL rules, without chips. Each season is scored by a model that had not seen it. The archives carry no injury news, which the live app does use.'
         + (L.isNum(cal.buy_list_expected) ? ' Its Buy and Must have players were expected to score ' + fmt.num(cal.buy_list_expected) + ' points over three gameweeks and scored ' + fmt.num(cal.buy_list_scored) + '.' : '')),
+      chipStudy(m),
       ts && ts.combined && L.isNum(ts.combined.list) ? h('div', h('p.field-label', 'This season so far, GW' + m.this_season.gw_from + '–' + m.this_season.gw_to + ': points in the next game'),
         h('div.table-wrap', h('table.table#combined-season', h('thead', h('tr', h('th.l', { scope: 'col' }, 'Rules'), h('th', { scope: 'col' }, 'Must have'), h('th', { scope: 'col' }, 'Buy and Must have'))),
           h('tbody', ['combined', 'v5', 'v1'].filter((k) => ts[k]).map((k) => h('tr', { dataset: { key: k } }, h('td.l', ui.modelName(k)), h('td', fmt.num(ts[k].must_have, 2), h('small.faint', ' (' + ts[k].must_have_rows + ')')), h('td', fmt.num(ts[k].list, 2), h('small.faint', ' (' + ts[k].list_rows + ')'))))))),
         h('p.caption', 'Buy and Must have lists cut to the same length each week. The combined score was fitted without this season; the other two saw part of it when they were built.')) : null);
+  }
+
+  // what playing the chips by My squad's rule added in past seasons (models[combined].chips.replay)
+  function chipStudy(m) {
+    const c = m.chips && m.chips.replay, a = c && c.added;
+    if (!a || !Array.isArray(a.by_season)) return null;
+    const NAMES = L.squads.CHIP_NAME, wc = Array.isArray(c.wildcard_by_gameweek) ? c.wildcard_by_gameweek : [];
+    return h('div#combined-chips', h('p.field-label', 'Chips, GW' + c.gameweeks[0] + '–' + c.gameweeks[1]),
+      h('p', 'The second set, played by the rule on My squad, added ', h('b', fmt.num(a.mean, 0) + ' points'), ' to the same squads without chips (' + c.seasons.map((s, i) => s + ' ' + fmt.num(a.by_season[i], 0)).join(', ') + ')', L.isNum(c.at_once) ? ', against ' + fmt.num(c.at_once, 0) + ' for playing them as soon as they open.' : '.',
+        c.held_out ? [' The rule was found on these seasons, so that is too kind: with the settings that were best on the other three it added ', h('b', fmt.num(c.held_out.mean, 0)), ' (' + c.held_out.by_season.map((v) => fmt.num(v, 0)).join(', ') + ').'] : '',
+        c.alone ? ' One at a time: ' + Object.entries(c.alone).map(([k, v]) => (NAMES[k] || k).toLowerCase() + ' ' + fmt.num(v.mean, 0)).join(', ') + '.' : ''),
+      wc.length ? h('p.caption', 'A Wildcard brought ' + fmt.list(wc.map((x) => fmt.num(x.mean, 0) + ' points in GW' + x.from + '–' + x.to)) + '. The gain it promised beforehand told nothing about that, so it goes by the gameweek. Four seasons only: read all of this as rough.') : null);
   }
 
   // "within 3 decisions after leaving form, Sell when …; otherwise Hold (Hold by default when there are none)"

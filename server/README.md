@@ -326,7 +326,11 @@ Every `players` and `history` row has `combined`: `{level, level_rank_pos, value
 (level = expected points over the next three gameweeks, next = the next one), and Hold/Sell figures when they apply.
 `players` rows also have `level_parts`, `weeks: [{gw, points, matches}]` for six gameweeks, `group_original` and `ruled_out`.
 `models[combined]` has the planner's settings, the season replay, label figures and `this_season` (the three rule sets on
-the finished gameweeks). `label_scores_live.combined` scores its labels like the others.
+the finished gameweeks). `label_scores_live.combined` scores its labels like the others. Its `chips` is `{windows: [{name,
+from, to}], rules: {triple_captain, bench_boost, free_hit, wildcard_from, wildcard_to, bench_boost_from: [first set, second
+set]}, replay}`: FPL's own list of chips (`chips` in bootstrap-static), the rule behind the app's suggestions (`CHIP_RULES`)
+and what it added in past seasons (`held_out`: with the settings that were best on the other seasons); null when FPL sends
+no list.
 
 - The factors come from `player_weeks()`, which the research uses too, so model and app cannot drift apart. The model was
   fitted without 2026-27. Refit after a season: `research/combined/README.md`.
@@ -531,8 +535,8 @@ A refresh starts when the server starts if there is no live result, if it was ma
 (`result_version` below `engine.RESULT_VERSION`: 2 brought the v5 fields, 3 the v5 study's stability/form/sell figures
 and the Trending/secure-starter tiers, 4 the fresh-season label figures, the Trending study, the P1/P3/Must-have extras
 and pooled_exploratory, 5 v5 as the default with `default_model`, `adopted`, `study_old` and `points_caveat`, 6 v5's
-Hold/Sell from v5.3 with `group_v5_frozen`, the Hold/Sell flags, `version` and `study_tiers`, 8 the elite panel, 7 the cold-premium flags
-and `models[v5].cold_premium`), if it is
+Hold/Sell from v5.3 with `group_v5_frozen`, the Hold/Sell flags, `version` and `study_tiers`, 7 the cold-premium flags and
+`models[v5].cold_premium`, 8 the elite panel, 9 the combined score and rules 5.4, 10 `models[combined].chips`), if it is
 older than `stale_after_minutes`
 (default 120), or if a deadline or the estimated end of the gameweek being played (last kickoff + 3 h) has passed since
 it was fetched. A quick refresh with a warm cache costs 2-3 requests (bootstrap-static, fixtures, your entry history);
