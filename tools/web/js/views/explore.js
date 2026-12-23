@@ -1,4 +1,4 @@
-/* Explore: every player in one table. Search, label/club/position/price filters, sortable columns,
+/* Players, the table (the other half is the board, views/ladder.js): every player in one table. Search, label/club/position/price filters, sortable columns,
    sticky header, row opens the player. A compare tray holds up to three players side by side. */
 (function () {
   'use strict';
@@ -6,7 +6,7 @@
   const { h, icon, fmt, ui } = L;
   const ALL = () => L.store.LABELS.map((l) => l.id);
   const PRICES = [3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 10, 11, 12, 13, 14, 16];
-  const state = { q: '', labels: new Set(), pos: 'all', team: 'all', pmin: 0, pmax: 99, own: 'all', cold: false, elite: 'all', sort: { key: 'label', dir: 1 } };
+  const state = { q: '', labels: new Set(), pos: 'all', team: 'all', pmin: 0, pmax: 99, own: 'all', cold: false, elite: 'all', all: false, sort: { key: 'label', dir: 1 } };
   // the top managers' figures: latest deadline only (not for a past gameweek)
   const ELITE_F = ['core', 'rising', 'dropping', 'watch'];
   const hasEliteCols = () => L.store.hasElite() && !L.store.isPast();
@@ -24,6 +24,10 @@
     return h('span.elite-cell', lab ? ui.eliteBadge(lab) : null, ui.isEliteWatch(w) ? ui.eliteWatchBadge('watch') : null, !lab && !ui.isEliteWatch(w) ? h('span.faint', fmt.dash) : null);
   }
   const hasCold = () => L.store.players.some((p) => p.cold_premium === true);
+  const PHONE_ROWS = 40;
+  const isPhone = () => (window.innerWidth || 1024) <= 760;
+  const week = (p, n) => (Array.isArray(p.xp_weeks) && p.xp_weeks.length ? L.sum(p.xp_weeks.slice(0, n), (w) => (w && L.isNum(w.points) ? w.points : 0)) : null);
+  const num = (v) => (L.isNum(v) ? fmt.num(v) : h('span.faint', fmt.dash));
   const MOVE_RANK = { rose: 0, new: 1, steady: 2, fell: 3 };
 
   const compare = {
@@ -43,7 +47,12 @@
     const S = L.store, ri = rungIndex();
     const cols = [
       { key: 'player', label: 'Player', l: true, sort: (p) => p.key, cell: (p) => playerCell(p) },
-      { key: 'label', label: 'Label', l: true, sort: (p) => p.lab.order * 10000 + (ri.get(p.id) || 0), cell: (p) => ui.badge(p.lab) },
+      { key: 'label', label: 'Label', l: true, sort: (p) => p.lab.order * 10000 + (ri.get(p.id) || 0), cell: (p) => ui.badge(p.lab, { short: isPhone() }) },
+      // the combined score, week by week: this gameweek, the next three (what the labels go by) and six (what the plan goes by)
+      { key: 'xp1', comb: true, label: 'GW' + S.decisionGw(), title: 'Expected points in gameweek ' + S.decisionGw(), sort: (p) => week(p, 1), cell: (p) => num(week(p, 1)) },
+      { key: 'xp3', comb: true, label: 'Next 3', title: 'Expected points over the next three gameweeks', sort: (p) => p.level, cell: (p) => (L.isNum(p.level) ? h('b', fmt.num(p.level)) : num(null)) },
+      { key: 'xp6', comb: true, label: 'Next 6', title: 'Expected points over the next six gameweeks', sort: (p) => week(p, 6), cell: (p) => num(week(p, 6)) },
+      { key: 'xpw', comb: true, l: true, label: 'Week by week', title: 'Expected points in each of the next six gameweeks', sort: (p) => week(p, 6), cell: (p) => ui.weekBars(p) || num(null) },
       { key: 'move', label: 'Move', l: true, title: 'Label change since last week', sort: (p) => (p.move ? MOVE_RANK[p.move] : 9), cell: (p) => ui.move(p) || h('span.faint', fmt.dash) },
       { key: 'elite_own', elite: true, label: 'Top ' + S.eliteGroupName().replace(/^the top /, '').replace(/ managers$/, ''), title: 'Owned ' + S.eliteOfWhom().replace(/^of /, 'by ') + ' at the latest deadline (one deadline old)', sort: (p) => { const e = S.eliteOf(p, 'all'); return e && L.isNum(e.own) ? e.own : null; },
         cell: (p) => { const e = S.eliteOf(p, 'all'); return e && L.isNum(e.own) ? ui.elitePct(e.own) : h('span.faint', fmt.dash); } },
@@ -51,18 +60,18 @@
         cell: (p) => { const e = S.eliteOf(p, 'all'); return (e && ui.eliteChange(e.change)) || h('span.faint', fmt.dash); } },
       { key: 'elite_label', elite: true, l: true, label: 'Top managers', title: 'Observed at the latest deadline (solid): Core, Rising, Dropping. Prediction (dashed): Watch',
         sort: (p) => { const lab = S.eliteLabelOf(p, 'all'); return lab ? ELITE_RANK[lab] : ui.isEliteWatch(S.eliteWatch(p)) ? 4 : null; }, cell: (p) => eliteCell(p) },
-      { key: 'boxes', label: 'Boxes', l: true, title: 'The six boxes after the latest week', sort: (p) => (p.pips ? p.boxes : -1), cell: (p) => ui.pips(p.pips) },
-      { key: 'last3', label: 'Last 3 weeks', title: 'Boxes in each of the last three weeks', sort: (p) => (p.last3 ? p.boxes_3wk : -1), cell: (p) => p.last3 || fmt.dash },
+      { key: 'boxes', old: true, label: 'Boxes', l: true, title: 'The six boxes after the latest week', sort: (p) => (p.pips ? p.boxes : -1), cell: (p) => ui.pips(p.pips) },
+      { key: 'last3', old: true, label: 'Last 3 weeks', title: 'Boxes in each of the last three weeks', sort: (p) => (p.last3 ? p.boxes_3wk : -1), cell: (p) => p.last3 || fmt.dash },
       { key: 'price', label: '£m', sort: (p) => p.price, cell: (p) => fmt.num(p.price) },
       { key: 'total_points', label: 'Points', title: 'Points this season', sort: (p) => p.total_points, cell: (p) => fmt.int(p.total_points) },
       { key: 'pts_3', label: 'Pts/g, last 3', sort: (p) => p.pts_3, cell: (p) => fmt.num(p.pts_3) },
       { key: 'last6', last6: true, label: 'Pts/g, last 6', title: 'Points a game over his last six games', sort: (p) => p.last6_ppg, cell: (p) => (L.isNum(p.last6_ppg) ? fmt.num(p.last6_ppg) : h('span.faint', fmt.dash)) },
       // the level (both rule sets): expected points over the next three, with the rank in his position; value; form
-      { key: 'level', level: true, label: 'xP ≈ next 3', title: 'Expected points over the next three gameweeks, approximate (rank in his position): it ranks players well; the figure itself can be about a point off', sort: (p) => p.level,
+      { key: 'level', old: true, level: true, label: 'xP ≈ next 3', title: 'Expected points over the next three gameweeks, approximate (rank in his position): it ranks players well; the figure itself can be about a point off', sort: (p) => p.level,
         cell: (p) => (L.isNum(p.level) ? h('span.xp-cell', fmt.num(p.level), L.isNum(p.level_rank_pos) ? h('small', '#' + p.level_rank_pos) : null) : h('span.faint', fmt.dash)) },
       { key: 'value', level: true, label: 'Value', title: 'Expected points over the next three against other secure starters of his position and price', sort: (p) => p.value,
         cell: (p) => (L.isNum(p.value) ? fmt.signed(p.value) : h('span.faint', { title: p.secure_starter === false ? 'Not a secure starter' : null }, fmt.dash)) },
-      { key: 'form', level: true, label: 'Form', title: 'Points over his last three gameweeks against his level three gameweeks earlier (display only: in the study it added almost nothing detectable once the level is known)',
+      { key: 'form', old: true, level: true, label: 'Form', title: 'Points over his last three gameweeks against his level three gameweeks earlier (display only: in the study it added almost nothing detectable once the level is known)',
         sort: (p) => (p.form && L.isNum(p.form.delta) ? p.form.delta : null),
         cell: (p) => (p.form && p.form.category ? h('span.form-tag', { dataset: { form: p.form.category }, title: L.isNum(p.form.delta) ? fmt.signed(p.form.delta) + ' points against his level three gameweeks earlier' : null }, p.form.category,
           L.isNum(p.form.delta) ? h('span.sr-only', ', ' + fmt.signed(p.form.delta) + ' points') : null) : h('span.faint', fmt.dash)) },
@@ -75,8 +84,8 @@
     ];
     // past gameweeks: what happened next, set apart in its own column
     if (S.isPast()) cols.push({ key: 'pts_next', label: 'Then: GW' + S.decisionGw(), hind: true, title: 'What happened next: points scored in GW' + S.decisionGw(), sort: (p) => p.pts_next, cell: (p) => (L.isNum(p.pts_next) ? ui.hind(p) : h('span.faint', fmt.dash)) });
-    const lv = S.hasLevel(), l6 = S.players.some((p) => L.isNum(p.last6_ppg));
-    return cols.filter((c) => (!c.field || S.has('players', c.field)) && (!c.level || lv) && (!c.last6 || l6) && (!c.elite || hasEliteCols()));
+    const lv = S.hasLevel(), l6 = S.players.some((p) => L.isNum(p.last6_ppg)), comb = S.isCombined(), weeks = comb && S.players.some((p) => week(p, 1) != null);
+    return cols.filter((c) => (!c.comb || (weeks && c.comb)) && (!c.old || !weeks) && (!c.field || S.has('players', c.field)) && (!c.level || lv) && (!c.last6 || l6) && (!c.elite || hasEliteCols()));
   }
   // the columns not shown and why: [data gaps], plus the original ladder's chances while the expected-points rules are on
   function hiddenColumns() {
@@ -95,7 +104,7 @@
   function playerCell(p) {
     const box = h('input.cmp-box', { type: 'checkbox', 'aria-label': 'Compare ' + p.player, checked: compare.has(p.id), dataset: { id: String(p.id) } });
     box.addEventListener('click', (ev) => { ev.stopPropagation(); if (!compare.toggle(p.id)) box.checked = false; paintTray(); });
-    return h('div.pcell', box, h('span', h('a.pcell-name', { href: '#/player/' + p.id, title: p.player, on: { click: (ev) => { ev.stopPropagation(); L.nav.setList(current().map((x) => x.id)); } } }, p.player),
+    return h('div.pcell', box, h('span.chip-kit', L.kit(p.team)), h('span', h('a.pcell-name', { href: '#/player/' + p.id, title: p.player, on: { click: (ev) => { ev.stopPropagation(); L.nav.setList(current().map((x) => x.id)); } } }, p.player),
       h('span.pcell-meta', p.team + ' · ' + p.pos, ui.coldTag(p) ? [' ', ui.coldTag(p)] : null)), ui.flags(p));
   }
 
@@ -133,9 +142,9 @@
         h('button.sort-btn', { type: 'button', dataset: { sort: c.key }, on: { click: () => { state.sort = { key: c.key, dir: sorted ? -state.sort.dir : (['player', 'label', 'move', 'next'].includes(c.key) ? 1 : -1) }; paintTable(); } } },
           c.label, icon('sort')));
     })));
-    const tbody = h('tbody');
+    const tbody = h('tbody'), limit = isPhone() && !state.all && rows.length > PHONE_ROWS + 10 ? PHONE_ROWS : rows.length;
     const frag = document.createDocumentFragment();
-    for (const p of rows) {
+    for (const p of rows.slice(0, limit)) {
       const tr = h('tr', { class: p.inSquad ? 'is-yours' : null, dataset: { id: String(p.id), l: p.lab.id }, tabindex: '0' }, cols.map((c, i) => h('td', { class: [c.l || i === 0 ? 'l' : '', c.hind ? 'is-hind' : ''].join(' ').trim() || null }, c.cell(p))));
       frag.appendChild(tr);
     }
@@ -143,11 +152,12 @@
     const open = (tr) => { L.nav.setList(rows.map((p) => p.id)); L.nav.openPlayer(Number(tr.dataset.id)); };
     tbody.addEventListener('click', (ev) => { const tr = ev.target.closest('tr[data-id]'); if (tr && !ev.target.closest('a,input,button')) open(tr); });
     tbody.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.matches('tr[data-id]')) open(ev.target); });
-    L.clear(refs.table).append(rows.length ? h('table.table.xtable', { id: 'xtable' }, thead, tbody) : h('div', { style: { padding: '18px' } }, ui.empty('No players match these filters.', 'Clear a filter or widen the price range.', h('button.btn.btn-sm', { type: 'button', on: { click: reset } }, 'Reset filters'))));
+    L.clear(refs.table).append(rows.length ? h('table.table.xtable', { id: 'xtable' }, thead, tbody) : h('div', { style: { padding: '18px' } }, ui.empty('No players match these filters.', 'Clear a filter or widen the price range.', h('button.btn.btn-sm', { type: 'button', on: { click: reset } }, 'Reset filters'))),
+      limit < rows.length ? h('button.btn.xtable-all', { type: 'button', on: { click: () => { state.all = true; paintTable(); } } }, 'Show all ' + rows.length) : document.createComment(''));
     const hidden = hiddenColumns();
     const gap = ui.levelGap(), v1 = v1OnlyHidden();
     L.append(L.clear(refs.count), [h('span', 'Showing ', h('b', { id: 'x-count' }, String(rows.length)), ' of ' + L.store.players.length + ' players'),
-      hidden.length ? h('span.na-hint', (L.store.isPast() ? 'Not known for past gameweeks: ' : 'Hidden in live data: ') + hidden.join(', ')) : null,
+      hidden.length && !L.store.isCombined() ? h('span.na-hint', (L.store.isPast() ? 'Not known for past gameweeks: ' : 'Hidden in live data: ') + hidden.join(', ')) : null,
       v1.length ? h('span.na-hint#x-v1-hidden', 'Original ladder only, not shown with the expected-points rules: ' + v1.join(', ')) : null,
       gap ? h('span.na-hint#x-level-hidden', gap) : null]);
   }
@@ -238,11 +248,12 @@
     const extra = h('div.filters-extra', seg, team, h('span.price-range', '£', pmin, 'to', pmax), own, elite, cold, h('button.btn.btn-quiet.btn-sm', { type: 'button', on: { click: reset } }, 'Reset'));
     const more = h('button.btn.filters-toggle', { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'x-extra', on: { click: () => { const open = !extra.classList.contains('is-open'); extra.classList.toggle('is-open', open); more.setAttribute('aria-expanded', String(open)); } } }, 'Filters');
     extra.id = 'x-extra';
-    v.append(h('div.filters', q, more, extra), toggles, refs.count, refs.table, refs.tray);
+    v.append(h('header.page-head', h('div.page-row', h('p.page-lede', isPhone() ? 'Every player who has played this season. Tap a column to sort by it, or a player for the whole story.' : 'Every player who has played this season. Sort by any column, tick up to three to compare, open one for the whole story.'), ui.playersSwitch('table'))),
+      h('div.filters', q, more, extra), toggles, refs.count, refs.table, refs.tray);
     paintTable();
     paintTray();
   }
 
   L.views = L.views || {};
-  L.views.explore = { title: 'Explore', sub: () => 'All ' + L.store.players.length + ' players who have played this season', render, state, compare, current };
+  L.views.explore = { title: 'Players', sub: () => 'All ' + L.store.players.length + ' who have played this season', render, state, compare, current };
 })();

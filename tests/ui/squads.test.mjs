@@ -30,7 +30,7 @@ async function importVia(P, link, opener = '#import-open') {
   submit(P);
   await waitFor(() => !P.$('#import-dialog') || (P.text('#import-error') && !P.$('#import-submit').disabled), { what: 'import of ' + link });
 }
-const stat = (P, label) => { const s = P.$$('#season .stat').find((x) => P.text(x.querySelector('.stat-label')) === label); return s ? P.text(s.querySelector('.stat-value')) : null; };
+const stat = (P, label) => { const s = P.$$('.season-facts > div').find((x) => P.text(x.querySelector('dt')) === label); return s ? P.text(s.querySelector('dd').firstChild) : null; };
 const badged = (P, letter) => P.$$('.shirt').filter((s) => { const c = s.querySelector('.shirt-cap'); return c && c.textContent === letter; }).map((s) => Number(s.dataset.id));
 const live = (P) => waitFor(() => P.$('#status-pill').classList.contains('is-live'), { what: 'live data' });
 
@@ -39,7 +39,7 @@ describe('importing a squad from a link', () => {
   before(async () => { S = await startStub({ scenario: 'live' }); P = await open({ url: S.url, hash: '#/squad', options: OPTS }); await live(P); });
   after(async () => { if (P) P.close(); if (S) await S.close(); });
 
-  test('the squad view offers My team and an Import button; no indicator while My team is shown', async () => {
+  test('This week offers an Import button; no indicator while My team is shown', async () => {
     await P.go('#/squad');
     const items = P.$$('#squad-switcher .sw-item');
     assert.deepEqual(items.map((i) => i.dataset.id), ['mine']);
@@ -152,11 +152,12 @@ describe('importing a squad from a link', () => {
   test('a successful import switches the app to that squad, routes to #/squad/<id> and says whose it is', async () => {
     const K = makeSquad(KLOPP);
     await importVia(P, 'Have a look: https://fantasy.premierleague.com/entry/1234567/event/12. Great team!');
-    await waitFor(() => P.window.location.hash === '#/squad/1234567' && P.text('#squad-heading') === 'Kloppage Time — squad on the ladder', { what: 'imported squad view' });
+    await waitFor(() => P.window.location.hash === '#/squad/1234567' && P.text('#squad-heading') === 'Kloppage Time on the ladder', { what: 'imported squad view' });
     const st = await stubState(S);
     assert.equal(st.imports[st.imports.length - 1], 'https://fantasy.premierleague.com/entry/1234567/event/12');
     assert.equal(P.$('#import-dialog'), null);
-    assert.equal(P.text('#view-title'), 'Kloppage Time');
+    assert.equal(P.text('#view-title'), 'This week');
+    assert.equal(P.text('#view-sub'), 'Kloppage Time, an imported team');
     assert.equal(P.$('#squad-banner').hidden, false);
     assert.equal(P.text('#viewing-team'), 'Kloppage Time');
     assert.equal(P.text('#squad-banner .viewing-bits'), '· Ana Example · GW13 squad · rank ' + en(K.overall_rank));
@@ -165,7 +166,6 @@ describe('importing a squad from a link', () => {
     assert.deepEqual(P.$$('#squad-switcher .sw-item').map((i) => i.dataset.id), ['mine', String(KLOPP)]);
     assert.ok(P.$(`.sw-item[data-id="${KLOPP}"]`).classList.contains('is-active'));
     assert.match(P.text(`.sw-item[data-id="${KLOPP}"]`), /Kloppage Time\s*Ana Example\s*fetched /);
-    assert.equal(P.text('#nav-squad-label'), 'Squad');
     assert.equal(P.$('[data-nav="squad"]').getAttribute('href'), '#/squad/1234567');
     assert.ok(P.text('#toasts').includes('Imported Kloppage Time.'));
     await waitFor(() => P.document.activeElement && P.document.activeElement.id === 'import-open', { what: 'focus back on the Import button' });
@@ -184,30 +184,30 @@ describe('importing a squad from a link', () => {
     for (const s of P.$$('.shirt')) assert.equal(s.dataset.l, labelId(Number(s.dataset.id)), 'shirt ' + s.dataset.id + ' coloured by its live label');
   });
 
-  test('season track: points against the game average, chips marked, saved-study marks only where the study has data, no copy-team panel', () => {
-    const K = makeSquad(KLOPP), track = K.mygw.rows, study = rows('data/mygw.json');
-    const covered = track.filter((r) => study.some((s) => s.gw === r.gw && s.active_median != null));
+  test('season track: points against the average manager, chips marked, nothing that is worked out for My team only', async () => {
+    await P.go('#/season');
+    const K = makeSquad(KLOPP), track = K.mygw.rows;
     assert.equal(P.$$('.chart-mygw path.bar').length, track.length);
     assert.equal(P.$$('.chart-mygw .ref-average').length, track.length);
-    assert.equal(P.$$('.chart-mygw .ref-bm_median').length, covered.length);
-    assert.equal(P.$$('.chart-mygw .ref-bm_top10').length, track.filter((r) => study.some((s) => s.gw === r.gw && s.active_top10 != null)).length);
     assert.deepEqual(P.$$('.chart-mygw .chip-mark').map((g) => g.getAttribute('data-gw')), K.chips.map((c) => String(c.gw)));
     assert.deepEqual(P.$$('.chart-mygw .chip-mark text').map((t) => t.textContent), ['WC', 'BB']);
     assert.equal(P.text('#season .chip-legend'), 'Chips: WC Wildcard (GW6), BB Bench boost (GW9)');
-    const span = covered[0].gw + '–' + covered[covered.length - 1].gw;
-    assert.ok(P.text('#season .legend').includes('Median active manager (saved study, gameweeks ' + span + ')'));
-    assert.ok(P.text('#mygw-caption').includes('come from the saved study (gameweeks ' + span + ') and are not specific to this team'));
     const z = track[track.length - 1];
-    assert.equal(stat(P, 'Points'), en(z.cum_points));
-    assert.equal(stat(P, 'Game average'), en(z.cum_average));
-    assert.equal(stat(P, 'Points on the bench'), en(track.reduce((a, r) => a + r.bench, 0)));
-    assert.equal(P.$$('.chart-cum path.series').length, 2);
+    const gap = z.cum_points - z.cum_average;
+    assert.equal(P.text('#season-headline'), `${en(z.cum_points)} points, ${en(Math.abs(gap))} ${gap > 0 ? 'more' : 'fewer'} than the average manager.`);
+    assert.equal(stat(P, 'Left on the bench'), en(track.reduce((a, r) => a + r.bench, 0)));
+    assert.equal(stat(P, 'Best gameweek'), en(Math.max(...track.map((r) => r.points))));
+    assert.equal(P.text('#view-sub'), 'Kloppage Time, results through gameweek 13');
+    assert.equal(P.$$('.chart-cum path.series').length, 1);
     assert.equal(P.$$('.chart-rank path.series').length, 1);
-    assert.match(P.text('#follow-hidden'), /simulated for My team only/);
+    assert.equal(P.text('#lead-title'), 'The lead over the average');
+    assert.match(P.text('#follow-hidden'), /worked out for your own team only/);
+    assert.equal(P.$('#season-from'), null);
     assert.equal(P.$('.chart-follow'), null);
   });
 
-  test('compare with my team: shared and only-in-one players, both label mixes, and the points and rank gap from the season tracks', () => {
+  test('compare with my team: shared and only-in-one players, both label mixes, and the points and rank gap from the season tracks', async () => {
+    await P.go('#/squad/1234567');
     const K = makeSquad(KLOPP), theirs = K.myteam.rows.map((r) => r.id), mine = MINE.map((r) => r.id);
     const ids = (sel) => P.$$(sel + ' .cmp-name').map((a) => Number(a.dataset.id));
     assert.deepEqual(ids('#cmp-shared'), theirs.filter((id) => mine.includes(id)));
@@ -230,21 +230,19 @@ describe('importing a squad from a link', () => {
       + en(m.cum_points) + ' (rank ' + en(m.overall_rank) + '): ' + pts + ', and ' + rk + '.');
   });
 
-  test('the briefing, the squad marks and the squad filters follow the imported squad', async () => {
+  test('the squad marks and the squad filters follow the imported squad', async () => {
     const theirs = new Set(makeSquad(KLOPP).myteam.rows.map((r) => r.id));
     await P.go('#/ladder');
-    assert.equal(P.text('.brief-squad-name'), 'Kloppage Time');
-    assert.ok(P.text(P.$$('.brief-col')[1].querySelector('h3')).startsWith('Buys this squad does not own'));
-    for (const c of P.$$('.brief-col')[1].querySelectorAll('.chip')) assert.ok(!theirs.has(Number(c.dataset.id)), 'buy ' + c.dataset.id + ' is not in the squad');
+    assert.match(P.text('.page-lede'), /The labels do not depend on who this squad owns\./);
     assert.ok(P.$$('.chip').length > 20);
     for (const c of P.$$('.chip')) assert.equal(c.classList.contains('is-yours'), theirs.has(Number(c.dataset.id)), 'chip ' + c.dataset.id);
     assert.ok(P.$$('.chip .flag-yours').length > 0);
     for (const f of P.$$('.chip .flag-yours')) assert.equal(f.getAttribute('title'), 'In Kloppage Time');
-    assert.ok(P.$$('.flag-yours').some((f) => !f.closest('.chip') && P.text(f.parentElement) === 'In Kloppage Time'), 'the board legend names the squad');
-    assert.equal(P.text('#board-mine'), 'This squad');
-    P.click('#board-mine');
+    assert.ok(P.text('.board-legend').includes('TheirsIn Kloppage Time'), 'the board legend names the squad');
+    assert.deepEqual(P.$$('[id^="board-own-"]').map((b) => P.text(b)), ['Everyone', 'Theirs', 'Not theirs']);
+    P.click('#board-own-yes');
     assert.deepEqual(num(P.$$('.rung .chip').map((c) => Number(c.dataset.id))), num([...theirs].filter((id) => LIVE_BY_ID.has(id) && LIVE_BY_ID.get(id).group !== 'N')));
-    P.click('#board-mine');
+    P.click('#board-own-all');
     await P.go('#/explore');
     assert.deepEqual(P.$$('#x-own option').map((o) => o.textContent), ['Everyone', 'This squad', 'Not in this squad']);
     P.change('#x-own', 'yes');
@@ -254,7 +252,7 @@ describe('importing a squad from a link', () => {
 
   test('no wording calls the imported squad "your squad", on any route, in text, labels or tooltips', async () => {
     const player = makeSquad(KLOPP).myteam.rows[0].id;
-    for (const r of ['#/ladder', '#/squad/1234567', '#/explore', '#/evidence', '#/player/' + player, '#/squad/1234567?switch=1']) {
+    for (const r of ['#/ladder', '#/squad/1234567', '#/season', '#/explore', '#/evidence', '#/player/' + player, '#/squad/1234567?switch=1']) {
       await P.go(r);
       await sleep(40);
       assert.doesNotMatch(P.document.body.textContent, OWN_WORDS, r);
@@ -267,11 +265,18 @@ describe('importing a squad from a link', () => {
     P.click('#status-pill');
   });
 
-  test('"Switch squad" in the briefing lands on the switcher', async () => {
-    await P.go('#/ladder');
-    assert.equal(P.$('#brief-switch').getAttribute('href'), '#/squad/1234567?switch=1');
-    assert.equal(P.$('#brief-open-squad').getAttribute('href'), '#/squad/1234567');
-    assert.equal(P.text('#brief-open-squad'), 'Open this squad');
+  test('Season has the switcher too, and changing the squad there stays on Season', async () => {
+    await P.go('#/season');
+    P.click('#squad-switcher .sw-item[data-id="mine"] .sw-main');
+    await waitFor(() => P.$('#squad-banner').hidden, { what: 'My team' });
+    assert.equal(P.window.location.hash, '#/season');
+    assert.ok(P.$('.chart-follow'), 'the copy team is there for My team');
+    P.click(`#squad-switcher .sw-item[data-id="${KLOPP}"] .sw-main`);
+    await waitFor(() => !P.$('#squad-banner').hidden && P.$('#follow-hidden'), { what: 'Kloppage Time again' });
+    assert.equal(P.window.location.hash, '#/season');
+  });
+
+  test('a link with ?switch=1 lands on the switcher', async () => {
     await P.go('#/squad/1234567?switch=1');
     await waitFor(() => P.document.activeElement && P.document.activeElement.classList.contains('sw-main'), { what: 'focus on the switcher' });
   });
@@ -301,7 +306,7 @@ describe('importing a squad from a link', () => {
     await waitFor(() => P.text(`.sw-item[data-id="${KLOPP}"] small`) !== before, { what: 'new fetch time' });
     assert.deepEqual((await stubState(S)).refreshedSquads, [KLOPP]);
     assert.ok(P.text('#toasts').includes('Updated Kloppage Time.'));
-    assert.equal(P.text('#squad-heading'), 'Kloppage Time — squad on the ladder');
+    assert.equal(P.text('#squad-heading'), 'Kloppage Time on the ladder');
   });
 
   test('removing the active squad falls back to My team everywhere', async () => {
@@ -313,8 +318,7 @@ describe('importing a squad from a link', () => {
     assert.equal(P.window.localStorage.getItem('ladder-active-squad'), 'mine');
     assert.ok(P.text('#toasts').includes('Removed Kloppage Time.'));
     await P.go('#/ladder');
-    assert.equal(P.text('.brief-squad-name'), 'Your squad');
-    assert.equal(P.text('#nav-squad-label'), 'My squad');
+    assert.equal(P.text('#board-own-yes'), 'Yours');
   });
 
   test('a deep link to a squad the helper does not have offers to import it, prefilled', async () => {
@@ -333,14 +337,14 @@ describe('importing a squad from a link', () => {
   test('a deep link to a squad the helper has loads it; names from FPL stay plain text', async () => {
     await post(S, 'preload?ids=6666666');
     await P.go('#/squad/6666666');
-    await waitFor(() => P.text('#squad-heading') === '<b>Bold</b> FC — squad on the ladder', { what: 'loaded squad' });
+    await waitFor(() => P.text('#squad-heading') === '<b>Bold</b> FC on the ladder', { what: 'loaded squad' });
     assert.equal(P.$('#squad-heading b'), null);
     assert.equal(P.text('#viewing-team'), '<b>Bold</b> FC');
     assert.ok(P.text('#squad-banner').includes(SQUADS[6666666].manager_name));
     assert.ok(P.text('#squad-switcher').includes(SQUADS[6666666].manager_name));
     assert.equal(P.$$('img').length, 0);
     assert.equal(P.window.__pwned2, undefined);
-    assert.equal(P.document.title, '<b>Bold</b> FC · The Ladder');
+    assert.equal(P.document.title, 'This week | The Ladder');
   });
 
   test("new live data brings in the helper's rebuilt copy of the active squad, without a click", async () => {
@@ -382,13 +386,14 @@ describe('importing a squad from a link', () => {
     assert.ok(P.text('#no-squad').startsWith('No squad to show for this team.'));
     assert.ok(P.text('#no-squad').includes(note));
     assert.equal(P.text('#squad-banner .viewing-bits'), '· Lee Later · no squad yet');
-    await P.go('#/ladder');
-    assert.ok(P.text(P.$$('.brief-col')[0]).includes(note));
+    await P.go('#/season');
+    assert.match(P.text('#season'), /No finished gameweeks in the data\./);
+    await P.go('#/squad/3333333');
   });
 
   test('a note about a failed update is shown as the helper wrote it', async () => {
     const K = makeSquad(8888888);
-    await importVia(P, '8888888', '#brief-import');
+    await importVia(P, '8888888');
     await waitFor(() => P.window.location.hash === '#/squad/8888888' && P.$('#pitch'), { what: 'squad with a failed update' });
     assert.ok(P.text('#pitch-caption').startsWith(K.squad_note), P.text('#pitch-caption'));
     assert.ok(P.text('#pitch-caption').includes(FAILED_NOTE.trim()));
@@ -436,16 +441,16 @@ describe('the active squad across launches', () => {
   const seed = (v) => (w) => w.localStorage.setItem('ladder-active-squad', v);
 
   test('the squad that was active last time comes back on launch', async () => {
-    const P = await open({ url: S.url, options: OPTS, init: seed('1234567') });
+    const P = await open({ url: S.url, hash: '#/ladder', options: OPTS, init: seed('1234567') });
     await waitFor(() => !P.$('#squad-banner').hidden && P.text('#viewing-team') === 'Kloppage Time', { what: 'restored squad' });
     await live(P);
-    await waitFor(() => P.text('.brief-squad-name') === 'Kloppage Time', { what: 'briefing follows' });
+    await waitFor(() => P.text('#board-own-yes') === 'Theirs', { what: 'the board follows' });
     assert.deepEqual(P.errors, []);
     P.close();
   });
 
   test('a squad removed in the meantime falls back to My team', async () => {
-    const P = await open({ url: S.url, options: OPTS, init: seed('9999999') });
+    const P = await open({ url: S.url, hash: '#/ladder', options: OPTS, init: seed('9999999') });
     await waitFor(() => P.window.localStorage.getItem('ladder-active-squad') === 'mine', { what: 'fallback' });
     assert.equal(P.$('#squad-banner').hidden, true);
     assert.deepEqual(P.errors, []);
@@ -495,11 +500,6 @@ describe('file mode: importing needs the live app', () => {
     P.key('Escape');
     assert.equal(P.$('#import-dialog'), null);
     assert.equal(P.document.activeElement.id, 'import-open');
-    await P.go('#/ladder');
-    P.click('#brief-import');
-    assert.ok(P.$('#import-explain'));
-    P.click('#import-close');
-    assert.equal(P.document.activeElement.id, 'brief-import');
   });
 
   test('a link to an imported squad says it needs the live app', async () => {

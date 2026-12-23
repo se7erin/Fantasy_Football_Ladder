@@ -1,14 +1,12 @@
-/* Squad: the active squad (My team or an imported one) on a pitch coloured by label, what to do about it, the
-   season so far, how it compares with My team, and the template it lacks. Imported squads are other people's
-   teams: their names only go into text nodes, and no wording calls them "your squad". */
+/* This week, the page of the active squad (My team or an imported one). With the combined score it is the plan before the
+   deadline (views/week.js); with other rules, in a past gameweek or in the saved snapshot it is the squad on a pitch and
+   what to do about it, weakest first. Imported squads are other people's teams: their names only go into text nodes,
+   and no wording calls them "your squad". */
 (function () {
   'use strict';
   const L = window.Ladder;
   const { h, icon, fmt, ui } = L;
-  const C = () => L.charts;
-  const state = { allTemplate: false, plannerOpen: false, plannerCalculated: false, plannerBank: null, plannerFT: 1, plannerMax: 3, plannerSales: {}, plannerKey: null };
-  const POSITIONS = ['GKP', 'DEF', 'MID', 'FWD'];
-  const SHIRT = 'M15 2 4.5 7.5 0 18l8 4 2.4-4.6V40h25.2V17.4L38 22l8-4-4.5-10.5L31 2c-1.6 3.6-4.6 5.6-8 5.6S16.6 5.6 15 2Z';
+  const state = { plannerOpen: false, plannerCalculated: false, plannerBank: null, plannerFT: 1, plannerMax: 3, plannerSales: {}, plannerKey: null };
 
   const rowsOf = (team) => team.rows.map((t) => ({ t, p: L.store.byId.get(t.id) || null }));
   const labOf = (x) => (x.p ? x.p.lab : L.store.label('N'));
@@ -35,34 +33,17 @@
     const S = L.store, t = x.t, p = x.p, lab = labOf(x), name = nameOf(x);
     const xpOk = S.teamHas(team, 'xp_next') && L.isNum(t.xp_next);
     const cap = lu.cap(t), vice = lu.vice(t), bench = lu.bench.includes(x);
-    const svg = document.createElementNS(L.SVGNS, 'svg');
-    svg.setAttribute('viewBox', '0 0 46 42'); svg.setAttribute('aria-hidden', 'true');
-    const path = document.createElementNS(L.SVGNS, 'path'); path.setAttribute('d', SHIRT); path.setAttribute('class', 'body'); svg.appendChild(path);
     const fx = p && p.fx ? p.fx.opp + (p.fx.venue ? ' ' + p.fx.venue : '') : (t.next ? String(t.next) : '');
-    const a = h('a.shirt', { href: '#/player/' + t.id, dataset: { l: lab.id, id: String(t.id), known: p ? '1' : '0' },
+    const a = h('a.shirt.pl', { href: '#/player/' + t.id, dataset: { l: lab.id, id: String(t.id), known: p ? '1' : '0' },
       'aria-label': [name, p ? lab.sr : noGames(), cap ? 'captain' : null, vice ? 'vice-captain' : null, bench ? 'on the bench' : null, p && p.avail ? ui.availText(p.avail) : null].filter(Boolean).join(', ') },
-    h('span.shirt-ico', svg, h('b', lab.letter), cap ? h('span.shirt-cap', { title: 'Captain' }, 'C') : vice ? h('span.shirt-cap.is-vice', { title: 'Vice-captain' }, 'V') : null,
-      p && p.avail ? h('span.flag.flag-avail.shirt-flag', { title: ui.availText(p.avail) }, icon('alert')) : null),
-    h('span.shirt-name', name),
-    h('span.shirt-sub', h('span', p ? fx || fmt.dash : noGames()), xpOk ? h('span', fmt.num(t.xp_next) + ' xP next') : null,
-      !xpOk && p && L.isNum(p.level) ? h('span.shirt-xp', { title: 'About ' + fmt.num(p.level) + ' expected points over the next three gameweeks (approximate)' }, 'xP ≈' + fmt.num(p.level)) : null,
+    h('span.shirt-ico.pl-kit', L.kit(p ? p.team : t.team), h('b.shirt-l', { title: lab.name }, lab.letter), cap ? h('span.shirt-cap.pl-mark', { title: 'Captain' }, 'C') : vice ? h('span.shirt-cap.pl-mark.is-vice', { title: 'Vice-captain' }, 'V') : null,
+      p && p.avail ? h('span.shirt-flag.pl-alert', { title: ui.availText(p.avail) }, icon('alert')) : null),
+    h('span.pl-plate', h('span.shirt-name.pl-name', name),
+      h('span.shirt-sub.pl-line', h('span.pl-opp', p ? fx || fmt.dash : noGames()), xpOk ? h('b', { title: 'Expected points in the next match' }, fmt.num(t.xp_next)) : p && L.isNum(p.level) ? h('b.shirt-xp', { title: 'About ' + fmt.num(p.level) + ' expected points over the next three gameweeks' }, fmt.num(p.level)) : null),
       p && ui.coldTag(p) ? h('span.shirt-cold', ui.coldTag(p)) : null));
     if (p) a.addEventListener('click', () => L.nav.setList(list()));
     else a.addEventListener('click', (ev) => { ev.preventDefault(); L.app.toast(name + (S.isPast() ? ' had no games by then, so there is no player card for that gameweek.' : ' has no games this season, so there is no player card yet.')); });
     return a;
-  }
-
-  function pitchLines() {
-    const lines = document.createElementNS(L.SVGNS, 'svg');
-    lines.setAttribute('class', 'pitch-lines'); lines.setAttribute('viewBox', '0 0 100 100'); lines.setAttribute('preserveAspectRatio', 'none'); lines.setAttribute('aria-hidden', 'true');
-    for (const [tag, attrs] of [['rect', { x: 3, y: 3, width: 94, height: 94 }], ['line', { x1: 3, y1: 50, x2: 97, y2: 50 }], ['ellipse', { cx: 50, cy: 50, rx: 11, ry: 8 }],
-      ['rect', { x: 28, y: 3, width: 44, height: 13 }], ['rect', { x: 28, y: 84, width: 44, height: 13 }], ['rect', { x: 40, y: 3, width: 20, height: 5 }], ['rect', { x: 40, y: 92, width: 20, height: 5 }]]) {
-      const el = document.createElementNS(L.SVGNS, tag);
-      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-      el.setAttribute('fill', 'none'); el.setAttribute('stroke', 'currentColor'); el.setAttribute('stroke-width', '1.2'); el.setAttribute('vector-effect', 'non-scaling-stroke');
-      lines.appendChild(el);
-    }
-    return lines;
   }
 
   function pitch(team, sq) {
@@ -82,7 +63,7 @@
         ? (team.note ? team.note + ' ' : '') + 'Starting eleven' + f + ', captain and bench are ' + (team.manager || 'the manager') + '’s own picks' + (team.gw != null ? ' for gameweek ' + team.gw : '') + '.'
         : 'Your squad from your last gameweek played without a Free Hit. Starting eleven' + f + ', captain and bench are your own picks.';
     } else if (lu.mode === 'model') {
-      cap = 'Your squad from your last gameweek played without a Free Hit. Starting eleven' + f + ', captain and xP (expected points) are the expected-points model’s suggestion' + (S.decisionGw() != null ? ' for gameweek ' + S.decisionGw() : '') + '.';
+      cap = 'Your squad from your last gameweek played without a Free Hit. Starting eleven' + f + ', captain and expected points are the expected-points model’s suggestion' + (S.decisionGw() != null ? ' for gameweek ' + S.decisionGw() : '') + '.';
     } else if (lu.mode === 'order') {
       cap = 'Your squad from your last gameweek played without a Free Hit. Starting eleven' + f + ' and bench in your own pick order; the model’s suggested line-up, captain and expected points are not in live data.';
     } else {
@@ -90,10 +71,10 @@
     }
     const unknown = rows.filter((x) => !x.p).length;
     return h('section.card.pitch-card', { 'aria-labelledby': 'pitch-title' },
-      h('div.card-head', h('div', h('h2.card-title#pitch-title', sq.pitch), h('p.card-sub#pitch-caption', cap + ' Shirts take the colour and letter of each label.' + (unknown ? ' ' + fmt.plural(unknown, 'player has', 'players have') + (S.isPast() ? ' no games by then' : ' no games this season') + ' and ' + (unknown === 1 ? 'shows' : 'show') + ' as N.' : ''))),
+      h('div.card-head', h('div', h('h2.card-title#pitch-title', sq.pitch), h('p.card-sub#pitch-caption', cap + ' The letter on each shirt is his label.' + (lu.mode !== 'model' && rows.some((x) => x.p && L.isNum(x.p.level)) ? ' The number is his expected points over the next three gameweeks.' : '') + (unknown ? ' ' + fmt.plural(unknown, 'player has', 'players have') + (S.isPast() ? ' no games by then' : ' no games this season') + ' and ' + (unknown === 1 ? 'shows' : 'show') + ' as N.' : ''))),
         team.kind === 'mine' ? ui.savedNote(['myteam']) : null),
-      h('div.pitch', { id: 'pitch' }, pitchLines(), posRows.map((r) => h('div.pitch-row', r.map((x) => shirt(x, team, lu, order))))),
-      lu.bench.length ? h('div.bench', h('p.eyebrow', 'Bench'), h('div.pitch-row', lu.bench.map((x) => shirt(x, team, lu, order)))) : null);
+      h('div.grass', { id: 'pitch' }, L.pitchLines(), posRows.map((r) => h('div.pitch-row.pl-row', r.map((x) => shirt(x, team, lu, order))))),
+      lu.bench.length ? h('div.dugout.bench', h('h3', 'Bench'), h('div.pitch-row.pl-row', lu.bench.map((x) => shirt(x, team, lu, order)))) : null);
   }
 
   function mixBar(team, id) {
@@ -242,93 +223,17 @@
             h('td', percent(p.forecast.start_prob)), h('td', percent(p.forecast.play60_prob))))))));
   }
 
-  // ---- the combined score's planner (L.advice.planSix): the verdict first, then what it compared
-  const planCaveat = () => {
-    const r = L.advice.planRules();
-    return 'The best XI and captain of each of the next ' + r.horizon + ' gameweeks, each counting ' + Math.round(r.weight * 100) + '% of the one before. A transfer has to gain more than ' + r.minGain + ' points over that stretch, a −4 hit more than ' + r.hitGain
-      + '; otherwise it is saved, up to ' + r.maxSaved + '. Chips have their own card. Decide close to the deadline: the week’s transfers and injury news sharpen the figures.';
-  };
-  const movesText = (moves) => moves.map((m) => m.out.player + ' → ' + m.incoming.player).join(', ');
-  function lineupNote(xs, id = 'plan-lineup', title = null) {
-    const S = L.store, gw = S.decisionGw();
-    if (!xs || gw == null) return null;
-    const l = L.advice.lineup(xs), pts = (x) => fmt.num(x.w[0] || 0);
-    if (!l.captain) return null;
-    return h('div.plan-lineup', { id }, h('p', h('b', (title || 'Gameweek ' + gw) + ': '), 'captain ', h('b', l.captain.p.player), ' (' + pts(l.captain) + ' expected), vice ' + l.vice.p.player + '.'),
-      h('p', 'Bench, in order: ' + l.bench.map((x) => x.p.player + ' ' + pts(x)).join(', ') + '.'));
-  }
-  function sixResults(res) {
-    const a = res.action, gain = (x) => fmt.signed(Math.round(x * 10) / 10), top = res.plans[0];
-    const verdict = a ? (a.moves.length === 1 ? 'Make this transfer' : 'Make these ' + a.moves.length + ' transfers') + (a.hit ? ', for a −4 hit' : '')
-      : res.freeTransfers >= res.rules.maxSaved ? 'Nothing improves your squad this week' : res.freeTransfers > 0 ? 'Save your transfer' : 'No transfer is worth a hit';
-    return h('div.planner-results#six-results', { dataset: { action: a ? 'transfer' : 'save' } },
-      h('h3.planner-verdict', verdict),
-      h('p.planner-baseline', a ? movesText(a.moves) + ': ' + gain(a.gain) + ' points over the next ' + res.rules.horizon + ' gameweeks' + (a.hit ? ', before the hit' : '') + '.'
-        : top ? 'The best single transfer, ' + movesText(top.moves) + ', gains ' + gain(top.gain) + ' over the next ' + res.rules.horizon + ' gameweeks; it needs more than ' + top.bar + '.' : 'No affordable player is expected to score more.'),
-      a ? lineupNote(res.after, 'plan-after', 'With ' + (a.moves.length === 1 ? 'that transfer' : 'those transfers')) : null,
-      res.plans.map((p) => h('article.planner-plan', { dataset: { transfers: String(p.moves.length), clears: String(p.clears) } },
-        h('h3', fmt.plural(p.moves.length, 'transfer')),
-        h('ul', p.moves.map((m) => h('li', m.out.player + ' → ' + m.incoming.player + ' (' + fmt.price(m.incoming.price) + ')'))),
-        h('p', 'Gain ' + gain(p.gain) + ', needs more than ' + p.bar + (p.hit ? ' (includes a −' + p.hit + ' hit)' : '') + ' · ' + fmt.price(Math.max(0, p.cash)) + ' left in the bank'))));
-  }
-
-  // ---- chips: when to play each one (L.advice.chipPlan), counted with this week's transfers once they are calculated
-  function chipCard(team) {
-    const S = L.store, gw = S.decisionGw();
-    if (!S.isCombined() || gw == null) return null;
-    const res = state.plannerCalculated && state.plannerResults && state.plannerResults.after ? state.plannerResults : null, bank = L.isNum(state.plannerBank) ? state.plannerBank : 0;
-    const key = [state.plannerKey, gw, bank, JSON.stringify(state.plannerSales), res && res.action ? movesText(res.action.moves) : ''].join('|');
-    if (state.chipKey !== key) {
-      const q = { start: res ? res.start : L.advice.planSquad(team.rows, S.players), pool: S.players, bank };
-      const plan = L.advice.chipPlan({ ...q, after: res ? res.after : q.start, used: team.chips, gw });
-      const buys = plan && (plan.play === 'wildcard' ? L.advice.wildcardTeam(q).xs : plan.play === 'freehit' ? plan.weeks[0].team : null);
-      Object.assign(state, { chipKey: key, chipPlan: plan, chipBuys: buys && { xs: buys, had: new Set(q.start.map((x) => x.p.id)) } });
-    }
-    const plan = state.chipPlan, name = (n) => L.squads.CHIP_NAME[n] || n;
-    if (!plan) return null;
-    const w0 = plan.weeks[0], open = plan.chips.filter((x) => x.open), next = Math.min(...plan.chips.filter((x) => x.from > gw).map((x) => x.from)), rule = S.modelInfo('combined').chips, rp = rule.replay;
-    const why = {
-      wildcard: () => (gw > plan.chips[0].until ? 'Gameweeks ' + plan.chips[0].since + ' to ' + plan.chips[0].until + ' were its best time, so the sooner the better.' : 'Any gameweek up to ' + plan.chips[0].until + ' will do: past seasons do not say which is best.') + ' Make no other transfer: saved ones are kept.',
-      freehit: () => 'The best 15 for this gameweek alone are expected to beat this squad by ' + fmt.num(w0.freehit) + ' points. Make no other transfer: the squad comes back next week and saved transfers are kept.',
-      '3xc': () => w0.captain.p.player + ' is expected to score ' + fmt.num(w0['3xc']) + ', and the chip counts that once more.',
-      bboost: () => 'The four on the bench are expected to score ' + fmt.num(w0.bboost) + '.',
-    };
-    const verdict = plan.play ? 'Suggestion for Gameweek ' + gw + ': the ' + name(plan.play) + (plan.play === '3xc' ? ' on ' + w0.captain.p.player : '') : 'No chip in Gameweek ' + gw;
-    const reason = plan.play ? why[plan.play]() + (plan.forced ? ' There are as many chips left as gameweeks to play them in, so the best one goes now.' : '')
-      : open.length ? (open.length === 1 ? 'The ' + name(open[0].name) + ' is not worth it yet.' : 'None of the ' + open.length + ' open chips is worth it yet.')
-        : Number.isFinite(next) ? 'None is open now. The next set opens in Gameweek ' + next + '.' : 'All of them have been played.';
-    const RULE = { freehit: () => 'When the best 15 for one gameweek are expected to beat this squad by more than ', '3xc': () => 'When the captain is expected to score more than ',
-      bboost: (x) => (x.since > x.from ? 'From Gameweek ' + x.since + ' (the double gameweeks are clearer by then), when' : 'When') + ' the bench is expected to score more than ' };
-    const four = (w) => w.bench.map((x) => x.p.player + ' ' + fmt.num(x.w[w.gw - gw])).join(', ');
-    const bar = (v) => fmt.num(v, Number.isInteger(v) ? 0 : 1);
-    const row = (x) => {
-      const b = x.best, over = b && b.value > b.bar;
-      const when = x.to == null ? 'played' + (x.usedGw ? ' in GW' + x.usedGw : '') : x.open ? 'open until GW' + x.to : 'opens in GW' + x.from;
-      return h('li', { dataset: { chip: x.name, state: x.to == null ? 'used' : x.open ? 'open' : 'later', over: String(!!over) } }, h('p.chip-head', h('b', name(x.name)), h('span', when)),
-        x.to == null ? null : h('p', x.name === 'wildcard' ? 'About Gameweeks ' + x.since + ' to ' + x.until + '. A rough guide: look at the announced double gameweeks too.' : RULE[x.name](x) + bar(b ? b.bar : x.bar) + '.',
-          x.bar ? h('span.chip-sight', b ? ' Best in sight: ' + fmt.num(b.value) + ' in Gameweek ' + b.gw + (x.name === '3xc' ? ' (' + b.week.captain.p.player + ')' : x.name === 'bboost' ? ' (' + four(b.week) + ')' : '') + (over ? ', over the bar.' : '.') : ' Its gameweeks are not in sight yet.') : null));
-    };
-    const buys = plan.play && state.chipBuys;
-    return h('section.card.card-pad#chip-plan', { 'aria-labelledby': 'chips-title', dataset: { play: plan.play || 'none' } },
-      h('div.card-head', h('div', h('h2.card-title#chips-title', 'Chips'), h('p.card-sub', 'Suggestions, not rules, from the same six gameweeks. One a gameweek.'))),
-      h('h3.planner-verdict', verdict), h('p.planner-baseline', reason),
-      buys ? h('p.chip-buys', plan.play === 'wildcard' ? 'It would buy: ' : 'For this gameweek: ', POSITIONS.map((k) => buys.xs.filter((x) => x.pos === k)).flat().map((x, i) => [i ? ', ' : '', buys.had.has(x.p.id) ? x.p.player : h('b', x.p.player)]), '. New players in bold.') : null,
-      h('ul.chip-list', plan.chips.map(row)),
-      h('p.caption', 'Blank and double gameweeks count once FPL has announced them. The bars come down over the last four gameweeks of a set, so none is left unused.'
-        + (rp && rp.held_out ? ' In Gameweeks ' + rp.gameweeks[0] + '–' + rp.gameweeks[1] + ' of ' + rp.seasons.length + ' past seasons, each played with settings found on the others, a plan like this added ' + fmt.num(rp.held_out.mean, 0) + ' points (' + fmt.num(Math.min(...rp.held_out.by_season), 0) + ' to ' + fmt.num(Math.max(...rp.held_out.by_season), 0) + ').' : '')));
-  }
-
   // An opt-in exact-count transfer comparison, kept separate from the individual raw swap hints above.
   function transferPlanner(team) {
     const S = L.store;
-    if (!S.isLive() || S.isPast() || team.rows.length !== 15 || !L.advice.useLevel(rowsOf(team))) return null;
-    const six = S.isCombined(), key = [S.model, team.kind, team.id, S.meta.fetched_at, team.bank, ...team.rows.map(r => r.id)].join('|');
+    if (!S.isLive() || S.isPast() || S.isCombined() || team.rows.length !== 15 || !L.advice.useLevel(rowsOf(team))) return null;
+    const key = [S.model, team.kind, team.id, S.meta.fetched_at, team.bank, ...team.rows.map(r => r.id)].join('|');
     if (state.plannerKey !== key) {
       Object.assign(state, { plannerKey: key, plannerOpen: false, plannerCalculated: false, plannerResults: null,
         plannerBank: team.bank, plannerFT: 1, plannerMax: 3, plannerSales: {} });
     }
     const results = state.plannerResults;
-    const best = six ? null : results?.plans[0];
+    const best = results?.plans[0];
     const options = () => ({ squadRows: team.rows, bank: state.plannerBank,
       freeTransfers: state.plannerFT, maxTransfers: state.plannerMax, sellPrices: state.plannerSales });
     async function compare(refresh = false) {
@@ -372,9 +277,9 @@
       for (const input of card.querySelectorAll('[data-sell-id]')) {
         state.plannerSales[input.dataset.sellId] = input.valueAsNumber;
       }
-      state.plannerResults = six ? L.advice.planSix({ ...options(), pool: S.players }) : L.advice.optimize({ ...options(), pool: S.players });
+      state.plannerResults = L.advice.optimize({ ...options(), pool: S.players });
       state.plannerCalculated = true;
-      if (state.plannerResults && !six) compare();
+      if (state.plannerResults) compare();
       else L.app.rerender();
     };
     const clearResults = () => {
@@ -386,9 +291,7 @@
     const card = h('form.card.card-pad#transfer-planner', {
       'aria-labelledby': 'planner-title', on: { submit: calculate, input: clearResults }
     },
-      h('div.card-head', h('div', h('h2.card-title#planner-title', 'Transfer planner'), h('p.card-sub', six ? 'Six gameweeks ahead with the combined score, blanks and doubles counted. It also says when to save the transfer.'
-        : 'Compare rolling with exactly 1, 2 or 3 transfers using live expected points for the next three gameweeks.'))),
-      six ? lineupNote(L.advice.planSquad(team.rows, S.players)) : null,
+      h('div.card-head', h('div', h('h2.card-title#planner-title', 'Transfer planner'), h('p.card-sub', 'Compare saving the transfer with making exactly 1, 2 or 3, on expected points over the next three gameweeks.'))),
       !state.plannerOpen
         ? h('button.btn.btn-primary#planner-open', { type: 'button', on: { click: () => { state.plannerOpen = true; L.app.rerender(); } } }, 'Plan transfers')
         : h('div', h('div.planner-controls',
@@ -396,9 +299,9 @@
             select('Free transfers', state.plannerFT, [0, 1, 2, 3, 4, 5], 'planner-ft'),
             select('Maximum transfers', state.plannerMax, [1, 2, 3], 'planner-max')),
           h('details.planner-prices', h('summary', 'Edit estimated sell prices'), h('p.card-sub', 'Replace market estimates with the selling prices in FPL.'), h('div.planner-sales', team.rows.map(priceInput))),
-          six ? h('p.planner-caveat', planCaveat()) : h('p.planner-caveat', 'One starting XI for three gameweeks. Players marked Out or at 25% or lower count as zero. Excludes captain bonuses, substitutions, chips and the future value of saved transfers.'),
+          h('p.planner-caveat', 'One starting XI for three gameweeks. Players marked Out or at 25% or lower count as zero. Excludes captain bonuses, substitutions, chips and the future value of saved transfers.'),
           h('button.btn.btn-primary#planner-calculate', { type: 'submit' }, 'Calculate plans'),
-          results && six ? sixResults(results) : results ? h('div.planner-results',
+          results ? h('div.planner-results',
             modelComparison(results, state.comparison, () => compare(true)),
             h('h3', 'Current model · v5'),
             h('p.planner-baseline', 'Roll: ', fmt.num(results.baseline), ' expected points over three gameweeks.'),
@@ -413,83 +316,6 @@
               h('p', 'Recommended XI: ', plan.xi.map((p) => p.player || p.web_name).join(', '))))
           ) : state.plannerCalculated ? h('p.todo-none', 'Check the squad and prices. Each available player in the squad needs a projection.') : null));
     return card;
-  }
-
-  // Points vs the game average, cumulative, rank, bench points and chips, for any squad. The median-active and
-  // top-tenth marks are not team-specific: they come from the saved study and only cover the weeks it covers.
-  function season(team, sq) {
-    const S = L.store, rows = team.mygw;
-    if (!rows.length) return h('section.card.card-pad#season', h('h2.card-title#season-title', sq.season), ui.empty('No finished gameweeks in the data.', null));
-    const study = new Map((S.saved.mygw || []).map((r) => [r.gw, r]));
-    const data = rows.map((r) => {
-      const s = study.get(r.gw);
-      return Object.assign({}, r, { bm_median: s && L.isNum(s.active_median) ? s.active_median : null, bm_top10: s && L.isNum(s.active_top10) ? s.active_top10 : null });
-    });
-    const covered = data.filter((r) => L.isNum(r.bm_median)).map((r) => r.gw);
-    const a = rows[0], z = rows[rows.length - 1];
-    // FPL's average for a provisional gameweek only means something once it is finished, so the helper leaves it null:
-    // the average figures stop at the last gameweek that has one
-    const za = rows.slice().reverse().find((r) => L.isNum(r.cum_average)) || z;
-    const bench = L.sum(rows, (r) => (L.isNum(r.bench) ? r.bench : 0));
-    const chips = team.chips.filter((c) => rows.some((r) => r.gw === c.gw))
-      .map((c) => ({ gw: c.gw, label: L.squads.CHIP[c.name] || String(c.name || '?').slice(0, 2).toUpperCase(), name: L.squads.CHIP_NAME[c.name] || String(c.name || 'Chip') }));
-    const rank = L.isNum(z.overall_rank) ? z.overall_rank : team.rank;
-    const forWho = team.kind === 'mine' ? 'for you' : 'for this team';
-    const span = covered.length ? 'gameweeks ' + covered[0] + '–' + covered[covered.length - 1] : '';
-    const notes = S.text.notes || {};
-    const provGws = new Set(rows.filter((r) => r.provisional === true).map((r) => r.gw));      // gameweeks FPL has not confirmed yet
-    const prov = (gw) => provGws.has(gw), pz = prov(z.gw) ? ' (provisional)' : '';
-    const legend = [{ c: 'var(--series-2)', label: sq.points }, { c: 'var(--ink-3)', kind: 'dot hollow', label: 'Game average' }];
-    if (covered.length) legend.push({ c: 'var(--ink)', kind: 'line', label: 'Median active manager (saved study, ' + span + ')' }, { c: 'var(--ink-2)', kind: 'dot', label: 'Top tenth starts (saved study)' });
-    if (provGws.size) legend.push({ c: 'var(--series-2)', kind: 'hatch', label: 'Provisional, not final yet' });
-    return h('section.card.card-pad#season', { 'aria-labelledby': 'season-title' },
-      h('div.card-head', h('div', h('h2.card-title#season-title', sq.season), h('p.card-sub', 'Gameweeks ' + a.gw + ' to ' + z.gw + '.'
-        + (provGws.size ? ' Gameweek ' + Array.from(provGws).join(', ') + ' is provisional: FPL has not confirmed it yet.' : ''))), team.kind === 'mine' ? ui.savedNote(['mygw']) : null),
-      h('div.stats', { style: { 'margin-bottom': '14px' } },
-        ui.stat(sq.points, fmt.int(z.cum_points), 'GW' + a.gw + '–' + z.gw + pz),
-        ui.stat('Game average', fmt.int(za.cum_average), (L.isNum(za.cum_points) && L.isNum(za.cum_average) ? fmt.signed(za.cum_points - za.cum_average, 0) + ' ' + forWho : '')
-          + (za.gw !== z.gw ? (L.isNum(za.cum_average) ? ', ' : '') + 'to GW' + za.gw : '') || null),
-        ui.stat('Overall rank', fmt.compact(rank), 'after GW' + z.gw + pz + (L.isNum(a.overall_rank) ? ', from ' + fmt.compact(a.overall_rank) : '')),
-        ui.stat('Points on the bench', fmt.int(bench), 'GW' + a.gw + '–' + z.gw + pz)),
-      C().legend(legend),
-      chips.length ? h('p.legend.chip-legend', 'Chips: ', chips.map((c) => c.label + ' ' + c.name + ' (GW' + c.gw + ')').join(', ')) : null,
-      C().chart('chart-mygw', (el, w) => C().gwBars(el, w, { rows: data, value: 'points', valueName: 'points', chips,
-        refs: [{ key: 'average', name: 'game average', color: 'var(--ink-3)', dotOnly: true, hollow: true }, { key: 'bm_median', name: 'median active manager (saved study)', color: 'var(--ink)' }, { key: 'bm_top10', name: 'top tenth starts (saved study)', color: 'var(--ink-2)', dotOnly: true }],
-        extra: [{ key: 'bench', name: 'on the bench' }], aria: team.name + ': points each gameweek against the game average' + (covered.length ? ', with the saved study’s benchmarks for ' + span : '') }), 560),
-      h('p.caption', 'Cumulative points'),
-      C().chart('chart-cum', (el, w) => C().lines(el, w, { xs: rows.map((r) => r.gw), height: 170, left: 46, endLabels: true, provisional: prov,
-        series: [{ key: 'cum', name: sq.points, short: team.kind === 'mine' ? 'you' : 'team', color: 'var(--series-you)', points: rows.map((r) => ({ x: r.gw, y: r.cum_points })) },
-          { key: 'avg', name: 'Game average', short: 'avg', color: 'var(--ink-3)', dash: '5 4', dots: false, points: rows.map((r) => ({ x: r.gw, y: r.cum_average })) }],
-        yFormat: (v) => String(Math.round(v)), xFormat: (d) => 'GW' + d, aria: team.name + ': cumulative points against the game average' }), 560),
-      h('p.caption', 'Overall rank by gameweek (lower is better)'),
-      C().chart('chart-rank', (el, w) => C().lines(el, w, { xs: rows.map((r) => r.gw), height: 150, left: 46, invert: true, provisional: prov, series: [{ key: 'rank', name: 'Overall rank', color: 'var(--ink-2)', points: rows.map((r) => ({ x: r.gw, y: r.overall_rank })) }], yFormat: fmt.compact, tipFormat: fmt.int, xFormat: (d) => 'GW' + d, aria: team.name + ': overall rank by gameweek' }), 560),
-      h('p.caption', { id: 'mygw-caption' }, (covered.length && notes.mygw ? notes.mygw.split('. ')[0].replace(/\.?$/, '. ') : '')
-        + 'From gameweek ' + a.gw + ' to ' + za.gw + ' the game’s own average added up to ' + fmt.int(za.cum_average)
-        + (L.isNum(za.cum_active_median) ? ' and the median active manager to ' + fmt.int(za.cum_active_median) : '') + '.'
-        + (za.gw !== z.gw ? ' FPL’s average for gameweek ' + rows.filter((r) => r.gw > za.gw).map((r) => r.gw).join(', ') + ' only counts once the gameweek is finished.' : '')
-        + (covered.length ? ' The median and top-tenth marks come from the saved study (' + span + ') and are not specific to this team.' : '')),
-      ui.twin([{ label: 'Gameweek', value: (r) => String(r.gw) + (prov(r.gw) ? ' (provisional)' : '') }, { label: 'Points', value: (r) => fmt.int(r.points) }, { label: 'Game average', value: (r) => fmt.int(r.average) }, { label: 'On the bench', value: (r) => fmt.int(r.bench) },
-        { label: 'Overall rank', value: (r) => fmt.int(r.overall_rank) }, { label: 'Median active (saved study)', value: (r) => fmt.int(r.bm_median) }, { label: 'Top tenth from (saved study)', value: (r) => fmt.int(r.bm_top10) }], data));
-  }
-
-  function follow() {
-    const S = L.store, rows = (S.ds.follow || []).slice().sort((a, b) => a.gw - b.gw);
-    if (!rows.length) return null;
-    const a = rows[0], z = rows[rows.length - 1], best = rows.slice().sort((x, y) => y.follow - x.follow)[0];
-    const series = [
-      { key: 'you', name: 'You', short: 'you', color: 'var(--series-you)', points: rows.map((r) => ({ x: r.gw, y: r.cum_you })) },
-      { key: 'follow', name: 'Copy proven managers', short: 'copy', color: 'var(--series-2)', points: rows.map((r) => ({ x: r.gw, y: r.cum_follow })) },
-      { key: 'avg', name: 'Average manager', short: 'avg', color: 'var(--ink-3)', dash: '5 4', dots: false, points: rows.map((r) => ({ x: r.gw, y: r.cum_average })) },
-    ];
-    return h('section.card.card-pad', { 'aria-labelledby': 'follow-title' },
-      h('div.card-head', h('div', h('h2.card-title#follow-title', 'Copying the proven managers'), h('p.card-sub', 'A team that each week simply held their most-owned players, with no chips.')), ui.savedNote(['follow'])),
-      h('p.takeaway', 'From gameweek ' + a.gw + ' to ' + z.gw + ', the copy team scored ', h('b', fmt.int(z.cum_follow)), ' points; you scored ', h('b', fmt.int(z.cum_you)), ' and the average manager ', h('b', fmt.int(z.cum_average)),
-        '. Its best week was ', h('b', best.follow + ' points in gameweek ' + best.gw), best.gw === a.gw ? ', its first week.' : '.'),
-      C().legend(series.map((s) => ({ c: s.color, kind: s.dash ? 'line dashed' : 'line', label: s.name }))),
-      C().chart('chart-follow', (el, w) => C().lines(el, w, { xs: rows.map((r) => r.gw), series, height: 220, endLabels: true, yFormat: (v) => String(Math.round(v)), xFormat: (d) => 'GW' + d, aria: 'Cumulative points: you, the copy team and the average manager' }), 560),
-      h('div.follow-table', h('div.table-wrap', h('table.table', h('caption.sr-only', 'Copy team week by week'),
-        h('thead', h('tr', ['Gameweek', 'You', 'Copy team', 'Average', 'Copy captain', 'Copy transfer'].map((t, i) => h('th', { class: i >= 4 ? 'l' : null, scope: 'col' }, t)))),
-        h('tbody', rows.map((r) => h('tr', h('td', 'GW' + r.gw), h('td', String(r.you)), h('td', String(r.follow)), h('td', String(r.average)), h('td.l', r.follow_captain || fmt.dash), h('td.l.wrap', r.follow_move || fmt.dash))))))));
   }
 
   // Shared players, players only in one squad, the label mix of each, and the points and rank difference.
@@ -527,30 +353,6 @@
       h('div.cmp-mix', h('div', h('p.field-label', team.name), mixBar(team, 'mix-theirs')), h('div', h('p.field-label', 'My team'), mixBar(me, 'mix-mine'))));
   }
 
-  function template(team, sq) {
-    const S = L.store, rows = (S.ds.template || []).slice();
-    if (!rows.length) return null;
-    const ids = S.squadIds;
-    const lack = rows.filter((r) => !ids.has(r.id)).sort((a, b) => b.good_pct - a.good_pct);
-    const own = rows.filter((r) => ids.has(r.id)).sort((a, b) => b.good_pct - a.good_pct);
-    const row = (r) => {
-      const p = S.byId.get(r.id);
-      return h('a.tpl-row', { href: '#/player/' + r.id, dataset: { id: String(r.id) }, title: 'Proven managers ' + fmt.pct(r.good_pct, 1) + ' · top 200 ' + fmt.pct(r.top200_pct, 1) + ' · everyone ' + fmt.pct(r.everyone_pct, 1),
-        on: { click: () => L.nav.setList(lack.concat(own).map((x) => x.id)) } },
-      h('span.pcell', p ? ui.badge(p.lab, { short: true }) : null, h('span', h('span.pcell-name', r.player), h('span.pcell-meta', r.team + ' · ' + r.pos + ' · ' + fmt.price(p ? p.price : r.price)))),
-      h('span.tpl-bar', { 'aria-hidden': 'true' }, h('i', { style: { width: r.good_pct + '%' } }), h('u', { style: { left: 'calc(' + r.everyone_pct + '% - 1px)' } })),
-      h('span.tpl-pct', fmt.pct(r.good_pct)));
-    };
-    const shown = state.allTemplate ? lack : lack.slice(0, 10);
-    return h('section.card.card-pad', { 'aria-labelledby': 'tpl-title' },
-      h('div.card-head', h('div', h('h2.card-title#tpl-title', sq.lack), h('p.card-sub', 'Share of proven managers who own each player, for gameweek ' + S.snapshot.squads_gw + ' squads. The bar is proven managers; the tick is everyone.')), ui.savedNote(['template'])),
-      h('div.grid-2',
-        h('div', h('p.eyebrow', { style: { 'margin-bottom': '6px' } }, sq.notIn + ' · ' + lack.length), h('div', { id: 'tpl-lack' }, shown.map(row)),
-          lack.length > 10 ? h('button.btn.btn-sm', { type: 'button', style: { 'margin-top': '10px' }, on: { click: () => { state.allTemplate = !state.allTemplate; L.app.rerender(); } } }, state.allTemplate ? 'Show the top 10' : 'Show all ' + lack.length) : null),
-        h('div', h('p.eyebrow', { style: { 'margin-bottom': '6px' } }, sq.inIt + ' · ' + own.length), h('div', { id: 'tpl-own' }, own.map(row)))),
-      h('p.caption', 'Template rows are the players proven managers own most. Tap a player for his full card.'));
-  }
-
   // A deep link to a squad that is not (yet) here.
   function unresolved(v, st) {
     const id = st.entry_id;
@@ -561,47 +363,40 @@
     v.append(h('section.card.card-pad#squad-unresolved', h('div.card-head', h('div', h('p.eyebrow', 'Imported squad'), h('h2.card-title', 'Team ' + id))), body));
   }
 
-  function render(root, route) {
-    const S = L.store, team = S.activeTeam(), sq = ui.sq(), past = S.isPast(), gwNow = S.resultsGw();
-    const v = h('div.view');
-    root.append(v);
-    if (S.squadState && (route && route.entry === S.squadState.entry_id)) { unresolved(v, S.squadState); return; }
-    const hasSquad = team.rows.length > 0, pastSt = team.past;
+  // the page with other rules, for a past gameweek or from the saved snapshot
+  function classic(v, team, sq) {
+    const S = L.store, past = S.isPast(), gwNow = S.resultsGw(), hasSquad = team.rows.length > 0, pastSt = team.past, gw = S.decisionGw();
     const empty = pastSt && pastSt.status === 'loading' ? ui.empty('Loading the squad as held in gameweek ' + gwNow + '…', 'Asking the local helper.')
       : pastSt && pastSt.status !== 'ok' ? ui.empty('No squad for gameweek ' + gwNow + '.', pastSt.error || null)
         : ui.empty(sq.missing, team.kind === 'mine' ? (S.unavailableReasons || {}).myteam || 'The live data has no squad.' : team.note);
-    v.append(h('section.card.card-pad.squad-head', { style: { 'margin-bottom': '18px' } },
-      h('div.card-head', h('div', h('p.eyebrow', past ? 'As held in gameweek ' + gwNow + ' · decisions for gameweek ' + S.decisionGw() : S.decisionGw() != null ? 'Gameweek ' + S.decisionGw() : 'Season finished'), h('h2.card-title#squad-heading', sq.heading)), h('a.btn.btn-sm.hide-phone', { href: '#/ladder' }, 'Back to the ladder')),
-      L.squads.switcher(),
-      hasSquad ? mixBar(team, 'mix-active') : h('div', { id: 'no-squad', dataset: { state: pastSt ? pastSt.status : 'none' } }, empty), hasSquad ? ui.eliteHeadline('squad-elite') : null));
-    if (hasSquad) {
-      const planner = transferPlanner(team);
-      const chips = planner && chipCard(team);
-      if (planner) v.append(planner);
-      if (chips) v.append(chips);
-      v.append(h('div.squad-top', pitch(team, sq), whatToDo(team, sq)));
-    }
-    if (team.kind === 'imported' && hasSquad && !past) v.append(h('div', { style: { 'margin-top': '18px' } }, compare(team)));
-    else if (team.kind === 'imported' && hasSquad) v.append(h('p.caption#compare-hidden', 'The comparison with My team is shown for the latest gameweek only.'));
-    v.append(h('div.section-title', h('h2', past ? 'The season up to gameweek ' + gwNow : 'The season so far')));
-    if (past) {
-      v.append(season(team, sq));
-      v.append(h('p.caption#past-hidden', 'Copying the proven managers and the template are saved-study views of the latest squads, so they are not shown for a past gameweek.'));
-    } else if (team.kind === 'mine') v.append(h('div.grid-2', season(team, sq), follow()));
-    else {
-      v.append(season(team, sq));
-      v.append(h('p.caption#follow-hidden', 'Copying the proven managers is simulated for My team only (it replays that team’s weeks), so it is not shown for an imported squad.'));
-    }
-    if (!past && (hasSquad || team.kind === 'mine')) v.append(h('div', { style: { 'margin-top': '18px' } }, template(team, sq)));
+    // the plan needs the combined score's week-by-week figures: one line on how to get it
+    const how = past ? null : S.isLive() ? (S.hasCombined() && !S.isCombined() ? h('p.week-sum#week-how', 'The plan for the week (transfer, captain, line-up and chip) comes with the combined score. ', h('button.link', { type: 'button', on: { click: () => L.app.setModel('combined') } }, 'Show it')) : null)
+      : h('p.week-sum#week-how', 'This is the saved snapshot of ' + S.meta.pulled + '. Start the app with run.sh for live data and a plan for the week.');
+    v.append(h('header.week-head.squad-head', h('p.week-when', h('b', gw != null ? 'Gameweek ' + gw : 'Season finished'), past ? h('span', 'As held after gameweek ' + gwNow) : null),
+      h('h2.week-line#squad-heading', sq.heading), how, ui.dataNotes(), hasSquad ? mixBar(team, 'mix-active') : h('div', { id: 'no-squad', dataset: { state: pastSt ? pastSt.status : 'none' } }, empty), hasSquad ? ui.eliteHeadline('squad-elite') : null));
+    if (!hasSquad) return;
+    v.append(transferPlanner(team) || document.createComment(''), h('div.squad-top', pitch(team, sq), whatToDo(team, sq)));
+  }
+
+  function render(root, route) {
+    const S = L.store, team = S.activeTeam(), sq = ui.sq(), past = S.isPast();
+    const v = h('div.view'), many = S.squadList.length > 0;
+    root.append(v);
+    if (S.squadState && (route && route.entry === S.squadState.entry_id)) { unresolved(v, S.squadState); return; }
+    if (many) v.append(L.squads.switcher());          // with other teams imported, the choice comes first
+    if (L.week.ready(team)) L.week.render(v); else classic(v, team, sq);
+    if (team.kind === 'imported' && team.rows.length && !past) v.append(compare(team));
+    else if (team.kind === 'imported' && team.rows.length) v.append(h('p.caption#compare-hidden', 'The comparison with My team is shown for the latest gameweek only.'));
+    if (!many) v.append(h('div.other-teams', h('p', 'You can look at any other FPL team the same way.'), L.squads.switcher()));
     if (route && route.query && route.query.switch) setTimeout(() => { const a = document.querySelector('#squad-switcher .sw-main'); if (a) a.focus(); }, 30);
     if (route && route.query && route.query.focus === 'todo') setTimeout(() => { const t = document.getElementById('todo'); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'start' }); }, 30);
   }
 
   L.views = L.views || {};
   L.views.squad = {
-    title: () => (L.store.isImported() ? L.store.activeTeam().name : 'My squad'),
-    sub: () => (L.store.isPast() ? 'As held in gameweek ' + L.store.resultsGw() + (L.store.isImported() ? ' · imported squad' : '')
-      : L.store.isImported() ? 'Imported squad: the 15, what to do, and how the season has gone' : 'Your 15, what to do, and how the season has gone'),
+    title: () => (L.store.isPast() && L.store.decisionGw() != null ? 'Gameweek ' + L.store.decisionGw() : 'This week'),
+    sub: () => (L.store.isImported() ? L.store.activeTeam().name + (L.store.isPast() ? ', as held after gameweek ' + L.store.resultsGw() : ', an imported team')
+      : L.store.isPast() ? 'Your squad as held after gameweek ' + L.store.resultsGw() : 'What to do before the deadline'),
     render,
   };
 })();

@@ -96,6 +96,14 @@
     return { gw_from: num(v.gw_from ?? meta.gw_from ?? rows[0].gw_from), gw_to: num(v.gw_to ?? meta.gw_to ?? rows[0].gw_to),
       rows: rows.map((r) => ({ label: r.label, players: num(r.players), player_weeks: num(r.player_weeks), points_next_game: num(r.points_next_game), points_next_3: num(r.points_next_3) })) };
   }
+  // where My team's points came from: only a complete, well-formed answer is shown
+  function seasonPoints(v) {
+    const who = (p) => p && L.isNum(p.points) && typeof p.player === 'string';
+    if (!v || !Array.isArray(v.players) || !Array.isArray(v.captains) || v.exact === false) return null;
+    const players = v.players.filter((r) => who(r) && L.isNum(r.counted) && L.isNum(r.weeks)), captains = v.captains.filter((c) => c && L.isNum(c.gw) && L.isNum(c.extra) && who(c.captain) && who(c.best));
+    return players.length ? { players, captains } : null;
+  }
+
   // ---- top managers (elite): the helper's elite_meta (server/elite.py), normalised. Every field optional; partial or
   // stale data says so. Shares are kept 0-1 here: the helper sends percentages (own 62.4, change 7.0), read as shares.
   const ELITE_TIER_NAMES = { all: 'All top 0.1%', top1000: 'Top 1,000', top100: 'Top 100', proven: 'Proven over past seasons',
@@ -213,12 +221,13 @@
     labelScoresLive: null,
     labelScoresLiveV5: null,
     labelScoresLiveCombined: null,
+    seasonPoints: null,          // where My team's points came from: {players, captains} (the helper's season_points)
     eliteMeta: null,             // top managers: the helper's elite_meta, normalised (null without elite data)
     eliteTemplateObj: null,      // elite_squad_template {gw, squads, players} (shares)
     eliteHistoryById: new Map(), // id -> [{gw, all, top1000, ..., crowd, price}] from elite_history
     // The rules whose labels are shown: 'v5' (expected points), 'combined' or 'v1' (the original ladder). `choice` is the explicit
     // choice (the URL's ?model=, else the one remembered), null for the default; `defaultModel` is the helper's
-    // default_model (v5 since result_version 5), v1 for an older result and in saved mode.
+    // default_model (the combined score since result_version 11, v5 before), v1 for an older result and in saved mode.
     model: 'v1',
     choice: null,
     explicitChoice: false,
@@ -239,7 +248,7 @@
       const s = this.snapshot;
       this.meta = { source: 'saved', decision_gw: s.decision_gw, results_through: s.results_through, squads_gw: s.squads_gw, pulled: s.pulled, fetched_at: null, season_over: false, schedule: null,
         results_provisional: false, results_note: null, in_play: null, gameweeks: [], bank: null, squad_value: null };
-      this.labelScoresLive = null; this.labelScoresLiveV5 = null; this.labelScoresLiveCombined = null; this.models = []; this.forwardTest = null; this.eliteMeta = null;
+      this.labelScoresLive = null; this.labelScoresLiveV5 = null; this.labelScoresLiveCombined = null; this.models = []; this.forwardTest = null; this.eliteMeta = null; this.seasonPoints = null;
       this.defaultModel = 'v1';
       this.resolveModel({ silent: true, rebuild: false });
       this.rebuild();
@@ -284,12 +293,14 @@
         results_provisional: (payload.results_provisional ?? r0.results_provisional) === true,
         results_note: typeof payload.results_note === 'string' && payload.results_note.trim() ? payload.results_note.trim() : null,
         in_play: inPlay(payload.in_play), gameweeks: gameweekList(payload.gameweeks),
-        bank: L.isNum(payload.bank) ? payload.bank : null, squad_value: L.isNum(payload.squad_value) ? payload.squad_value : null };
+        bank: L.isNum(payload.bank) ? payload.bank : null, squad_value: L.isNum(payload.squad_value) ? payload.squad_value : null,
+        free_transfers: L.isNum(payload.free_transfers) ? payload.free_transfers : null };
       const ls = payload.label_scores_live || (live && live.label_scores_live);
       this.labelScoresLive = labelScores(ls);
       this.labelScoresLiveV5 = ls && typeof ls === 'object' && ls.v5 ? labelScores(ls.v5) : null;
       this.labelScoresLiveCombined = ls && typeof ls === 'object' && ls.combined ? labelScores(ls.combined) : null;
       this.models = modelList(payload.models);
+      this.seasonPoints = seasonPoints(payload.season_points);
       this.eliteMeta = eliteMeta(payload.elite_meta || (live && live.elite_meta && (live.elite_meta.rows ? live.elite_meta.rows[0] : live.elite_meta)));
       // the helper's percentages as shares, once per result (the rows are this result's own objects)
       const k = eliteScale(ds.players, ds.elite_history);
@@ -367,7 +378,7 @@
     // URL before that data came, they wait as pendingModel). Without the combined score: the default rules.
     resolveModel({ silent = true, rebuild = true } = {}) {
       const want = this.choice || this.defaultModel;
-      const next = this.hasModel(want) ? want : want === 'combined' && this.defaultModel === 'v5' && this.hasV5() ? 'v5' : 'v1';
+      const next = this.hasModel(want) ? want : want === 'combined' && this.hasV5() ? 'v5' : 'v1';
       this.pendingModel = next !== want && this.explicitChoice ? want : null;
       if (next === this.model) return false;
       this.model = next;
@@ -398,6 +409,8 @@
       return out.sort((a, b) => a.gw - b.gw);
     },
     // ---- top managers (elite). Observed figures are one deadline old; elite_watch is a prediction.
+    // whether the app has, or is getting, what the top managers hold: without a collector set up there is nothing to show
+    hasTopManagers() { const m = this.eliteMeta; return this.hasElite() || !!(m && (m.syncedAt || m.syncError || m.backfill || m.histories || L.isNum(m.newestGw) || L.isNum(m.latestGw))); },
     hasElite() { return (this.ds.players || []).some((r) => r && r.elite && typeof r.elite === 'object' && Object.keys(r.elite).length); },
     // the tiers to choose from: the helper's list, else whatever the rows carry
     // (the "_prev" groups, ranked a week before, are the helper's hindsight check: kept out of the choice)
@@ -580,7 +593,7 @@
         const mygw = (this.ds.mygw || []).slice().sort((a, b) => a.gw - b.gw), last = mygw[mygw.length - 1] || {};
         return { kind, id: null, name: 'My team', manager: null, rows: this.myteam || [], mygw, chips: Array.isArray(this.meta.chips) ? this.meta.chips : [],
           note: null, gw: null, rank: L.isNum(last.overall_rank) ? last.overall_rank : null, total: L.isNum(last.cum_points) ? last.cum_points : null,
-          bank: L.isNum(this.meta.bank) ? this.meta.bank : null, value: L.isNum(this.meta.squad_value) ? this.meta.squad_value : null,
+          bank: L.isNum(this.meta.bank) ? this.meta.bank : null, value: L.isNum(this.meta.squad_value) ? this.meta.squad_value : null, free_transfers: L.isNum(this.meta.free_transfers) ? this.meta.free_transfers : null,
           fetched_at: this.isLive() ? this.meta.fetched_at : null, unavailable: null };
       }
       const rows = (src.myteam && Array.isArray(src.myteam.rows) ? src.myteam.rows : []).slice().sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
@@ -588,7 +601,7 @@
       return { kind, id: kind === 'mine' ? null : src.entry_id, name: kind === 'mine' ? 'My team' : String(src.team_name || 'Team ' + src.entry_id), manager: kind === 'mine' ? null : src.manager_name ? String(src.manager_name) : null, rows, mygw,
         chips: Array.isArray(src.chips) ? src.chips.filter((c) => c && L.isNum(c.gw)) : [], note: src.squad_note ? String(src.squad_note) : null,
         gw: L.isNum(src.squad_gw) ? src.squad_gw : null, rank: L.isNum(src.overall_rank) ? src.overall_rank : null, total: L.isNum(src.total_points) ? src.total_points : null,
-        bank: L.isNum(src.bank) ? src.bank : null, value: L.isNum(src.squad_value) ? src.squad_value : null, fetched_at: src.fetched_at || null, season: src.season || null,
+        bank: L.isNum(src.bank) ? src.bank : null, value: L.isNum(src.squad_value) ? src.squad_value : null, free_transfers: L.isNum(src.free_transfers) ? src.free_transfers : null, fetched_at: src.fetched_at || null, season: src.season || null,
         unavailable: new Set((Array.isArray(src.unavailable_fields) ? src.unavailable_fields : []).filter((f) => typeof f === 'string').map((f) => (f.includes('.') ? f : 'myteam.' + f))) };
     },
     mineTeam() { return this.teamOf('mine'); },

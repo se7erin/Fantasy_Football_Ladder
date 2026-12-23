@@ -1,12 +1,12 @@
-/* App shell: hash router (#/top, #/ladder, #/player/<id>, #/squad, #/explore, #/evidence), the player drawer,
-   status pill, global search (/), theme toggle, keyboard shortcuts and toasts. */
+/* App shell: hash router (#/squad This week, #/ladder and #/explore Players, #/season, #/top, #/evidence How it works,
+   #/player/<id>), the player drawer, status pill, global search (/), theme toggle, keyboard shortcuts and toasts. */
 (function () {
   'use strict';
   const L = window.Ladder;
   const { h, icon, fmt } = L;
-  const VIEWS = ['top', 'ladder', 'squad', 'explore', 'evidence'];
-  // the home page: Top managers once the data has the top managers' squads, else the ladder
-  const homeView = () => (L.store.hasElite() ? 'top' : 'ladder');
+  const VIEWS = ['squad', 'ladder', 'season', 'top', 'evidence', 'explore'];        // the first five have the keys 1 to 5
+  const homeView = () => 'squad';
+  const NAV_OF = { explore: 'ladder' };                 // the table is the other half of Players
   const cur = { base: null, baseQuery: '', baseEntry: null, player: null, enteredFromBase: false, lastView: null };
   const $ = (id) => document.getElementById(id);
 
@@ -21,7 +21,7 @@
     if (parts[0] === 'squad' && /^\d+$/.test(parts[1] || '')) return { view: 'squad', entry: Number(parts[1]), query, qs };
     if (!parts.length) return { view: homeView(), query, qs, home: true };
     if (VIEWS.includes(parts[0])) return { view: parts[0], query, qs };
-    return { view: 'ladder', query: {}, qs: '', unknown: raw };
+    return { view: homeView(), query: {}, qs: '', unknown: raw };
   }
 
   // An app hash with the gameweek parameter set (gw) or dropped (null): every view takes ?gw=<n>, absent = latest.
@@ -30,7 +30,7 @@
   const curGw = () => (L.store.gw != null ? L.store.gw : L.store.pendingGw);
   const curModel = () => { const m = parse(window.location.hash).query.model; return L.store.MODELS.includes(m) ? m : null; };
   function withState(hash, { gw = curGw(), model = curModel() } = {}) {
-    const [path, qs = ''] = String(hash || '#/ladder').replace(/^#/, '').split('?');
+    const [path, qs = ''] = String(hash || '#/' + homeView()).replace(/^#/, '').split('?');
     const params = qs.split('&').filter((kv) => kv && !/^(gw|model)=/.test(kv));
     if (gw != null) params.push('gw=' + gw);
     if (L.store.MODELS.includes(model)) params.push('model=' + model);
@@ -38,22 +38,22 @@
   }
   function withGw(hash, gw = curGw()) { return withState(hash, { gw }); }
   L.withGw = withGw; L.withState = withState;
-  // The remembered choice. The key is versioned: a choice stored before expected points became the default (under
-  // 'ladder-model') is not read, so the new default applies once; a choice made since is kept.
-  const MODEL_KEY = 'ladder-model-2', OLD_MODEL_KEY = 'ladder-model';
+  // The remembered choice. The key is versioned: a choice stored before the default last changed (to expected points, then
+  // to the combined score) is not read, so the new default applies once; a choice made since is kept.
+  const MODEL_KEY = 'ladder-model-3', OLD_MODEL_KEYS = ['ladder-model', 'ladder-model-2'];
   const rememberedModel = () => { try { const v = window.localStorage.getItem(MODEL_KEY); return L.store.MODELS.includes(v) ? v : null; } catch (e) { return null; } };
   const RULES_TEXT = { v5: 'expected-points rules', combined: 'combined score' };
   const noRulesText = () => 'The live data has no ' + RULES_TEXT[L.store.pendingModel] + '. Showing ' + (L.store.isXp() ? 'expected points.' : 'the original ladder.');
   // the switch: remembered for the next launch, and put in the URL so links and Back keep it
   function setModel(m) {
-    const id = L.store.MODELS.includes(m) ? m : 'v5';
+    const id = L.store.MODELS.includes(m) ? m : L.store.defaultModel;
     try { window.localStorage.setItem(MODEL_KEY, id); } catch (e) { /* not remembered: fine */ }
-    window.location.hash = withState(window.location.hash || '#/ladder', { model: id });
+    window.location.hash = withState(window.location.hash || '#/' + homeView(), { model: id });
   }
 
   function route() {
     const r = parse(window.location.hash);
-    if (r.unknown) toast('There is no page at #/' + r.unknown + '. Showing the ladder.');
+    if (r.unknown) toast('There is no page at #/' + r.unknown + '. Showing this week.');
     // the gameweek being viewed is app-wide and lives in the URL
     const wantGw = r.query.gw != null && r.query.gw !== '' ? r.query.gw : null;
     if (wantGw != null && !L.live.enabled) {
@@ -117,9 +117,10 @@
     $('view-title').textContent = title;
     $('view-sub').textContent = def.sub ? def.sub() : '';
     document.documentElement.dataset.view = view;
-    if (!cur.player) document.title = title + (L.store.isPast() ? ' · after GW' + L.store.resultsGw() : '') + ' · The Ladder';
+    if (!cur.player) document.title = title + (L.store.isPast() && !/^Gameweek/.test(title) ? ', gameweek ' + L.store.decisionGw() : '') + ' | The Ladder';
     L.squads.paintIndicator();
     paintNav();
+    paintFoot();
     paintStepper();
     paintPast();
     paintModelTag();
@@ -137,13 +138,23 @@
     paintStatus();
   }
 
+  // the pages in the navigation: Top managers only when the app has their data (or is getting it), or while it is open
+  const navViews = () => VIEWS.slice(0, 5).filter((v) => v !== 'top' || L.store.hasTopManagers() || cur.base === 'top');
+  // which data the pages show: with live data the pill at the top says it, so the footer only speaks up for the saved snapshot
+  function paintFoot() {
+    const s = L.store.snapshot, el = $('foot-snapshot');
+    el.hidden = L.store.isLive();
+    el.textContent = 'Saved snapshot: labels for gameweek ' + s.decision_gw + ', results through gameweek ' + s.results_through + ', pulled ' + s.pulled + '.';
+  }
   function paintNav() {
+    const views = navViews();
     for (const a of document.querySelectorAll('[data-nav]')) {
-      if (a.dataset.nav === cur.base) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (a.dataset.nav === (NAV_OF[cur.base] || cur.base)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
       if (a.dataset.nav === 'squad') a.setAttribute('href', L.squads.route());     // the squad link keeps the active squad
+      a.hidden = !views.includes(a.dataset.nav);
+      const kbd = a.querySelector('kbd');
+      if (kbd) kbd.textContent = String(views.indexOf(a.dataset.nav) + 1);
     }
-    const lab = $('nav-squad-label');
-    if (lab) lab.textContent = L.store.isImported() ? 'Squad' : 'My squad';
   }
 
   // ------------------------------------------------------------------ player drawer
@@ -154,7 +165,7 @@
     cur.player = id;
     renderDrawer(id);
     const p = L.store.byId.get(id);
-    document.title = (p ? p.player : 'Player') + ' · The Ladder';
+    document.title = (p ? p.player : 'Player') + ' | The Ladder';
     const panel = $('drawer-panel');
     panel.focus({ preventScroll: true });
   }
@@ -178,7 +189,7 @@
     L.clear($('drawer-panel'));            // nothing stale stays behind (it is redrawn on the next open)
     document.documentElement.classList.remove('has-drawer');
     L.charts.tip.hide();
-    if (cur.base) { const t = L.views[cur.base].title; document.title = (typeof t === 'function' ? t() : t) + ' · The Ladder'; }
+    if (cur.base) { const t = L.views[cur.base].title; document.title = (typeof t === 'function' ? t() : t) + ' | The Ladder'; }
     if (lastFocus && lastFocus.isConnected && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
 
@@ -202,11 +213,13 @@
     if (!S.hasHistory()) return [];
     return S.hist.gws.filter((g) => g !== S.meta.results_through).map((g) => ({ gw: g, latest: false })).concat([{ gw: null, latest: true }]);
   }
+  // A view is named after the gameweek it decides: the one after the results it knows. Past the last deadline: "after GW38".
   const gwName = (g, short) => {
-    const S = L.store, n = g == null ? S.meta.results_through : g;
-    return short ? 'GW' + n : 'After GW' + n + (S.provisionalGw(n) ? ' (provisional)' : '') + (g == null ? ' · latest' : '');
+    const S = L.store, r = g == null ? S.meta.results_through : g, i = S.gameweekInfo(r), over = g == null && (S.meta.season_over || !L.isNum(S.meta.decision_gw));
+    const n = over ? null : g == null ? S.meta.decision_gw : i && i.decision_gw != null ? i.decision_gw : r + 1;
+    return n == null ? (short ? 'Season over' : 'After gameweek ' + r) : short ? 'GW' + n : 'Gameweek ' + n;
   };
-  function goGw(g) { closeGwMenu(); window.location.hash = withGw(window.location.hash || '#/ladder', g); }
+  function goGw(g) { closeGwMenu(); window.location.hash = withGw(window.location.hash || '#/' + homeView(), g); }
   function stepGw(dir) {
     const list = gwList();
     if (!list.length) { toast(L.live.enabled ? 'There are no past gameweeks in the live data yet.' : 'Past gameweeks need the live app: launch it from the menu or run.sh.'); return; }
@@ -223,12 +236,12 @@
     box.classList.toggle('is-past', S.isPast());
     box.classList.toggle('is-off', !enabled);
     const why = L.live.enabled ? 'There are no past gameweeks in the live data yet' : 'Past gameweeks need the live app';
-    $('gw-long').textContent = S.isPast() ? gwName(S.gw) : enabled ? gwName(null) : 'Latest';
-    $('gw-short').textContent = S.isPast() ? gwName(S.gw, true) : enabled ? gwName(null, true) : 'Latest';     // the banner says the rest
+    $('gw-long').textContent = gwName(S.gw);
+    $('gw-short').textContent = gwName(S.gw, true);
     const btn = $('gw-menu-btn');
     btn.disabled = !enabled;
     btn.title = enabled ? 'Choose a gameweek (keys [ and ])' : why;
-    btn.setAttribute('aria-label', (enabled ? 'Gameweek: ' + (S.isPast() ? gwName(S.gw) : gwName(null)) + '. Choose another' : why));
+    btn.setAttribute('aria-label', (enabled ? gwName(S.gw) + (S.isPast() ? ', a past gameweek' : '') + '. Choose another' : why));
     $('gw-prev').disabled = !enabled || i === 0;
     $('gw-next').disabled = !enabled || i === list.length - 1 || i < 0;
     if (!$('gw-menu').hidden) paintGwMenu();
@@ -236,9 +249,9 @@
   function paintGwMenu() {
     const S = L.store, menu = $('gw-menu');
     L.append(L.clear(menu), gwList().slice().reverse().map((x) => {
-      const info = S.gameweekInfo(x.gw == null ? S.meta.results_through : x.gw), sel = x.gw === S.gw;
+      const r = x.gw == null ? S.meta.results_through : x.gw, sel = x.gw === S.gw;
       return h('button.gw-opt', { type: 'button', role: 'option', 'aria-selected': String(sel), dataset: { gw: x.gw == null ? 'latest' : String(x.gw) }, on: { click: () => goGw(x.gw) } },
-        h('b', gwName(x.gw)), info && info.decision_gw ? h('small', 'decisions for GW' + info.decision_gw) : null);
+        h('b', gwName(x.gw)), h('small', (x.gw == null ? 'now, ' : '') + 'results to GW' + r + (S.provisionalGw(r) ? ' (provisional)' : '')));
     }));
   }
   function closeGwMenu() { const m = $('gw-menu'); if (m && !m.hidden) { m.hidden = true; $('gw-menu-btn').setAttribute('aria-expanded', 'false'); } }
@@ -256,14 +269,14 @@
     if (!el) return;
     document.documentElement.classList.toggle('is-past', S.isPast());
     if (!S.isPast()) {
-      if (S.pendingGw != null && L.live.enabled && !S.isLive()) { el.hidden = false; L.append(L.clear(el), [icon('clock'), h('span', 'Loading gameweek ' + S.pendingGw + '…')]); return; }
+      if (S.pendingGw != null && L.live.enabled && !S.isLive()) { el.hidden = false; L.append(L.clear(el), [icon('clock'), h('span', 'Loading gameweek ' + (S.pendingGw + 1) + '…')]); return; }
       el.hidden = true; L.clear(el); return;
     }
     el.hidden = false;
-    const back = h('a.btn.btn-sm#past-back', { href: withGw(window.location.hash || '#/ladder', null), dataset: { gw: 'latest' } }, 'Back to latest');
+    const back = h('a.btn.btn-sm#past-back', { href: withGw(window.location.hash || '#/' + homeView(), null), dataset: { gw: 'latest' } }, 'Back to now');
     L.append(L.clear(el), [icon('clock'),
-      h('span.past-text', h('b', 'Viewing the ladder as it stood after GW' + S.resultsGw()), ' (decisions for GW' + S.decisionGw() + ')',
-        cur.base === 'evidence' && cur.player == null ? h('span.past-note', ' · Evidence is not time-travelled: it always shows the saved study.') : null),
+      h('span.past-text', h('b', 'Gameweek ' + S.decisionGw() + ' as it looked before its deadline'), ', with results to gameweek ' + S.resultsGw() + '.',
+        cur.base === 'evidence' && cur.player == null ? h('span.past-note', ' This page does not go back in time.') : null),
       back]);
   }
 
@@ -275,18 +288,18 @@
     const want = withState(a.getAttribute('href'), a.dataset.gw === 'latest' ? { gw: null } : {});
     if (want !== a.getAttribute('href')) a.setAttribute('href', want);
   }
-  // A small tag on every view while other rules than the default are shown (so it is always clear which rules are on
-  // screen), with a switch back. Expected points, the default, need no tag.
+  // A small tag on every page while other rules than the default are shown, with a switch back. The default needs no tag.
+  const RULES_NAME = { v5: 'Expected points', combined: 'Combined score', v1: 'Original ladder' };
+  const RULES_LINE = { v5: ' is on: a three-week forecast, without the plan for the week.', combined: ' is on: forecast and season average, match by match.', v1: ' is on: the labels of the six boxes.' };
   function paintModelTag() {
     const el = $('model-tag'), S = L.store;
     if (!el) return;
-    const show = !S.isV5() && S.hasV5(), comb = S.isCombined();
-    document.documentElement.classList.toggle('is-original', show && !comb);
+    const show = S.model !== S.defaultModel && S.hasModel(S.defaultModel);
+    document.documentElement.classList.toggle('is-original', show && S.model === 'v1');
     if (!show) { el.hidden = true; L.clear(el); return; }
     el.hidden = false;
-    L.append(L.clear(el), [icon('ladder'), comb ? h('span', h('b', 'Combined score'), ' — forecast and season average, match by match.')
-      : h('span', h('b', 'Original ladder'), S.defaultModel === 'v5' ? ' — the labels of the six boxes, not the default expected points.' : ''),
-      h('button.btn.btn-sm#model-back', { type: 'button', on: { click: () => setModel('v5') } }, 'Switch to expected points')]);
+    L.append(L.clear(el), [icon('ladder'), h('span', h('b', RULES_NAME[S.model]), RULES_LINE[S.model]),
+      h('button.btn.btn-sm#model-back', { type: 'button', on: { click: () => setModel(S.defaultModel) } }, 'Switch to ' + (S.defaultModel === 'combined' ? 'the combined score' : RULES_NAME[S.defaultModel].toLowerCase()))]);
   }
 
   // ------------------------------------------------------------------ status pill
@@ -302,8 +315,6 @@
     pill.dataset.kind = d.kind;
     L.clear(pill).append(h('span.pill-dot', { 'aria-hidden': 'true' }), h('span.pill-long', d.long), h('span.pill-short', d.short));
     pill.setAttribute('aria-label', 'Data status: ' + d.long + '. Show details.');
-    const eb = $('brief-eyebrow');
-    if (eb && !L.store.isPast()) { eb.textContent = d.eyebrow; eb.classList.toggle('is-warn', d.tone === 'warn'); }   // a past week keeps "As it stood after GWn"
     paintBanner(d);
     if (!$('status-pop').hidden) paintPopover();
   }
@@ -320,22 +331,27 @@
   function paintPopover() {
     const S = L.store, m = S.meta, lv = L.live, pop = $('status-pop'), d = lv.describe();
     const savedDs = S.isLive() ? Array.from(new Set(Object.keys(S.src).filter((k) => S.src[k] !== 'live' && DS_NAMES[k]).map((k) => DS_NAMES[k]))) : [];
-    const gaps = S.isLive() ? Array.from(new Set(Array.from(S.unavailable).filter((k) => k.startsWith('players.') || k.startsWith('myteam.')).map((k) => FIELD_NAMES[k.split('.')[1]]).filter(Boolean))) : [];
+    const gaps = S.isLive() ? Array.from(new Set(Array.from(S.unavailable).filter((k) => k.startsWith('players.') || (k.startsWith('myteam.') && !S.isXp())).map((k) => FIELD_NAMES[k.split('.')[1]]).filter(Boolean))) : [];
     const dGw = S.decisionGw();
     const latestDgw = m.season_over || !L.isNum(m.decision_gw) ? null : m.decision_gw;       // the data's own gameweeks, not the one viewed
     const rows = [['Showing', S.isLive() ? 'Live data' : 'Saved snapshot'], latestDgw != null ? ['Labels for', 'Gameweek ' + latestDgw] : ['Season', 'Finished'],
       ['Results through', 'Gameweek ' + m.results_through + (m.results_provisional ? ', provisional' : '')], S.isLive() ? ['Updated', fmt.when(m.fetched_at) || fmt.dash] : ['Pulled', m.pulled]];
-    if (S.isPast()) rows.unshift(['Viewing', 'After gameweek ' + S.resultsGw() + ' (a past gameweek)']);
+    if (S.isPast()) rows.unshift(['On screen', 'Gameweek ' + S.decisionGw() + ', in the past']);
     if (S.isLive() && m.schedule && m.schedule.next_deadline && fmt.when(m.schedule.next_deadline)) rows.push(['Next deadline', fmt.when(m.schedule.next_deadline)]);
-    if (savedDs.length) rows.push(['From the saved snapshot', savedDs.join(', ')]);
-    if (gaps.length) rows.push(['Not in live data', gaps.join(', ')]);
+    // the small print, folded: what still comes from the saved study, what live data lacks, and the slow update that fills some of it
+    const more = [];
+    if (savedDs.length) more.push(['From the saved snapshot', savedDs.join(', ')]);
+    if (gaps.length) more.push(['Not in live data', gaps.join(', ')]);
+    const table = (list) => h('dl', list.map(([k, v]) => [h('dt', k), h('dd', { title: k === 'Not in live data' && reasons ? reasons : null }, v)]));
     const info = lv.info || {};
     const plan = info.deep_plan && L.isNum(info.deep_plan.total_known) ? info.deep_plan.total_known : null;
     const reasons = Object.entries(S.unavailableReasons || {}).map(([k, v]) => k + ': ' + v).join('\n');
     const busy = d.kind === 'busy', p = lv.progress || {};
     const inPlay = L.ui.inPlayText();
-    L.append(L.clear(pop), [h('h3', 'What you are looking at'), L.ui.modelSwitch('pop-model'),
-      h('dl', rows.map(([k, v]) => [h('dt', k), h('dd', { title: k === 'Not in live data' && reasons ? reasons : null }, v)])),
+    const deep = lv.enabled && !busy ? [h('button.btn.btn-sm', { type: 'button', id: 'live-deep', title: 'Also fetches the proven managers’ squads for the proven-manager figures; much slower', on: { click: () => lv.refresh(true) } }, 'Deep update'),
+      plan != null || info.proven_available === false ? h('p.note', [info.proven_available === false ? 'Proven-manager figures need a deep update. ' : null, plan != null ? 'A deep update would make about ' + fmt.int(plan) + ' requests to the FPL website.' : null]) : null] : [];
+    const wasOpen = (pop.querySelector('#pop-more') || {}).open === true;
+    L.append(L.clear(pop), [h('h3', 'What you are looking at'), table(rows),
       m.results_provisional ? h('p.note#pop-provisional', m.results_note || 'Gameweek ' + m.results_through + ' is provisional: FPL has not confirmed it yet.') : null,
       inPlay ? h('p.note#pop-inplay', inPlay) : null,
       busy ? h('div', h('div.progress', h('i', { style: { width: (p.total ? Math.round(100 * (p.done || 0) / p.total) : 8) + '%' } })), h('p.note', (p.step || 'Working') + (p.total ? ' · ' + (p.done || 0) + ' of ' + p.total : ''))) : null,
@@ -343,9 +359,9 @@
       d.banner ? h('p.note', d.banner.text) : null,
       lv.enabled ? h('div.row',
         busy ? h('button.btn', { type: 'button', id: 'live-cancel', on: { click: () => lv.cancel() } }, icon('close'), 'Cancel update')
-          : [h('button.btn.btn-primary', { type: 'button', id: 'live-refresh', on: { click: () => lv.refresh(false) } }, icon('refresh'), 'Update now'),
-            h('button.btn', { type: 'button', id: 'live-deep', title: 'Also fetches the proven managers’ squads for the proven-manager figures; much slower', on: { click: () => lv.refresh(true) } }, 'Deep update')]) : null,
-      lv.enabled && !busy && (plan != null || info.proven_available === false) ? h('p.note', [info.proven_available === false ? 'Proven-manager figures need a deep update. ' : null, plan != null ? 'A deep update would make about ' + fmt.int(plan) + ' requests to the FPL website.' : null]) : null]);
+          : h('button.btn.btn-primary', { type: 'button', id: 'live-refresh', on: { click: () => lv.refresh(false) } }, icon('refresh'), 'Update now')) : null,
+      L.ui.modelSwitch('pop-model'),
+      more.length || deep.length ? h('details.pop-more#pop-more', { open: wasOpen }, h('summary', 'More about the data'), more.length ? table(more) : null, deep) : null]);
   }
   function togglePopover(force) {
     const pop = $('status-pop'), open = force != null ? force : pop.hidden;
@@ -451,7 +467,7 @@
         else if (!ev.shiftKey && document.activeElement === f[f.length - 1]) { ev.preventDefault(); f[0].focus(); }
         return;
       }
-      if (!typing && !mod && !drawerOpen && /^[1-5]$/.test(ev.key)) { const v = VIEWS[Number(ev.key) - 1]; window.location.hash = withGw(v === 'squad' ? L.squads.route() : '#/' + v); }
+      if (!typing && !mod && !drawerOpen && /^[1-5]$/.test(ev.key) && navViews()[Number(ev.key) - 1]) { const v = navViews()[Number(ev.key) - 1]; window.location.hash = withGw(v === 'squad' ? L.squads.route() : '#/' + v); }
       if (!typing && !mod && (ev.key === '[' || ev.key === ']')) { ev.preventDefault(); stepGw(ev.key === '[' ? -1 : 1); }
     });
   }
@@ -478,32 +494,41 @@
       const now = (window.innerWidth || 1024) <= 760;
       if (now !== phone) { phone = now; rerender(); } else L.charts.resize();
     }, 120));
-    L.store.on((reason) => {
-      if (reason === 'live' && L.store.pendingGw != null && !L.store.isPast()) {     // a gameweek from the URL that the live data does not have
+    // what the URL asked for that the live data turns out not to have
+    const settle = () => {
+      if (L.store.pendingGw != null && !L.store.isPast()) {     // a gameweek from the URL that the live data does not have
         toast('There is no past gameweek ' + L.store.pendingGw + ' in the live data. Showing the latest.');
         L.store.pendingGw = null;
         window.location.replace(withGw(window.location.hash, null));
       }
-      if (reason === 'live' && L.store.pendingModel) {              // rules asked for that the live data does not have
+      if (L.store.pendingModel) {              // rules asked for that the live data does not have
         toast(noRulesText());
         L.store.pendingModel = null;
         window.location.replace(withState(window.location.hash, { model: null }));
       }
-      if (reason === 'live') L.squads.ensurePast();
-      // the home page opened before the live data came: it becomes Top managers once the top managers' squads are in
-      const r = parse(window.location.hash);
-      if (r.home && !cur.player && cur.base && cur.base !== r.view) { renderBase(r.view, r.qs, r.query, null); return; }
+    };
+    L.store.on((reason) => {
+      if (reason === 'live') { settle(); L.squads.ensurePast(); }
       rerender();
     });
     L.live.on(() => paintStatus());
     paintStatus();
-    const m = L.store.meta;
-    $('foot-snapshot').textContent = 'Saved snapshot: labels for gameweek ' + L.store.snapshot.decision_gw + ', results through gameweek ' + L.store.snapshot.results_through + ', pulled ' + L.store.snapshot.pulled + '.';
-    try { window.localStorage.removeItem(OLD_MODEL_KEY); } catch (e) { /* fine */ }      // a choice from before v5 became the default
-    route();
-    if (L.live.enabled) L.squads.restore(parse(window.location.hash).view === 'squad');   // the last active squad, unless a squad route says otherwise
-    document.documentElement.dataset.ready = '1';
-    if (m && L.live.enabled) L.live.start();
+    try { for (const k of OLD_MODEL_KEYS) window.localStorage.removeItem(k); } catch (e) { /* fine */ }
+    let shown = false, timer = null;
+    const show = () => {
+      if (shown) return;
+      shown = true; clearTimeout(timer);
+      route();
+      if (L.store.isLive()) settle();
+      if (L.live.enabled) L.squads.restore(parse(window.location.hash).view === 'squad');   // the last active squad, unless a squad route says otherwise
+      document.documentElement.dataset.ready = '1';
+    };
+    if (!L.live.enabled) { show(); return; }
+    // The saved snapshot (another squad, another gameweek) would only flash by before the live data is in, so the first
+    // page waits for the helper's first answer: at most a few seconds, longer only while live data is on its way.
+    $('view').append(h('p.starting#starting', 'Loading your team…'));
+    timer = setTimeout(() => { if (L.live.server && L.live.server.source === 'live') timer = setTimeout(show, 20000); else show(); }, 2500);
+    L.live.start().then(show, show);
   }
 
   L.app = { setModel, toast, rerender, route, parse, start, closeDrawer };

@@ -239,13 +239,14 @@
     },
 
     // ---------------------------------------------------------------- switcher (squad view header)
-    switcher() {
-      const st = S();
-      const items = [{ id: 'mine', name: 'My team', sub: 'the team this app is set up for' }]
+    // on: the page it stands on; anywhere but This week the choice changes the squad and stays there
+    switcher(on = 'squad') {
+      const st = S(), stay = (id) => (ev) => { ev.preventDefault(); if (id === 'mine' || st.squads.has(id)) st.setActive(id); else squads.load(id).then((r) => { if (r.ok) st.setActive(id); else L.app.toast(r.error || 'That squad could not be loaded.', 'error'); }); };
+      const items = [{ id: 'mine', name: 'My team', sub: 'the one the app is set up for' }]
         .concat(st.squadList.map((x) => ({ id: x.entry_id, name: String(x.team_name || 'Team ' + x.entry_id), manager: x.manager_name ? String(x.manager_name) : null, fetched: x.fetched_at })));
       return h('div.switcher#squad-switcher', { role: 'group', 'aria-label': 'Squad to show' },
         items.map((it) => h('div.sw-item' + (st.active === it.id ? '.is-active' : ''), { dataset: { id: String(it.id) } },
-          h('a.sw-main', { href: squads.route(it.id), 'aria-current': st.active === it.id ? 'true' : null },
+          h('a.sw-main', { href: squads.route(it.id), 'aria-current': st.active === it.id ? 'true' : null, on: on === 'squad' ? null : { click: stay(it.id) } },
             h('b', it.name), it.manager ? h('span', it.manager) : null,
             h('small', it.id === 'mine' ? it.sub : it.fetched ? 'fetched ' + (fmt.when(it.fetched) || '') : '')),
           it.id === 'mine' ? null : [

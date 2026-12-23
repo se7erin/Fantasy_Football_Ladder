@@ -12,7 +12,7 @@
     steady: { icon: 'same', word: 'Same', long: (p) => 'Same label as last week (' + p.prevKey + ')' },
   };
 
-  let sqCache = null;
+  let sqCache = null, namesCache = null;
   const ui = {
     // How the active squad is named. Someone else's team is never called "your squad".
     sq() {
@@ -24,9 +24,9 @@
           allOwned: 'Every Must have and Buy is already in your squad.', flag: 'In your squad', toggle: 'My squad', yes: 'My squad', no: 'Not in my squad', pitch: 'Your 15',
           season: 'Your season', points: 'Your points', lack: 'The template you lack', notIn: 'Not in your squad', inIt: 'In your squad', open: 'Open my squad',
           nothing: 'Nothing to act on in your squad.', missing: 'Your squad is not in the data shown now.', alts: (pos) => 'Labelled ' + pos + 's you do not own' }
-        : { mine: false, team: t, name: t.name, heading: t.name + ' — squad on the ladder', has: t.name + ' has', had: t.name + ' had', col: t.name, buys: 'Buys this squad does not own',
+        : { mine: false, team: t, name: t.name, heading: t.name + ' on the ladder', has: t.name + ' has', had: t.name + ' had', col: t.name, buys: 'Buys this squad does not own',
           allOwned: 'Every Must have and Buy is already in this squad.', flag: 'In ' + t.name, toggle: 'This squad', yes: 'This squad', no: 'Not in this squad', pitch: 'Their line-up',
-          season: t.name + ' — season', points: 'Points', lack: 'The template this squad lacks', notIn: 'Not in this squad', inIt: 'In this squad', open: 'Open this squad',
+          season: 'Their season', points: 'Points', lack: 'The template this squad lacks', notIn: 'Not in this squad', inIt: 'In this squad', open: 'Open this squad',
           nothing: 'Nothing to act on in this squad.', missing: 'No squad to show for this team.', alts: (pos) => 'Labelled ' + pos + 's not in this squad' };
       sqCache = { key, v };
       return v;
@@ -67,10 +67,41 @@
       if (p.avail) out.push(h('span.flag.flag-avail', { title: ui.availText(p.avail) }, icon('alert'), h('span.sr-only', ui.availText(p.avail))));
       return out.length ? h('span.chip-flags', out) : null;
     },
+    // a player's name, with his club when two in the league share it: "Gomez (BHA)"
+    nameOf(p) {
+      const st = S();
+      if (!namesCache || namesCache.key !== st.players) { const n = new Map(); for (const q of st.players || []) n.set(q.player, (n.get(q.player) || 0) + 1); namesCache = { key: st.players, n }; }
+      return (namesCache.n.get(p.player) || 0) > 1 && p.team ? p.player + ' (' + p.team + ')' : p.player;
+    },
+    // the two halves of Players: the board by label, and the table of everyone
+    playersSwitch(on) {
+      return h('nav.seg.seg-links', { 'aria-label': 'Players as' }, [['board', 'Board', '#/ladder'], ['table', 'Table', '#/explore']].map(([id, text, href]) => h('a', { href, 'aria-current': on === id ? 'page' : null }, text)));
+    },
+    mineTag() { const q = ui.sq(); return h('span.mine-tag', { title: q.flag }, q.mine ? 'Yours' : 'Theirs'); },
+    // What a label means, in one plain line, for the two rule sets built on expected points; null for the original ladder,
+    // whose rules are short already. The exact rule is on the board's last fold.
+    plainRule(key) {
+      if (!S().isXp()) return null;
+      const t = (S().xpInfo() || {}).tiers || {}, n = L.isNum(t.must_have_per_week) ? ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][t.must_have_per_week] || String(t.must_have_per_week) : null;
+      return { 'Must have': 'In form, and the ' + (n ? n + ' ' : '') + 'furthest above the rest of their position.', Buy: 'In form: among the best in their position, and playing.', Trending: 'Rising fast and close to Buy.', Watch: 'Good, but not among the best yet.',
+        Hold: 'Just out of form, with nobody clearly better at the price.', Sell: 'Just out of form, with clearly better players at the price.', N: 'They play, but nothing stands out.', [S().DASH]: 'They hardly play, or few points are expected.' }[key] || null;
+    },
+    // six small bars: expected points in each of the next gameweeks (a gap = no match), on one scale for every player
+    weekBars(p) {
+      const ws = p && Array.isArray(p.xp_weeks) ? p.xp_weeks.filter((w) => w && L.isNum(w.points)).slice(0, 6) : [];
+      if (!ws.length) return null;
+      const text = ws.map((w) => 'GW' + w.gw + ': ' + (w.matches && w.matches.length ? fmt.num(w.points) + ' (' + w.matches.join(', ') + ')' : 'no match')).join('\n');
+      return h('span.week-bars', { role: 'img', title: text, 'aria-label': 'Expected points in the next gameweeks: ' + text.replace(/\n/g, '; ') },
+        ws.map((w) => h('i', { class: w.matches && w.matches.length ? (w.matches.length > 1 ? 'is-double' : null) : 'is-blank', style: { height: (w.matches && w.matches.length ? Math.max(8, Math.min(100, 100 * w.points / 9)) : 6) + '%' } })));
+    },
     // A player chip. opts.stat = {value, label} shown at the right; opts.showLabel adds the label badge.
     chip(p, opts = {}) {
-      const lv = L.isNum(p.level);
-      const a = h('a.chip' + (p.inSquad ? '.is-yours' : ''), { href: '#/player/' + p.id, dataset: { l: p.lab.id, id: String(p.id) } },
+      const lv = L.isNum(p.level), comb = S().isCombined(), hs = comb ? ui.holdSell(p) : null;
+      const a = comb ? h('a.chip.is-row', { href: '#/player/' + p.id, dataset: { l: p.lab.id, id: String(p.id) } }, h('span.chip-kit', L.kit(p.team)),
+        h('div.chip-top', h('span.chip-name', p.player), ui.move(p, { iconOnly: true }), p.inSquad ? ui.mineTag() : null, p.avail ? h('span.flag.flag-avail', { title: ui.availText(p.avail) }, icon('alert'), h('span.sr-only', ui.availText(p.avail))) : null),
+        h('div.chip-meta', opts.showLabel ? ui.badge(p.lab, { short: true }) : null, h('span.chip-pos', p.team + ' ' + p.pos), h('span.chip-price', fmt.price(p.price)), hs ? h('span.chip-gap', { title: hs.long }, hs.byDefault ? 'nobody better' : L.isNum(p.sell_gap_expected) ? fmt.num(p.sell_gap_expected) + ' behind' : '') : ui.fx(p.fx, { compact: true }), S().isPast() ? null : ui.eliteMini(p), ui.hind(p)),
+        ui.weekBars(p), lv ? h('span.chip-xp', { title: 'About ' + fmt.num(p.level) + ' expected points over the next three gameweeks', dataset: { level: String(p.level) } }, h('b', fmt.num(p.level)), h('small', 'next 3')) : null)
+      : h('a.chip' + (p.inSquad ? '.is-yours' : ''), { href: '#/player/' + p.id, dataset: { l: p.lab.id, id: String(p.id) } },
         h('div.chip-top', h('span.chip-name', p.player), h('span.chip-price', fmt.price(p.price))),
         // with the level known, the next opponent moves up beside the club so the bottom row keeps room for xP; in a past
         // gameweek that place goes to what happened next
@@ -121,7 +152,13 @@
     // the quiet line while a gameweek is being played, or null
     inPlayText() {
       const p = S().inPlay();
-      return p ? 'GW' + p.gw + ' in play: ' + p.matches_played + ' of ' + p.matches_total + ' matches played — labels update when the gameweek is complete' : null;
+      return p ? 'GW' + p.gw + ' in play: ' + p.matches_played + ' of ' + p.matches_total + ' matches played. The labels are updated when the gameweek is complete.' : null;
+    },
+    // the quiet lines under a page's head: results FPL has not confirmed yet, and a gameweek being played
+    dataNotes() {
+      const st = S(), m = st.meta, p = ui.inPlayText();
+      if (st.isPast()) return null;
+      return [m.results_provisional && m.results_note ? h('p.page-note#note-provisional', icon('clock'), h('span', m.results_note)) : null, p ? h('p.page-note#note-inplay', icon('clock'), h('span', p)) : null];
     },
     // ---- the rules being shown (v5, expected points, the default since result_version 5; v1, the original ladder)
     // the study the helper passes with the expected-points rules (models[v5].study), or null
@@ -139,7 +176,8 @@
       const m = S().modelInfo('v5'), a = m && m.adopted && typeof m.adopted === 'object' ? m.adopted : null;
       if (!a) return null;
       const old = m.study_old && typeof m.study_old === 'object' ? m.study_old : null;
-      let t = (m.version ? 'Expected points rules ' + m.version + '. ' : '') + 'Default' + (a.date ? ' since ' + ui.dateText(a.date) : '') + (/^user/i.test(String(a.by || '')) ? ' by your choice' : a.by ? ' by ' + a.by : '') + '.';
+      const def = S().defaultModel === 'v5';
+      let t = (m.version ? 'Expected points rules ' + m.version + '. ' : '') + (def ? 'Default' : 'The default') + (a.date ? (def ? ' since ' : ' from ') + ui.dateText(a.date) : '') + (/^user/i.test(String(a.by || '')) ? ' by your choice' : a.by ? ' by ' + a.by : '') + (def ? '.' : ', until the combined score took over.');
       const P2 = old && old.P2, P3 = old && old.P3;
       if (P2 && L.isNum(P2.est)) {
         const n = Array.isArray(old.season_list) ? old.season_list.length : (String(old.seasons || '').match(/\d{4}-\d{2}/g) || []).length;
@@ -172,14 +210,14 @@
       if (!S().hasModel(id)) return S().isLive() ? 'Not in the live data yet' : 'Waiting for the live data';
       return null;
     },
-    // Rules: Expected points | Combined score | Original ladder; the first two disabled, with the reason, without their data
+    // Rules: Combined score | Expected points | Original ladder; the first two disabled, with the reason, without their data
     modelSwitch(id) {
       const st = S(), why = ui.modelBlocked();
       const block = (m) => (m === 'v1' ? null : ui.modelBlocked(m));
       const btn = (m, label) => h('button', { type: 'button', 'aria-pressed': String(st.model === m), dataset: { model: m }, disabled: !!block(m),
         title: block(m) ? label + ': ' + block(m).toLowerCase() : st.defaultModel === m && st.isLive() ? label + ' (the default)' : null, on: { click: () => L.app.setModel(m) } }, label);
-      return h('div.model-switch', { id, role: 'group', 'aria-label': 'Rules' }, h('span.model-label', 'Rules'),
-        h('div.seg', btn('v5', 'Expected points'), btn('combined', 'Combined score'), btn('v1', 'Original ladder')), why ? h('span.model-why', why) : null);
+      return h('div.model-switch', { id, role: 'group', 'aria-label': 'Which score the app goes by' }, h('span.model-label', 'Score'),
+        h('div.seg', btn('combined', 'Combined score'), btn('v5', 'Expected points'), btn('v1', 'Original ladder')), why ? h('span.model-why', why) : null);
     },
     // The per-label figures to show for v5: those of the two untouched seasons (label_figures_fresh) when the helper
     // sends them, else the development seasons'. {figs, from} or null.
@@ -301,19 +339,20 @@
       };
       const form = p.form && typeof p.form === 'object' ? p.form : {};
       return h('div.level-card', { dataset: { level: String(p.level) } },
-        h('div.lv-head', h('span.lv-total', h('span.xp-k', 'xP '), h('span.xp-approx', '≈ '), fmt.num(p.level)), h('span.lv-sub', 'expected points over the next three gameweeks' + (rank ? ', ' + rank : ''))),
-        ui.pointsCaveat() ? h('p.caption.lv-caveat#lv-caveat', ui.pointsCaveat()) : null,
+        opts.plain ? h('p.lv-sub', (rank ? rank.charAt(0).toUpperCase() + rank.slice(1) + '. ' : '') + 'The score starts from a typical regular starter in his position and moves with what sets him apart.') : h('div.lv-head', h('span.lv-total', h('span.xp-k', 'xP '), h('span.xp-approx', '≈ '), fmt.num(p.level)), h('span.lv-sub', 'expected points over the next three gameweeks' + (rank ? ', ' + rank : ''))),
+        ui.pointsCaveat() && !opts.plain ? h('p.caption.lv-caveat#lv-caveat', ui.pointsCaveat()) : null,
         parts.length ? h('div.lv-rows', { role: 'list', 'aria-label': 'How the level is built' },
           base ? h('div.lv-row.is-base', { role: 'listitem', dataset: { key: 'base', points: String(base.points) } }, h('span.lv-name', 'Start: ' + (base.label || 'a typical starter of his position')), h('span.lv-bar'), h('b.lv-val', fmt.num(base.points))) : null,
           rest.map((x) => { const r = row(x); r.setAttribute('role', 'listitem'); return r; }),
           h('div.lv-row.is-total', { role: 'listitem' }, h('span.lv-name', 'Expected points over the next three'), h('span.lv-bar'), h('b.lv-val', fmt.num(p.level)))) : h('p.caption', 'The parts of this level are not in the data.'),
         parts.length && Math.abs(off) >= 0.05 ? h('p.caption.lv-round', 'Each part is rounded to a tenth, so the parts add up to ' + fmt.num(sum) + '.') : null,
-        opts.compact ? null : h('div.lv-extra',
+        opts.plain && ui.pointsCaveat() ? h('p.caption.lv-caveat#lv-caveat', ui.pointsCaveat()) : null,
+        opts.compact || opts.plain ? null : h('div.lv-extra',
           h('p.lv-value#lv-value', h('b', 'Value: '), L.isNum(p.value) ? [fmt.signed(p.value) + ' expected points against other secure starters of his position and price'] : p.secure_starter === false ? 'not a secure starter' + (ui.secureRule() ? ' (fewer than ' + ui.secureRule() + ')' : '') + ', so no price comparison' : 'not known'),
           h('p.lv-form#lv-form', h('b', 'Form: '), form.category ? [h('span.form-tag', { dataset: { form: form.category } }, form.category), L.isNum(form.delta) ? ' (' + fmt.signed(form.delta) + ' points over his last three gameweeks against his level three gameweeks earlier)' : ''] : 'not known yet'),
           ui.positionCaveat(p.pos) ? h('p.caption.lv-calib#lv-calib', ui.positionCaveat(p.pos)) : !ui.pointsCaveat() && ui.calibrationNote(p) ? h('p.caption.lv-calib#lv-calib', ui.calibrationNote(p)) : null,
           st.isCombined() ? null : h('p.caption.lv-note', 'In the study, three-game form added almost nothing detectable once the level is known.')),
-        opts.compact ? null : ui.weeksAhead(p));
+        opts.compact || opts.plain ? null : ui.weeksAhead(p));
     },
     // the combined score week by week: opponents and expected points of the next six gameweeks (the latest view only)
     weeksAhead(p) {

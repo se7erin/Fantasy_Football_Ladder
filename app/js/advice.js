@@ -365,7 +365,8 @@
       });
       return xs.some((x) => !x) || POSN.some((k) => n[k] !== SIZE[k]) ? null : xs;
     },
-    // {base, action: {moves, gain, hit, saved}, plans: [{moves, gain, hit, bar, clears}], after: the squad after the action}
+    // {base, action: {moves, gain, hit, saved}, plans: [{moves, gain, hit, bar, clears}], swaps: [[the best for one player
+    // going out, its runners-up]], into: Map(player -> the best swap bringing him in), after: the squad after the action}
     planSix({ squadRows, pool, bank, freeTransfers = 1, maxTransfers = 3, sellPrices = {} } = {}) {
       const r = planRules(), start = advice.planSquad(squadRows, pool, sellPrices);
       if (!start || !L.isNum(bank) || bank < 0 || !Number.isInteger(freeTransfers) || freeTransfers < 0 || freeTransfers > 5
@@ -387,8 +388,12 @@
         }
         add(best);
       }
+      // the best single swap for each player who could go out, with two more to come in; the most useful first
+      const swaps = new Map(), into = new Map();                // into: the best swap that brings a given player in
+      for (const s of one) { if (!into.has(s.moves[0].incoming.id)) into.set(s.moves[0].incoming.id, s); }
+      for (const s of one) { const k = s.moves[0].out.id, a = swaps.get(k) || []; if (a.length < 3 && s.gain > 1e-9) { a.push(s); swaps.set(k, a); } }
       const pick = plans.filter((p) => p.clears).sort((a, b) => (b.gain - b.bar) - (a.gain - a.bar))[0] || null;
-      return { rules: r, base, plans, action: pick, freeTransfers, start, after: pick ? pick.xs : start };
+      return { rules: r, base, plans, swaps: Array.from(swaps.values()), into, action: pick, freeTransfers, start, after: pick ? pick.xs : start };
     },
     // ---- chips, by the rule the past seasons were replayed with (research/combined/chips.py). One a gameweek, in this order:
     // the Wildcard from a set gameweek on; the Free Hit when the best 15 for one gameweek beat the squad by more than its bar;

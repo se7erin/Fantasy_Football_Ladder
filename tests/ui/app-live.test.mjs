@@ -3,7 +3,7 @@
 // click, the end of the season, and keeping the route while data changes.
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { open, facts, sleep, waitFor } from './helpers.mjs';
+import { open, facts, rows, sleep, waitFor } from './helpers.mjs';
 import { startStub, livePayload, EVIL_NAME, BLANK_REASON, NO_SQUAD_REASON } from '../fixtures/stub-server.mjs';
 
 const F = facts();
@@ -17,15 +17,19 @@ const rungCount = (P, l) => Number(P.$(`.rung[data-label="${l}"] .rung-count`).d
 
 describe('live mode: a fresh live result', () => {
   let S, P;
-  before(async () => { S = await startStub({ scenario: 'live' }); P = await open({ url: S.url, options: OPTS }); });
+  before(async () => { S = await startStub({ scenario: 'live' }); P = await open({ url: S.url, hash: '#/ladder', options: OPTS }); });
   after(async () => { if (P) P.close(); if (S) await S.close(); });
 
-  test('live data replaces the snapshot; pill, short pill and briefing say when it was fetched', async () => {
+  test('live data replaces the snapshot; the pill says when it was fetched, the stepper for which gameweek', async () => {
     await waitFor(() => P.$('#status-pill').classList.contains('is-live'), { what: 'live pill' });
     const t = hm(S.state.fetchedAt);
-    assert.match(P.text('#status-pill .pill-long'), new RegExp(`^Live · GW14 decisions · results through GW13 · updated (\\d{1,2} \\w{3,4} )?${t}$`));
-    assert.match(P.text('#status-pill .pill-short'), /^Live · GW14 · (\d{2}:\d{2}|\d{1,2} \w{3,4})$/);
-    assert.match(P.text('#brief-eyebrow'), new RegExp(`^Live data · updated (\\d{1,2} \\w{3,4} )?${t}$`));
+    assert.match(P.text('#status-pill .pill-long'), new RegExp(`^Updated (\\d{1,2} \\w{3,4} )?${t}$`));
+    assert.match(P.text('#status-pill .pill-short'), /^Updated (\d{2}:\d{2}|\d{1,2} \w{3,4})$/);
+    assert.equal(P.text('#gw-long'), 'Gameweek 14');
+    assert.equal(P.text('#view-sub'), 'Labels for gameweek 14');
+    P.click('#status-pill');
+    assert.match(P.text('#status-pop'), /Labels forGameweek 14Results throughGameweek 13/);
+    P.click('#status-pill');
     assert.equal(P.$('#live-banner').hidden, true);
   });
 
@@ -45,24 +49,26 @@ describe('live mode: a fresh live result', () => {
     for (const f of ['p_buy', 'p_sell', 'proven_now', 'gap']) assert.equal(P.$(`.sort-btn[data-sort="${f}"]`), null, f + ' column hidden');
     assert.match(P.text('.result-line'), /Hidden in live data: chance of Buy, chance of Sell, proven-manager ownership, proven minus everyone/);
     await P.go('#/squad');
-    // the saved model's next-game expected points stay hidden; the xP on a shirt is the live level (next three)
-    assert.ok(!P.text('#pitch').includes('xP next'), 'saved expected points hidden');
-    for (const sx of P.$$('#pitch .shirt-xp')) {
-      const lv = P.window.Ladder.store.byId.get(Number(sx.closest('.shirt').dataset.id)).level;
-      assert.equal(sx.textContent, 'xP ≈' + lv.toFixed(1), 'the live level, as approximate');
+    // the saved model's next-game expected points stay hidden; the figure on a shirt is the live level (next three)
+    for (const b of P.$$('#pitch .shirt-sub b')) {
+      const lv = P.window.Ladder.store.byId.get(Number(b.closest('.shirt').dataset.id)).level;
+      assert.ok(b.classList.contains('shirt-xp'), 'saved expected points hidden');
+      assert.equal(b.textContent, lv.toFixed(1), 'the live level');
+      assert.match(b.title, /next three gameweeks/);
     }
-    await P.go('#/ladder');
-    assert.match(P.text(P.$$('.brief-col')[1]), /not available in live data/i);
   });
 
-  test('sections that stay on saved data are labelled, and Evidence says it is the saved study', async () => {
-    await P.go('#/squad');
+  test('sections that stay on saved data are labelled, and How it works says which study is saved', async () => {
+    await P.go('#/season');
     const tagged = (id) => !!P.$(id).closest('section').querySelector('.source-tag');
     assert.equal(tagged('#follow-title'), true, 'the copy team is the saved study');
     assert.equal(tagged('#tpl-title'), true, 'the template is the saved study');
-    assert.equal(tagged('#season-title'), false, 'your season track is live now (only its median/top-tenth marks come from the study)');
-    assert.equal(P.$$('#chart-mygw .ref-bm_median, .chart-mygw .ref-bm_median').length, 9, 'study marks only for GW3-11, not the live GW12-13');
+    assert.equal(tagged('#season-title'), false, 'your season track is live now');
     assert.equal(P.$$('.chart-mygw path.bar').length, livePayload().datasets.mygw.rows.length);
+    // the copy team is compared with the points of the live team, not with the team the study was made with
+    const mine = new Map(livePayload().datasets.mygw.rows.map((r) => [r.gw, r.points])), fw = rows('data/follow.json').filter((r) => mine.has(r.gw));
+    const t = P.text(P.$('#follow-title').closest('section').querySelector('.takeaway'));
+    assert.ok(t.includes('you scored ' + fw.reduce((x, r) => x + mine.get(r.gw), 0) + ' '), t);
     await P.go('#/evidence');
     assert.match(P.text('.ev-intro'), /Live data does not change the saved study/);
     assert.match(P.text('.ev-intro'), /pulled on 28 Nov 2026/);
@@ -109,7 +115,7 @@ describe('live mode: nothing live yet, then "Update now"', () => {
   test('the normal "no live result yet" answer raises no notice; the panel offers updates and the deep plan', async () => {
     await waitFor(() => P.window.Ladder.live.state === 'idle', { what: 'status read' });
     assert.equal(P.$('#status-pill').dataset.kind, 'saved');
-    assert.equal(P.text('#status-pill .pill-long'), `Saved snapshot · GW${F.players[0].decision_gw} · ${F.players[0].pulled}`);
+    assert.equal(P.text('#status-pill .pill-long'), `Saved snapshot, ${F.players[0].pulled.replace(' ' + new Date().getFullYear(), '')}`);
     assert.equal(P.$$('#toasts .toast').length, 0);
     assert.equal(P.$('#live-banner').hidden, true);
     P.click('#status-pill');
@@ -136,7 +142,7 @@ describe('live mode: nothing live yet, then "Update now"', () => {
 
 describe('live mode: refreshes started elsewhere and newer results are picked up without a click', () => {
   let S, P;
-  before(async () => { S = await startStub({ scenario: 'saved', tick: 40 }); P = await open({ url: S.url, options: OPTS }); });
+  before(async () => { S = await startStub({ scenario: 'saved', tick: 40 }); P = await open({ url: S.url, hash: '#/ladder', options: OPTS }); });
   after(async () => { if (P) P.close(); if (S) await S.close(); });
 
   test('a refresh the page did not start is followed and its result loaded', async () => {
@@ -160,10 +166,10 @@ describe('live mode: refreshes started elsewhere and newer results are picked up
 
 describe('live mode: the helper stops and comes back', () => {
   let S, P;
-  before(async () => { S = await startStub({ scenario: 'saved', tick: 60 }); P = await open({ url: S.url, options: OPTS }); });
+  before(async () => { S = await startStub({ scenario: 'saved', tick: 60 }); P = await open({ url: S.url, hash: '#/ladder', options: OPTS }); });
   after(async () => { if (P) P.close(); if (S) await S.close(); });
 
-  test('failed checks back off, then a persistent "relaunch" banner; data stays; a running refresh is loaded once it is back', async () => {
+  test('failed checks back off, then a persistent banner; data stays; a running refresh is loaded once it is back', async () => {
     await waitFor(() => P.window.Ladder.live.state === 'idle', { what: 'idle' });
     P.click('#status-pill');
     P.click('#live-refresh');
@@ -171,9 +177,10 @@ describe('live mode: the helper stops and comes back', () => {
     await control(S, 'down');
     await waitFor(() => P.$('#status-pill').dataset.kind === 'offline', { what: 'offline after repeated failures' });
     assert.equal(P.$('#live-banner').hidden, false);
-    assert.match(P.text('#live-banner'), /^The local helper has stopped — relaunch the app to update\. Showing the saved snapshot \(28 Nov 2026\)\.$/);
+    assert.equal(P.text('#live-banner'), 'The local helper has stopped. Start the app again to update. Showing the saved snapshot of 28 Nov 2026.');
     assert.ok(P.$('#status-pill').classList.contains('is-warn'));
-    assert.match(P.text('#status-pill .pill-long'), /· offline$/);
+    assert.match(P.text('#status-pill .pill-long'), /, offline$/);
+    assert.equal(P.text('#status-pill .pill-short'), 'Offline');
     for (const l of BOARD) assert.equal(rungCount(P, l), F.counts[l], 'data kept on screen: ' + l);
     await control(S, 'up');
     await waitFor(() => P.$('#status-pill').classList.contains('is-live'), { what: 'recovered and loaded the refresh result' });
@@ -186,7 +193,7 @@ describe('live mode: the helper stops and comes back', () => {
 
 describe('live mode: a refresh already running when the page opens', () => {
   let S, P;
-  before(async () => { S = await startStub({ scenario: 'refreshing', tick: 120 }); P = await open({ url: S.url, options: OPTS }); });
+  before(async () => { S = await startStub({ scenario: 'refreshing', tick: 120 }); P = await open({ url: S.url, hash: '#/ladder', options: OPTS }); });
   after(async () => { if (P) P.close(); if (S) await S.close(); });
 
   test('the pill shows progress, then the live data arrives', async () => {
@@ -200,7 +207,7 @@ describe('live mode: a refresh already running when the page opens', () => {
 
 describe('live mode: cancel', () => {
   let S, P;
-  before(async () => { S = await startStub({ scenario: 'saved', tick: 400 }); P = await open({ url: S.url, options: OPTS }); });
+  before(async () => { S = await startStub({ scenario: 'saved', tick: 400 }); P = await open({ url: S.url, hash: '#/ladder', options: OPTS }); });
   after(async () => { if (P) P.close(); if (S) await S.close(); });
 
   test('Cancel stops the update and keeps the saved snapshot', async () => {
@@ -220,20 +227,18 @@ describe('live mode: cancel', () => {
 
 describe('live mode: out-of-date data is never shown as current', () => {
   let S, P;
-  before(async () => { S = await startStub({ scenario: 'stale', tick: 40 }); P = await open({ url: S.url, options: OPTS }); });
+  before(async () => { S = await startStub({ scenario: 'stale', tick: 40 }); P = await open({ url: S.url, hash: '#/ladder', options: OPTS }); });
   after(async () => { if (P) P.close(); if (S) await S.close(); });
 
   test('an old result after a deadline is amber everywhere, with its date, until updated', async () => {
     await waitFor(() => P.$('#status-pill').dataset.kind === 'stale', { what: 'stale pill' });
     assert.ok(P.$('#status-pill').classList.contains('is-warn'));
-    assert.match(P.text('#status-pill .pill-long'), /^Last updated \d{1,2} \w{3,4} \d{2}:\d{2} · out of date$/);
-    assert.match(P.text('#status-pill .pill-short'), /^Updated \d{1,2} \w{3,4} · out of date$/, 'the short pill keeps the date');
-    assert.ok(P.$('#brief-eyebrow').classList.contains('is-warn'));
-    assert.match(P.text('#live-banner'), /may be out of date: a deadline has passed since\./);
+    assert.match(P.text('#status-pill .pill-long'), /^Updated \d{1,2} \w{3,4} \d{2}:\d{2}, out of date$/);
+    assert.equal(P.text('#status-pill .pill-short'), 'Out of date');
+    assert.match(P.text('#live-banner'), /^This data is from \d{1,2} \w{3,4} \d{2}:\d{2} and may be out of date: a deadline has passed since\./, 'the banner keeps the date');
     P.click('#banner-action');
     await waitFor(() => P.$('#status-pill').classList.contains('is-live'), { what: 'fresh after Update now' });
     assert.equal(P.$('#live-banner').hidden, true);
-    assert.ok(!P.$('#brief-eyebrow').classList.contains('is-warn'));
   });
 
   test('no console errors', () => assert.deepEqual(P.errors, []));
@@ -242,11 +247,12 @@ describe('live mode: out-of-date data is never shown as current', () => {
 describe('live mode: failures keep what is shown, with a persistent notice', () => {
   test('a failed refresh: amber "could not update" pill and a banner with the error', async () => {
     const S = await startStub({ scenario: 'error' });
-    const P = await open({ url: S.url, options: OPTS });
+    const P = await open({ url: S.url, hash: '#/ladder', options: OPTS });
     try {
       await waitFor(() => P.$('#status-pill').dataset.kind === 'failed', { what: 'failed pill' });
-      assert.equal(P.text('#status-pill .pill-long'), `Saved snapshot · GW13 · 28 Nov 2026 · could not update`);
-      assert.equal(P.text('#live-banner'), 'Could not update: FPL API answered 503 for bootstrap-static. Showing the saved snapshot (28 Nov 2026).Try again');
+      assert.match(P.text('#status-pill .pill-long'), /^Saved snapshot, 28 Nov( 2026)?, could not update$/);
+      assert.equal(P.text('#status-pill .pill-short'), 'Not updated');
+      assert.equal(P.text('#live-banner'), 'Could not update: FPL API answered 503 for bootstrap-static. Showing the saved snapshot of 28 Nov 2026.Try again');
       for (const l of BOARD) assert.equal(rungCount(P, l), F.counts[l]);
       assert.deepEqual(P.errors, []);
     } finally { P.close(); await S.close(); }
@@ -254,11 +260,11 @@ describe('live mode: failures keep what is shown, with a persistent notice', () 
 
   test('a malformed live payload is refused and reported', async () => {
     const S = await startStub({ scenario: 'malformed' });
-    const P = await open({ url: S.url, options: { pollMs: 50 } });   // heartbeat and re-check left at their defaults
+    const P = await open({ url: S.url, hash: '#/ladder', options: { pollMs: 50 } });   // heartbeat and re-check left at their defaults
     try {
       await waitFor(() => P.$('#status-pill').dataset.kind === 'failed', { what: 'failed pill' });
       assert.match(P.text('#live-banner'), /^Could not update: the live data could not be used \(the live player list was missing or malformed\)\./);
-      assert.match(P.text('#status-pill .pill-long'), /^Saved snapshot .* · could not update$/);
+      assert.match(P.text('#status-pill .pill-long'), /^Saved snapshot, .*, could not update$/);
       assert.equal(P.window.Ladder.live.HEARTBEAT_MS, 20000, 'default heartbeat every 20 s');
       assert.equal(P.window.Ladder.live.RECHECK_MS, 180000, 'default re-check every 3 minutes');
       assert.deepEqual(P.errors, []);
@@ -267,13 +273,13 @@ describe('live mode: failures keep what is shown, with a persistent notice', () 
 
   test('when the helper goes away, live data stays on screen under an "offline" pill and banner', async () => {
     const S = await startStub({ scenario: 'live' });
-    const P = await open({ url: S.url, options: OPTS });
+    const P = await open({ url: S.url, hash: '#/ladder', options: OPTS });
     try {
       await waitFor(() => P.$('#status-pill').classList.contains('is-live'), { what: 'live' });
       await S.close();
       await waitFor(() => P.$('#status-pill').dataset.kind === 'offline', { what: 'offline' });
-      assert.match(P.text('#status-pill .pill-long'), /^Last updated (\d{1,2} \w{3,4} )?\d{2}:\d{2} · offline$/);
-      assert.match(P.text('#live-banner'), /^The local helper has stopped — relaunch the app to update\. Showing data last updated/);
+      assert.match(P.text('#status-pill .pill-long'), /^Updated (\d{1,2} \w{3,4} )?\d{2}:\d{2}, offline$/);
+      assert.match(P.text('#live-banner'), /^The local helper has stopped\. Start the app again to update\. Showing data from /);
       for (const l of BOARD) assert.equal(rungCount(P, l), live.filter((p) => p.group === l).length);
       assert.deepEqual(P.errors, []);
     } finally { P.close(); }
@@ -281,17 +287,13 @@ describe('live mode: failures keep what is shown, with a persistent notice', () 
 });
 
 describe('live mode: no squad for the season', () => {
-  test('the squad page and briefing show the helper\'s reason instead of an empty or "all clear" squad', async () => {
+  test('This week shows the helper\'s reason instead of an empty squad', async () => {
     const S = await startStub({ scenario: 'no-squad' });
-    const P = await open({ url: S.url, options: OPTS });
+    const P = await open({ url: S.url, hash: '#/ladder', options: OPTS });
     try {
       await waitFor(() => P.$('#status-pill').classList.contains('is-live'), { what: 'live' });
-      const col = P.$$('.brief-col')[0];
-      assert.match(P.text(col), new RegExp('Your squad is not in the data shown now\\.' + NO_SQUAD_REASON.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-      assert.doesNotMatch(P.text(col), /all clear|No squad player is on Hold or Sell/);
-      assert.doesNotMatch(P.text('.brief-lede'), /Your squad has/);
       await P.go('#/squad');
-      assert.match(P.text('#no-squad'), new RegExp(NO_SQUAD_REASON.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+      assert.match(P.text('#no-squad'), new RegExp('Your squad is not in the data shown now\\.' + NO_SQUAD_REASON.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
       assert.equal(P.$('#pitch'), null);
       assert.deepEqual(P.errors, []);
     } finally { P.close(); await S.close(); }
@@ -300,19 +302,18 @@ describe('live mode: no squad for the season', () => {
 
 describe('live mode: the season has ended', () => {
   let S, P;
-  before(async () => { S = await startStub({ scenario: 'season-over' }); P = await open({ url: S.url, options: OPTS }); });
+  before(async () => { S = await startStub({ scenario: 'season-over' }); P = await open({ url: S.url, hash: '#/ladder', options: OPTS }); });
   after(async () => { if (P) P.close(); if (S) await S.close(); });
 
-  test('no "GWnull": the pill, briefing and squad say the season is finished, from the data', async () => {
+  test('no "GWnull": the stepper, the board and This week say the season is finished, from the data', async () => {
     await waitFor(() => P.$('#status-pill').classList.contains('is-live'), { what: 'live' });
-    assert.match(P.text('#status-pill .pill-long'), /^Live · season finished · results through GW38 · updated /);
-    assert.match(P.text('#status-pill .pill-short'), /^Live · season over · /);
-    assert.equal(P.text('#brief-title'), 'Final ladder of the season');
-    assert.match(P.text('.brief-lede'), /^At the end of the season, \d+ players are Must have/);
-    assert.equal(P.text('#view-sub'), 'Season finished · results through GW38');
+    assert.equal(P.text('#gw-long'), 'After gameweek 38');
+    assert.equal(P.text('#gw-short'), 'Season over');
+    assert.match(P.text('.page-lede'), /sorted by what to do with them at the end of the season\./);
+    assert.equal(P.text('#view-sub'), 'Season finished, results through gameweek 38');
     await P.go('#/squad');
-    assert.match(P.text('#view'), /Season finished/);
-    for (const route of ['#/ladder', '#/squad', '#/explore', '#/evidence', '#/player/112', '#/player/1']) {
+    assert.equal(P.text('.week-when'), 'Season finished');
+    for (const route of ['#/ladder', '#/squad', '#/season', '#/explore', '#/evidence', '#/player/112', '#/player/1']) {
       await P.go(route);
       P.click('#status-pill');
       assert.doesNotMatch(P.document.body.textContent, BAD_TEXT, route);

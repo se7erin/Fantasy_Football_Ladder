@@ -1,4 +1,6 @@
-/* Player: a drawer on desktop, a full page on phones (#/player/<id>). Prev/next walk the list it was opened from. */
+/* Player: a drawer on desktop, a full page on phones (#/player/<id>). Prev/next walk the list it was opened from.
+   With the combined score: his last and next gameweeks in one chart, what he would do for the squad, where the figure
+   comes from, and the rest folded away. With the other rules: every section open, as before. */
 (function () {
   'use strict';
   const L = window.Ladder;
@@ -22,10 +24,54 @@
         h('button.btn.btn-icon.btn-quiet', { type: 'button', 'aria-label': 'Next player', title: 'Next (→)', disabled: !nav.next, on: { click: () => nav.next && L.nav.openPlayer(nav.next, { replace: true }) } }, icon('right')),
         h('span.pos', nav.idx >= 0 ? (nav.idx + 1) + ' of ' + nav.total + (nav.name ? ' · ' + nav.name : '') : ''),
         h('button.btn.btn-icon.btn-quiet', { type: 'button', 'aria-label': 'Close', title: 'Close (Esc)', id: 'drawer-close', on: { click: close } }, icon('close'))),
-      h('div.drawer-title', h('h2#drawer-title', p.player), ui.badge(p.lab, { lg: true }), ui.holdSell(p) && ui.holdSell(p).byDefault ? h('span.badge-suffix', 'by default') : null),
+      S.isCombined() ? headline(p) : [h('div.drawer-title', h('h2#drawer-title', p.player), ui.badge(p.lab, { lg: true }), ui.holdSell(p) && ui.holdSell(p).byDefault ? h('span.badge-suffix', 'by default') : null),
       h('div.drawer-sub', h('span', p.team + ' · ' + (S.POS_NAME[p.pos] || p.pos) + ' · ' + fmt.price(p.price)), ui.xp(p), ui.fx(p.fx, { long: true }), ui.move(p, { long: true }), tags),
       p.reason ? h('p.drawer-reason', p.reason) : null,
-      ui.holdSell(p) ? h('p.drawer-holdsell#drawer-holdsell', ui.holdSell(p).long) : null);
+      ui.holdSell(p) ? h('p.drawer-holdsell#drawer-holdsell', ui.holdSell(p).long) : null]);
+  }
+
+  // ---- the combined score's card
+  function headline(p) {
+    const S = L.store, tags = [], who = L.clubName(p.team) + ' ' + (S.POS_NAME[p.pos] || p.pos).toLowerCase();
+    if (p.inSquad) tags.push(h('span.tag.tag-yours', icon('shirt'), ui.sq().flag));
+    if (p.avail) tags.push(h('span.tag.tag-avail', icon('alert'), ui.availText(p.avail)));
+    return [h('div.drawer-title', h('span.drawer-kit', L.kit(p.team)), h('div', h('h2#drawer-title', p.player), h('p.drawer-who', who + ', ' + fmt.price(p.price) + (L.isNum(p.own_all) ? ', owned by ' + fmt.pct(p.own_all) : ''))), ui.badge(p.lab, { lg: true })),
+      p.reason ? h('p.drawer-reason', p.reason, p.move && p.move !== 'steady' ? h('span.drawer-move', ' ' + ui.moveText(p) + '.') : null) : null, tags.length ? h('div.drawer-sub', tags) : null];
+  }
+  // the last eight gameweeks as scored and the next six as expected
+  function timeline(p) {
+    const S = L.store, asOf = S.resultsGw(), by = new Map();
+    for (const r of S.gwById.get(p.id) || []) { if (r.round > asOf) continue; const g = by.get(r.round) || { gw: r.round, pts: 0, mins: 0, opps: [] }; g.pts += r.pts; g.mins += r.mins; g.opps.push(r.opp + ' (' + r.venue + ')'); by.set(r.round, g); }
+    const past = Array.from(by.values()).sort((a, b) => a.gw - b.gw).slice(-8), next = (Array.isArray(p.xp_weeks) ? p.xp_weeks : []).filter((w) => w && L.isNum(w.points)).slice(0, 6).map((w) => ({ gw: w.gw, pts: w.points, opps: Array.isArray(w.matches) ? w.matches : [] }));
+    if (!past.length && !next.length) return null;
+    const total = L.sum(next, (w) => w.pts), rows = past.map((d) => ({ ...d, next: false })).concat(next.map((d) => ({ ...d, next: true })));
+    return h('section.d-section#drawer-timeline', h('h3', next.length ? fmt.num(total, 0) + ' points expected in the next ' + (next.length === 6 ? 'six' : next.length) + ' gameweeks' : 'His last gameweeks'),
+      C().chart('chart-timeline', (node, w) => C().timeline(node, w, { past, next, aria: p.player + ': points in his last gameweeks and expected points in the next: ' + rows.map((d) => 'GW' + d.gw + ' ' + (d.next ? fmt.num(d.pts) + ' expected' : d.mins ? d.pts : 'did not play')).join(', ') }), 540),
+      ui.twin([{ label: 'Gameweek', value: (r) => String(r.gw) }, { label: 'Opponent', value: (r) => r.opps.join(', ') || 'No match' }, { label: 'Points', value: (r) => (r.next ? fmt.num(r.pts) + ' expected' : r.mins ? String(r.pts) : 'did not play') }], rows));
+  }
+  function inTeam(p) {
+    const box = h('section.d-team#drawer-team'), paint = () => {
+      const a = L.week && L.week.about(p, () => { if (box.isConnected) paint(); });
+      box.hidden = !a;
+      if (a) L.append(L.clear(box), [h('h3', a.head), h('p', a.text)]);
+    };
+    paint();
+    return box;
+  }
+  const fact = (label, value, note) => h('div', h('dt', label), h('dd', value, note ? h('small', note) : null));
+  function facts(p) {
+    const rows = (L.store.gwById.get(p.id) || []).filter((r) => r.round <= L.store.resultsGw()), last = rows.slice(-6), mins = L.sum(last, (r) => r.mins), price = (L.store.histById.get(p.id) || []).filter((r) => L.isNum(r.price)), d = price.length && L.isNum(p.price) ? Math.round((p.price - price[0].price) * 10) / 10 : null;
+    return h('dl.d-facts#drawer-facts', fact('Points this season', fmt.int(p.total_points)), fact('Points a game, last 6', fmt.num(p.last6_ppg)), fact('Minutes a match, last 6', last.length ? String(Math.round(mins / last.length)) : fmt.dash),
+      fact('Price', fmt.price(p.price), d ? (d > 0 ? 'up ' : 'down ') + '£' + Math.abs(d).toFixed(1) + 'm since GW' + price[0].gw : price.length ? 'unchanged' : null),
+      L.isNum(p.value) ? fact('Against his price', fmt.signed(p.value), 'points over three gameweeks') : null);
+  }
+  function fold(id, title, ...content) {
+    const kids = content.filter(Boolean);
+    return kids.length ? h('details.fold', { id, on: { toggle: () => C().resize() } }, h('summary', title, icon('chev')), h('div.fold-body', kids)) : null;
+  }
+  function combinedBody(p) {
+    return [timeline(p), inTeam(p), why(p), facts(p), h('div.folds', fold('fold-label', 'How ' + p.lab.key + ' players have done since', statsV5(p, true), labelHistory(p)), fold('fold-climb', 'His label week by week', climb(p)),
+      fold('fold-points', 'Every gameweek this season', points(p)), fold('fold-own', 'Who owns him', elite(p), ownership(p)), fold('fold-boxes', 'The six boxes of the original ladder', checklist(p)))];
   }
 
   // "What happened next" (past gameweeks only), set apart from what was known then
@@ -60,7 +106,7 @@
   }
 
   // under the expected-points rules: what players with his label went on to score (the helper's figures)
-  function statsV5(p) {
+  function statsV5(p, short) {
     // a Hold by default has figures of its own in the 5.3 set
     const S = L.store, lf = ui.labelFigures(), key = p.lab.key === 'Hold' && p.hold_by_default === true && lf && lf.figs['Hold (by default)'] ? 'Hold (by default)' : p.lab.key;
     const f = lf ? lf.figs[key] : null, from = lf ? lf.from : '';
@@ -70,7 +116,7 @@
       h('div.stats.two',
         big('stat-v5-mean', 'What ' + key + ' players went on to score', f && L.isNum(f.mean_next3) ? fmt.num(f.mean_next3) + ' points' : fmt.dash, 'over the next 3 on average' + (from ? ', ' + from : '')),
         big('stat-v5-high', 'Chance of at least one 6+ in the next 3', f && L.isNum(f.p_high3) ? fmt.pct(f.p_high3 * 100) : fmt.dash, key + ' players' + (from ? ', ' + from : ''), f && L.isNum(f.p_high3) ? f.p_high3 * 100 : null)),
-      h('div.stats.three',
+      short ? null : h('div.stats.three',
         ui.stat('Points this season', fmt.int(p.total_points)),
         ui.stat('Points a game, last 3', fmt.num(p.pts_3)),
         ui.stat('Boxes, last 3 weeks', p.last3 || fmt.dash, 'the original ladder’s measure')));
@@ -150,6 +196,7 @@
   function why(p) {
     const S = L.store;
     if (!L.isNum(p.level)) return S.isLive() && S.hasLevel() ? section('Why this level', null, ui.empty('No expected points for him.', p.reason || 'He has no recent games to build them from.')) : null;
+    if (S.isCombined()) return h('section.d-section#drawer-level', h('h3', 'Where the next three gameweeks’ ' + fmt.num(p.level) + ' points come from'), ui.levelCard(p, { plain: true }));
     return h('section.d-section#drawer-level', h('h3', 'Why this level', h('small', S.isPast() ? 'as it stood after GW' + S.resultsGw() : 'how the expected points are built')), ui.coldBox(p), ui.levelCard(p));
   }
 
@@ -277,6 +324,7 @@
     // body is attached before charts mount so they measure the real width
     const hb = hindsight(p);
     if (hb) body.append(hb);
+    if (S.isCombined()) { L.append(body, combinedBody(p)); return; }
     body.append(stats(p));
     const el = elite(p);
     if (el) body.append(el);
